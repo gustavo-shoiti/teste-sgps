@@ -1,0 +1,63 @@
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { HomeComponent } from 'src/app/component/home/home.component';
+import { LoginComponent } from 'src/app/component/login/login.component';
+import { MenuComponent } from '../component/menu/menu.component';
+import { VersaoSistemaComponent } from '../module/geral/versao-sistema/versao-sistema.component';
+import { AlterarTicketComponent } from '../module/desenvolvimento/ticket/alterar-ticket/alterar-ticket.component';
+import { CardComponent } from './card/card.component';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { ToastrModule } from 'ngx-toastr';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { AngularEditorModule } from '@kolkov/angular-editor';
+import { NgSelectModule } from '@ng-select/ng-select';
+import { SganexoModule } from '../component/sganexo/sganexo.module';
+import { ModalBasicComponent } from './modal-basic/modal-basic.component';
+import { HttpClientModule } from '@angular/common/http';
+import { NgxDatatableModule } from '@swimlane/ngx-datatable';
+import { SganexoComponent } from '../component/sganexo/sganexo/sganexo.component';
+import { VisualizarImagemComponent } from '../component/sganexo/sganexo/modal/visualizar-imagem/visualizar-imagem.component';
+import { RenomearAnexoComponent } from '../component/sganexo/sganexo/modal/renomear-anexo/renomear-anexo.component';
+
+
+@NgModule({
+  declarations: [
+    LoginComponent, 
+    HomeComponent, 
+    VersaoSistemaComponent, 
+    MenuComponent, 
+    AlterarTicketComponent,
+    CardComponent,
+    ModalBasicComponent,
+    SganexoComponent,
+    VisualizarImagemComponent,
+    RenomearAnexoComponent
+    
+  ],
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    BrowserAnimationsModule,
+    ToastrModule.forRoot({
+      positionClass: 'toast-top-right'
+    }),
+    AngularEditorModule,
+    NgSelectModule,
+    FormsModule,
+    HttpClientModule,
+    NgxDatatableModule
+  ],
+  exports:[
+    LoginComponent, 
+    HomeComponent, 
+    VersaoSistemaComponent, 
+    MenuComponent, 
+    AlterarTicketComponent,
+    CardComponent,
+    ModalBasicComponent
+  ],
+  providers:[
+    
+  ]
+})
+export class SharedModule { }

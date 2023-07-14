@@ -1,0 +1,11 @@
+<app-modal-basic #modalVisualizarImagem [dialogClass]="'modal-xl'">
+  <div class="app-modal-header">
+    <label class="modal-title" id="modal-basic-title">{{titulo}}</label>
+    <span aria-hidden="true" class="close basic-close col-sm-1" style="padding: 0px; text-align: end;"
+      (click)="this.hide()">&times;</span>
+  </div>
+  <div class="app-modal-body">
+    <img src={{diretorio}} alt="" class="img-fluid img-thumbnail" style="width:100%;
+    height:100%;">
+  </div>
+</app-modal-basic>

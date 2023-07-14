@@ -1,0 +1,136 @@
+<app-card #alterarTicket #card>
+  <div class="app-card-header">
+    <label class="modal-title" id="modal-basic-title">{{titulo}}</label>
+    <button type="" aria-hidden="true" class="close basic-close"
+      style="padding: 0px; text-align: end; background-color: transparent; border: none; float: right;"
+      (click)="onClose()">&times;</button>
+  </div>
+  <div class="app-card-body">
+    <div class="row col">
+      <div class="col-12 row">
+        <label for="" class="form-label col-auto">Últimos alterados:</label>
+        <button class="btnImages col-auto" *ngFor="let ticket of ticketsAlterados"
+          style="background-color: transparent; border: none; font-weight: bold; margin-bottom: 5px ;"
+          (click)="buscarTicket(ticket.id)">
+          #{{ticket.id}}
+        </button>
+      </div>
+      <div class="col-md-4">
+        <form [formGroup]="formularioDados">
+          <div class="row">
+            <div class="col-md-2">
+              <input #event autofocus #txtTicketHTML class="form-control
+                form-control-sm condensed" formControlName="txtTicket" type="number"
+                (keyup.enter)="buscarTicket(event.value)" onClick="this.select();" *ngIf="!this.loading">
+              <div class="col" *ngIf="this.loading" style="text-align: center">
+                <span class="spinner-border" role="status" style="width: 15px; height: 15px;"></span>
+              </div>
+            </div>
+            <div class="col-md-1" style="text-align: center;">
+              <button (click)="abreTicket()" type="button" title="Trac" class="btnImages"
+                style="background-color: transparent; border: none; color: red; font-size: 15px;"><i
+                  class="icofont icofont-paw"></i></button>
+            </div>
+            <div class="col-md-1" style="text-align: center;">
+              <button (click)="abreOrdemServico()" type="button" title="Ordem de Serviço" class="btnImages"
+                style="background-color: transparent; border: none; font-size: 15px;"><i
+                  class="icofont icofont-edit"></i></button>
+            </div>
+            <div class="col-md-3">
+              <input class="form-control form-control-sm condensed" type="text" formControlName="txtProduto" [disabled]="true">
+            </div>
+            <div class="col-md-3">
+              <input class="form-control form-control-sm condensed" type="text" formControlName="txtModulo" [disabled]="true">
+            </div>
+            <div class="col-md-2">
+              <ng-select id="cmbPontos" class="form-control form-control-sm condensed-select col"
+                formControlName="cmbPontos" [items]="_pontos" bindLabel="label" bindValue="value"
+                (click)="this.habilitarMotivo()">
+              </ng-select>
+            </div>
+          </div>
+          <div class="col">
+              <label for="">Descrição</label>
+              <textarea class="condensed-text-area" style="width: 100%; height: 210px;"
+                formControlName="txtDescricao"></textarea>
+          </div>
+          <div class="col">
+            <label for="">Comentários:</label>
+              <textarea class="condensed-text-area" style="width: 100%; height: 210px;"
+                formControlName="txtComentarios"></textarea>
+          </div>
+          <div class="col">
+            <h5 style="text-align: center; background-color:#eceded;">Dados do projeto</h5>
+          </div>
+          <!-- <div class="container"> -->
+          <div class="mt-2 row">
+            <div class="col-md-3">
+              <label class="col-md-12">Milestone:</label>
+            </div>
+            <div class="col-md-9">
+              <ng-select id="cmbMilestone" class="form-control form-control-sm condensed-select col-md-12"
+              formControlName="cmbMilestone" [items]="_milestones" bindLabel="label" bindValue="value">
+            </ng-select>
+            </div>
+          </div>
+          <div class="row mt-2">
+            <div class="col-md-3">
+              <label class="col">Versão</label>
+            </div>
+            <div class="col-md-4">
+              <ng-select id="version" class="form-control form-control-sm condensed-select col"
+              formControlName="cmbVersao" [items]="_versoes" bindLabel="label" bindValue="value">
+              </ng-select>
+            </div>
+            <div class="col-md-2">
+              <label class="col">Sprint</label>
+            </div>
+            <div class="col-md-3">
+              <ng-select id="cmbSprint" class="form-control form-control-sm condensed-select col"
+                formControlName="cmbSprint" [items]="_sprints" bindLabel="label" bindValue="value">
+              </ng-select>
+            </div>
+          </div>
+          <div class="row mt-2" *ngIf="exibirVersaoGit">
+            <div class="col-md-3">
+              <label class="form-label col">Versão GIT </label>
+            </div>
+            <div class="col-md-3">
+              <input class="form-control form-control-sm condensed col" type="number" formControlName='txtVersaoGita'
+              maxlength="3">
+            </div>
+            <div class="col-md-3"> 
+              <input class="form-control form-control-sm condensed col" type="number" formControlName='txtVersaoGitb'
+              maxlength="3">
+            </div>
+            <div class="col-md-3">
+              <input class="form-control form-control-sm condensed col" type="number" formControlName='txtVersaoGitc'
+              maxlength="3">
+            </div>
+          </div>
+        </form>
+      </div>
+      <!-- Aba Requistos -->
+      <div class="container col-md-8">
+
+      </div>
+    </div>
+  </div>
+  <div class="app-card-footer">
+    <div class="row">
+      <div class="col-md-6">
+        <button class="btn btn-danger condensed col-md-12" (click)="this.cancelarAlteracoes();this.onClose()">
+          <i class="icofont icofont-minus-circle"></i>Cancelar
+        </button>
+      </div>
+      <div class="col-md-6">
+        <button class="btn btn-primary condensed col-md-12" [disabled]="btnSalvar" (click)="this.verificarTicketNaAta()">
+          <i class="icofont icofont-check-circled"></i> Salvar
+        </button>
+      </div>
+    </div>
+  </div>
+</app-card>
+<!-- <app-modal-motivo-ponto-alterado #modalMotivoPontoAlterado></app-modal-motivo-ponto-alterado>
+<app-modal-listagem-apontamento #modalListagemApontamento></app-modal-listagem-apontamento>
+<app-ordem-servico #telaOrdemServico [abrirModal]="N"></app-ordem-servico> -->

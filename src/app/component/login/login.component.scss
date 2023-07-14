@@ -1,0 +1,35 @@
+.container{
+  width: 800px;
+}
+
+.login{
+  background-color:#7aa4b9;
+  position: absolute;
+}
+
+.img-natal-anonovo {
+  position: absolute;
+  height: 250px;
+  left: 705px;
+}
+
+.card {
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+.btnImages{
+  transition: all 0.5s;
+  cursor: pointer;
+}
+
+.btnImages:hover{
+  -webkit-transform: scale(1.1);
+  transform: scale(1.1);
+}
+
+.logo{
+  width: 90%;
+}
+
+

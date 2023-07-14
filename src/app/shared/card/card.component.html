@@ -1,0 +1,17 @@
+<div class="row justify-content-md-center cardContainer" #cardDraggable style="margin-top: 10px;" [style.zIndex]="zIndex"
+    [ngStyle]="{'display': visible ? 'block' : 'none'}">
+    <div class="col ">
+        <div class="card">
+            <div class="card-header">
+                <ng-content select=".app-card-header">
+                </ng-content>
+            </div>
+            <div class="card-body">
+                <ng-content select=".app-card-body"></ng-content>
+            </div>
+            <div class="card-footer" *ngIf="footer">
+                <ng-content select=".app-card-footer" ></ng-content>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,14 @@
+<app-card #versao>
+  <div class="app-card-header">
+    Versão do sistema
+    <button type="" aria-hidden="true" class="close basic-close" style="padding: 0px; text-align: end; background-color: transparent; border: none; float: right;"  (click)="hide()">&times;</button>
+  </div>
+  <div class="app-card-body">
+    {{mensagemRecebida}}
+    <button type="button" (click)="open();enviar()">Abrir Ticket</button>
+  </div>
+  <div class="app-card-footer">
+    footer
+  </div>
+</app-card>
+

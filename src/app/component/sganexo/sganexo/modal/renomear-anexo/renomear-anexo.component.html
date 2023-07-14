@@ -1,0 +1,26 @@
+<app-modal-basic #modalRenomearAnexo [dialogClass]="'modal-lg'">
+  <div class="app-modal-header">
+    <label class="modal-title" id="modal-basic-title">Renomear anexo {{titulo}}</label>
+    <span aria-hidden="true" class="close basic-close col-sm-1" style="padding: 0px; text-align: end;"
+      (click)="this.hide()">&times;</span>
+  </div>
+  <div class="app-modal-body">
+    <form [formGroup]="this.formulario">
+      <div class="col-12">
+        <div class="col-xl-12 row">
+          <label class="col-xl-2">De:</label>
+          <input type="text" formControlName="nomeAntigo" class="col-xl-6" [disabled]="true">
+        </div>
+        <div class="col-xl-12 row">
+          <label class="col-xl-2">Para:</label>
+          <input type="text" formControlName="nomeNovo" class="col-xl-6">
+        </div>
+        <div class="col-xl-12">
+          <Button id="btnSalvar" class="btn btn-primary" type="button" value="Salvar" (click)="salvar()">Salvar</Button>
+        </div>
+      </div>
+    </form>
+
+  </div>
+
+</app-modal-basic>
