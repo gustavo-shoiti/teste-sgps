@@ -9,12 +9,11 @@ import { ModalBasicComponent } from 'src/app/shared/modal-basic/modal-basic.comp
 })
 export class VisualizarImagemComponent {
 
-  @ViewChild('modalVisualizarImagem') modalVisualizarImagem!: ModalBasicComponent;
+  @ViewChild('modalVisualizarImagem', { static: true }) modalVisualizarImagem!: ModalBasicComponent;
 
-  diretorio: string = '';
-
-  titulo: string = '';
-
+  diretorio: string = "";
+  titulo: string = "";
+  
   imagem: boolean = false;
 
   constructor() { }
@@ -23,7 +22,7 @@ export class VisualizarImagemComponent {
     this.modalVisualizarImagem.hide();
   }
 
-  open(row: any, diretorio: any, valorFiltro: string, img: any) {
+  open(row: any, diretorio: string, valorFiltro: string, img: boolean) {
 
     if(row.id != 0){
         this.diretorio = environment.urlAnexo + diretorio + valorFiltro + "/" + row.nome + row.tipo;
@@ -35,7 +34,7 @@ export class VisualizarImagemComponent {
         this.titulo = row.nome;
         this.modalVisualizarImagem.show();
       }else{
-        let pdfWindow: any = window.open("")
+        let pdfWindow = window.open("")!;
         pdfWindow.document.write(
             "<iframe width='100%' height='100%' src='data:application/" + row.tipo.slice(-3) + ";base64, " + row.arquivo.arquivo + "'></iframe>")
       }

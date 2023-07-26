@@ -1,9 +1,11 @@
 import { PesquisaFinalizacaoImplantacaoAnexo } from 'src/app/model/web/pesquisa-finalizacao-implantacao-anexo';
+import { PesquisaFinalizacaoImplantacaoAnexoService } from 'src/app/service/web/pesquisa-finalizacao-implantacao-anexo.service';
 import { OrdemServicoAnexo } from './../../../model/web/ordem-servico-anexo';
 import { FunctionsUtil } from 'src/app/util/functions-util';
 import { PesquisaChecklistValidacaoVendaAnexo } from './../../../model/web/pesquisa-checklist-validacao-venda-anexo';
 import { Arquivo } from './../../../model/web/arquivo';
 import { ServiceConst } from './../../../const/service-const';
+import { PesquisaChecklistValidacaoVendaAnexoService } from './../../../service/web/pesquisa-checklist-validacao-venda-anexo.service';
 import { AlertService } from './../../../service/shared/alert.service';
 import { environment } from './../../../../environments/environment';
 import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
@@ -13,13 +15,11 @@ import { RenomearAnexoComponent } from './modal/renomear-anexo/renomear-anexo.co
 import { OrdemServicoAnexoService } from 'src/app/service/web/ordem-servico-anexo.service';
 import { UtilitarioService } from 'src/app/service/web/utilitario.service';
 import { PesquisaMotivoInativacaoAnexo } from 'src/app/model/web/pesquisa-motivo-inativacao-anexo';
+import { PesquisaMotivoInativacaoAnexoService } from 'src/app/service/web/pesquisa-motivo-inativacao-anexo.service';
 import { Filtro } from 'src/app/model/filtro/filtro';
 import { NotificationService } from 'src/app/service/shared/notification.service';
 import { NotificationConst } from 'src/app/const/notification-const';
 import { AmfUtil } from 'src/app/util/amf-util';
-import { PesquisaChecklistValidacaoVendaAnexoService } from 'src/app/service/web/pesquisa-checklist-validacao-venda-anexo.service';
-import { PesquisaMotivoInativacaoAnexoService } from 'src/app/service/web/pesquisa-motivo-inativacao-anexo.service';
-import { PesquisaFinalizacaoImplantacaoAnexoService } from 'src/app/service/web/pesquisa-finalizacao-implantacao-anexo.service';
 
 class ImageSnippet {
   constructor(public src: string, public file: File) {}
@@ -32,26 +32,26 @@ class ImageSnippet {
 })
 export class SganexoComponent {
 
-  @ViewChild('modalVisualizarImagem') modalVisualizarImagem!: VisualizarImagemComponent;
-  @ViewChild('modalRenomearAnexo') modalRenomearAnexo!: RenomearAnexoComponent;
+  @ViewChild('modalVisualizarImagem', { static: true }) modalVisualizarImagem!: VisualizarImagemComponent;
+  @ViewChild('modalRenomearAnexo', { static: true }) modalRenomearAnexo!: RenomearAnexoComponent;
 
-  base64: string = '';
+  base64: string = "";
 
   _tableConfig = TableUtil.getConfig();
 
-  @Input() serviceEntidade!: ServiceConst;
+  @Input() serviceEntidade: ServiceConst = new ServiceConst;
 
-  @Input() diretorio!: string;
+  @Input() diretorio: string = "";
 
   @Input() entidadeAnexo: any;
 
-  @Input() tipoFiltro: string = '';
+  @Input() tipoFiltro: string = "";
 
   @Input() valorFiltro: any;
 
   @Input() visivel: boolean = false;
 
-  @Input() tipoAnexoOS: String = '';
+  @Input() tipoAnexoOS: string = "";
 
   @Output() rowsAnexo = new EventEmitter();
 
@@ -68,14 +68,15 @@ export class SganexoComponent {
 
   _gdAnexos = new Array<OrdemServicoAnexo>;
   anexosComArquivos = new Array();
-  diretorioBaixarTodos: string = '';
-  dataAtualFormatada: string = '';
+  diretorioBaixarTodos: string = "";
+  dataAtualFormatada: string = "";
   filesAnexo = new Array();
   caminhoAnexoLocal = new Array();
 
   constructor(public _alertService: AlertService,
               private _utilitarioService: UtilitarioService,
-              private _notificacaoService: NotificationService) {}
+              private _notificacaoService: NotificationService) {
+  }
 
   open(valor: any) {
     this.valorFiltro = valor;
@@ -86,6 +87,7 @@ export class SganexoComponent {
   }
 
   setarServiceeModel() {
+    console.log('this.serviceEntidade ',this.serviceEntidade)
     switch (this.serviceEntidade) {
       case "web.PesquisaChecklistValidacaoVendaAnexoService":
         this.service = new PesquisaChecklistValidacaoVendaAnexoService;
@@ -93,7 +95,7 @@ export class SganexoComponent {
         break;
       case "web.OrdemServicoAnexoService":
         this.service = new OrdemServicoAnexoService;
-        this.model = new OrdemServicoAnexo;
+        this.model = new OrdemServicoAnexo;       
         break;
       case "web.PesquisaFinalizacaoImplantacaoAnexoService":
         this.service = new PesquisaFinalizacaoImplantacaoAnexoService;
@@ -109,7 +111,9 @@ export class SganexoComponent {
   // ADICIONAR
 
   async validarAnexo(event: any) {
-    await this.setarServiceeModel();
+    console.log('validarAnexo',event);
+    
+    // await this.setarServiceeModel();
     let file = event.target.files[0];
     let type = file.name.slice(file.name.indexOf("."));
     if (event.target.files) {
@@ -179,6 +183,13 @@ export class SganexoComponent {
         return;
     }
 
+    console.log('this.calorFiltro ', this.valorFiltro);
+    console.log('this.model ', this.model);   
+
+    //não pode mais estanciar model fora do construtor
+    this.model = new OrdemServicoAnexo;       
+
+
     this.valorFiltro = this.valorFiltro ? this.valorFiltro : 0;
     this.model.fkIdOrigem = this.valorFiltro.toString();
     this.model.fkIdWebOrdemServico = this.valorFiltro.toString();
@@ -216,11 +227,11 @@ export class SganexoComponent {
 
   // EXCLUIR
 
-  async excluirAnexo(id: number, nome: string) {
+  async excluirAnexo(id: any, nome: any) {
     await this._alertService.questionYesNo("Atenção", "Deseja excluir o anexo " + nome +" ?", () => this.excluirAnexoConfirmado(id, nome), this)
   }
 
-  async excluirAnexoConfirmado(id: number, nome: string) {
+  async excluirAnexoConfirmado(id: number, nome: number) {
   this.setarServiceeModel();
     try {
       if (id != 0){
@@ -229,7 +240,7 @@ export class SganexoComponent {
         await this.service.excluir(id);
 
       }else{
-        let index = this._rows_anexo.indexOf(id,Number(nome));
+        let index = this._rows_anexo.indexOf(id,nome);
         this._rows_anexo.splice(index, 1);
       }
 
@@ -254,7 +265,7 @@ export class SganexoComponent {
   // EXIBE OU FAZ DOWNLOAD DE UM ANEXO
 
 
-  async fazerDownload(caminho: string, nome: string){
+  async fazerDownload(caminho: RequestInfo, nome: string){
       fetch(caminho)
       .then(response => response.blob())
       .then(blob => {
@@ -304,7 +315,7 @@ export class SganexoComponent {
 
   renomearAnexo(row: any) {
     this.setarServiceeModel();
-    let nomeUtilizados = new Array<string>();
+    let nomeUtilizados = new Array();
     let rowAnexoRenomear = "";
 
     this._rows_anexo.forEach(anexo => {
@@ -314,7 +325,7 @@ export class SganexoComponent {
 
         this.modalRenomearAnexo.open(row, nomeUtilizados, this.service, (novoNome: string) => {
           if(novoNome){
-            anexo.nome = novoNome.toString();
+            anexo.nome = novoNome;
             this.modalRenomearAnexo.hide();
           }else{
             this._alertService.message("Atenção","não foi possivel renomear o arquivo " + nomeUtilizados + " !");

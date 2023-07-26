@@ -17,11 +17,11 @@ export class RenomearAnexoComponent {
   nomeUtilizados = new Array();
   serviceEntidade: any;
   row: any;
-  titulo: string = '';
+  titulo: string = "";
 
-  formulario: FormGroup = new FormGroup({});
+  formulario!: FormGroup;
 
-  callback: Function = new Function();
+  callback!: Function;
 
   constructor(private _alertService: AlertService,
               private _notificacaoService: NotificationService) {
@@ -39,7 +39,7 @@ export class RenomearAnexoComponent {
     this.modalRenomearAnexo.hide();
   }
 
-  open(row: any, nomeUtilizados: string[], serviceEntidade: string, callback: any){
+  open(row: any, nomeUtilizados: any[], serviceEntidade: any, callback: Function){
     this.carregarForm();
     this.callback = callback;
     this.formulario.controls['nomeAntigo'].setValue(row.nome);

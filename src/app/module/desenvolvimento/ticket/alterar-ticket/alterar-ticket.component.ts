@@ -103,7 +103,8 @@ export class AlterarTicketComponent extends CardComponent implements OnInit {
 
   editorConfig: AngularEditorConfig = {
     editable: true,
-    height: '37em',
+    height: '30em',
+    
     width: 'auto',
     showToolbar: true,
     fonts: [
@@ -233,6 +234,7 @@ export class AlterarTicketComponent extends CardComponent implements OnInit {
     this._revManual = this._ticketService.getRevManual().map(
       revManual => new Option(`${revManual.texto}`, revManual.label.toString())
     );
+    
   }
 
   override show(){
@@ -598,7 +600,7 @@ export class AlterarTicketComponent extends CardComponent implements OnInit {
   }
 
   //changes
-  async changeLocalizarRevisao(rev: string) {
+  async changeLocalizarRevisao(rev: any) {
     this.revisaoOrigem = rev;
     let ticketDetalhes = this.formularioAbaDetalheTicket.value;
 

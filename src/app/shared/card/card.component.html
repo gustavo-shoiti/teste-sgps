@@ -2,12 +2,12 @@
     [ngStyle]="{'display': visible ? 'block' : 'none'}">
     <div class="col ">
         <div class="card">
-            <div class="card-header">
+            <div class="card-header" #cardHeaderElement>
                 <ng-content select=".app-card-header">
                 </ng-content>
             </div>
-            <div class="card-body">
-                <ng-content select=".app-card-body"></ng-content>
+            <div class="card-body" id="body" (click)="handleClick()">
+                <ng-content select=".app-card-body" ></ng-content>
             </div>
             <div class="card-footer" *ngIf="footer">
                 <ng-content select=".app-card-footer" ></ng-content>

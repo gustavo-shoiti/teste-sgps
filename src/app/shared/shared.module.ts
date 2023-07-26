@@ -11,7 +11,6 @@ import { ToastrModule } from 'ngx-toastr';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { AngularEditorModule } from '@kolkov/angular-editor';
 import { NgSelectModule } from '@ng-select/ng-select';
-import { SganexoModule } from '../component/sganexo/sganexo.module';
 import { ModalBasicComponent } from './modal-basic/modal-basic.component';
 import { HttpClientModule } from '@angular/common/http';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
@@ -32,7 +31,6 @@ import { RenomearAnexoComponent } from '../component/sganexo/sganexo/modal/renom
     SganexoComponent,
     VisualizarImagemComponent,
     RenomearAnexoComponent
-    
   ],
   imports: [
     CommonModule,
@@ -54,7 +52,10 @@ import { RenomearAnexoComponent } from '../component/sganexo/sganexo/modal/renom
     MenuComponent, 
     AlterarTicketComponent,
     CardComponent,
-    ModalBasicComponent
+    ModalBasicComponent,
+    SganexoComponent,
+    VisualizarImagemComponent,
+    RenomearAnexoComponent
   ],
   providers:[
     

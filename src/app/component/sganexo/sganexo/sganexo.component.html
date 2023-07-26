@@ -1,4 +1,4 @@
-<div class="form-row">
+<div class="col row">
   <ngx-datatable #myTable class="data-table table-responsive table-item-cotacao" style="height: 300px;"
     [rows]="this._rows_anexo" [columnMode]="this._tableConfig.columnMode"
     [headerHeight]="this._tableConfig.headerHeight" [rowHeight]="30" [scrollbarV]="true"
@@ -24,21 +24,21 @@
     </ngx-datatable-column>
     <ngx-datatable-column name="Opções" [sortable]="false" [resizeable]="false" [width]="300" [maxWidth]="400">
       <ng-template let-row="row" ngx-datatable-cell-template>
-        <button class="m-l-5 rounded btn-icon btn-primary sem-outline" ngbTooltip="'Abrir'" (click)="buscarAnexos(row,false)">
+        <button class="m-l-5 rounded btn-icon btn-primary sem-outline" title="'Abrir'" (click)="buscarAnexos(row,false)">
           <i class="icofont icofont-eye-alt"></i>
         </button>
-        <button class="m-l-5 rounded btn-icon btn-primary sem-outline" ngbTooltip="'Baixar'" (click)="buscarAnexos(row,true)">
+        <button class="m-l-5 rounded btn-icon btn-primary sem-outline" title="'Baixar'" (click)="buscarAnexos(row,true)">
           <i class="icofont icofont-arrow-down"></i>
         </button>
-        <button class="m-l-5 rounded btn-icon botao-cor-cancelar sem-outline" ngbTooltip="'Deletar'" (click)="excluirAnexo(row.id,row.nome)"
+        <button class="m-l-5 rounded btn-icon botao-cor-cancelar sem-outline" title="'Deletar'" (click)="excluirAnexo(row.id,row.nome)"
           *ngIf="!this.visivel">
           <i class="icofont icofont-ui-delete"></i>
         </button>
-        <button class="m-l-5 rounded btn-icon btn-primary sem-outline" ngbTooltip="'Editar'" (click)="renomearAnexo(row)"
+        <button class="m-l-5 rounded btn-icon btn-primary sem-outline" title="'Editar'" (click)="renomearAnexo(row)"
         *ngIf="!this.visivel">
           <i class="icofont icofont-ui-edit"></i>
         </button>
-        <button class="m-l-5 rounded btn-icon btn-primary sem-outline" ngbTooltip="'Abrir em Nova Aba'" (click)="abreAnexo(row)" *ngIf="row.id != 0">
+        <button class="m-l-5 rounded btn-icon btn-primary sem-outline" title="'Abrir em Nova Aba'" (click)="abreAnexo(row)" *ngIf="row.id != 0">
           <i class="icofont icofont-location-arrow"></i>
         </button>
       </ng-template>
@@ -46,11 +46,15 @@
   </ngx-datatable>
 </div>
 
-<div style="float: right;">
-  <label id="lblSelecionarAquivo" for='customFile{{serviceEntidade}}{{valorFiltro}}' (click)="this.setarServiceeModel()">Selecionar arquivo</label>
-  <input #event type="file" id="customFile{{serviceEntidade}}{{valorFiltro}}" (change)="validarAnexo(event)" [disabled]="this.visivel" >
-  <button id="lblSelecionarAquivo" (click)="downloadAnexosZip()" [disabled]="_rows_anexo.length == 0">Baixar todos</button>
-  <label style="color: #8c0032;" for="">O tamanho dos arquivos para upload são de 5MB.</label>
+<div class="col row justify-content-md-end">
+  <div class="col-auto">
+    <label class="col" id="lblSelecionarAquivo" for='customFile{{serviceEntidade}}{{valorFiltro}}'>Selecionar arquivo</label>
+    <input class="col" type="file" id="customFile{{serviceEntidade}}{{valorFiltro}}" (change)="validarAnexo($event)" >
+  </div>
+  <div class="col-auto">
+    <button class="col" id="lblSelecionarAquivo" (click)="downloadAnexosZip()" [disabled]="this._rows_anexo.length == 0">Baixar todos</button>
+    <label class="col" style="color: #8c0032;" >O tamanho dos arquivos para upload são de 5MB.</label>
+  </div>
 </div>
 <app-visualizar-imagem #modalVisualizarImagem></app-visualizar-imagem>
 <app-renomear-anexo #modalRenomearAnexo></app-renomear-anexo>

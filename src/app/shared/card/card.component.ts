@@ -8,6 +8,8 @@ import { Component, ElementRef, Input, ViewChild} from '@angular/core';
 
 export class CardComponent {
   @ViewChild('cardDraggable', { static: true }) cardDraggable!: ElementRef;
+  @ViewChild('cardHeaderElement', { static: true }) cardHeaderElement!: ElementRef;
+
 
   @Input() footer = true;
   public visible = false;
@@ -19,16 +21,21 @@ export class CardComponent {
   private static zIndexCounter = 1;
   zIndex: number;
 
+
   constructor(){
     this.zIndex = CardComponent.zIndexCounter ++;
   }
 
-  ngOnInit(): void {
+  ngOnInit() {
   }
 
-  setElementDraggable(): void {
+ 
+
+  setElementDraggable() {
     const draggableElement = this.cardDraggable.nativeElement;
-    draggableElement.addEventListener('mousedown', (event: MouseEvent) => {
+    const cardHeaderElement = this.cardHeaderElement.nativeElement;
+
+    cardHeaderElement.addEventListener('mousedown', (event: MouseEvent) => {
       this.dragging = true;
       this.initialX = event.clientX - draggableElement.offsetLeft;
       this.initialY = event.clientY - draggableElement.offsetTop;
@@ -53,9 +60,17 @@ export class CardComponent {
     this.visible = false;
   }
 
+  handleClick() {
+    console.log("Button clicked!");
+    let body = document.getElementById("body")
+
+    // body?.removeEventListener("click", this.handleClick);
+  }
+
   public show(){
     this.zIndex = CardComponent.zIndexCounter ++;
     this.setElementDraggable();
+
     this.visible = true;
   }
 }
