@@ -9,11 +9,11 @@ import { ModalBasicComponent } from 'src/app/shared/modal-basic/modal-basic.comp
 })
 export class VisualizarImagemComponent {
 
-  @ViewChild('modalVisualizarImagem', { static: true }) modalVisualizarImagem!: ModalBasicComponent;
+  @ViewChild('modalVisualizarImagem') modalVisualizarImagem!: ModalBasicComponent;
 
   diretorio: string = "";
   titulo: string = "";
-  
+
   imagem: boolean = false;
 
   constructor() { }
@@ -23,12 +23,12 @@ export class VisualizarImagemComponent {
   }
 
   open(row: any, diretorio: string, valorFiltro: string, img: boolean) {
-
+    console.log('opwn')
     if(row.id != 0){
         this.diretorio = environment.urlAnexo + diretorio + valorFiltro + "/" + row.nome + row.tipo;
       this.titulo = row.nome;
       this.modalVisualizarImagem.show();
-    }else{  
+    }else{
       if(img){
         this.diretorio = 'data:image/'+ row.tipo.slice(-3) +';base64,'+ row.arquivo.arquivo;
         this.titulo = row.nome;

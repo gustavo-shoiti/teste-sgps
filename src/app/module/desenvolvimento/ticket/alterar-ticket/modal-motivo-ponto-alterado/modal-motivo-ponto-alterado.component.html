@@ -1,0 +1,37 @@
+<app-modal-basic #modalMotivoPontoAlterado [dialogClass]="'modal-lg'">
+  <div class="app-modal-header col row">
+    <div class="col">
+      <label class="col">Exibir motivo ponto alterado</label>
+    </div>
+    <div class="col-auto align-content-end">
+      <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;" (click)="this.modalMotivoPontoAlterado.hide()">
+        <span style="font-size: 15px;">&times;</span>
+      </button>
+    </div>
+  </div>
+  <div class="app-modal-body">
+    <div class="col" style="overflow: auto;">
+      <table class="col">
+        <tr>
+          <th scope="col">Motivo da alteração de ponto</th>
+          <th scope="col">Ponto de</th>
+          <th scope="col">Ponto para</th>
+          <th scope="col">Alterado por</th>
+          <th scope="col">Data</th>
+        </tr>
+        <tr *ngFor="let motivo of _ticketPontoAlterado">
+          <td><input #event type="text" value="{{motivo.motivo}}" (blur)="alterarMotivo(_ticketPontoAlterado.indexOf(motivo), event.value)"></td>
+          <td>{{motivo.pontoAnterior}}</td>
+          <td>{{motivo.pontoAtual}}</td>
+          <td>{{motivo.nomeTecnico}}</td>
+          <td>{{this.formatarData(motivo.data)}}</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+  <div class="app-modal-footer col">
+    <div class="col">
+      <button id="btnSalvar" value="Cancelar" (click)="salvar()" class="btn btn-primary condensed col">Salvar</button>
+    </div>
+  </div>
+</app-modal-basic>

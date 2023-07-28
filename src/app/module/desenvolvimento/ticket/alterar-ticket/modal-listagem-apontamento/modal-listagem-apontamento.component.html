@@ -1,0 +1,49 @@
+<app-modal-basic #modalListagemApontamento [dialogClass]="'modal-xl'">
+  <div class="app-modal-header col row">
+    <div class="col">
+      <label class="col">Apontamentos</label>
+    </div>
+    <div class="col-auto align-content-end">
+      <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;" (click)="this.modalListagemApontamento.hide()">
+        <span style="font-size: 15px;">&times;</span>
+      </button>
+    </div>
+  </div>
+  <div class="app-modal-body">
+    <div class="col" style="overflow: auto;">
+      <table class="table table-hover" style="width: 100%;">
+        <thead style="background-color: #eceded; ">
+          <th scope="col">Usuário</th>
+          <th scope="col">Atividade de Apontamento</th>
+          <th scope="col">Data Início</th>
+          <th scope="col">Data Fim</th>
+          <th scope="col">Hora Início</th>
+          <th scope="col">Hora Fim</th>
+        </thead>
+        <tbody>
+          <tr *ngFor="let milestone of _apontamento">
+            <td>{{milestone.nomeUsuario}}</td>
+            <td>{{milestone.nomeAtividadeGeral}}</td>
+            <td>{{milestone.dataInicio}}</td>
+            <td>{{milestone.dataFim}}</td>
+            <td>{{milestone.horaInicio}}</td>
+            <td>{{milestone.horaFim}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="app-modal-footer col">
+    <div class="col row">
+      <div class="col-md-6 row" >
+        <label class="mr-1 col-auto" >Somente produtividade: </label>
+        <input class="col-auto" type="checkbox" [ngModel]="this.isChecked"
+          (ngModelChange)="verificaCheckProdutividade($event)">
+      </div>
+      <div class="col-md-6 row justify-content-end">
+        <label class="col-auto">Total de Horas: <b>{{tempoTotalFormatado}}</b></label>
+      </div>
+    </div>
+  </div>
+</app-modal-basic>

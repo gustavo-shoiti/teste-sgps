@@ -1,9 +1,18 @@
 <app-card #alterarTicket #card>
-  <div class="app-card-header">
-    <label class="modal-title" id="modal-basic-title">{{titulo}}</label>
+  <div class="app-card-header col row">
+    <!-- <label class="modal-title" id="modal-basic-title">{{titulo}}</label>
     <button type="" aria-hidden="true" class="close basic-close"
       style="padding: 0px; text-align: end; background-color: transparent; border: none; float: right;"
-      (click)="onClose()">&times;</button>
+      (click)="onClose()">&times;</button> -->
+
+      <div class="col">
+        <label class="col">{{titulo}}</label>
+      </div>
+      <div class="col-auto align-content-end">
+        <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;" (click)="onClose()">
+          <span style="font-size: 15px;">&times;</span>
+        </button>
+      </div>
   </div>
   <div class="app-card-body">
     <div class="row col">
@@ -26,26 +35,24 @@
                 <span class="spinner-border" role="status" style="width: 15px; height: 15px;"></span>
               </div>
             </div>
-            <div class="col-md-1" style="text-align: center;">
-              <button (click)="abreTicket()" type="button" title="Trac" class="btnImages"
+            <div class="col-md-2 row">
+              <button (click)="abreTicket()" type="button" title="Trac" class="btnImages col condensed"
                 style="background-color: transparent; border: none; color: red; font-size: 15px;"><i
                   class="icofont icofont-paw"></i></button>
-            </div>
-            <div class="col-md-1" style="text-align: center;">
-              <button (click)="abreOrdemServico()" type="button" title="Ordem de Serviço" class="btnImages"
+              <button (click)="abreOrdemServico()" type="button" title="Ordem de Serviço" class="btnImages col condensed"
                 style="background-color: transparent; border: none; font-size: 15px;"><i
                   class="icofont icofont-edit"></i></button>
             </div>
             <div class="col-md-3">
               <input class="form-control form-control-sm condensed" type="text" formControlName="txtProduto"
-                [disabled]="true">
-            </div>
-            <div class="col-md-3">
-              <input class="form-control form-control-sm condensed" type="text" formControlName="txtModulo"
-                [disabled]="true">
+                [readonly]="true" [title]="formularioDados.controls['txtProduto'].value">
             </div>
             <div class="col-md-2">
-              <ng-select id="cmbPontos" class="col condensed-select" formControlName="cmbPontos" [items]="_pontos"
+              <input class="form-control form-control-sm condensed" type="text" formControlName="txtModulo"
+                [readonly]="true" [title]="formularioDados.controls['txtModulo'].value">
+            </div>
+            <div class="col-md-3">
+              <ng-select id="cmbPontos" class="col condensed-select form-control-sm" formControlName="cmbPontos" [items]="_pontos"
                 bindLabel="label" bindValue="value" (click)="this.habilitarMotivo()">
               </ng-select>
             </div>
@@ -63,13 +70,12 @@
           <div class="col">
             <h5 style="text-align: center; background-color:#eceded;">Dados do projeto</h5>
           </div>
-          <!-- <div class="container"> -->
           <div class="mt-2 row">
             <div class="col-md-3">
               <label class="col-md-12">Milestone:</label>
             </div>
             <div class="col-md-9">
-              <ng-select id="cmbMilestone" class="condensed-select col-md-12" formControlName="cmbMilestone"
+              <ng-select id="cmbMilestone" class="condensed-select col-md-12 form-control-sm" formControlName="cmbMilestone"
                 [items]="_milestones" bindLabel="label" bindValue="value">
               </ng-select>
             </div>
@@ -79,7 +85,7 @@
               <label class="col">Versão</label>
             </div>
             <div class="col-md-4">
-              <ng-select id="version" class="condensed-select col" formControlName="cmbVersao" [items]="_versoes"
+              <ng-select id="version" class="condensed-select col form-control-sm" formControlName="cmbVersao" [items]="_versoes"
                 bindLabel="label" bindValue="value">
               </ng-select>
             </div>
@@ -87,7 +93,7 @@
               <label class="col">Sprint</label>
             </div>
             <div class="col-md-3">
-              <ng-select id="cmbSprint" class="condensed-select col" formControlName="cmbSprint" [items]="_sprints"
+              <ng-select id="cmbSprint" class="condensed-select col form-control-sm" formControlName="cmbSprint" [items]="_sprints"
                 bindLabel="label" bindValue="value">
               </ng-select>
             </div>
@@ -124,7 +130,7 @@
             <button class="nav-link col" data-bs-toggle="tab" data-bs-target="#detalhes" type="button" role="tab"
               aria-controls="detalhes" aria-selected="false">Detalhes do Ticket</button>
             <button class="nav-link col" data-bs-toggle="tab" data-bs-target="#anexos" type="button" role="tab"
-              aria-controls="anexos" aria-selected="false">Anexos()</button>
+              aria-controls="anexos" aria-selected="false">Anexos({{this.objetoAnexos.length}})</button>
           </div>
           <div class="tab-content" id="nav-tabContent">
             <!-- ------------------Aba Requisitos------------------- -->
@@ -132,10 +138,10 @@
               <form [formGroup]="formularioAbaRequisito" class="row mt-3">
                 <div class="col-md-5 row">
                   <div class="col-auto">
-                    <label class="col-auto">Copiar requisitos do ticket: #</label>
+                    <label>Copiar requisitos do ticket: #</label>
                   </div>
                   <div class="col-auto">
-                    <input #event class="form-control form-control-sm" type="text" 
+                    <input #event class="form-control form-control-sm condensed" type="text"
                     (keyup.enter)="buscarAtributosDeRequisito(event.value)">
                   </div>
                 </div>
@@ -153,12 +159,12 @@
                   </button>
                   </div>
                 </div>
-                <div class="row col-md-5">
+                <div class="row col-md-5 justify-content-end">
                   <div class="col-auto">
                     <label style="text-align: end;">Revisar Manual:</label>
                   </div>
                   <div class="col">
-                    <ng-select id="cmbRevisarManual" class="col"
+                    <ng-select id="cmbRevisarManual" class="col form-control-sm"
                       formControlName="cmbRevisarManual" [items]="_revManual">
                     </ng-select>
                   </div>
@@ -216,7 +222,7 @@
                     <div class="row col mt-4">
                       <div class="col-auto">
                         <input #event type="radio" id="rbTransferirTeste" name="rbgAcao" id="rbTransferirTeste"
-                        value="rbTransferirTeste" formControlName="rbgAcao" [disabled]="hbTransferirTeste"
+                        value="rbTransferirTeste" formControlName="rbgAcao" [readonly]="hbTransferirTeste"
                         (click)="rgbAcao_itemClick(event.value)">
                       </div>
                       <div class="col-auto">
@@ -310,7 +316,7 @@
                         para</h6>
                       </div>
                       <div class="col-auto">
-                        <ng-select class="form-control form-control-sm condensed-select" 
+                        <ng-select class="form-control form-control-sm condensed-select"
                           formControlName="reabrirPara" *ngIf="reabrirPara" [items]="_reabrirPara"
                           bindLabel="label" bindValue="value">
                         </ng-select>
@@ -358,7 +364,7 @@
                       <small>O dono será mudado de {{ticket.ownerOld}} para login
                         selecionado. O próximo estado será
                         'new'.</small>
-                    </div>   
+                    </div>
                     <div class="row col mt-4">
                       <div class="col-auto">
                         <input #event type="radio" id="aceitar" value="aceitar" name="rbgAcao" formControlName="rbgAcao"
@@ -382,32 +388,33 @@
             <!-- ------------------Aba Detalhes------------------- -->
             <div class="tab-pane fade" id="detalhes" role="tabpanel" aria-labelledby="detalhes">
               <form [formGroup]="formularioAbaDetalheTicket" class="row">
-                <div *ngIf="this.codOrd != null">
-                  <button type="button" style="border: none; background-color: transparent;"
-                    (click)="abrirListagemApontamento()"
-                    title="A produtividade deste ticket é calculada sem considerar sprint.">
-                    <h6>{{this.produtividade}}</h6>
-                  </button>
-                </div>
-                <div class="col-md-6">
+
+                <div class="col-md-6 mt-3">
+                  <div *ngIf="this.codOrd != null" class="col row">
+                    <button type="button" style="border: none; background-color: transparent;"
+                      (click)="abrirListagemApontamento()"
+                      title="A produtividade deste ticket é calculada sem considerar sprint." >
+                      <h6 class="row justify-content-md-end">{{this.produtividade}}</h6>
+                    </button>
+                  </div>
                   <div class="row col">
                     <label class="col-md-4">Tipo:</label>
-                    <ng-select #event class="col condensed-select" id="cmbTipo" (ngModelChange)="[verificaTipoRetrabalho(event), change_cmbTipo()]" 
+                    <ng-select #event class="col condensed-select form-control-sm" id="cmbTipo" (ngModelChange)="[verificaTipoRetrabalho(event), change_cmbTipo()]"
                       formControlName="cmbTipo" [items]="_tipoticket" bindLabel="label" bindValue="value">
                     </ng-select>
                   </div>
                   <div class="row col">
                     <label class="col-md-4">Prioridade:</label>
-                    <ng-select id="cmbPrioridade" class="col condensed-select" formControlName="cmbPrioridade" [items]="_ticketPriority">
+                    <ng-select id="cmbPrioridade" class="col condensed-select form-control-sm" formControlName="cmbPrioridade" [items]="_ticketPriority">
                     </ng-select>
                   </div>
                   <div class="row col">
                     <label class="condensed-col-sem-altura col-md-4">Palavra-Chave:</label>
-                    <input class="form-control form-control-sm col" formControlName="txtPalavrasChave" [disabled]="true">
+                    <input class="form-control form-control-sm col condensed" formControlName="txtPalavrasChave" [readonly]="true">
                   </div>
                   <div class="row col">
                     <label class="col-md-4">Motivo Ponto Alt:</label>
-                    <input type="text" class="form-control form-control-sm col" formControlName="txtMotivoPontoAlterado">
+                    <input type="text" class="form-control form-control-sm col condensed" formControlName="txtMotivoPontoAlterado">
                     <img height="20" width="20" src="./assets/icon/ticket/history.png" class="col-auto"
                       (click)="abrirListaMotivoPontoAlterado()" title="Editar motivo de ponto alterado.">
                   </div>
@@ -416,7 +423,7 @@
                       *ngIf="isTarefa || isNp">Rev. Retrabalho:</label>
                     <label class="condensed-col-sem-altura col-md-4" *ngIf="isErro">Rev.
                       Retorno:</label>
-                    <input class="form-control form-control-sm col" formControlName="txtRevisaoOrigemRetorno"
+                    <input class="form-control form-control-sm col condensed" formControlName="txtRevisaoOrigemRetorno"
                       (ngModelChange)="changeLocalizarRevisao($event)">
                   </div>
                   <div class="row col" *ngIf="isRev">
@@ -450,19 +457,19 @@
                   </div>
 
                 </div>
-                <div class="col-md-6">
+                <div class="col-md-6 mt-3">
                   <div class="col row justify-content-md-center">
                     <h6 class="col-auto">Retrabalho</h6>
                   </div>
                   <div class="row col">
                     <label class="col-md-3">Tipo:</label>
-                    <ng-select id="tipoRetrabalho" class="col condensed-select" 
+                    <ng-select id="tipoRetrabalho" class="col condensed-select form-control-sm"
                       formControlName="tipoRetrabalho" [items]="_tiposRetrabalho">
                     </ng-select>
                   </div>
                   <div class="row col">
                     <label class="col-md-3">Pontos:</label>
-                    <ng-select id="pontosRetrabalho" class="col-md-2 condensed-select" 
+                    <ng-select id="pontosRetrabalho" class="col-md-2 condensed-select form-control-sm"
                       formControlName="pontosRetrabalho" [items]="_pontosRetrabalho">
                     </ng-select>
                   </div>
@@ -493,22 +500,22 @@
                   <label class="col">Releases Notes</label>
                   <textarea class="condensed-text-area" style="width: 100%; height: 5vmax;" formControlName="releaseNotes"></textarea>
                 </div>
-                <div class="col mt-3">
-                  <app-sganexo class="col-auto" [serviceEntidade]="_serviceAnexo" [tipoFiltro]="_tipoFiltro"
-                    [valorFiltro]="this.ordemServico.id" [diretorio]="this.diretorioAnexoReleaseNote"
-                    [entidadeAnexo]="this._ordemServicoAnexo" [visivel]="this.apenasVisualizar"
-                    [_rows_anexo]="this.objetoAnexosReleaseNote" [releaseNotes]="true">
-                  </app-sganexo>
+                <div class="col-md-12 mt-3">
+                    <app-sganexo [serviceEntidade]="_serviceAnexo" [tipoFiltro]="_tipoFiltro"
+                      [valorFiltro]="this.ordemServico.id" [diretorio]="this.diretorioAnexoReleaseNote"
+                      [entidadeAnexo]="this._ordemServicoAnexo" [visivel]="this.apenasVisualizar"
+                      [_rows_anexo]="this.objetoAnexosReleaseNote" [releaseNotes]="true" [height]="10">
+                    </app-sganexo>
                 </div>
-                
+
               </form>
             </div>
-            <div class="tab-pane fade" id="anexos" role="tabpanel" aria-labelledby="anexos">
+            <div class="tab-pane fade" id="anexos" role="tabpanel" aria-la0belledby="anexos">
               <div class="col mt-3">
-                <app-sganexo class="col-auto" [serviceEntidade]="_serviceAnexo" [tipoFiltro]="_tipoFiltro"
+                <app-sganexo [serviceEntidade]="_serviceAnexo" [tipoFiltro]="_tipoFiltro"
                   [valorFiltro]="this.ordemServico.id" [diretorio]="this.diretorioAnexo"
                   [entidadeAnexo]="this._ordemServicoAnexo" [visivel]="this.apenasVisualizar"
-                  [_rows_anexo]="this.objetoAnexos">
+                  [_rows_anexo]="this.objetoAnexos" [releaseNotes]="false" [height]="34" >
                 </app-sganexo>
               </div>
             </div>
@@ -521,7 +528,7 @@
     <div class="row">
       <div class="col-md-6">
         <button class="btn btn-danger condensed col-md-12" (click)="this.cancelarAlteracoes();this.onClose()">
-          <i class="icofont icofont-minus-circle"></i>Cancelar
+          <i class="icofont icofont-minus-circle"></i> Cancelar
         </button>
       </div>
       <div class="col-md-6">
@@ -533,6 +540,6 @@
     </div>
   </div>
 </app-card>
-<!-- <app-modal-motivo-ponto-alterado #modalMotivoPontoAlterado></app-modal-motivo-ponto-alterado>
+<app-modal-motivo-ponto-alterado #modalMotivoPontoAlterado></app-modal-motivo-ponto-alterado>
 <app-modal-listagem-apontamento #modalListagemApontamento></app-modal-listagem-apontamento>
-<app-ordem-servico #telaOrdemServico [abrirModal]="N"></app-ordem-servico> -->
+<!-- <app-ordem-servico #telaOrdemServico [abrirModal]="N"></app-ordem-servico> -->

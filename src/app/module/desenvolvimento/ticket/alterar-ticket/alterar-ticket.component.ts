@@ -52,6 +52,8 @@ import { PermissionUtil } from 'src/app/util/permission-util';
 import { TicketChange } from 'src/app/model/trac/ticket-change';
 import { TicketChangeService } from 'src/app/service/web/ticket-change.service';
 import { TicketUsuarioHistoricoService } from 'src/app/service/web/ticket-usuario-historico.service';
+import { ModalListagemApontamentoComponent } from './modal-listagem-apontamento/modal-listagem-apontamento.component';
+import { ModalMotivoPontoAlteradoComponent } from './modal-motivo-ponto-alterado/modal-motivo-ponto-alterado.component';
 
 @Component({
   selector: 'app-alterar-ticket',
@@ -61,6 +63,11 @@ import { TicketUsuarioHistoricoService } from 'src/app/service/web/ticket-usuari
 export class AlterarTicketComponent extends CardComponent implements OnInit {
   @ViewChild('alterarTicket', { static: true }) alterarTicket!: AlterarTicketComponent;
   @ViewChild('card', { static: true }) card!: CardComponent;
+
+  @ViewChild('modalListagemApontamento') modalListagemApontamento!: ModalListagemApontamentoComponent;
+  @ViewChild('modalMotivoPontoAlterado') modalMotivoPontoAlterado!: ModalMotivoPontoAlteradoComponent;
+  @ViewChild("txtTicketHTML") txtTicketHTML!: ElementRef;
+  // @ViewChild('telaOrdemServico') telaOrdemServico!: OrdemServicoComponent;
 
 
   isErro: boolean = false;
@@ -103,8 +110,8 @@ export class AlterarTicketComponent extends CardComponent implements OnInit {
 
   editorConfig: AngularEditorConfig = {
     editable: true,
-    height: '30em',
-    
+    height: '28em',
+
     width: 'auto',
     showToolbar: true,
     fonts: [
@@ -148,7 +155,7 @@ export class AlterarTicketComponent extends CardComponent implements OnInit {
   versoes =  new Array();
   gdPrevisao: Array<any> = new Array();
   _milestone: Array<any> = new Array();
-  objetoAnexos = new Array<Anexo>();
+  objetoAnexos = new Array();
   objetoAnexosReleaseNote = new Array<Anexo>();
   idsAnexos = new Array<Filtro>();
   tecnicos: Option[] = [];
@@ -234,7 +241,7 @@ export class AlterarTicketComponent extends CardComponent implements OnInit {
     this._revManual = this._ticketService.getRevManual().map(
       revManual => new Option(`${revManual.texto}`, revManual.label.toString())
     );
-    
+
   }
 
   override show(){
@@ -307,6 +314,8 @@ export class AlterarTicketComponent extends CardComponent implements OnInit {
         this.objetoAnexos.push(anexo)
       }
     });
+    console.log('this.objetoAnexos',this.objetoAnexos)
+
   }
 
   public tools: object = {
@@ -371,7 +380,7 @@ export class AlterarTicketComponent extends CardComponent implements OnInit {
 
   //modal
   abrirListagemApontamento() {
-    // this.modalListagemApontamento.open(this.codOrd)
+    this.modalListagemApontamento.open(this.codOrd);
   }
 
   abrirListaMotivoPontoAlterado() {
@@ -416,6 +425,7 @@ export class AlterarTicketComponent extends CardComponent implements OnInit {
   }
 
   private limparAnexos() {
+    console.log('limparAnexos')
     this.objetoAnexos = new Array<Anexo>();
     this.objetoAnexosReleaseNote = new Array<Anexo>();
   }
@@ -556,7 +566,7 @@ export class AlterarTicketComponent extends CardComponent implements OnInit {
       let res = await this._projetoService.localizarMilestone(filtros);
       if (res.data.body != null) {
         let milestone: Milestone = res.data.body;
-        
+
         this._milestones.push({id: milestone.name, name: milestone.name});
         this._milestones = [... this._milestones];
       }
@@ -930,7 +940,7 @@ export class AlterarTicketComponent extends CardComponent implements OnInit {
     try {
       let res = await this._tracService.listarVersionTrac();
       this._versoes = res.data.body.map(
-        (versao: any) => ({id:versao.name, name:versao.name}))
+        (versao: any) => new Option(`${versao.name}`, versao.name));
       } catch (e: any) {
       console.error(e);
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
@@ -1035,7 +1045,7 @@ export class AlterarTicketComponent extends CardComponent implements OnInit {
   }
 
   // verificações e validações
-  async verificaTipoRetrabalho(tipo?: any) { 
+  async verificaTipoRetrabalho(tipo?: any) {
     tipo = tipo || this.formularioAbaDetalheTicket.controls['cmbTipo'].value;
     if (tipo == TicketConst.TIPO_ERRO_PARADA || tipo == TicketConst.TIPO_ERRO || tipo == TicketConst.TIPO_ERRO_RETORNO) {
       this.isErro = true;
@@ -1800,7 +1810,7 @@ export class AlterarTicketComponent extends CardComponent implements OnInit {
     }
 
     let milestone = this._milestones.find(m => m.value == ticketForm.cmbMilestone);
-  
+
     let filtros = new Array();
     filtros.push(new Filtro(FiltroConst.MILESTONE_NAME, milestone.value))
 
@@ -1812,7 +1822,7 @@ export class AlterarTicketComponent extends CardComponent implements OnInit {
 
       let sprintSelecionada: number = ticketForm.cmbSprint != null ? ticketForm.cmbSprint : null;
       let milestoneSelecionado: string = ticketForm.cmbMilestone;
-      
+
       let sprintProjetoAtivoTicket: number = await this._ultilitarioService.getSprint(this.dataAtual,projetoAtivo);
       let milestoneProjetoAtivoTicket: string = projeto.milestoneAtivo;
 

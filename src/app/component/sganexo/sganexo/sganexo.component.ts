@@ -20,6 +20,8 @@ import { Filtro } from 'src/app/model/filtro/filtro';
 import { NotificationService } from 'src/app/service/shared/notification.service';
 import { NotificationConst } from 'src/app/const/notification-const';
 import { AmfUtil } from 'src/app/util/amf-util';
+import { ColumnMode } from '@swimlane/ngx-datatable';
+import { Anexo } from 'src/app/model/web/anexo';
 
 class ImageSnippet {
   constructor(public src: string, public file: File) {}
@@ -32,8 +34,8 @@ class ImageSnippet {
 })
 export class SganexoComponent {
 
-  @ViewChild('modalVisualizarImagem', { static: true }) modalVisualizarImagem!: VisualizarImagemComponent;
-  @ViewChild('modalRenomearAnexo', { static: true }) modalRenomearAnexo!: RenomearAnexoComponent;
+  @ViewChild('modalVisualizarImagem') modalVisualizarImagem!: VisualizarImagemComponent;
+  @ViewChild('modalRenomearAnexo') modalRenomearAnexo!: RenomearAnexoComponent;
 
   base64: string = "";
 
@@ -61,6 +63,8 @@ export class SganexoComponent {
 
   @Input() envioEmail: boolean = false;
 
+  @Input() height: number = 8;
+
   service: any;
   model: any;
 
@@ -73,13 +77,25 @@ export class SganexoComponent {
   filesAnexo = new Array();
   caminhoAnexoLocal = new Array();
 
+  ColumnMode = ColumnMode;
+
+  columns = [{ prop: 'data' }, { name: 'nome' }, { name: 'ext' }];
+
   constructor(public _alertService: AlertService,
               private _utilitarioService: UtilitarioService,
-              private _notificacaoService: NotificationService) {
-  }
+              private _notificacaoService: NotificationService,
+              private _pesquisaChecklistValidacaoVendaAnexoService: PesquisaChecklistValidacaoVendaAnexoService,
+              private _ordemServicoAnexoService: OrdemServicoAnexoService,
+              private _pesquisaFinalizacaoImplantacaoAnexoService: PesquisaFinalizacaoImplantacaoAnexoService,
+              private _pesquisaMotivoInativacaoAnexoService: PesquisaMotivoInativacaoAnexoService) {
+                console.log('this.releaseNotes constructor', this.releaseNotes)
+
+              }
 
   open(valor: any) {
     this.valorFiltro = valor;
+    console.log('this.releaseNotes open', this.releaseNotes)
+
   }
 
   onGetMessages(): any {
@@ -90,19 +106,19 @@ export class SganexoComponent {
     console.log('this.serviceEntidade ',this.serviceEntidade)
     switch (this.serviceEntidade) {
       case "web.PesquisaChecklistValidacaoVendaAnexoService":
-        this.service = new PesquisaChecklistValidacaoVendaAnexoService;
+        this.service = this._pesquisaChecklistValidacaoVendaAnexoService;
         this.model = new PesquisaChecklistValidacaoVendaAnexo;
         break;
       case "web.OrdemServicoAnexoService":
-        this.service = new OrdemServicoAnexoService;
-        this.model = new OrdemServicoAnexo;       
+        this.service = this._ordemServicoAnexoService;
+        this.model = new OrdemServicoAnexo;
         break;
       case "web.PesquisaFinalizacaoImplantacaoAnexoService":
-        this.service = new PesquisaFinalizacaoImplantacaoAnexoService;
+        this.service = this._pesquisaFinalizacaoImplantacaoAnexoService;
         this.model = new PesquisaFinalizacaoImplantacaoAnexo;
         break;
       case "web.PesquisaMotivoInativacaoAnexoService":
-      this.service = new PesquisaMotivoInativacaoAnexoService;
+      this.service = this._pesquisaMotivoInativacaoAnexoService;
       this.model = new PesquisaMotivoInativacaoAnexo;
       break;
     };
@@ -112,11 +128,12 @@ export class SganexoComponent {
 
   async validarAnexo(event: any) {
     console.log('validarAnexo',event);
-    
-    // await this.setarServiceeModel();
+
+    await this.setarServiceeModel();
     let file = event.target.files[0];
     let type = file.name.slice(file.name.indexOf("."));
     if (event.target.files) {
+      console.log('this.releaseNotes', this.releaseNotes)
       if (type.toLowerCase() != ".pdf" && this.releaseNotes){
         this._notificacaoService.error("Atenção", "Somente arquivos PDF podem ser anexados");
         return;
@@ -184,10 +201,10 @@ export class SganexoComponent {
     }
 
     console.log('this.calorFiltro ', this.valorFiltro);
-    console.log('this.model ', this.model);   
+    console.log('this.model ', this.model);
 
     //não pode mais estanciar model fora do construtor
-    this.model = new OrdemServicoAnexo;       
+    this.model = new OrdemServicoAnexo;
 
 
     this.valorFiltro = this.valorFiltro ? this.valorFiltro : 0;
@@ -202,20 +219,25 @@ export class SganexoComponent {
     arquivo.arquivo = this.base64;
     arquivo.nome = FunctionsUtil.slugify(file.name.replace(type.toLowerCase(), type.toLowerCase())).toString();
     arquivo.nomePasta = this.valorFiltro.toString();
-    if(this.releaseNotes){						
+    if(this.releaseNotes){
       this.model.setTipoAnexoGenerico = "R"
-    } 
+    }
     this.caminhoAnexoLocal.push({"nome":this.model.nome,"caminho":event.target.value})
     let fileAnexoModel = new Array<OrdemServicoAnexo>();
     this.model.arquivo = arquivo;
     fileAnexoModel.push(this.model);
+    console.log('this._rows_anexo',this._rows_anexo)
     this.filesAnexo = [... this._rows_anexo];
     this.filesAnexo.push(this.model);
+
+    console.log('model', this.model)
 
     try {
       this.rowsAnexo.emit(this.filesAnexo);
       this._rows_anexo = [... this.filesAnexo];
       this._rows_anexo = [... this._rows_anexo];
+          console.log('this._rows_anexo 2 ',this._rows_anexo)
+
 
       this.salvarAnexo(fileAnexoModel);
     } catch (error: any) {
@@ -348,7 +370,7 @@ export class SganexoComponent {
         this.anexosComArquivos = this.carregaDadosGridAnexos(this.anexosComArquivos);
 
         this._alertService.questionYesNo(NotificationConst.TITLE_WARNING, "Deseja fazer o download do(s) arquivo(s) no formato .zip?", () => this.downloadAnexoZip(), () => this);
-					
+
       }
     } catch (error: any) {
       console.error(error);
@@ -365,7 +387,7 @@ export class SganexoComponent {
           link.href = environment.urlAnexo + this.diretorio + this.valorFiltro + ".zip";
           link.download = this.valorFiltro+".zip";
           link.click();
-          
+
           await this.service.deletarAnexoZip(this.diretorio, this.valorFiltro);
 
       }
@@ -376,15 +398,15 @@ export class SganexoComponent {
   }
 
   carregaDadosGridAnexos( array: any[] ) {
-    for( let i: number = 0 ; i < array.length; i++){																			
+    for( let i: number = 0 ; i < array.length; i++){
       if( array[i].tipoAnexo == "R") {
         array.splice(i);
         i--;
       }
     }
-    
+
     return array;
-  } 
+  }
 
 }
-  
+

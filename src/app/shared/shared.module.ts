@@ -17,25 +17,31 @@ import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { SganexoComponent } from '../component/sganexo/sganexo/sganexo.component';
 import { VisualizarImagemComponent } from '../component/sganexo/sganexo/modal/visualizar-imagem/visualizar-imagem.component';
 import { RenomearAnexoComponent } from '../component/sganexo/sganexo/modal/renomear-anexo/renomear-anexo.component';
+import { BrowserModule } from '@angular/platform-browser';
+import { ModalMotivoPontoAlteradoComponent } from '../module/desenvolvimento/ticket/alterar-ticket/modal-motivo-ponto-alterado/modal-motivo-ponto-alterado.component';
+import { ModalListagemApontamentoComponent } from '../module/desenvolvimento/ticket/alterar-ticket/modal-listagem-apontamento/modal-listagem-apontamento.component';
 
 
 @NgModule({
   declarations: [
-    LoginComponent, 
-    HomeComponent, 
-    VersaoSistemaComponent, 
-    MenuComponent, 
+    LoginComponent,
+    HomeComponent,
+    VersaoSistemaComponent,
+    MenuComponent,
     AlterarTicketComponent,
     CardComponent,
     ModalBasicComponent,
     SganexoComponent,
     VisualizarImagemComponent,
-    RenomearAnexoComponent
+    RenomearAnexoComponent,
+    ModalMotivoPontoAlteradoComponent,
+    ModalListagemApontamentoComponent
   ],
   imports: [
     CommonModule,
     ReactiveFormsModule,
     BrowserAnimationsModule,
+    BrowserModule,
     ToastrModule.forRoot({
       positionClass: 'toast-top-right'
     }),
@@ -46,10 +52,10 @@ import { RenomearAnexoComponent } from '../component/sganexo/sganexo/modal/renom
     NgxDatatableModule
   ],
   exports:[
-    LoginComponent, 
-    HomeComponent, 
-    VersaoSistemaComponent, 
-    MenuComponent, 
+    LoginComponent,
+    HomeComponent,
+    VersaoSistemaComponent,
+    MenuComponent,
     AlterarTicketComponent,
     CardComponent,
     ModalBasicComponent,
@@ -58,7 +64,7 @@ import { RenomearAnexoComponent } from '../component/sganexo/sganexo/modal/renom
     RenomearAnexoComponent
   ],
   providers:[
-    
+
   ]
 })
 export class SharedModule { }

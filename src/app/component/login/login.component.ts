@@ -43,7 +43,7 @@ export class LoginComponent implements OnInit {
               private _notificationService: NotificationService,
               private _usuarioStorage: UsuarioStorageService,
               private _parametroService: ParametroService,
-              private _parametroStorage: ParametroStorageService,              
+              private _parametroStorage: ParametroStorageService,
               private _router: Router,
               private _authService: AuthService,
               private _cookieService: CookieService) {
@@ -74,10 +74,10 @@ export class LoginComponent implements OnInit {
 
   onGetImgFestiva() {
     if (LoginComponent.isNatal()) {
-      return `assets/images/natal.png`;
+      return 'assets/images/natal.png';
     }
     if (LoginComponent.isAnoNovo()) {
-      return `assets/images/anonovo.png`;
+      return 'assets/images/anonovo.png';
     }
     return '';
   }

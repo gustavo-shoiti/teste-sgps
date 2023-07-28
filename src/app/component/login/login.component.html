@@ -1,8 +1,8 @@
 <div class="container" style="margin-top: 200px">
   <div class="card">
     <div class="card-body">
-      <div>
-        <img class="img-natal-anonovo" src="assets/images/natal.png">
+      <div *ngIf="onGetImgFestiva().length > 0">
+        <img class="img-natal-anonovo" src="{{onGetImgFestiva()}}">
       </div>
       <!-- <h3 style="color: rgb(83, 83, 83);">Seja Bem Vindo!</h3> -->
       <form [formGroup]="formGroup">

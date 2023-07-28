@@ -9,7 +9,6 @@ import { Component, OnInit, Input, ViewEncapsulation, ViewChild, HostListener } 
 })
 export class ModalBasicComponent implements OnInit {
 
-  @ViewChild('div') div!: HTMLDivElement;
   @Input() dialogClass: string = '';
   @Input() hideHeader = false;
   @Input() hideFooter = false;
@@ -24,13 +23,13 @@ export class ModalBasicComponent implements OnInit {
   ngOnInit() {
   }
 
-  public show(): void {
+  public show() {
     this.visible = true;
     setTimeout(() => this.visibleAnimate = true, 100);
   }
 
   // optional param for route redirecting
-  public hide(route?: string): void {
+  public hide(route?: string) {
     this.visibleAnimate = false;
     setTimeout(() => {
       this.visible = false;
@@ -40,14 +39,8 @@ export class ModalBasicComponent implements OnInit {
     }, 300);
   }
 
-  public onContainerClicked(event: any, route?: string): void {
-    if ((<HTMLElement>event.target).classList.contains('modal')) {
-      // this.hide(route);
-    }
-  }
-
   // modal closes upon pressing escape key
-  public keyEscPressed(event: any, route?: string): void {
+  public keyEscPressed(event: any, route?: string) {
     // this.hide(route);
   }
 

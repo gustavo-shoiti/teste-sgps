@@ -1,26 +1,32 @@
 <app-modal-basic #modalRenomearAnexo [dialogClass]="'modal-lg'">
-  <div class="app-modal-header">
-    <label class="modal-title" id="modal-basic-title">Renomear anexo {{titulo}}</label>
-    <span aria-hidden="true" class="close basic-close col-sm-1" style="padding: 0px; text-align: end;"
-      (click)="this.hide()">&times;</span>
+  <div class="app-modal-header col row">
+    <div class="col">
+      <label class="col">Renomear anexo {{titulo}}</label>
+    </div>
+    <div class="col-auto align-content-end">
+      <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;" (click)="this.hide()">
+        <span style="font-size: 15px;">&times;</span>
+      </button>
+    </div>
   </div>
   <div class="app-modal-body">
     <form [formGroup]="this.formulario">
       <div class="col-12">
-        <div class="col-xl-12 row">
-          <label class="col-xl-2">De:</label>
-          <input type="text" formControlName="nomeAntigo" class="col-xl-6" [disabled]="false">
+        <div class="col row">
+          <label class="col-md-1">De:</label>
+          <input type="text" formControlName="nomeAntigo" class="form-control form-control-sm col condensed" [readonly]="true">
         </div>
-        <div class="col-xl-12 row">
-          <label class="col-xl-2">Para:</label>
-          <input type="text" formControlName="nomeNovo" class="col-xl-6">
-        </div>
-        <div class="col-xl-12">
-          <Button id="btnSalvar" class="btn btn-primary" type="button" value="Salvar" (click)="salvar()">Salvar</Button>
+        <div class="col row">
+          <label class="col-md-1">Para:</label>
+          <input type="text" formControlName="nomeNovo" class="form-control form-control-sm col condensed">
         </div>
       </div>
     </form>
-
+  </div>
+  <div class="app-modal-footer col">
+    <div class="col">
+      <Button id="btnSalvar" class="btn btn-primary condensed col-md-12" type="button" value="Salvar" (click)="salvar()">Salvar</Button>
+    </div>
   </div>
 
 </app-modal-basic>

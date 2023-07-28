@@ -1,4 +1,4 @@
-<div #event (window:keyup.esc)="keyEscPressed(event)" (click)="onContainerClicked(event)" class="basic modal fade" tabindex="-1" [ngClass]="{'in': visibleAnimate}"
+<div #event (window:keyup.esc)="keyEscPressed(event)" class="basic modal fade" tabindex="-1" [ngClass]="{'in': visibleAnimate}"
      [ngStyle]="{'display': visible ? 'block' : 'none', 'opacity': visibleAnimate ? 1 : 0}" [ngStyle]="{'height':'screenHeight','width':'screenWidth'}">
   <div class="modal-dialog" [ngClass]="dialogClass">
     <div class="modal-content">

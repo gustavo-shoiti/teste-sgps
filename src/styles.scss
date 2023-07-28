@@ -1,4 +1,7 @@
-@import "~@ng-select/ng-select/themes/default.theme.css";
+@import "../node_modules/@ng-select/ng-select/themes/default.theme.css";
+@import '../node_modules/@swimlane/ngx-datatable/index.css';
+@import '../node_modules/@swimlane/ngx-datatable/themes/material.scss';
+@import '../node_modules/@swimlane/ngx-datatable/assets/icons.css';
 
 * {
     margin: 0;
@@ -17,6 +20,15 @@ body {
     font-size: 10px;
 }
 
+.condensed-col{
+  margin-bottom: 0px !important;
+  height: 62px !important;
+}
+
+.condensed-col-sem-altura{
+  margin-bottom: 0px !important;
+}
+
 .condensed-text-area {
     padding: 0px;
     margin-bottom: 0px;
@@ -28,7 +40,7 @@ body {
 .condensed {
     padding: 0px 5px 0px 5px !important;
     margin-bottom: 0px;
-    margin-top: 0px;
+    margin-top: 5px;
     margin-right: 0px;
     border-radius: 5px;
 }
@@ -44,7 +56,7 @@ body {
 .condensed-select {
     padding: 0px;
     margin-bottom: 0px;
-    margin-top: 0px;
+    margin-top: 5px;
     margin-right: 0px;
     border-radius: 5px;
 }
@@ -56,4 +68,18 @@ body {
     margin-right: 0px;
     border-radius: 5px;
 }
+
+.ng-select.ng-select-single .ng-select-container {
+  min-height: 25px !important;
+  height: 25px !important;
+  overflow: visible !important;
+
+  /* Add other custom styles here */
+}
+
+.ng-select.ng-select-single .ng-select-container .ng-value-container .ng-input {
+  top: 0px !important;
+}
+
+
 
