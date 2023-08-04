@@ -1,0 +1,445 @@
+<app-card #ordemServicoComponet #card>
+  <div class="app-card-header col row">
+    <div class="col">
+      <div class="text-center col " *ngIf="this.carregando" style="width: 100%;">
+        <div class="spinner-border" style="width: 1rem; height: 1rem; margin: 0 auto;" role="status"></div>
+      </div>
+      <div class="row col-md-11" *ngIf="!this.carregando" style="text-align: start;">
+        <label style="font-weight:bold; margin-top: auto;margin-bottom: auto;"
+          [ngStyle]="{'color': msgFinalizado ? 'red': ''}" class="col-auto">O.S.: </label>
+        <input autofocus #txtReabrirOSHTML class="col-md-1 condensed" type="number" (keyup.enter)="buscarOrdemServico()"
+          [(ngModel)]="txtReabrirOS" [disabled]="txtReabrirOSDisabled"
+          [ngStyle]="{'color': msgFinalizado ? 'red': ''}" />
+
+        <label #tituloInnerHTML class="modal-title col-auto" style="font-weight:bold; margin-top: auto;margin-bottom: auto;"
+          [ngStyle]="{'color': msgFinalizado ? 'red': ''}"></label>
+        <button #tituloAtendimentoAbertoInnerHTML style="border: none; background-color: transparent; font-weight:bold;"
+          [hidden]="!tituloAtendimentoAberto" class="col-auto"></button>
+        <button #tituloButtonOrigenRetornoInnerHTML [ngStyle]="{'color': msgFinalizado ? 'red': ''}"
+          style="border: none; background-color: transparent; font-weight:bold;"
+          [hidden]="!tituloButtonOrigenRetorno" class="col-auto"></button>
+        <button #tituloButtonRetornoDaInnerHTML [ngStyle]="{'color': msgFinalizado ? 'red': ''}"
+          style="border: none; background-color: transparent; font-weight:bold;"
+          [hidden]="!tituloButtonRetorno" class="col-auto"></button>
+        <button #tituloButtonContDaInnerHTML [ngStyle]="{'color': msgFinalizado ? 'red': ''}"
+          style="border: none; background-color: transparent; font-weight:bold;"
+          [hidden]="!tituloButtonContDa" class="col-auto"></button>
+        <button #tituloButtonContNaInnerHTML [ngStyle]="{'color': msgFinalizado ? 'red': ''}"
+          style="border: none; background-color: transparent; font-weight:bold;"
+          [hidden]="!tituloButtonContNa" class="col-auto"></button>
+      </div>
+    </div>
+    <div class="col-auto align-content-end">
+      <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;"
+        (click)="onClose()">
+        <span style="font-size: 15px;">&times;</span>
+      </button>
+    </div>
+  </div>
+  <div class="app-card-body">
+    <div class="col">
+      <form [formGroup]="formularioCliente">
+        <div class="row col">
+          <div class="col-md-3">
+            <label class="">Cliente:</label>
+            <input id="txtCliente" #txtClienteHTML type="text" class="form-control form-control-sm condensed"
+              formControlName="txtCliente" (keyup.enter)="buscaCliente('cliente')"/>
+          </div>
+
+          <div class="col-md-2">
+            <label class="">CNPJ:</label>
+            <input id="txtCnpj" type="text" class="form-control form-control-sm condensed"
+            formControlName="txtCnpj" (keyup.enter)="buscaCliente()"/>
+          </div>
+
+          <div class="col-md-2">
+            <label class="">Município:</label>
+            <input readonly type="text" class="form-control form-control-sm condensed" formControlName="txtMunicipio" />
+          </div>
+
+          <div class="col-md-2">
+            <label class="">Responsável:</label>
+            <input readonly type="text" class="form-control form-control-sm condensed"
+              formControlName="txtResponsavel" />
+          </div>
+
+          <div class="col-md-2">
+            <label class="">Contato:</label>
+            <input id="txtContato" #txtContatoHTML type="text" class="form-control form-control-sm condensed"
+              formControlName="txtContato" />
+          </div>
+
+          <div class="col-md-1 ">
+            <label class="">Parceiro.</label>
+            <input id="ckParceiro" type="checkbox" [(ngModel)]="ckParceiro" class="form-check form-control-sm condensed"
+              formControlName="ckParceiro" />
+          </div>
+        </div>
+      </form>
+      <form [formGroup]="formularioProduto">
+        <div class="row mt-1">
+          <div class="col-md-3">
+            <label class="">Produto:</label>
+            <ng-select id="cmbProduto" class="form-control-sm condensed-select" formControlName="cmbProduto"
+              [items]="_cmbProduto" bindLabel="label" bindValue="value" (ngModelChange)="cmbProduto_change()">
+            </ng-select>
+
+          </div>
+          <div class="col-md-3">
+            <label class="">Módulos:</label>
+            <ng-select id="cmbModulos" class="form-control-sm condensed-select" formControlName="cmbModulos"
+              [items]="_cmbModulos" bindLabel="label" bindValue="value"></ng-select>
+          </div>
+          <div class="col-md-3">
+            <label class="">Categoria:</label>
+            <ng-select id="cmbCategoria" class="form-control-sm condensed-select" formControlName="cmbCategoria"
+              [items]="_cmbCategoria" bindLabel="label" bindValue="value"
+              (ngModelChange)="[localizarSLACategoria(),mostrarIconeMotivoResultadoAlteracaoOS()]"></ng-select>
+          </div>
+          <div class="col-md-3 ">
+            <label class="">Técnico:</label>
+            <ng-select id="cmbTecnicos" class="form-control-sm condensed-select" formControlName="cmbTecnicos"
+              [items]="_cmbTecnicos" bindLabel="label" bindValue="value" (ngModelChange)="cmbTecnico_change()">
+            </ng-select>
+          </div>
+
+        </div>
+      </form>
+      <form [formGroup]="formularioOs">
+        <div class="row mt-1">
+          <div class="col-md-3">
+            <label class="">Situação:</label>
+            <ng-select id="cmbSitAtual" class="form-control-sm condensed-select" formControlName="cmbSitAtual"
+              [items]="_cmbSitAtual" bindLabel="label" bindValue="value" (ngModelChange)="cmbSitAtual_change()">
+            </ng-select>
+          </div>
+          <div class="col-md-2">
+            <div>
+              <label class="col-md-12">Prioridade:</label>
+            </div>
+            <div class="row">
+              <button class="btn btn-primary btn-block condensed-alinhado col" [disabled]="btnAlterarPrioridadeDisabled"
+              (click)="abrirTelaSlaOS(false,false)">SLA</button>
+              <input readonly id="txtPrioridadeSLA" type="text" class="form-control form-control-sm condensed-alinhado col"
+              formControlName="txtPrioridadeSLA" />
+            </div>
+
+          </div>
+          <div class="col-md-2">
+            <label class="">Classificação:</label>
+            <input readonly id="txtClassificacao" type="text" class="form-control form-control-sm condensed"
+            formControlName="txtClassificacao" />
+          </div>
+          <div class="col-md-2" style="background-color: #ff3333;border-radius: 5px">
+            <label class="" style="color: #FFFFFF">Atendimento:</label>
+            <div class="col row">
+              <div class="col-md-9">
+                <select id="cmbTipoAtendimento" class="form-control form-control-sm ondensed-select"
+                  formControlName="cmbTipoAtendimento" (ngModelChange)="trocaAtendimento()">
+                <option *ngFor="let option of _tipoDeAtendimento" value="option.valor">{{option.label}}</option>
+                </select>
+              </div>
+              <div class="col-md-3">
+                <img class="btnImages" id="imgAtendimentoHistorico" width="20" height="20"
+                  (click)="visualizaHistoricoAtendimento()" src="./assets/icon/ticket/history.png"
+                  title="Histórico de atendimentos" style="display: block;
+                    margin-left: auto;
+                    margin-right: auto;">
+              </div>
+            </div>
+          </div>
+          <div class="row col-md-3">
+            <div class="col">
+              <label class="">Data</label>
+              <input readonly id="txtData" type="text" class="form-control form-control-sm condensed"
+                formControlName="txtData" />
+            </div>
+            <div class="col">
+              <label class="">Hrs</label>
+              <input readonly id="txtHorario" type="text" class="form-control form-control-sm condensed"
+                formControlName="txtHorario" />
+            </div>
+            <div class="col">
+              <label class="col" style="white-space: nowrap;" title="Vincular O.S.">Vincular O.S.</label>
+              <button type="button" class="btn btn-primary btn-block condensed col-md-12" (click)="vincularOS()"
+                style="color: #FFFFFF; background-color: #7d7d82; border-color: #7d7d82; white-space: nowrap;">{{this.btnVincularOS}}</button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+    <!-- Abas -->
+    <div class="mt-3">
+      <nav>
+        <div class="nav nav-tabs" id="nav-tab" role="tablist">
+          <button (click)="mudaAbaSelecionada('cvDescricao')" class="nav-link col active" data-bs-toggle="tab" data-bs-target="#cvDescricao" type="button" role="tab" aria-controls="cvDescricao" aria-selected="false">Descrição</button>
+          <button (click)="mudaAbaSelecionada('cvMovimentacao')" class="nav-link col" data-bs-toggle="tab" data-bs-target="#cvMovimentacao" type="button" role="tab" aria-controls="cvMovimentacao" aria-selected="false">Movimentação</button>
+          <button (click)="mudaAbaSelecionada('cvAnexoOrdemServico')" class="nav-link col" data-bs-toggle="tab" data-bs-target="#cvAnexoOrdemServico" type="button" role="tab" aria-controls="cvAnexoOrdemServico" aria-selected="false">Anexos</button>
+          <button (click)="mudaAbaSelecionada('cvCadastroCliente')" class="nav-link col" data-bs-toggle="tab" data-bs-target="#cvCadastroCliente" type="button" role="tab" aria-controls="cvCadastroCliente" aria-selected="false">Cadastro cliente</button>
+          <button (click)="mudaAbaSelecionada('cvOrdemServico')" class="nav-link col" data-bs-toggle="tab" data-bs-target="#cvOrdemServico" type="button" role="tab" aria-controls="cvOrdemServico" aria-selected="false">Ordem serviço</button>
+          <button (click)="mudaAbaSelecionada('cvAtualizacoes')" class="nav-link col" data-bs-toggle="tab" data-bs-target="#cvAtualizacoes" type="button" role="tab" aria-controls="cvAtualizacoes" aria-selected="false">Atualização</button>
+          <button (click)="mudaAbaSelecionada('cvTreinamentos')" class="nav-link col" data-bs-toggle="tab" data-bs-target="#cvTreinamentos" type="button" role="tab" aria-controls="cvTreinamentos" aria-selected="false">Treinamento</button>
+          <button (click)="mudaAbaSelecionada('cvTrac')" class="nav-link col" data-bs-toggle="tab" data-bs-target="#cvTrac" type="button" role="tab" aria-controls="cvTrac" aria-selected="false">Trac</button>
+
+        </div>
+        <div class="tab-content" id="nav-tabContent">
+          <!-- ------------------Aba Descricao------------------- -->
+          <div class="tab-pane fade show active" id="cvDescricao" role="tabpanel" aria-labelledby="cvDescricao">
+            <div class="row mt-3">
+              <div class="col-md-6">
+                <label>Descrição dos Serviços:</label>
+                <textarea [disabled]="apenasVisualizar" id="txtDescricaoServico" class="condensed"
+                  style="width: 100%; height: 150px;" [(ngModel)]="txtDescricaoServico" (click)="focoCampo('descricao')"
+                  (ngModelChange)="focoCampo('descricao')"></textarea>
+              </div>
+              <div class="col-md-6">
+                <label>Detalhes do Atendimento:</label>
+                <div style="width: 100%; height: 150px; z-index: 0;">
+                  <angular-editor class="angular-editor" [config]="editorConfig" id="txtDetalhesDoAtendimento"
+                    [(ngModel)]="txtDetalhesDoAtendimento" (click)="focoCampo('detalhesAtendimento')"
+                    (ngModelChange)="focoCampo('detalhesAtendimento')"></angular-editor>
+                </div>
+              </div>
+            </div>
+            <div class="row mt-3">
+              <div class="col-md-6">
+                <label class="">Observação:</label>
+                <input [disabled]="apenasVisualizar || cvDescricao" id="txtObservacao"
+                  class="form-control form-control-sm" [(ngModel)]="txtObservacao" (click)="focoCampo('observacao')"
+                  (ngModelChange)="focoCampo('observacao')" />
+              </div>
+              <div class="col-md-6">
+                <label class="" style="color: transparent;">novo detalhe</label>
+                <button [disabled]="apenasVisualizar" id="btnAbrirTelaDetalheAtendimento" type="button"
+                  class="btn btn-primary btn-block col-md-12 condensed" style="width: 50%; float: right;"
+                  (click)="abrirTelaCadastroDetalheAtendimento()" style="white-space: nowrap;"><i
+                    class="icofont icofont-pencil-alt-2 "></i>Novo
+                  Detalhe</button>
+              </div>
+            </div>
+            <div class="row mt-3">
+              <div class="col-md-6">
+                <label class="">Solução:</label>
+                <textarea #txtSolucaoHTML [disabled]="txtSolucaoDisabled" id="txtSolucao"
+                  style="width: 100%; height: 100px;" [(ngModel)]="txtSolucao" (click)="focoCampo('solucao')"
+                  (ngModelChange)="focoCampo('solucao')" class="condensed"></textarea>
+              </div>
+              <div class="col-md-6">
+                <label class="">Detalhes do Cliente:</label>
+                <textarea [disabled]="txtDetalhesDoClienteDisabled" id="txtDetalhesDoCliente"
+                  style="width: 100%; height: 100px;" [(ngModel)]="txtDetalhesDoCliente" class="condensed"></textarea>
+              </div>
+            </div>
+          </div>
+          <!-- ------------------Aba Movimentacao------------------- -->
+          <div class="tab-pane fade" id="cvMovimentacao" role="tabpanel" aria-labelledby="cvMovimentacao">
+            <div class="col-md-12 mt-3 table-responsive" style="height: 200px;">
+              <table class="table table-hover table-ligh table-sgpsweb">
+                <thead>
+                  <tr>
+                    <th> Técnico</th>
+                    <th> Situação</th>
+                    <th> Categoria</th>
+                    <th> Ínicio</th>
+                    <th> Hora</th>
+                    <th> Fim</th>
+                    <th> Hora</th>
+                    <th> Alterado por</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let row of gdMovimentacao">
+                    <td>{{row.nomeTecnico}}</td>
+                    <td>{{row.descricaoSituacao}}</td>
+                    <td>{{row.descricaoCategoria}}</td>
+                    <td>{{ row.dataini | date: 'dd/MM/yyyy' }}</td>
+                    <td>{{ row.horaini }}</td>
+                    <td>{{ row.datafim | date: 'dd/MM/yyyy' }}</td>
+                    <td>{{ row.horafim }}</td>
+                    <td>{{ row.usuario }}</td>
+                  </tr>
+                  <label for=""  *ngIf="gdMovimentacao.length <= 0">Nenhum Registro Encontrado</label>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="col mt-3">
+              <div class="col">
+                <h5 class="row justify-content-center">ACOMPANHAMENTO DE O.S.</h5>
+              </div>
+
+              <div class="row col mt-3" >
+                <div class="row col-md-4">
+                  <label class="col-auto">Departamento:</label>
+                  <ng-select [items]="_cmbDepartamento" [(ngModel)]="cmbDepartamento"
+                    (ngModelChange)="listarUsuario();" placeholder="Digite para filtrar" type="search"
+                    class="col form-control-sm condensed-select" [disabled]="apenasVisualizar"></ng-select>
+                    <div class="col-md-2">
+                      <img class="btnImages" src="./assets/images/add2.png" width="20" height="20"
+                      (click)="btnInserirTecnico_click();">
+                    </div>
+                </div>
+                <div class="row col-md-4">
+                  <label class="col-auto">Usuário:</label>
+                  <ng-select [items]="_cmbUsuarioOption" [(ngModel)]="cmbUsuario"
+                    (ngModelChange)="adicionarUsuario()" placeholder="Digite para filtrar" type="search"
+                    class="col form-control-sm condensed-select" [disabled]="apenasVisualizar"></ng-select>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-12 table-responsive mt-3" style="height: 150px;">
+              <table class="table table-hover table-ligh table-sgpsweb">
+                <thead>
+                  <tr>
+                    <th> Código Usuário</th>
+                    <th> Usuário</th>
+                    <th> Email</th>
+                    <th class="text-md-center"> Opções</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let row of _gdOrdemServicoNotificacao">
+                    <td>{{row.usuario.fkIdVendedor}}</td>
+                    <td>{{row.usuario.nome }}</td>
+                    <td>{{row.usuario.email}}</td>
+                    <td class="text-md-center">
+                      <button class="btn btn-outline-primary border-0" *ngIf="row.fav == '0' || row.fav == ''"
+                        (click)="favoritar(row);" title="Receber email em toda troca de Técnico ou situação">
+                        <i class="icofont icofont-star" style="color: grey;"></i>
+                      </button>
+                      <button class="btn btn-outline-primary border-0" *ngIf="row.fav == '1'"
+                        title="Receber email em toda troca de Técnico ou situação" (click)="favoritar(row);">
+                        <i class="icofont icofont-star" style="color: rgb(66, 179, 43);"></i>
+                      </button>
+                      <button class="btn btn-outline-danger border-0" title="Deletar" (click)="excluirUsuario(row);">
+                        <i class="icofont icofont-ui-delete border-0"></i>
+                      </button>
+                    </td>
+
+                  </tr>
+                  <label for=""  *ngIf="gdMovimentacao.length <= 0">Nenhum Registro Encontrado</label>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <!-- ------------------Aba Anexos------------------- -->
+          <div class="tab-pane fade " id="cvAnexoOrdemServico" role="tabpanel" aria-labelledby="cvAnexoOrdemServico">
+            <app-sganexo class="mt-3" [serviceEntidade]="_serviceAnexo" [tipoFiltro]="_tipoFiltro"
+              [valorFiltro]="this.codord" [diretorio]="this.diretorioAnexo"
+              [entidadeAnexo]="this.entidadeAnexo" [visivel]="this.apenasVisualizar"
+              [_rows_anexo]="this.objetoAnexos" [releaseNotes]="false" [height]="20">
+            </app-sganexo>
+          </div>
+          <!-- ------------------Aba Cadastro cliente------------------- -->
+          <div class="tab-pane fade" id="cvCadastroCliente" role="tabpanel" aria-labelledby="cvCadastroCliente">
+            <nav class="mt-3">
+              <div class="nav nav-tabs" id="nav-tab" role="tablist">
+                <button class="nav-link col active" data-bs-toggle="tab" data-bs-target="#cvDadosCliente" type="button" role="tab" aria-controls="cvDadosCliente" aria-selected="false">Dados do cliente</button>
+                <button class="nav-link col" data-bs-toggle="tab" data-bs-target="#cvDadosServidor" type="button" role="tab" aria-controls="cvDadosServidor" aria-selected="false">Dados do servidor</button>
+                <button class="nav-link col" data-bs-toggle="tab" data-bs-target="#cvDadosDistribuidor" type="button" role="tab" aria-controls="cvDadosDistribuidor" aria-selected="false">Dados do distribuidor</button>
+                <button class="nav-link col" data-bs-toggle="tab" data-bs-target="#cvDadosAdicionais" type="button" role="tab" aria-controls="cvDadosAdicionais" aria-selected="false">Dados Adicionais</button>
+                <button class="nav-link col" data-bs-toggle="tab" data-bs-target="#cvProdutos" type="button" role="tab" aria-controls="cvProdutos" aria-selected="false">Produtos</button>
+              </div>
+              <div class="tab-content" id="nav-tabContent">
+                <div class="tab-pane fade show active" id="cvDadosCliente" role="tabpanel" aria-labelledby="cvDadosCliente">
+                  <form [formGroup]="formularioCadastroCliente">
+                    <div class="col-md-6 mt-3">
+                      <div class="row">
+                        <label class="col-md-3">Cód. CadCli:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="codcli10" type="number">
+
+                        <label class="col">Cód. SgsCli:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="empresa"type="number">
+
+                        <label class="col">CNPJ/CPF:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="cgccpf10" type="number">
+                      </div>
+                      <div class="row">
+                        <label class="col-md-3">Situação:</label>
+                        <input class="col form-control form-control-sm condensed" [disabled]="true" formControlName="situacao" type="text">
+
+                        <label class="col ">Data da Situação:</label>
+                        <input class="col form-control form-control-sm condensed" [disabled]="true" formControlName="dataSituacaoCliente">
+                      </div>
+                      <div class="row ">
+                        <label class="col-md-3">Nome Fant:</label>
+                        <input class="col form-control form-control-sm condensed" id="txtnomefan" [disabled]="true" formControlName="nomefan10" type="text">
+                      </div>
+                      <div class="row ">
+                        <label class="col-md-3 ">Razão Social:</label>
+                        <input class="col form-control form-control-sm condensed" [disabled]="true" formControlName="razsoc10" type="text">
+                      </div>
+                      <div class="row">
+                        <label class="col-md-3">CEP:</label>
+                        <input class="col form-control form-control-sm condensed" [disabled]="true" formControlName="cepcli10" type="text">
+                        <div class="col-md-2 ">
+                          <img width="20" height="20" (click)="visualizarMapa();"
+                          src="./assets/images/icons/mapa.png" class="btnImages">
+                          <img width="20" height="20" (click)="visualizarRota();"
+                          src="./assets/images/icons/rota.png" class="btnImages">
+                        </div>
+                      </div>
+                      <div class="row">
+                        <label class="col-md-3">Endereço:</label>
+                        <input  class="col form-control form-control-sm condensed" [disabled]="true" formControlName="endcli10" type="text">
+                        <label class="col">Número:</label>
+                        <input class="col form-control form-control-sm condensed" [disabled]="true" formControlName="numendcl10" type="number">
+                      </div>
+                      <div class="row">
+                        <label class="col-md-3">Complemento::</label>
+                        <input class="col form-control form-control-sm condensed" [disabled]="true" formControlName="compleme10" type="text">
+                        <label class="col">Bairro:</label>
+                        <input class="col form-control form-control-sm condensed" [disabled]="true" formControlName="bairro10" type="text">
+                      </div>
+                      <div class="row ">
+                        <label class="col-md-3">Cidade:</label>
+                        <input class="col form-control form-control-sm condensed" [disabled]="true" formControlName="cidade" type="text">
+                        <label class="col">Estado:</label>
+                        <input class="col form-control form-control-sm condensed" [disabled]="true" formControlName="estado" type="text">
+                      </div>
+                    </div>
+                  </form>
+                </div>
+                <div class="tab-pane fade show" id="cvDadosServidor" role="tabpanel" aria-labelledby="cvDadosServidor">
+                  <label for="">cvDadosServidor</label>
+                </div>
+                <div class="tab-pane fade show" id="cvDadosDistribuidor" role="tabpanel" aria-labelledby="cvDadosDistribuidor">
+                  <label for="">cvDadosDistribuidor</label>
+                </div>
+                <div class="tab-pane fade show" id="cvDadosAdicionais" role="tabpanel" aria-labelledby="cvDadosAdicionais">
+                  <label for="">cvDadosAdicionais</label>
+                </div>
+                <div class="tab-pane fade show" id="cvProdutos" role="tabpanel" aria-labelledby="cvProdutos">
+                  <label for="">cvProdutos</label>
+                </div>
+              </div>
+            </nav>
+          </div>
+          <!-- ------------------Aba Ordem serviço------------------- -->
+          <div class="tab-pane fade" id="cvOrdemServico" role="tabpanel" aria-la0belledby="cvOrdemServico">
+
+          </div>
+          <!-- ------------------Aba Atualizacao------------------- -->
+          <div class="tab-pane fade" id="cvAtualizacoes" role="tabpanel" aria-la0belledby="cvAtualizacoes">
+
+          </div>
+          <!-- ------------------Aba Treinamento------------------- -->
+          <div class="tab-pane fade" id="cvAnexoOrdemServico" role="tabpanel" aria-la0belledby="cvAnexoOrdemServico">
+
+          </div>
+          <!-- ------------------Aba Trac------------------- -->
+          <div class="tab-pane fade" id="cvTrac" role="tabpanel" aria-la0belledby="cvTrac">
+
+          </div>
+        </div>
+      </nav>
+
+
+    </div>
+
+  </div>
+  <div class="app-card-footer">
+
+  </div>
+</app-card>

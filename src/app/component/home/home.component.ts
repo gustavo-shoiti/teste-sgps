@@ -1,6 +1,7 @@
 import { Component, ComponentFactoryResolver, OnInit, ViewChild, ViewContainerRef } from '@angular/core';
 import { AlterarTicketComponent } from 'src/app/module/desenvolvimento/ticket/alterar-ticket/alterar-ticket.component';
 import { VersaoSistemaComponent } from 'src/app/module/geral/versao-sistema/versao-sistema.component';
+import { OrdemServicoComponent } from 'src/app/module/ordem-servico/module/ordem-servico/ordem-servico.component';
 
 @Component({
   selector: 'app-home',
@@ -10,6 +11,7 @@ import { VersaoSistemaComponent } from 'src/app/module/geral/versao-sistema/vers
 export class HomeComponent implements OnInit{
   @ViewChild('ticket', { static: true }) ticket!: AlterarTicketComponent;
   @ViewChild('versao', { static: true }) versao!: VersaoSistemaComponent;
+  @ViewChild('ordemServico', { static: true }) ordemServico!: OrdemServicoComponent;
 
   @ViewChild('container', { read: ViewContainerRef }) container!: ViewContainerRef;
   ticketCount = 0;
@@ -20,10 +22,13 @@ export class HomeComponent implements OnInit{
   }
 
   openTicket(){
-    this.ticket.show() 
+    this.ticket.show()
   }
   openVersao(){
     this.versao.show()
+  }
+  openOrdemServico(){
+    this.ordemServico.show()
   }
 }
 

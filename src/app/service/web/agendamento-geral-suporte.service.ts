@@ -1,0 +1,46 @@
+import { Injectable } from '@angular/core';
+import { ServiceConst } from 'src/app/const/service-const';
+import { Filtro } from 'src/app/model/filtro/filtro';
+import { ResponseAmf } from 'src/app/model/shared/response-amf';
+import { AgendamentoGeral } from 'src/app/model/web/agendamento-geral';
+import { OrdemServico } from 'src/app/model/web/ordem-servico';
+import { AmfAbstractService } from '../amf.abstract.service';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class AgendamentoGeralSuporteService extends AmfAbstractService<ResponseAmf> {
+
+  constructor() {
+    super(AgendamentoGeralSuporteService.name, ServiceConst.AGENDAMENTO_GERAL_SUPORTE);
+  }
+
+  salvar(agendamento: AgendamentoGeral, _arrayDiasSemanaSelecionado: []){
+
+    super.invoke('salvar', [agendamento, _arrayDiasSemanaSelecionado]);
+  }
+
+  listar(filtro: Filtro[]) {
+    return super.invoke('listar', [filtro]);
+  }
+
+  excluir(idAgendamento: number){
+    super.invoke('excluir', [idAgendamento]);
+  }
+
+  agendarTecnico(agendamentoGeral: AgendamentoGeral, webAtividadeGeral: number){
+    super.invoke('agendarTecnico', [agendamentoGeral, webAtividadeGeral]);
+  }
+
+  abrirAgendamentoNovo(ordemServico: number, tipoAtendimento: string, idTecnico: number){
+    super.invoke('abrirAgendamentoNovo', [ordemServico,tipoAtendimento, idTecnico]);
+  }
+
+  localizarAgendamento(ordemServico: number): Promise<ResponseAmf>{
+    return super.invoke('localizarAgendamento', [ordemServico]);
+  }
+
+  editarAgendamento(codTecnico: number, ordemServico: number, tipoAtendimento: any){
+    super.invoke('editarAgendamento', [codTecnico, ordemServico, tipoAtendimento]);
+  }
+}

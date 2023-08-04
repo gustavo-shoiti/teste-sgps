@@ -11,7 +11,7 @@
   </div>
   <div class="app-modal-body">
     <div class="col" style="overflow: auto;">
-      <table class="col">
+      <!-- <table class="col">
         <tr>
           <th scope="col">Motivo da alteração de ponto</th>
           <th scope="col">Ponto de</th>
@@ -26,11 +26,32 @@
           <td>{{motivo.nomeTecnico}}</td>
           <td>{{this.formatarData(motivo.data)}}</td>
         </tr>
+      </table> -->
+      <table class="table table-hover" >
+        <thead>
+          <tr>
+            <th> Motivo da alteração de ponto</th>
+            <th> Ponto de</th>
+            <th> Ponto para</th>
+            <th> Alterado por</th>
+            <th> Data</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let motivo of _ticketPontoAlterado">
+            <td> <input #event type="text" value="{{motivo.motivo}}" (blur)="alterarMotivo(_ticketPontoAlterado.indexOf(motivo), event.value)"></td>
+            <td> {{motivo.pontoAnterior}}</td>
+            <td> {{motivo.pontoAtual}}</td>
+            <td> {{motivo.nomeTecnico}}</td>
+            <td>{{this.formatarData(motivo.data)}}</td>
+          </tr>
+          <label for=""  *ngIf="_ticketPontoAlterado.length <= 0">Nenhum Registro Encontrado</label>
+        </tbody>
       </table>
     </div>
   </div>
   <div class="app-modal-footer col">
-    <div class="col">
+    <div class="col-auto row justify-content-end">
       <button id="btnSalvar" value="Cancelar" (click)="salvar()" class="btn btn-primary condensed col">Salvar</button>
     </div>
   </div>

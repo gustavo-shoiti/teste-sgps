@@ -30,6 +30,28 @@ const MENUITEMS: any[] = [
         },
       },
       {
+        state: "ordemServico",
+        name: "Ordem de Serviço",
+        type: "sub",
+        icon: "",
+        children: [
+          {
+            state: "ordem-servico",
+            name: "OrdemServico",
+            type: "link",
+            children: [],
+            permission: {
+              rotina: "",
+              item: "",
+            },
+          },
+        ],
+        permission: {
+          rotina: "",
+          item: "",
+        },
+      },
+      {
         state: "desenvolvimento",
         name: "Desenvolvimento",
         type: "sub",
@@ -98,7 +120,10 @@ export class MenuComponent {
           break;
         case 'alterar-ticket':
           this.home.openTicket()
-          break; 
+          break;
+        case 'ordem-servico':
+          this.home.openOrdemServico()
+          break;
         default:
           break;
       }
@@ -109,11 +134,11 @@ export class MenuComponent {
     let permissao = this.usuarioStorageService.get().permissoes;
     let menu
     permissao.forEach(element => {
-      
+
     });
   }
 
-  logOff(){    
+  logOff(){
     this.authService.logOff()
   }
 }

@@ -1,8 +1,6 @@
 import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
-import { Subscription } from 'rxjs';
 import { HomeComponent } from 'src/app/component/home/home.component';
 import { CardComponent } from 'src/app/shared/card/card.component';
-import { SharedService } from 'src/app/shared/shared.service';
 import { AngularEditorConfig } from '@kolkov/angular-editor';
 import { Usuario } from 'src/app/model/web/usuario';
 import { Option } from 'src/app/model/shared/option';
@@ -107,6 +105,7 @@ export class AlterarTicketComponent extends CardComponent implements OnInit {
   apenasVisualizar: boolean = false;
   loading: boolean = false;
   abaSituacao: boolean = false;
+  salvando: boolean = false;
 
   editorConfig: AngularEditorConfig = {
     editable: true,
@@ -171,12 +170,11 @@ export class AlterarTicketComponent extends CardComponent implements OnInit {
   sprintUltimoTicket: string = '';
   revisoes: string = '';
   numeroRevisaoTicket: String = '';
-  tabSelecionada: string = '';
+  tabSelecionada: string = 'requisitos';
   prazoOS: string = "";
   txtRequisitos: String = "";
   txtTarefa: String = "";
   novoTecnico: string = '';
-  title: String = "Alterar Ticket"
 
   dataAtual: Date = new Date();
   horaAtual: Date = new Date();
@@ -370,6 +368,7 @@ export class AlterarTicketComponent extends CardComponent implements OnInit {
   }
 
   onClose() {
+    this.limparTodosCampos();
     this.card.hide();
   }
 
@@ -384,7 +383,7 @@ export class AlterarTicketComponent extends CardComponent implements OnInit {
   }
 
   abrirListaMotivoPontoAlterado() {
-    // this.modalMotivoPontoAlterado.preencherGridComDadosPontoAlterado(this.ticket.id);
+    this.modalMotivoPontoAlterado.preencherGridComDadosPontoAlterado(this.ticket.id);
   }
 
   abrirOs() {
@@ -660,6 +659,8 @@ export class AlterarTicketComponent extends CardComponent implements OnInit {
   }
 
   rgbAcao_itemClick(event: string) {
+
+    console.log('rgbAcao_itemClick ', event)
     this.atribuirPara = event == "atribuirPara";
     this.reabrirPara = event == "reabrirPara";
     this.resolverComoTeste = event == "resolverComoTeste";
@@ -771,15 +772,15 @@ export class AlterarTicketComponent extends CardComponent implements OnInit {
 
     this.txtTarefa = FunctionsUtil.converterXhtmlParaRtf(this.ticket.tarefa) == null ? "" : FunctionsUtil.converterXhtmlParaRtf(this.ticket.tarefa);
 
-    this.formularioAbaSituacao = new FormGroup({
-      atribuirPara: new FormControl(this.usuario.login, Validators.required),
-      reabrirPara: new FormControl(this.usuario.login, Validators.required),
-      rbgAcao: new FormControl('', Validators.required),
-      resolverComoTeste: new FormControl('fixed', Validators.required),
-      resolverComoNaoTeste: new FormControl('fixed', Validators.required),
-      txtComentario: new FormControl('', Validators.required),
-      novoTecnico: new FormControl('', Validators.required),
-    });
+    // this.formularioAbaSituacao = new FormGroup({
+    //   atribuirPara: new FormControl(this.usuario.login, Validators.required),
+    //   reabrirPara: new FormControl(this.usuario.login, Validators.required),
+    //   rbgAcao: new FormControl('', Validators.required),
+    //   resolverComoTeste: new FormControl('fixed', Validators.required),
+    //   resolverComoNaoTeste: new FormControl('fixed', Validators.required),
+    //   txtComentario: new FormControl('', Validators.required),
+    //   novoTecnico: new FormControl('', Validators.required),
+    // });
 
     this.ticket.tipoRetrabalho == null ? this.isTipoRetrabalhoNull = true : this.isTipoRetrabalhoNull = false;
     this.ticket.revisaoOrigemRetorno != null ? this.isRev = true : this.isRev = false;
@@ -874,7 +875,8 @@ export class AlterarTicketComponent extends CardComponent implements OnInit {
     this.chkTeste = true;
     this.chkVisto = false;
 
-    this.tabSelecionada = "";
+    this.tabSelecionada = "requisitos";
+    this.titulo = "Alterar Ticket"
   }
 
   // listar
@@ -1071,7 +1073,14 @@ export class AlterarTicketComponent extends CardComponent implements OnInit {
     }
   }
 
+  habilitaBotoeSalvar(habilitar: boolean){
+    this.salvando = habilitar;
+    this.btnSalvar = habilitar;
+  }
+
   async verificarTicketNaAta() {
+    this.habilitaBotoeSalvar(true);
+
     if (this.jaPerguntouAtaNaoGerada) {
       await this.verificarPendenciasTicket();
     } else {
@@ -1083,7 +1092,7 @@ export class AlterarTicketComponent extends CardComponent implements OnInit {
       if (validador.mensagem == true) {
         await this.verificarPendenciasTicket();
       } else if (validador.mensagem && validador.pergunta) {
-        await this._alertService.questionYesNo("Atenção", validador.mensagem.toString(), this, this.verificaSalvarBotoesInvertidos());
+        await this._alertService.questionYesNo("Atenção", validador.mensagem.toString(), this.habilitaBotoeSalvar(false), this.verificaSalvarBotoesInvertidos());
         this.loading = false;
       }
     }
@@ -1144,31 +1153,31 @@ export class AlterarTicketComponent extends CardComponent implements OnInit {
 
       if (this.isErro) {
         if (ticketDetalhesForm.tipoRetrabalho == null || ticketDetalhesForm.tipoRetrabalho == "") {
-          this.tabSelecionada = 'cvDetalhes';
+          this.tabSelecionada = 'detalhes';
           await this._alertService.message("Atenção", "Campo tipo de retrabalho obrigatório quando o tipo do ticket for de erro");
           return;
         }
 
         if (ticketDetalhesForm.pontosRetrabalho < 0) {
-          this.tabSelecionada = 'cvDetalhes';
+          this.tabSelecionada = 'detalhes';
           await this._alertService.message("Atenção", "Ponto de retrabalho obrigatório quando o tipo do ticket for de erro");
           return;
         }
 
         if (ticketDetalhesForm.observacaoRetrabalho == null || ticketDetalhesForm.observacaoRetrabalho.length < 6) {
-          this.tabSelecionada = 'cvDetalhes';
+          this.tabSelecionada = 'detalhes';
           await this._alertService.message("Atenção", "Campo observação de retrabalho obrigatório quando o tipo do ticket for de erro");
           return;
         }
 
         if (ticketDetalhesForm.txtRevisaoOrigemRetorno == "" || Number(ticketDetalhesForm.txtRevisaoOrigemRetorno) <= 0) {
-          this.tabSelecionada = 'cvDetalhes';
+          this.tabSelecionada = 'detalhes';
           await this._alertService.message("Atenção", "Revisão de Origem do Retorno obrigatório quando o tipo do ticket for de erro");
           return;
         }
 
         if (ticketDetalhesForm.localErro == null) {
-          this.tabSelecionada = 'cvDetalhes';
+          this.tabSelecionada = 'detalhes';
           ticketDetalhesForm.localErro = "I";
           await this._alertService.message("Atenção", "O local do erro é obrigatorio quando o Ticket é um erro!");
           return;
@@ -1176,20 +1185,20 @@ export class AlterarTicketComponent extends CardComponent implements OnInit {
       }
 
       if (ticketDetalhesForm.tipoRetrabalho != null && ticketDetalhesForm.pontosRetrabalho < 0) {
-        this.tabSelecionada = 'cvDetalhes';
+        this.tabSelecionada = 'detalhes';
         await this._alertService.message("Atenção", "Ponto de retrabalho obrigatório quando houver tipo de retrabalho");
         return;
       }
 
       if (ticketDetalhesForm.tipoRetrabalho == null && ticketDetalhesForm.pontosRetrabalho > 0) {
-        this.tabSelecionada = 'cvDetalhes';
+        this.tabSelecionada = 'detalhes';
         await this._alertService.message("Atenção", "Tipo de retrabalho obrigatório quando houver ponto de retrabalho");
         return;
       }
 
       if (ticketDetalhesForm.tipoRetrabalho != null) {
         if (ticketDetalhesForm.tipoRetrabalho != TicketConst.TIPO_ERRO && StringUtil.trim(ticketDetalhesForm.observacaoRetrabalho) == "") {
-          this.tabSelecionada = 'cvDetalhes';
+          this.tabSelecionada = 'detalhes';
           await this._alertService.message("Atenção", "Campo observação retrabalho obrigatório quando o tipo de retrabalho for diferente de erro");
           return;
         }
@@ -1197,7 +1206,7 @@ export class AlterarTicketComponent extends CardComponent implements OnInit {
 
       //duplicado
       if (ticketDetalhesForm.pontosRetrabalho > 0 && ticketDetalhesForm.tipoRetrabalho == null) {
-        this.tabSelecionada = 'cvDetalhes';
+        this.tabSelecionada = 'detalhes';
         await this._alertService.message("Atenção", "Campo Tipo Retrabalho Obrigatório Quando o Ticket Tiver Pontos de Retrabalho");
         return;
       }
@@ -1219,20 +1228,20 @@ export class AlterarTicketComponent extends CardComponent implements OnInit {
       let MENSAGEM_ALTERACOES: string = "'''Alteracoes''' (" + this.usuario.login.toString() + ")";
 
       if (ticketDetalhesForm.revisao == 'nao' && ticketSituacaoForm.txtComentario.length < 10 && this.ticket.comentarios.indexOf(MENSAGEM_ALTERACOES) == -1) {
-        this.tabSelecionada = 'cvSituacao';
+        this.tabSelecionada = 'situacao';
         await this._alertService.message("Atenção!", "Por favor, informe a solução do Ticket com pelo menos 10 caracteres.");
         return;
       }
     }
 
     if (ticketDetalhesForm.cmbPrioridade == null) {
-      this.tabSelecionada = 'cvDetalhes';
+      this.tabSelecionada = 'detalhes';
       await this._alertService.message("Atenção", "Prioridade é campo Obrigatório!");
       return;
     }
 
     if (ticketDetalhesForm.pesoPlanejadoTeste == null && this.ticket.status != TicketConst.STATUS_CLOSED) {
-      this.tabSelecionada = 'cvDetalhes';
+      this.tabSelecionada = 'detalhes';
       await this._alertService.message("Atenção", "Peso planejado é campo Obrigatório!");
       return;
     }
@@ -1254,7 +1263,7 @@ export class AlterarTicketComponent extends CardComponent implements OnInit {
           this.verificaRetrabalho();
         } else {
           if (verifica.ticket != null) {
-            this.tabSelecionada = 'cvDetalhes';
+            this.tabSelecionada = 'detalhes';
             this.ticket = verifica.ticket;
           }
           await this._alertService.message("Atenção", verifica.mensagem.toString());
@@ -1264,6 +1273,8 @@ export class AlterarTicketComponent extends CardComponent implements OnInit {
     } catch (e: any) {
       console.error(e);
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
+    } finally{
+      this.habilitaBotoeSalvar(false)
     }
   }
 
@@ -1458,16 +1469,16 @@ export class AlterarTicketComponent extends CardComponent implements OnInit {
       case TicketConst.STATUS_NEW:
         {
           this.ticketNovo = true;
-          this.formularioAbaSituacao.controls['rbgAcao'].setValue('manterNovo')
+          this.formularioAbaSituacao.controls['rbgAcao'].value.setValue('manterNovo')
 
           if (!this.telaListagemTicketSelecionado) {
 
             if (this.isNc) {
-              this.tabSelecionada = 'cvSituacao';
+              this.tabSelecionada = 'situacao';
             } else if (this.isAta) {
-              this.tabSelecionada = 'cvDetalhes';
+              this.tabSelecionada = 'detalhes';
             } else {
-              this.tabSelecionada = 'cvRequisito';
+              this.tabSelecionada = 'requisitos';
             }
           }
           break;
@@ -1480,8 +1491,17 @@ export class AlterarTicketComponent extends CardComponent implements OnInit {
 
           this.ticketFechado = true;
           let tickeSituacaoForm = this.formularioAbaSituacao.value;
-          tickeSituacaoForm.rbgAcao = ["manterFechada"];
+          // tickeSituacaoForm.rbgAcao = "manterFechada";
+          // this.formularioAbaSituacao.controls['rbgAcao'].setValue('manterFechada');
+
+          // this.formularioAbaSituacao.patchValue({
+          //   rbgAcao: "manterFechada"
+          // })
           this.formularioAbaSituacao.controls['rbgAcao'].setValue('manterFechada')
+          console.log('this.formularioAbaSituacao ', this.formularioAbaSituacao.value)
+
+
+
           this.listarVinculoTecnicoProduto();
           if (this.ticket.tecnico != this.vinculoTecnicoProduto.codTecnicoPreteste && this.ticket.sitant != 60) {
             this.hbTransferirTeste = true;
@@ -1492,7 +1512,7 @@ export class AlterarTicketComponent extends CardComponent implements OnInit {
           this.formularioAbaSituacao.controls['resolverComoTeste'].setValue(this.ticket.resolution, Validators.required);
 
           if (!this.telaListagemTicketSelecionado) {
-            this.tabSelecionada = 'cvDetalhes';
+            this.tabSelecionada = 'detalhes';
           }
           break;
         }
@@ -1503,9 +1523,9 @@ export class AlterarTicketComponent extends CardComponent implements OnInit {
           if (!this.telaListagemTicketSelecionado) {
 
             if (this.isNp || this.isErro || this.isAta) {
-              this.tabSelecionada = 'cvDetalhes';
+              this.tabSelecionada = 'detalhes';
             } else {
-              this.tabSelecionada = 'cvSituacao';
+              this.tabSelecionada = 'detalhes';
             }
           }
           break;
@@ -1513,14 +1533,14 @@ export class AlterarTicketComponent extends CardComponent implements OnInit {
       case TicketConst.STATUS_REOPENED:
         {
           this.ticketReaberto = true;
-          this.tabSelecionada = 'cvSituacao';
+          this.tabSelecionada = 'situacao';
           this.formularioAbaSituacao.controls['rbgAcao'].setValue('manterReaberta');
           if (!this.telaListagemTicketSelecionado) {
 
             if (this.isAta) {
-              this.tabSelecionada = 'cvDetalhes';
+              this.tabSelecionada = 'detalhes';
             } else {
-              this.tabSelecionada = 'cvSituacao';
+              this.tabSelecionada = 'situacao';
             }
           }
           break;
@@ -1771,14 +1791,14 @@ export class AlterarTicketComponent extends CardComponent implements OnInit {
     }
 
     if (!this.pontosValidos.includes(Number(ticketDetalhesForm.pontosRetrabalho))) {
-      this.tabSelecionada = 'cvDetalhes';
+      this.tabSelecionada = 'detalhes';
       await this._alertService.message("ATENÇÃO", "Os valores permitidos para a pontuação do retrabalho são apenas os seguintes: 0, 0.5, 1, 2, 3, 5, 8, 13, 20, 40 e 100");
       return;
     }
 
     if (ticketDetalhesForm.pontosRetrabalho != null && ticketDetalhesForm.cmbTipo.name != TicketConst.TIPO_ERRO && ticketDetalhesForm.cmbTipo.name != TicketConst.TIPO_ERRO_PARADA && ticketDetalhesForm.cmbTipo.name != TicketConst.TIPO_ERRO_RETORNO) {
       if ((Number(ticketDetalhesForm.pontosRetrabalho) > Number(ticketForm.cmbPontos))) {
-        this.tabSelecionada = 'cvDetalhes';
+        this.tabSelecionada = 'detalhes';
         await this._alertService.message("ATENÇÃO", "Não é permitido que a pontuação do retrabalho seja maior que a pontuação do ticket!");
         return;
       }
@@ -1788,18 +1808,18 @@ export class AlterarTicketComponent extends CardComponent implements OnInit {
       if (ticketDetalhesForm.observacaoRetrabalho != null) {
         if (((ticketDetalhesForm.observacaoRetrabalho).length < 6) && (ticketForm.cmbPontos == 0) && (this.ticket.status == TicketConst.STATUS_CLOSED)) {
           await this._alertService.message(" ATENÇÃO ", "Para " + ticketDetalhesForm.cmbTipo + " com pontuação 0, campo observação é obrigatório!");
-          this.tabSelecionada = 'cvDetalhes';
+          this.tabSelecionada = 'detalhes';
           return;
         }
       } else {
         await this._alertService.message(" ATENÇÃO ", "Para " + ticketDetalhesForm.cmbTipo + " com pontuação 0, campo observação é obrigatório!");
-        this.tabSelecionada = 'cvDetalhes';
+        this.tabSelecionada = 'detalhes';
         return;
       }
     }
 
     if ((ticketDetalhesForm.tipoRetrabalho == null || ticketDetalhesForm.tipoRetrabalho == "") && (ticketDetalhesForm.pontosRetrabalho != null || StringUtil.trim(ticketDetalhesForm.observacaoRetrabalho) != "")) {
-      this.tabSelecionada = 'cvDetalhes';
+      this.tabSelecionada = 'detalhes';
       await this._notificationService.warning(" ATENÇÃO ", "Selecione o tipo de retrabalho!");
       return;
     }
@@ -1908,7 +1928,7 @@ export class AlterarTicketComponent extends CardComponent implements OnInit {
 
   async confirmaSalvar() {
     await this.carregaObjetoTicket();
-
+    this.habilitaBotoeSalvar(true)
     try {
       await this._ticketService.alterarTicket(this.ticket, this.salvarSituacao, this.transferirTecnico);
       await this.atualizarDadosUltimoTicketSalvo();
@@ -1928,6 +1948,8 @@ export class AlterarTicketComponent extends CardComponent implements OnInit {
     } catch (e) {
       console.error(e);
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, "Não foi possível salvar dados do Ticket.");
+    } finally {
+      this.habilitaBotoeSalvar(false)
     }
   }
 
@@ -2028,6 +2050,8 @@ export class AlterarTicketComponent extends CardComponent implements OnInit {
 
   }
 
-  select(){}
+  ativarAba(aba: string){
+
+  }
 
 }

@@ -20,6 +20,16 @@ body {
     font-size: 10px;
 }
 
+.condensed-alinhado{
+  padding: 0px 5px 0px 5px !important;
+  margin-right: 10px;
+  margin-left: 10px;
+  margin-bottom: 0px;
+  margin-top: 5px;
+  border-radius: 5px;
+
+}
+
 .condensed-col{
   margin-bottom: 0px !important;
   height: 62px !important;
@@ -79,6 +89,14 @@ body {
 
 .ng-select.ng-select-single .ng-select-container .ng-value-container .ng-input {
   top: 0px !important;
+}
+
+.table-sgpsweb td{
+    font-size: 12px;
+}
+
+.table-sgpsweb th{
+  background-color: #f2f2f2;
 }
 
 

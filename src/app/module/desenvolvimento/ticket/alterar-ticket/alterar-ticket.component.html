@@ -1,18 +1,14 @@
 <app-card #alterarTicket #card>
   <div class="app-card-header col row">
-    <!-- <label class="modal-title" id="modal-basic-title">{{titulo}}</label>
-    <button type="" aria-hidden="true" class="close basic-close"
-      style="padding: 0px; text-align: end; background-color: transparent; border: none; float: right;"
-      (click)="onClose()">&times;</button> -->
-
-      <div class="col">
-        <label class="col">{{titulo}}</label>
-      </div>
-      <div class="col-auto align-content-end">
-        <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;" (click)="onClose()">
-          <span style="font-size: 15px;">&times;</span>
-        </button>
-      </div>
+    <div class="col">
+      <label class="col">{{titulo}}</label>
+    </div>
+    <div class="col-auto align-content-end">
+      <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;"
+        (click)="onClose()">
+        <span style="font-size: 15px;">&times;</span>
+      </button>
+    </div>
   </div>
   <div class="app-card-body">
     <div class="row col">
@@ -39,8 +35,8 @@
               <button (click)="abreTicket()" type="button" title="Trac" class="btnImages col condensed"
                 style="background-color: transparent; border: none; color: red; font-size: 15px;"><i
                   class="icofont icofont-paw"></i></button>
-              <button (click)="abreOrdemServico()" type="button" title="Ordem de Serviço" class="btnImages col condensed"
-                style="background-color: transparent; border: none; font-size: 15px;"><i
+              <button (click)="abreOrdemServico()" type="button" title="Ordem de Serviço"
+                class="btnImages col condensed" style="background-color: transparent; border: none; font-size: 15px;"><i
                   class="icofont icofont-edit"></i></button>
             </div>
             <div class="col-md-3">
@@ -52,8 +48,8 @@
                 [readonly]="true" [title]="formularioDados.controls['txtModulo'].value">
             </div>
             <div class="col-md-3">
-              <ng-select id="cmbPontos" class="col condensed-select form-control-sm" formControlName="cmbPontos" [items]="_pontos"
-                bindLabel="label" bindValue="value" (click)="this.habilitarMotivo()">
+              <ng-select id="cmbPontos" class="col condensed-select form-control-sm" formControlName="cmbPontos"
+                [items]="_pontos" bindLabel="label" bindValue="value" (click)="this.habilitarMotivo()">
               </ng-select>
             </div>
           </div>
@@ -75,8 +71,8 @@
               <label class="col-md-12">Milestone:</label>
             </div>
             <div class="col-md-9">
-              <ng-select id="cmbMilestone" class="condensed-select col-md-12 form-control-sm" formControlName="cmbMilestone"
-                [items]="_milestones" bindLabel="label" bindValue="value">
+              <ng-select id="cmbMilestone" class="condensed-select col-md-12 form-control-sm"
+                formControlName="cmbMilestone" [items]="_milestones" bindLabel="label" bindValue="value">
               </ng-select>
             </div>
           </div>
@@ -85,16 +81,16 @@
               <label class="col">Versão</label>
             </div>
             <div class="col-md-4">
-              <ng-select id="version" class="condensed-select col form-control-sm" formControlName="cmbVersao" [items]="_versoes"
-                bindLabel="label" bindValue="value">
+              <ng-select id="version" class="condensed-select col form-control-sm" formControlName="cmbVersao"
+                [items]="_versoes" bindLabel="label" bindValue="value">
               </ng-select>
             </div>
             <div class="col-md-2">
               <label class="col">Sprint</label>
             </div>
             <div class="col-md-3">
-              <ng-select id="cmbSprint" class="condensed-select col form-control-sm" formControlName="cmbSprint" [items]="_sprints"
-                bindLabel="label" bindValue="value">
+              <ng-select id="cmbSprint" class="condensed-select col form-control-sm" formControlName="cmbSprint"
+                [items]="_sprints" bindLabel="label" bindValue="value">
               </ng-select>
             </div>
           </div>
@@ -121,16 +117,18 @@
       <div class="container col-md-8">
         <nav>
           <div class="nav nav-tabs" id="nav-tab" role="tablist">
-            <button class="nav-link active col" data-bs-toggle="tab" data-bs-target="#requisitos" type="button"
-              role="tab" aria-controls="requisitos" aria-selected="false">Requisitos</button>
+            <button class="nav-link col active" data-bs-toggle="tab" data-bs-target="#requisitos" type="button"
+              (click)="ativarAba('requisitos')" role="tab" aria-controls="requisitos"
+              aria-selected="false">Requisitos</button>
             <button class="nav-link col" data-bs-toggle="tab" data-bs-target="#tarefas" type="button" role="tab"
-              aria-controls="tarefas" aria-selected="false">Tarefas</button>
+              (click)="ativarAba('tarefas')" aria-controls="tarefas" aria-selected="false">Tarefas</button>
             <button class="nav-link col" data-bs-toggle="tab" data-bs-target="#situacao" type="button" role="tab"
-              aria-controls="situacao" aria-selected="false">Situação</button>
+              (click)="ativarAba('situacao')" aria-controls="situacao" aria-selected="false">Situação</button>
             <button class="nav-link col" data-bs-toggle="tab" data-bs-target="#detalhes" type="button" role="tab"
-              aria-controls="detalhes" aria-selected="false">Detalhes do Ticket</button>
+              (click)="ativarAba('detalhes')" aria-controls="detalhes" aria-selected="false">Detalhes do Ticket</button>
             <button class="nav-link col" data-bs-toggle="tab" data-bs-target="#anexos" type="button" role="tab"
-              aria-controls="anexos" aria-selected="false">Anexos({{this.objetoAnexos.length}})</button>
+              (click)="ativarAba('anexos')" aria-controls="anexos"
+              aria-selected="false">Anexos({{this.objetoAnexos.length}})</button>
           </div>
           <div class="tab-content" id="nav-tabContent">
             <!-- ------------------Aba Requisitos------------------- -->
@@ -142,21 +140,21 @@
                   </div>
                   <div class="col-auto">
                     <input #event class="form-control form-control-sm condensed" type="text"
-                    (keyup.enter)="buscarAtributosDeRequisito(event.value)">
+                      (keyup.enter)="buscarAtributosDeRequisito(event.value)">
                   </div>
                 </div>
                 <div class="col-md-2 row" style="text-align: center;">
                   <div class="col-auto">
                     <button type="button" (click)="desfazer()" title="Desfazer" class="btnImages"
-                    style="background-color: transparent; border: none; color: #007bff; font-size: 25px; display: flex;">
-                    <i class="icofont icofont-arrow-left"></i>
+                      style="background-color: transparent; border: none; color: #007bff; font-size: 25px; display: flex;">
+                      <i class="icofont icofont-arrow-left"></i>
                     </button>
                   </div>
                   <div class="col-auto">
                     <button type="button" (click)="refazer()" title="Refazer" class="btnImages"
-                    style="background-color: transparent; border: none; color: #007bff; font-size: 25px; display: flex;">
-                    <i class="icofont icofont-arrow-right"></i>
-                  </button>
+                      style="background-color: transparent; border: none; color: #007bff; font-size: 25px; display: flex;">
+                      <i class="icofont icofont-arrow-right"></i>
+                    </button>
                   </div>
                 </div>
                 <div class="row col-md-5 justify-content-end">
@@ -164,8 +162,8 @@
                     <label style="text-align: end;">Revisar Manual:</label>
                   </div>
                   <div class="col">
-                    <ng-select id="cmbRevisarManual" class="col form-control-sm"
-                      formControlName="cmbRevisarManual" [items]="_revManual">
+                    <ng-select id="cmbRevisarManual" class="col form-control-sm" formControlName="cmbRevisarManual"
+                      [items]="_revManual">
                     </ng-select>
                   </div>
                 </div>
@@ -184,18 +182,18 @@
                     <label>Copiar tarefas do ticket: #</label>
                   </div>
                   <div class="col-auto">
-                    <input #event class="form-control form-control-sm condensed" type="text" formControlName="ticketTarefaImportar"
-                    (keyup.enter)="buscarAtributosDeTarefa(event.value)">
+                    <input #event class="form-control form-control-sm condensed" type="text"
+                      formControlName="ticketTarefaImportar" (keyup.enter)="buscarAtributosDeTarefa(event.value)">
                   </div>
                 </div>
                 <div class="col-md-7 row justify-content-md-end">
                   <div class="col-auto">
                     <img width="25" height="25" src="./assets/icon/ticket/copiarRequisitos.png"
-                    (click)="copiarRequisitosParaTarefa()" title="Copiar requisitos">
+                      (click)="copiarRequisitosParaTarefa()" title="Copiar requisitos">
                   </div>
                   <div class="col-auto">
                     <img width="25" height="25" src="./assets/icon/ticket/requisitos.png"
-                    (click)="considerarRequisitosNaTarefa()" title="Considerar requisitos">
+                      (click)="considerarRequisitosNaTarefa()" title="Considerar requisitos">
                   </div>
                 </div>
               </form>
@@ -207,13 +205,14 @@
             <!-- ------------------Aba Situação------------------- -->
             <div class="tab-pane fade " id="situacao" role="tabpanel" aria-labelledby="situacao">
               <form [formGroup]="formularioAbaSituacao" name="rbgAcao" class="mt-3">
-                <div class="mt-4" style="margin-left: 80px;" *ngIf="abaSituacao">
+                <div class="mt-4 form-check" style="margin-left: 80px;" *ngIf="abaSituacao">
                   <!-- -------------------------------------- -->
                   <div class="col mt-4" *ngIf="ticketFechado">
                     <div class="row col">
                       <div class="col-auto">
-                        <input #event type="radio" name="rbgAcao" id="manterFechada" value="manterFechada" [checked]="true"
-                        formControlName="rbgAcao" (click)="rgbAcao_itemClick(event.value)">
+                        <input #manterFechada class="form-check-input" type="radio" name="rbgAcao" id="manterFechada"
+                          value="manterFechada" [checked]="true" formControlName="rbgAcao"
+                          (click)="rgbAcao_itemClick(manterFechada.value)">
                       </div>
                       <div class="col-auto">
                         <h6 class="condensed-col-sem-altura">Manter como fechado</h6>
@@ -221,9 +220,9 @@
                     </div>
                     <div class="row col mt-4">
                       <div class="col-auto">
-                        <input #event type="radio" id="rbTransferirTeste" name="rbgAcao" id="rbTransferirTeste"
-                        value="rbTransferirTeste" formControlName="rbgAcao" [readonly]="hbTransferirTeste"
-                        (click)="rgbAcao_itemClick(event.value)">
+                        <input #rbTransferirTeste type="radio" class="form-check-input" id="rbTransferirTeste"
+                          name="rbgAcao" id="rbTransferirTeste" value="rbTransferirTeste" formControlName="rbgAcao"
+                          [readonly]="hbTransferirTeste" (click)="rgbAcao_itemClick(rbTransferirTeste.value)">
                       </div>
                       <div class="col-auto">
                         <h6 class="condensed-col-sem-altura">Transferir ticket
@@ -232,8 +231,9 @@
                     </div>
                     <div class="row col mt-4">
                       <div class="col-auto">
-                        <input #event type="radio" id="reabrir" value="reabrir" name="rbgAcao" id="reabrir"
-                        formControlName="rbgAcao" (click)="rgbAcao_itemClick(event.value)">
+                        <input #reabrir type="radio" class="form-check-input" id="reabrir" value="reabrir"
+                          name="rbgAcao" id="reabrir" formControlName="rbgAcao"
+                          (click)="rgbAcao_itemClick(reabrir.value)">
                       </div>
                       <div class="col-auto">
                         <h6 class="condensed-col-sem-altura">Reabrir</h6>
@@ -246,8 +246,9 @@
                   <div class="col mt-4" *ngIf="ticketReaberto">
                     <div class="row col">
                       <div class="col-auto">
-                        <input #event type="radio" id="manterReaberta" value="manterReaberta" name="rbgAcao"
-                        formControlName="rbgAcao" [checked]="true" (click)="rgbAcao_itemClick(event.value)">
+                        <input #manterReaberta type="radio" class="form-check-input" id="manterReaberta"
+                          value="manterReaberta" name="rbgAcao" formControlName="rbgAcao" [checked]="true"
+                          (click)="rgbAcao_itemClick(manterReaberta.value)">
                       </div>
                       <div class="col-auto">
                         <h6 class="condensed-col-sem-altura">Manter como Reaberta</h6>
@@ -258,8 +259,9 @@
                   <div class="col mt-4" *ngIf="ticketAberto">
                     <div class="row col">
                       <div class="col-auto">
-                        <input #event type="radio" id="manterAceita" value="manterAceita" name="rbgAcao"
-                        formControlName="rbgAcao" [checked]="true" (click)="rgbAcao_itemClick(event.value)">
+                        <input #manterAceita type="radio" class="form-check-input" id="manterAceita"
+                          value="manterAceita" name="rbgAcao" formControlName="rbgAcao" [checked]="true"
+                          (click)="rgbAcao_itemClick(manterAceita.value)">
                       </div>
                       <div class="col-auto">
                         <h6 class="condensed-col-sem-altura">Manter como aceito</h6>
@@ -270,16 +272,16 @@
                   <div class="col mt-4" *ngIf="ticketAberto || ticketReaberto">
                     <div class="row col mt-4">
                       <div class="col-auto">
-                        <input #event type="radio" id="resolverComoTeste" value="resolverComoTeste" name="rbgAcao"
-                          formControlName="rbgAcao" (click)="rgbAcao_itemClick(event.value)">
+                        <input #rbResolverComoTeste type="radio" class="form-check-input" id="resolverComoTeste"
+                          value="resolverComoTeste" name="rbgAcao" formControlName="rbgAcao"
+                          (click)="rgbAcao_itemClick(rbResolverComoTeste.value)">
                       </div>
                       <div class="col-auto">
                         <h6 class="condensed-col-sem-altura mt-1">Resolver
                           como (Transferir para teste)</h6>
                       </div>
-                      <div class="col-auto">
-                        <ng-select id="resolverComoTeste" class="form-control
-                          form-control-sm condensed-select" *ngIf="resolverComoTeste"
+                      <div class="col" *ngIf="resolverComoTeste">
+                        <ng-select id="resolverComoTeste" class="form-control-sm col-auto"
                           formControlName="resolverComoTeste" [items]="_enum" bindLabel="label" bindValue="value">
                         </ng-select>
                       </div>
@@ -289,17 +291,18 @@
                     </div>
                     <div class="row col mt-4">
                       <div class="col-auto">
-                        <input #event type="radio" id="resolverComoNaoTeste" value="resolverComoNaoTeste" name="rbgAcao"
-                        formControlName="rbgAcao" (click)="rgbAcao_itemClick(event.value)">
+                        <input #rbResolverComoNaoTeste type="radio" class="form-check-input" id="resolverComoNaoTeste"
+                          value="resolverComoNaoTeste" name="rbgAcao" formControlName="rbgAcao"
+                          (click)="rgbAcao_itemClick(rbResolverComoNaoTeste.value)">
                       </div>
                       <div class="col-auto">
                         <h6 class="condensed-col-sem-altura mt-1">Resolver
                           como (Não transferir para teste)</h6>
                       </div>
-                      <div class="col-auto">
-                        <ng-select id="resolverComoNaoTeste" class="form-control
-                          form-control-sm condensed-select" *ngIf="resolverComoNaoTeste"
-                          formControlName="resolverComoNaoTeste" [items]="_enum" bindLabel="label" bindValue="value">
+                      <div class="col">
+                        <ng-select id="resolverComoNaoTeste" class="form-control-sm col-auto"
+                          *ngIf="resolverComoNaoTeste" formControlName="resolverComoNaoTeste" [items]="_enum"
+                          bindLabel="label" bindValue="value">
                         </ng-select>
                       </div>
                       <small>A resolução será atribuida. O próximo estado será
@@ -308,17 +311,17 @@
                     </div>
                     <div class="row col mt-4">
                       <div class="col-auto">
-                        <input #event type="radio" type="radio" id="reabrirPara" value="reabrirPara" name="rbgAcao"
-                        formControlName="rbgAcao" (click)="rgbAcao_itemClick(event.value)">
+                        <input #rbReabrirPara type="radio" type="radio" class="form-check-input" id="reabrirPara"
+                          value="reabrirPara" name="rbgAcao" formControlName="rbgAcao"
+                          (click)="rgbAcao_itemClick(rbReabrirPara.value)">
                       </div>
                       <div class="col-auto">
                         <h6 class="condensed-col-sem-altura mt-1">Reabrir
-                        para</h6>
+                          para</h6>
                       </div>
-                      <div class="col-auto">
-                        <ng-select class="form-control form-control-sm condensed-select"
-                          formControlName="reabrirPara" *ngIf="reabrirPara" [items]="_reabrirPara"
-                          bindLabel="label" bindValue="value">
+                      <div class="col">
+                        <ng-select class="form-control-sm col-auto" formControlName="reabrirPara" *ngIf="reabrirPara"
+                          [items]="_reabrirPara" bindLabel="label" bindValue="value">
                         </ng-select>
                       </div>
                       <small>O dono será mudado de {{ticket.ownerOld}} para o
@@ -327,8 +330,9 @@
                     </div>
                     <div class="row col mt-4">
                       <div class="col-auto">
-                        <input #event type="radio" id="devolverPara" value="devolverPara" name="rbgAcao"
-                        formControlName="rbgAcao" (click)="rgbAcao_itemClick(event.value)">
+                        <input #rbDevolverPara type="radio" class="form-check-input" id="devolverPara"
+                          value="devolverPara" name="rbgAcao" formControlName="rbgAcao"
+                          (click)="rgbAcao_itemClick(rbDevolverPara.value)">
                       </div>
                       <div class="col-auto">
                         <h6 class="condensed-col-sem-altura">Devolver para P.O</h6>
@@ -339,8 +343,9 @@
                   <div class="col mt-4" *ngIf="ticketNovo">
                     <div class="row col">
                       <div class="col-auto">
-                        <input #event type="radio" id="manterNovo" value="manterNovo" name="rbgAcao" formControlName="rbgAcao"
-                        [checked]="true" (click)="rgbAcao_itemClick(event.value)">
+                        <input #manterNovo type="radio" class="form-check-input" id="manterNovo" value="manterNovo"
+                          name="rbgAcao" formControlName="rbgAcao" [checked]="true"
+                          (click)="rgbAcao_itemClick(manterNovo.value)">
                       </div>
                       <div class="col-auto">
                         <h6 class="condensed-col-sem-altura">Manter como Novo</h6>
@@ -348,8 +353,9 @@
                     </div>
                     <div class="row col mt-4">
                       <div class="col-auto">
-                        <input #event type="radio" id="atribuirPara" value="atribuirPara" name="rbgAcao"
-                        formControlName="rbgAcao" (click)="rgbAcao_itemClick(event.value)">
+                        <input #rbAtribuirPara type="radio" class="form-check-input" id="atribuirPara"
+                          value="atribuirPara" name="rbgAcao" formControlName="rbgAcao"
+                          (click)="rgbAcao_itemClick(rbAtribuirPara.value)">
                       </div>
                       <div class="col-auto">
                         <h6 class="condensed-col-sem-altura mt-1">Atribuir
@@ -367,8 +373,8 @@
                     </div>
                     <div class="row col mt-4">
                       <div class="col-auto">
-                        <input #event type="radio" id="aceitar" value="aceitar" name="rbgAcao" formControlName="rbgAcao"
-                        (click)="rgbAcao_itemClick(event.value)">
+                        <input #aceitar type="radio" class="form-check-input" id="aceitar" value="aceitar"
+                          name="rbgAcao" formControlName="rbgAcao" (click)="rgbAcao_itemClick(aceitar.value)">
                       </div>
                       <div class="col-auto">
                         <h6 class="condensed-col-sem-altura">Aceitar</h6>
@@ -381,7 +387,8 @@
                   <!-- ------------------------------------- -->
                 </div>
                 <div class="col mt-5">
-                  <textarea class="condensed-text-area" style="width: 100%; height: 200px;" formControlName="txtComentario"></textarea>
+                  <textarea class="condensed-text-area" style="width: 100%; height: 200px;"
+                    formControlName="txtComentario"></textarea>
                 </div>
               </form>
             </div>
@@ -393,34 +400,37 @@
                   <div *ngIf="this.codOrd != null" class="col row">
                     <button type="button" style="border: none; background-color: transparent;"
                       (click)="abrirListagemApontamento()"
-                      title="A produtividade deste ticket é calculada sem considerar sprint." >
+                      title="A produtividade deste ticket é calculada sem considerar sprint.">
                       <h6 class="row justify-content-md-end">{{this.produtividade}}</h6>
                     </button>
                   </div>
                   <div class="row col">
                     <label class="col-md-4">Tipo:</label>
-                    <ng-select #event class="col condensed-select form-control-sm" id="cmbTipo" (ngModelChange)="[verificaTipoRetrabalho(event), change_cmbTipo()]"
-                      formControlName="cmbTipo" [items]="_tipoticket" bindLabel="label" bindValue="value">
+                    <ng-select #event class="col condensed-select form-control-sm" id="cmbTipo"
+                      (ngModelChange)="[verificaTipoRetrabalho(event), change_cmbTipo()]" formControlName="cmbTipo"
+                      [items]="_tipoticket" bindLabel="label" bindValue="value">
                     </ng-select>
                   </div>
                   <div class="row col">
                     <label class="col-md-4">Prioridade:</label>
-                    <ng-select id="cmbPrioridade" class="col condensed-select form-control-sm" formControlName="cmbPrioridade" [items]="_ticketPriority">
+                    <ng-select id="cmbPrioridade" class="col condensed-select form-control-sm"
+                      formControlName="cmbPrioridade" [items]="_ticketPriority">
                     </ng-select>
                   </div>
                   <div class="row col">
                     <label class="condensed-col-sem-altura col-md-4">Palavra-Chave:</label>
-                    <input class="form-control form-control-sm col condensed" formControlName="txtPalavrasChave" [readonly]="true">
+                    <input class="form-control form-control-sm col condensed" formControlName="txtPalavrasChave"
+                      [readonly]="true">
                   </div>
                   <div class="row col">
                     <label class="col-md-4">Motivo Ponto Alt:</label>
-                    <input type="text" class="form-control form-control-sm col condensed" formControlName="txtMotivoPontoAlterado">
-                    <img height="20" width="20" src="./assets/icon/ticket/history.png" class="col-auto"
+                    <input type="text" class="form-control form-control-sm col condensed"
+                      formControlName="txtMotivoPontoAlterado">
+                    <img height="20" width="20" src="./assets/icon/ticket/history.png" class="col-auto m-auto"
                       (click)="abrirListaMotivoPontoAlterado()" title="Editar motivo de ponto alterado.">
                   </div>
                   <div class="row col" *ngIf="isTarefa || isNp || isErro">
-                    <label class="condensed-col-sem-altura col-md-4"
-                      *ngIf="isTarefa || isNp">Rev. Retrabalho:</label>
+                    <label class="condensed-col-sem-altura col-md-4" *ngIf="isTarefa || isNp">Rev. Retrabalho:</label>
                     <label class="condensed-col-sem-altura col-md-4" *ngIf="isErro">Rev.
                       Retorno:</label>
                     <input class="form-control form-control-sm col condensed" formControlName="txtRevisaoOrigemRetorno"
@@ -435,8 +445,7 @@
                   </div>
                   <div class="row col" *ngIf="isNp">
                     <label class="col-md-4">Motivo NP: </label>
-                    <input class="form-control form-control-sm condensed col" type="text"
-                      formControlName="txtMotivo">
+                    <input class="form-control form-control-sm condensed col" type="text" formControlName="txtMotivo">
                   </div>
                   <div class="row col">
                     <label class="col-md-4 condensed-col-sem-altura" style="align-self: center">Tem Revisao:</label>
@@ -480,10 +489,10 @@
                   <div class="row col" *ngIf="chkTeste">
                     <label class="col-md-3">TESTE de O.S:</label>
                     <div class="col-auto">
-                      <input type="checkbox" formControlName="chkTeste" (click)="chkTeste_clickHandler()">
+                      <input class="condensed" type="checkbox" formControlName="chkTeste" (click)="chkTeste_clickHandler()">
                     </div>
                   </div>
-                  <div class="row col">
+                  <div class="row col" *ngIf="chkVisto">
                     <label class="col-md-3">VISTO na O.S:</label>
                     <div class="col-auto">
                       <input type="checkbox" class="checkbox" formControlName="chkVisto">
@@ -491,21 +500,22 @@
                   </div>
                   <div class="row col">
                     <label class="col-md-6">Peso planejamento para teste:</label>
-                    <ng-select class="condensed-select col-md-2" formControlName="pesoPlanejadoTeste"
+                    <ng-select class="col condensed-select form-control-sm" formControlName="pesoPlanejadoTeste"
                       [items]="_pesoPlanejado" bindLabel="label" bindValue="value">
                     </ng-select>
                   </div>
                 </div>
                 <div class="col-md-12 mt-3">
                   <label class="col">Releases Notes</label>
-                  <textarea class="condensed-text-area" style="width: 100%; height: 5vmax;" formControlName="releaseNotes"></textarea>
+                  <textarea class="condensed-text-area" style="width: 100%; height: 5vmax;"
+                    formControlName="releaseNotes"></textarea>
                 </div>
                 <div class="col-md-12 mt-3">
-                    <app-sganexo [serviceEntidade]="_serviceAnexo" [tipoFiltro]="_tipoFiltro"
-                      [valorFiltro]="this.ordemServico.id" [diretorio]="this.diretorioAnexoReleaseNote"
-                      [entidadeAnexo]="this._ordemServicoAnexo" [visivel]="this.apenasVisualizar"
-                      [_rows_anexo]="this.objetoAnexosReleaseNote" [releaseNotes]="true" [height]="10">
-                    </app-sganexo>
+                  <app-sganexo [serviceEntidade]="_serviceAnexo" [tipoFiltro]="_tipoFiltro"
+                    [valorFiltro]="this.ordemServico.id" [diretorio]="this.diretorioAnexoReleaseNote"
+                    [entidadeAnexo]="this._ordemServicoAnexo" [visivel]="this.apenasVisualizar"
+                    [_rows_anexo]="this.objetoAnexosReleaseNote" [releaseNotes]="true" [height]="10">
+                  </app-sganexo>
                 </div>
 
               </form>
@@ -515,7 +525,7 @@
                 <app-sganexo [serviceEntidade]="_serviceAnexo" [tipoFiltro]="_tipoFiltro"
                   [valorFiltro]="this.ordemServico.id" [diretorio]="this.diretorioAnexo"
                   [entidadeAnexo]="this._ordemServicoAnexo" [visivel]="this.apenasVisualizar"
-                  [_rows_anexo]="this.objetoAnexos" [releaseNotes]="false" [height]="34" >
+                  [_rows_anexo]="this.objetoAnexos" [releaseNotes]="false" [height]="34">
                 </app-sganexo>
               </div>
             </div>
@@ -534,7 +544,8 @@
       <div class="col-md-6">
         <button class="btn btn-primary condensed col-md-12" [disabled]="btnSalvar"
           (click)="this.verificarTicketNaAta()">
-          <i class="icofont icofont-check-circled"></i> Salvar
+          <span class="spinner-border" *ngIf="salvando" role="status" style="width: 15px; height: 15px;"></span>
+          <i *ngIf="!salvando" class="icofont icofont-check-circled"></i> Salvar
         </button>
       </div>
     </div>

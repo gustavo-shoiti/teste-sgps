@@ -20,6 +20,7 @@ import { RenomearAnexoComponent } from '../component/sganexo/sganexo/modal/renom
 import { BrowserModule } from '@angular/platform-browser';
 import { ModalMotivoPontoAlteradoComponent } from '../module/desenvolvimento/ticket/alterar-ticket/modal-motivo-ponto-alterado/modal-motivo-ponto-alterado.component';
 import { ModalListagemApontamentoComponent } from '../module/desenvolvimento/ticket/alterar-ticket/modal-listagem-apontamento/modal-listagem-apontamento.component';
+import { OrdemServicoComponent } from '../module/ordem-servico/module/ordem-servico/ordem-servico.component';
 
 
 @NgModule({
@@ -35,7 +36,8 @@ import { ModalListagemApontamentoComponent } from '../module/desenvolvimento/tic
     VisualizarImagemComponent,
     RenomearAnexoComponent,
     ModalMotivoPontoAlteradoComponent,
-    ModalListagemApontamentoComponent
+    ModalListagemApontamentoComponent,
+    OrdemServicoComponent
   ],
   imports: [
     CommonModule,
@@ -61,7 +63,8 @@ import { ModalListagemApontamentoComponent } from '../module/desenvolvimento/tic
     ModalBasicComponent,
     SganexoComponent,
     VisualizarImagemComponent,
-    RenomearAnexoComponent
+    RenomearAnexoComponent,
+    OrdemServicoComponent
   ],
   providers:[
 
