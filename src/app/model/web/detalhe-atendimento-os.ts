@@ -1,22 +1,22 @@
 export class DetalheAtendimentoOS {
 
   _explicitType: string = 'web.DetalheAtendimentoOS';
-  
-  static STATUS_DIGITANDO: String = "Digitando";
-	static STATUS_SALVANDO: String = "Salvando";
-	static STATUS_SALVO: String = "Salvo";
+
+  static STATUS_DIGITANDO: string = "Digitando";
+	static STATUS_SALVANDO: string = "Salvando";
+	static STATUS_SALVO: string = "Salvo";
 
   id: number;
   fkIdOrdemServico: number;
-  descricao: String;
-  dataHorarioAlteracao: String;
-  login: String;
+  descricao: string;
+  dataHorarioAlteracao: string;
+  login: string;
 
   constructor(id?: number,
     fkIdOrdemServico?: number,
-    descricao?: String,
-    dataHorarioAlteracao?: String,
-    login?: String) 
+    descricao?: string,
+    dataHorarioAlteracao?: string,
+    login?: string)
     {
     this.id = id || 0;
     this.fkIdOrdemServico = fkIdOrdemServico || 0;

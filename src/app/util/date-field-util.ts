@@ -99,20 +99,20 @@ export class DateField {
         }
     }
 
-    public static getDataAtual(format: string) {
+    public static getDataAtual(format: string): string {
       let datePipe = new DatePipe('pt-BR');
       let date = new Date();
-      return datePipe.transform(date, format);
+      return datePipe.transform(date, format) || '';
     }
 
-    static dateToString2(data: Date, formato: String) {
+    static dateToString2(data: Date, formato: String): string {
 
         let ano = data.getFullYear();
         let mes = ((data.getMonth() + 1) > 9 ? data.getMonth() + 1 : '0' + (data.getMonth() + 1));
         let dia = (data.getDate() > 9 ? data.getDate() : '0' + data.getDate());
         let format = formato.toLocaleLowerCase();
-        let separador: string;
-        let novaData: string;
+        let separador: string = '';
+        let novaData: string = '';
 
         if (format.indexOf("/") > 0) {
             separador = "/";
@@ -127,7 +127,7 @@ export class DateField {
         } else if (format.indexOf("y") == 6) {
             novaData = dia + separador + mes + separador + ano;
         } else {
-            return null;
+            return '';
         }
 
         return novaData;
@@ -167,7 +167,7 @@ export class DateField {
 
       return novaData;
     }
-    
+
     static dataAno2Digitos(dataString: String) {
         let diaString;
         let mesString;

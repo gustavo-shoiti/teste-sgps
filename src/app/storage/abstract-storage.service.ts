@@ -1,3 +1,4 @@
+import { Parametro } from "../model/web/parametro";
 import { Usuario } from "../model/web/usuario";
 
 export class AbstractStorageService<U> {
@@ -13,7 +14,7 @@ export class AbstractStorageService<U> {
   }
 
   public get(): U {
-    return Object.assign(new Usuario ,JSON.parse(localStorage.getItem(this._KEY) || '{}'));
+    return JSON.parse(localStorage.getItem(this._KEY) || '{}');
   }
 
   public delete() {

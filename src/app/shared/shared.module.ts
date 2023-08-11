@@ -21,6 +21,9 @@ import { BrowserModule } from '@angular/platform-browser';
 import { ModalMotivoPontoAlteradoComponent } from '../module/desenvolvimento/ticket/alterar-ticket/modal-motivo-ponto-alterado/modal-motivo-ponto-alterado.component';
 import { ModalListagemApontamentoComponent } from '../module/desenvolvimento/ticket/alterar-ticket/modal-listagem-apontamento/modal-listagem-apontamento.component';
 import { OrdemServicoComponent } from '../module/ordem-servico/module/ordem-servico/ordem-servico.component';
+import { TelaCadastroDetalheAtendimentoComponent } from '../module/ordem-servico/module/ordem-servico/tela-cadastro-detalhe-atendimento/tela-cadastro-detalhe-atendimento.component';
+import { TelaCadastroListagemOrdemServicoPrevisaoComponent } from '../module/ordem-servico/module/ordem-servico/tela-cadastro-listagem-ordem-servico-previsao/tela-cadastro-listagem-ordem-servico-previsao.component';
+import { TelaCadastroListagemOrdemServicoTestadoComponent } from '../module/ordem-servico/module/ordem-servico/tela-cadastro-listagem-ordem-servico-testado/tela-cadastro-listagem-ordem-servico-testado.component';
 
 
 @NgModule({
@@ -37,7 +40,10 @@ import { OrdemServicoComponent } from '../module/ordem-servico/module/ordem-serv
     RenomearAnexoComponent,
     ModalMotivoPontoAlteradoComponent,
     ModalListagemApontamentoComponent,
-    OrdemServicoComponent
+    OrdemServicoComponent,
+    TelaCadastroDetalheAtendimentoComponent,
+    TelaCadastroListagemOrdemServicoPrevisaoComponent,
+    TelaCadastroListagemOrdemServicoTestadoComponent
   ],
   imports: [
     CommonModule,

@@ -1,0 +1,165 @@
+<app-modal-basic #modal [dialogClass]="'modal-lg'" [hideFooter]="true">
+  <div class="app-modal-header col row">
+    <div class="col">
+      <label class="col">Ordem Serviço Testado</label>
+    </div>
+    <div class="col-auto align-content-end">
+      <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;"
+        (click)=" this.modal.hide()">
+        <span style="font-size: 15px;">&times;</span>
+      </button>
+    </div>
+  </div>
+  <div class="app-modal-body">
+    <nav>
+      <div class="nav nav-tabs" id="nav-tab" role="tablist">
+        <button class="nav-link col active" data-bs-toggle="tab"
+          data-bs-target="#cvTeste" type="button" role="tab" aria-controls="cvTeste"
+          aria-selected="false">Teste</button>
+        <button class="nav-link col" data-bs-toggle="tab"
+          data-bs-target="#cvSubirVersao" type="button" role="tab" aria-controls="cvSubirVersao"
+          aria-selected="false">Subir Versão</button>
+      </div>
+      <div class="tab-content" id="nav-tabContent">
+        <!-- ------------------Aba Teste------------------- -->
+        <div class="tab-pane fade show active" id="cvTeste" role="tabpanel" aria-labelledby="cvDescricao">
+
+          <div class="col">
+            <div class="row mt-3">
+              <label class="col-md-2" style="text-align: center;">Tamanho:</label>
+              <label class="col-md-10" style="text-align: center;">Descrição:</label>
+            </div>
+            <div class="col row mt-3">
+              <button id="btnPP" class="col-md-2 btn btn-primary condensed-alinhado"
+                (click)="adicionarTestado('PP')" [disabled]="this.btnDisable" [hidden]="this.btnVisible"
+                title="btnMsg">PP</button>
+              <input id="txtPP" class="col form-control form-control-sm condensed-alinhado" type="text" [disabled]="true" [placeholder]="txtPP">
+            </div>
+            <div class="col row">
+               <button id="btnP" class="col-md-2 btn btn-primary condensed-alinhado"
+                  (click)="adicionarTestado('P')" [disabled]="this.btnDisable" [hidden]="this.btnVisible"
+                  title="btnMsg">P</button>
+              <input id="txtP" class="col form-control form-control-sm condensed-alinhado" type="text" [disabled]="true" [placeholder]="txtP">
+            </div>
+            <div class="col row">
+              <button id="btnM" class="col-md-2 btn btn-primary condensed-alinhado"
+                (click)="adicionarTestado('M')" [disabled]="this.btnDisable" [hidden]="this.btnVisible"
+                [title]="btnMsg">M</button>
+              <input id="txtM" class="col form-control form-control-sm condensed-alinhado" type="text" [disabled]="true" [placeholder]="txtM">
+            </div>
+            <div class="col row">
+              <button id="btnG" class="col-md-2 btn btn-primary condensed-alinhado"
+                (click)="adicionarTestado('G')" [disabled]="this.btnDisable" [hidden]="this.btnVisible"
+                title="btnMsg">G</button>
+              <input id="txtG" class="col form-control form-control-sm condensed-alinhado" type="text" [disabled]="true" [placeholder]="txtG">
+            </div>
+            <div class="row">
+              <button id="btnGG" class="col-md-2 btn btn-primary condensed-alinhado"
+                (click)="adicionarTestado('GG')" [disabled]="this.btnDisable" [hidden]="this.btnVisible"
+                title="btnMsg">GG</button>
+              <input id="txtGG" class="col form-control form-control-sm condensed-alinhado" type="text" [disabled]="true" [placeholder]="txtGG">
+            </div>
+          </div>
+          <div class="col row mt-3 table-responsive " style="height: 200px;">
+            <table class="table table-hover table-ligh table-sgpsweb">
+              <thead>
+                <tr>
+                  <th> Usuário</th>
+                  <th> Caso de Teste</th>
+                  <th> Data</th>
+                  <th> Hora</th>
+                  <th> Tamanho</th>
+                  <th> Opções</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let row of _gdOrdemServicoTestado">
+                  <td>{{ row.codigoTecnico }} - {{row.nomeTecnico}}</td>
+                  <td>{{ row.casoTeste }}</td>
+                  <td>{{ row.data | date:'dd/mm/yyyy' }}</td>
+                  <td>{{ row.hora }}</td>
+                  <td>{{ row.tamanho}}</td>
+                  <td>
+                    <button type="button" class="btnImages border-0 btnImages" title="'Excluir'" (click)="excluirOrdemServicoTestado(row)"
+                      style="color: red;"><i class="icofont icofont-ui-delete size-icon-button" ></i>
+                    </button>
+                  </td>
+                </tr>
+                <label *ngIf="_gdOrdemServicoTestado.length <= 0">Nenhum Registro Encontrado</label>
+              </tbody>
+            </table>
+          </div>
+          <div class="col row mt-3">
+            <label class="col-md-3">Observação Teste Automatizado:</label>
+            <textarea id="txtTesteAutomatizado" class="col condensed-alinhado" [(ngModel)]="txtTesteAutomatizado"></textarea>
+          </div>
+          <div class="col row mt-3">
+            <button class="btn btn-danger condensed-alinhado col" (click)="this.modal.hide()">
+              <i class="icofont icofont-minus-circle size-icon-button"></i> Cancelar</button>
+            <button class="btn btn-primary condensed-alinhado col" (click)="perguntarAnexoTeste()">
+              <i class="icofont icofont-plus-circle size-icon-button"></i> Salvar</button>
+          </div>
+
+        </div>
+        <!-- ------------------Aba Subir Versão------------------- -->
+        <div class="tab-pane fade" id="cvSubirVersao" role="tabpanel" aria-labelledby="cvSubirVersao">
+          <div class="col row mt-3">
+            <div class="col-md-6" >
+              <label class="col-md-12">Status:</label>
+              <ng-select id="cmbStatus" class="form-control-sm condensed"
+                [items]="_cmbStatus" [(ngModel)]="cmbStatus" bindLabel="label" bindValue="value" required>
+              </ng-select>
+            </div>
+            <div class="col-md-6">
+              <label class="col-md-12">Versão:</label>
+              <ng-select id="cmbVersao" class="form-control-sm condensed" [(ngModel)]="cmbVersao"
+                [items]="_cmbVersao" bindLabel="label" bindValue="value">
+              </ng-select>
+            </div>
+          </div>
+          <div class="col mt-3">
+            <label class="col-md-12">Motivo:</label>
+            <textarea id="txtMotivoSubirVersao" class="col-md-12 condensed" [(ngModel)]="txtMotivoSubirVersao"></textarea>
+          </div>
+          <div class="col mt-3 row justify-content-center">
+            <button class="btn btn-primary condensed-alinhado col-md-2" (click)="adicionarSubirVersao()">
+              <i class="icofont icofont-plus-circle size-icon-button"></i> Adicionar</button>
+          </div>
+          <div class="col row mt-3 table-responsive " style="height: 200px;">
+            <table class="table table-hover table-ligh table-sgpsweb">
+              <thead>
+                <tr>
+                  <th> Usuário</th>
+                  <th> Data</th>
+                  <th> Status</th>
+                  <th> Versão</th>
+                  <th> Motivo</th>
+                  <th> Opções</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let row of _gdSubirVersaoOs">
+                  <td>{{ row.nomeTecnico}}</td>
+                  <td>{{ row.dataHora | date:'dd/MM/yyyy HH:mm:ss' }}</td>
+                  <td>{{ row.status }}</td>
+                  <td>{{ row.versao }}</td>
+                  <td>{{ row.motivo}}</td>
+                  <td>
+                    <button type="button" class="btnImages border-0 btnImages" title="'Excluir'" (click)="excluirSubirVersaoOs(row)"
+                      style="color: red;"><i class="icofont icofont-ui-delete size-icon-button" ></i>
+                    </button>
+                    <button type="button" class="btnImages border-0 btnImages" title="'Responder Solicitação'" (click)="responderSolicitacaoSubirVersaoOs(row.versao)"
+                      style="color: red;"><i class="icofont icofont-file-check size-icon-button" ></i>
+                    </button>
+                  </td>
+                </tr>
+                <label *ngIf="_gdSubirVersaoOs.length <= 0">Nenhum Registro Encontrado</label>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+  </div>
+</app-modal-basic>

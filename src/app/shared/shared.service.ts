@@ -18,11 +18,11 @@ export class SharedService {
   }
 
   showTicket(){
-    this.ticket.show()
+    // this.ticket.show()
   }
 
   showVersao(){
-    this.versao.show()
+    // this.versao.show()
   }
 
 }

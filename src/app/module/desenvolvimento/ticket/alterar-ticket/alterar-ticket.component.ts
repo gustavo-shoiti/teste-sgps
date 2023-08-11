@@ -58,15 +58,13 @@ import { ModalMotivoPontoAlteradoComponent } from './modal-motivo-ponto-alterado
   templateUrl: './alterar-ticket.component.html',
   styleUrls: ['./alterar-ticket.component.scss']
 })
-export class AlterarTicketComponent extends CardComponent implements OnInit {
+export class AlterarTicketComponent {
   @ViewChild('alterarTicket', { static: true }) alterarTicket!: AlterarTicketComponent;
-  @ViewChild('card', { static: true }) card!: CardComponent;
+  @ViewChild('card', { static: true }) card: CardComponent = new CardComponent();
 
   @ViewChild('modalListagemApontamento') modalListagemApontamento!: ModalListagemApontamentoComponent;
   @ViewChild('modalMotivoPontoAlterado') modalMotivoPontoAlterado!: ModalMotivoPontoAlteradoComponent;
-  @ViewChild("txtTicketHTML") txtTicketHTML!: ElementRef;
-  // @ViewChild('telaOrdemServico') telaOrdemServico!: OrdemServicoComponent;
-
+  @ViewChild("txtTicketHTML") txtTicketHTML!: ElementRef<HTMLInputElement>;
 
   isErro: boolean = false;
   isNp: boolean = false;
@@ -228,7 +226,6 @@ export class AlterarTicketComponent extends CardComponent implements OnInit {
     private _ticketUsuarioHistorico: TicketUsuarioHistoricoService,
     private homeComponent: HomeComponent
   ) {
-    super();
     this.limparTodosCampos();
     this._sprints = this._ticketService.getSprint().map(
       sprint => new Option(`${sprint}`, sprint)
@@ -239,27 +236,17 @@ export class AlterarTicketComponent extends CardComponent implements OnInit {
     this._revManual = this._ticketService.getRevManual().map(
       revManual => new Option(`${revManual.texto}`, revManual.label.toString())
     );
-
-  }
-
-  override show(){
-    this.card.show()
-  }
-  override ngOnInit() {
-    this.abrirTelaTicket();
-    // this.abrirModal == "S" ? this.abrirTelaTicket() : null;
-  }
-
-  ngAfterViewInit(){
-    // setTimeout(() => this.txtTicketHTML.nativeElement.focus());
   }
 
   abrirTicket(id: number) {
     this.abrirTelaTicket();
+    if(id == 0)
+      return;
     this.buscarTicket(id.toString());
   }
 
   async abrirTelaTicket() {
+    this.card.show()
     await this.dadosUsuario();
     this.dadosParametro();
     this.listarTipoRetrabalho();
@@ -503,8 +490,10 @@ export class AlterarTicketComponent extends CardComponent implements OnInit {
   }
 
   public localizarPelaListagem(id: number) {
-    this.formularioDados.controls['txtTicket'].setValue(id);
+    if(id == 0)
+      return;
 
+    this.formularioDados.controls['txtTicket'].setValue(id);
     this.localizarOS(id);
     this.irParaTrac();
   }
@@ -874,6 +863,7 @@ export class AlterarTicketComponent extends CardComponent implements OnInit {
     this.isTarefa = false;
     this.chkTeste = true;
     this.chkVisto = false;
+    this.btnSalvar = true;
 
     this.tabSelecionada = "requisitos";
     this.titulo = "Alterar Ticket"
@@ -2012,18 +2002,9 @@ export class AlterarTicketComponent extends CardComponent implements OnInit {
   }
 
   abreOrdemServico() {
-    // if(this.codOrd == 0)
-    //   return;
-
-      this.homeComponent.openVersao()
-
-    // this.telaOrdemServico.txtReabrirOS = this.codOrd.toString();
-    // this.telaOrdemServico.apenasVisualizar = false;
-    // this.telaOrdemServico.alterarOS = true;
-    // this.telaOrdemServico.abrirModal = "N";
-    // this.telaOrdemServico.buscarOrdemServico();
-    // this.telaOrdemServico.abrirOrdemServico();
-
+    if(this.codOrd == 0)
+      return;
+    this.homeComponent.openOrdemServico(this.codOrd, false, true)
   }
 
   habilitarMotivo() {
@@ -2034,7 +2015,7 @@ export class AlterarTicketComponent extends CardComponent implements OnInit {
     }
   }
 
-  override hide(){
+  hide(){
     this.card.hide()
   }
 

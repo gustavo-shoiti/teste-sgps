@@ -9,9 +9,10 @@ import { Component, ElementRef, Input, ViewChild} from '@angular/core';
 export class CardComponent {
   @ViewChild('cardDraggable', { static: true }) cardDraggable!: ElementRef;
   @ViewChild('cardHeaderElement', { static: true }) cardHeaderElement!: ElementRef;
-
+  @ViewChild('cardFooterElement', { static: true }) cardFooterElement!: ElementRef;
 
   @Input() footer = true;
+  @Input() dialogClass = "w-75";
   public visible = false;
 
   dragging = false;
@@ -21,21 +22,23 @@ export class CardComponent {
   private static zIndexCounter = 1;
   zIndex: number;
 
-
   constructor(){
     this.zIndex = CardComponent.zIndexCounter ++;
   }
 
-  ngOnInit() {
-  }
-
- 
-
   setElementDraggable() {
     const draggableElement = this.cardDraggable.nativeElement;
     const cardHeaderElement = this.cardHeaderElement.nativeElement;
+    const cardFooterElement = this.cardFooterElement.nativeElement;
 
     cardHeaderElement.addEventListener('mousedown', (event: MouseEvent) => {
+      this.dragging = true;
+      this.initialX = event.clientX - draggableElement.offsetLeft;
+      this.initialY = event.clientY - draggableElement.offsetTop;
+      this.zIndex = CardComponent.zIndexCounter++
+    });
+
+    cardFooterElement.addEventListener('mousedown', (event: MouseEvent) => {
       this.dragging = true;
       this.initialX = event.clientX - draggableElement.offsetLeft;
       this.initialY = event.clientY - draggableElement.offsetTop;
@@ -62,9 +65,6 @@ export class CardComponent {
 
   handleClick() {
     console.log("Button clicked!");
-    let body = document.getElementById("body")
-
-    // body?.removeEventListener("click", this.handleClick);
   }
 
   public show(){

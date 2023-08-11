@@ -39,46 +39,46 @@ export class OrdemServicoService extends AmfAbstractService<ResponseAmf> {
   }
 
   salvarLista(ordensServico: OrdemServico) {
-    return super.invoke('salvarLista', [ordensServico]);  
+    return super.invoke('salvarLista', [ordensServico]);
   }
 
   finalizarOrdensDeServico(ordensServico: OrdemServico, solucao: string){
-    return super.invoke('finalizarOrdensDeServico', [ordensServico, solucao]); 
+    return super.invoke('finalizarOrdensDeServico', [ordensServico, solucao]);
   }
 
   listarAgregadoAposCarregarOS(codord:number, cliente:Cliente, tipoPlanejadoTeste:String){
-    return super.invoke('listarAgregadoAposCarregarOS', [codord, cliente, tipoPlanejadoTeste]); 
+    return super.invoke('listarAgregadoAposCarregarOS', [codord, cliente, tipoPlanejadoTeste]);
   }
 
   listarOSVinculada(codord: number, empresa: number){
-    return super.invoke('listarOSVinculada', [codord, empresa]); 
+    return super.invoke('listarOSVinculada', [codord, empresa]);
   }
 
   localizarESalvarOSAberta(osPrincipal: String, osDependente: number ){
-    return super.invoke('localizarESalvarOSAberta', [osPrincipal, osDependente]); 
+    return super.invoke('localizarESalvarOSAberta', [osPrincipal, osDependente]);
   }
 
   excluirVinculo(idVinculo: number){
-    return super.invoke('excluirVinculo', [idVinculo]); 
+    return super.invoke('excluirVinculo', [idVinculo]);
   }
 
   imprimir(istaOSImpressao: any[], caminhoImpressora: String, imprimeDetalhamento: boolean): Promise<ResponseAmf>{
-    return super.invoke('imprimir', [istaOSImpressao, caminhoImpressora, imprimeDetalhamento]); 
+    return super.invoke('imprimir', [istaOSImpressao, caminhoImpressora, imprimeDetalhamento]);
   }
 
   imprimirResumo(listaOSImpressao: any[], caminhoImpressora: String, imprimeDetalhamento: boolean): Promise<ResponseAmf>{
-    return super.invoke('imprimirResumo', [listaOSImpressao, caminhoImpressora, imprimeDetalhamento]); 
+    return super.invoke('imprimirResumo', [listaOSImpressao, caminhoImpressora, imprimeDetalhamento]);
   }
 
   imprimirResumoOSPorTecnico(istaOSImpressao: any[], caminhoImpressora: String, imprimeDetalhamento: boolean): Promise<ResponseAmf>{
-    return super.invoke('imprimirResumoOSPorTecnico', [istaOSImpressao, caminhoImpressora, imprimeDetalhamento]); 
+    return super.invoke('imprimirResumoOSPorTecnico', [istaOSImpressao, caminhoImpressora, imprimeDetalhamento]);
   }
 
-  listarTicketTestado(idOrdemServico: number): Promise<ResponseAmf>{ 
+  listarTicketTestado(idOrdemServico: number): Promise<ResponseAmf>{
     return super.invoke('listarTicketTestado', [idOrdemServico])
   }
 
-  localizarObservacaoOSTestada(idOrdemServico: String): Promise<ResponseAmf>{
+  localizarObservacaoOSTestada(idOrdemServico: string){
     return super.invoke('localizarObservacaoOSTestada',[idOrdemServico])
   }
 
@@ -90,7 +90,7 @@ export class OrdemServicoService extends AmfAbstractService<ResponseAmf> {
     return super.invoke('inserirTeste',[listTestada])
   }
 
-  salvarobservacaoOSTestada(osTestadaobservacao: []): Promise<ResponseAmf>{
+  salvarobservacaoOSTestada(osTestadaobservacao: OSTestadaObservacao): Promise<ResponseAmf>{
     return super.invoke('salvarobservacaoOSTestada', [osTestadaobservacao])
   }
 

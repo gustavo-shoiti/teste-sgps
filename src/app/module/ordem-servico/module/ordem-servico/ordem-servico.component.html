@@ -1,4 +1,4 @@
-<app-card #ordemServicoComponet #card>
+  <app-card #ordemServicoComponet #card [dialogClass]="'w-75'">
   <div class="app-card-header col row">
     <div class="col">
       <div class="text-center col " *ngIf="this.carregando" style="width: 100%;">
@@ -7,26 +7,26 @@
       <div class="row col-md-11" *ngIf="!this.carregando" style="text-align: start;">
         <label style="font-weight:bold; margin-top: auto;margin-bottom: auto;"
           [ngStyle]="{'color': msgFinalizado ? 'red': ''}" class="col-auto">O.S.: </label>
-        <input autofocus #txtReabrirOSHTML class="col-md-1 condensed" type="number" (keyup.enter)="buscarOrdemServico()"
+        <input autofocus #txtReabrirOSHTML class="col-md-1 form-control-sm" type="number" (keyup.enter)="buscarOrdemServico(txtReabrirOS)"
           [(ngModel)]="txtReabrirOS" [disabled]="txtReabrirOSDisabled"
           [ngStyle]="{'color': msgFinalizado ? 'red': ''}" />
-
-        <label #tituloInnerHTML class="modal-title col-auto" style="font-weight:bold; margin-top: auto;margin-bottom: auto;"
+        <label #tituloInnerHTML class="modal-title col-auto"
+          style="font-weight:bold; margin-top: auto;margin-bottom: auto;"
           [ngStyle]="{'color': msgFinalizado ? 'red': ''}"></label>
         <button #tituloAtendimentoAbertoInnerHTML style="border: none; background-color: transparent; font-weight:bold;"
           [hidden]="!tituloAtendimentoAberto" class="col-auto"></button>
         <button #tituloButtonOrigenRetornoInnerHTML [ngStyle]="{'color': msgFinalizado ? 'red': ''}"
-          style="border: none; background-color: transparent; font-weight:bold;"
-          [hidden]="!tituloButtonOrigenRetorno" class="col-auto"></button>
+          style="border: none; background-color: transparent; font-weight:bold;" [hidden]="!tituloButtonOrigenRetorno"
+          class="col-auto"></button>
         <button #tituloButtonRetornoDaInnerHTML [ngStyle]="{'color': msgFinalizado ? 'red': ''}"
-          style="border: none; background-color: transparent; font-weight:bold;"
-          [hidden]="!tituloButtonRetorno" class="col-auto"></button>
+          style="border: none; background-color: transparent; font-weight:bold;" [hidden]="!tituloButtonRetorno"
+          class="col-auto"></button>
         <button #tituloButtonContDaInnerHTML [ngStyle]="{'color': msgFinalizado ? 'red': ''}"
-          style="border: none; background-color: transparent; font-weight:bold;"
-          [hidden]="!tituloButtonContDa" class="col-auto"></button>
+          style="border: none; background-color: transparent; font-weight:bold;" [hidden]="!tituloButtonContDa"
+          class="col-auto"></button>
         <button #tituloButtonContNaInnerHTML [ngStyle]="{'color': msgFinalizado ? 'red': ''}"
-          style="border: none; background-color: transparent; font-weight:bold;"
-          [hidden]="!tituloButtonContNa" class="col-auto"></button>
+          style="border: none; background-color: transparent; font-weight:bold;" [hidden]="!tituloButtonContNa"
+          class="col-auto"></button>
       </div>
     </div>
     <div class="col-auto align-content-end">
@@ -43,13 +43,13 @@
           <div class="col-md-3">
             <label class="">Cliente:</label>
             <input id="txtCliente" #txtClienteHTML type="text" class="form-control form-control-sm condensed"
-              formControlName="txtCliente" (keyup.enter)="buscaCliente('cliente')"/>
+              formControlName="txtCliente" (keyup.enter)="buscaCliente('cliente')" />
           </div>
 
           <div class="col-md-2">
             <label class="">CNPJ:</label>
-            <input id="txtCnpj" type="text" class="form-control form-control-sm condensed"
-            formControlName="txtCnpj" (keyup.enter)="buscaCliente()"/>
+            <input id="txtCnpj" type="text" class="form-control form-control-sm condensed" formControlName="txtCnpj"
+              (keyup.enter)="buscaCliente()" />
           </div>
 
           <div class="col-md-2">
@@ -119,16 +119,16 @@
             </div>
             <div class="row">
               <button class="btn btn-primary btn-block condensed-alinhado col" [disabled]="btnAlterarPrioridadeDisabled"
-              (click)="abrirTelaSlaOS(false,false)">SLA</button>
-              <input readonly id="txtPrioridadeSLA" type="text" class="form-control form-control-sm condensed-alinhado col"
-              formControlName="txtPrioridadeSLA" />
+                (click)="abrirTelaSlaOS(false,false)">SLA</button>
+              <input readonly id="txtPrioridadeSLA" type="text"
+                class="form-control form-control-sm condensed-alinhado col" formControlName="txtPrioridadeSLA" />
             </div>
 
           </div>
           <div class="col-md-2">
             <label class="">Classificação:</label>
             <input readonly id="txtClassificacao" type="text" class="form-control form-control-sm condensed"
-            formControlName="txtClassificacao" />
+              formControlName="txtClassificacao" />
           </div>
           <div class="col-md-2" style="background-color: #ff3333;border-radius: 5px">
             <label class="" style="color: #FFFFFF">Atendimento:</label>
@@ -136,7 +136,7 @@
               <div class="col-md-9">
                 <select id="cmbTipoAtendimento" class="form-control form-control-sm ondensed-select"
                   formControlName="cmbTipoAtendimento" (ngModelChange)="trocaAtendimento()">
-                <option *ngFor="let option of _tipoDeAtendimento" value="option.valor">{{option.label}}</option>
+                  <option *ngFor="let option of _tipoDeAtendimento" value="option.valor">{{option.label}}</option>
                 </select>
               </div>
               <div class="col-md-3">
@@ -161,7 +161,7 @@
             </div>
             <div class="col">
               <label class="col" style="white-space: nowrap;" title="Vincular O.S.">Vincular O.S.</label>
-              <button type="button" class="btn btn-primary btn-block condensed col-md-12" (click)="vincularOS()"
+              <button type="button" class="btn btn-primary condensed col-md-12" (click)="vincularOS()"
                 style="color: #FFFFFF; background-color: #7d7d82; border-color: #7d7d82; white-space: nowrap;">{{this.btnVincularOS}}</button>
             </div>
           </div>
@@ -172,14 +172,29 @@
     <div class="mt-3">
       <nav>
         <div class="nav nav-tabs" id="nav-tab" role="tablist">
-          <button (click)="mudaAbaSelecionada('cvDescricao')" class="nav-link col active" data-bs-toggle="tab" data-bs-target="#cvDescricao" type="button" role="tab" aria-controls="cvDescricao" aria-selected="false">Descrição</button>
-          <button (click)="mudaAbaSelecionada('cvMovimentacao')" class="nav-link col" data-bs-toggle="tab" data-bs-target="#cvMovimentacao" type="button" role="tab" aria-controls="cvMovimentacao" aria-selected="false">Movimentação</button>
-          <button (click)="mudaAbaSelecionada('cvAnexoOrdemServico')" class="nav-link col" data-bs-toggle="tab" data-bs-target="#cvAnexoOrdemServico" type="button" role="tab" aria-controls="cvAnexoOrdemServico" aria-selected="false">Anexos</button>
-          <button (click)="mudaAbaSelecionada('cvCadastroCliente')" class="nav-link col" data-bs-toggle="tab" data-bs-target="#cvCadastroCliente" type="button" role="tab" aria-controls="cvCadastroCliente" aria-selected="false">Cadastro cliente</button>
-          <button (click)="mudaAbaSelecionada('cvOrdemServico')" class="nav-link col" data-bs-toggle="tab" data-bs-target="#cvOrdemServico" type="button" role="tab" aria-controls="cvOrdemServico" aria-selected="false">Ordem serviço</button>
-          <button (click)="mudaAbaSelecionada('cvAtualizacoes')" class="nav-link col" data-bs-toggle="tab" data-bs-target="#cvAtualizacoes" type="button" role="tab" aria-controls="cvAtualizacoes" aria-selected="false">Atualização</button>
-          <button (click)="mudaAbaSelecionada('cvTreinamentos')" class="nav-link col" data-bs-toggle="tab" data-bs-target="#cvTreinamentos" type="button" role="tab" aria-controls="cvTreinamentos" aria-selected="false">Treinamento</button>
-          <button (click)="mudaAbaSelecionada('cvTrac')" class="nav-link col" data-bs-toggle="tab" data-bs-target="#cvTrac" type="button" role="tab" aria-controls="cvTrac" aria-selected="false">Trac</button>
+          <button (click)="mudaAbaSelecionada('cvDescricao')" class="nav-link col active" data-bs-toggle="tab"
+            data-bs-target="#cvDescricao" type="button" role="tab" aria-controls="cvDescricao"
+            aria-selected="false">Descrição</button>
+          <button (click)="mudaAbaSelecionada('cvMovimentacao')" class="nav-link col" data-bs-toggle="tab"
+            data-bs-target="#cvMovimentacao" type="button" role="tab" aria-controls="cvMovimentacao"
+            aria-selected="false">Movimentação</button>
+          <button (click)="mudaAbaSelecionada('cvAnexoOrdemServico')" class="nav-link col" data-bs-toggle="tab"
+            data-bs-target="#cvAnexoOrdemServico" type="button" role="tab" aria-controls="cvAnexoOrdemServico"
+            aria-selected="false">Anexos</button>
+          <button (click)="mudaAbaSelecionada('cvCadastroCliente')" class="nav-link col" data-bs-toggle="tab"
+            data-bs-target="#cvCadastroCliente" type="button" role="tab" aria-controls="cvCadastroCliente"
+            aria-selected="false">Cadastro cliente</button>
+          <button (click)="mudaAbaSelecionada('cvOrdemServico')" class="nav-link col" data-bs-toggle="tab"
+            data-bs-target="#cvOrdemServico" type="button" role="tab" aria-controls="cvOrdemServico"
+            aria-selected="false">Ordem serviço</button>
+          <button (click)="mudaAbaSelecionada('cvAtualizacoes')" class="nav-link col" data-bs-toggle="tab"
+            data-bs-target="#cvAtualizacoes" type="button" role="tab" aria-controls="cvAtualizacoes"
+            aria-selected="false">Atualização</button>
+          <button (click)="mudaAbaSelecionada('cvTreinamentos')" class="nav-link col" data-bs-toggle="tab"
+            data-bs-target="#cvTreinamentos" type="button" role="tab" aria-controls="cvTreinamentos"
+            aria-selected="false">Treinamento</button>
+          <button (click)="mudaAbaSelecionada('cvTrac')" class="nav-link col" data-bs-toggle="tab"
+            data-bs-target="#cvTrac" type="button" role="tab" aria-controls="cvTrac" aria-selected="false">Trac</button>
 
         </div>
         <div class="tab-content" id="nav-tabContent">
@@ -211,7 +226,7 @@
               <div class="col-md-6">
                 <label class="" style="color: transparent;">novo detalhe</label>
                 <button [disabled]="apenasVisualizar" id="btnAbrirTelaDetalheAtendimento" type="button"
-                  class="btn btn-primary btn-block col-md-12 condensed" style="width: 50%; float: right;"
+                  class="btn btn-primary col-md-12 condensed-button"
                   (click)="abrirTelaCadastroDetalheAtendimento()" style="white-space: nowrap;"><i
                     class="icofont icofont-pencil-alt-2 "></i>Novo
                   Detalhe</button>
@@ -233,7 +248,7 @@
           </div>
           <!-- ------------------Aba Movimentacao------------------- -->
           <div class="tab-pane fade" id="cvMovimentacao" role="tabpanel" aria-labelledby="cvMovimentacao">
-            <div class="col-md-12 mt-3 table-responsive" style="height: 200px;">
+            <div class="col-md-12 mt-3 table-responsive" style="height: 150px">
               <table class="table table-hover table-ligh table-sgpsweb">
                 <thead>
                   <tr>
@@ -258,37 +273,35 @@
                     <td>{{ row.horafim }}</td>
                     <td>{{ row.usuario }}</td>
                   </tr>
-                  <label for=""  *ngIf="gdMovimentacao.length <= 0">Nenhum Registro Encontrado</label>
+                  <label *ngIf="gdMovimentacao.length <= 0">Nenhum Registro Encontrado</label>
                 </tbody>
               </table>
             </div>
-
             <div class="col mt-3">
               <div class="col">
                 <h5 class="row justify-content-center">ACOMPANHAMENTO DE O.S.</h5>
               </div>
 
-              <div class="row col mt-3" >
+              <div class="row col mt-3">
                 <div class="row col-md-4">
-                  <label class="col-auto">Departamento:</label>
-                  <ng-select [items]="_cmbDepartamento" [(ngModel)]="cmbDepartamento"
-                    (ngModelChange)="listarUsuario();" placeholder="Digite para filtrar" type="search"
-                    class="col form-control-sm condensed-select" [disabled]="apenasVisualizar"></ng-select>
-                    <div class="col-md-2">
-                      <img class="btnImages" src="./assets/images/add2.png" width="20" height="20"
+                  <label class="col-auto condensed">Departamento:</label>
+                  <ng-select [items]="_cmbDepartamento" [(ngModel)]="cmbDepartamento" (ngModelChange)="listarUsuario();"
+                    placeholder="Digite para filtrar" type="search" class="col form-control-sm condensed-select"
+                    [disabled]="apenasVisualizar"></ng-select>
+                  <div class="col-md-2">
+                    <img class="btnImages" src="./assets/images/add2.png" width="20" height="20"
                       (click)="btnInserirTecnico_click();">
-                    </div>
+                  </div>
                 </div>
                 <div class="row col-md-4">
-                  <label class="col-auto">Usuário:</label>
-                  <ng-select [items]="_cmbUsuarioOption" [(ngModel)]="cmbUsuario"
-                    (ngModelChange)="adicionarUsuario()" placeholder="Digite para filtrar" type="search"
-                    class="col form-control-sm condensed-select" [disabled]="apenasVisualizar"></ng-select>
+                  <label class="col-auto condensed">Usuário:</label>
+                  <ng-select [items]="_cmbUsuarioOption" [(ngModel)]="cmbUsuario" (ngModelChange)="adicionarUsuario()"
+                    placeholder="Digite para filtrar" type="search" class="col form-control-sm condensed-select"
+                    [disabled]="apenasVisualizar"></ng-select>
                 </div>
               </div>
             </div>
-
-            <div class="col-md-12 table-responsive mt-3" style="height: 150px;">
+            <div class="col-md-12 table-responsive mt-3" style="height: 150px">
               <table class="table table-hover table-ligh table-sgpsweb">
                 <thead>
                   <tr>
@@ -304,142 +317,730 @@
                     <td>{{row.usuario.nome }}</td>
                     <td>{{row.usuario.email}}</td>
                     <td class="text-md-center">
-                      <button class="btn btn-outline-primary border-0" *ngIf="row.fav == '0' || row.fav == ''"
+                      <button class="btnImages border-0" *ngIf="row.fav == '0' || row.fav == ''"
                         (click)="favoritar(row);" title="Receber email em toda troca de Técnico ou situação">
-                        <i class="icofont icofont-star" style="color: grey;"></i>
+                        <i class="icofont icofont-star size-icon-button" style="color: grey;"></i>
                       </button>
-                      <button class="btn btn-outline-primary border-0" *ngIf="row.fav == '1'"
+                      <button class="btnImages border-0" *ngIf="row.fav == '1'"
                         title="Receber email em toda troca de Técnico ou situação" (click)="favoritar(row);">
-                        <i class="icofont icofont-star" style="color: rgb(66, 179, 43);"></i>
+                        <i class="icofont icofont-star size-icon-button" style="color: rgb(66, 179, 43);"></i>
                       </button>
-                      <button class="btn btn-outline-danger border-0" title="Deletar" (click)="excluirUsuario(row);">
-                        <i class="icofont icofont-ui-delete border-0"></i>
+                      <button class="btnImages border-0" title="Deletar" (click)="excluirUsuario(row);">
+                        <i class="icofont icofont-ui-delete border-0 size-icon-button" style="color: red"></i>
                       </button>
                     </td>
-
                   </tr>
-                  <label for=""  *ngIf="gdMovimentacao.length <= 0">Nenhum Registro Encontrado</label>
+                  <label *ngIf="gdMovimentacao.length <= 0">Nenhum Registro Encontrado</label>
                 </tbody>
               </table>
             </div>
+
           </div>
           <!-- ------------------Aba Anexos------------------- -->
-          <div class="tab-pane fade " id="cvAnexoOrdemServico" role="tabpanel" aria-labelledby="cvAnexoOrdemServico">
-            <app-sganexo class="mt-3" [serviceEntidade]="_serviceAnexo" [tipoFiltro]="_tipoFiltro"
-              [valorFiltro]="this.codord" [diretorio]="this.diretorioAnexo"
-              [entidadeAnexo]="this.entidadeAnexo" [visivel]="this.apenasVisualizar"
-              [_rows_anexo]="this.objetoAnexos" [releaseNotes]="false" [height]="20">
+          <div class="tab-pane fade mt-3" id="cvAnexoOrdemServico" role="tabpanel" aria-labelledby="cvAnexoOrdemServico">
+            <app-sganexo [serviceEntidade]="_serviceAnexo" [tipoFiltro]="_tipoFiltro"
+              [valorFiltro]="this.codord" [diretorio]="this.diretorioAnexo" [entidadeAnexo]="this.entidadeAnexo"
+              [visivel]="this.apenasVisualizar" [_rows_anexo]="this.objetoAnexos" [releaseNotes]="false" [height]="20">
             </app-sganexo>
           </div>
           <!-- ------------------Aba Cadastro cliente------------------- -->
           <div class="tab-pane fade" id="cvCadastroCliente" role="tabpanel" aria-labelledby="cvCadastroCliente">
             <nav class="mt-3">
               <div class="nav nav-tabs" id="nav-tab" role="tablist">
-                <button class="nav-link col active" data-bs-toggle="tab" data-bs-target="#cvDadosCliente" type="button" role="tab" aria-controls="cvDadosCliente" aria-selected="false">Dados do cliente</button>
-                <button class="nav-link col" data-bs-toggle="tab" data-bs-target="#cvDadosServidor" type="button" role="tab" aria-controls="cvDadosServidor" aria-selected="false">Dados do servidor</button>
-                <button class="nav-link col" data-bs-toggle="tab" data-bs-target="#cvDadosDistribuidor" type="button" role="tab" aria-controls="cvDadosDistribuidor" aria-selected="false">Dados do distribuidor</button>
-                <button class="nav-link col" data-bs-toggle="tab" data-bs-target="#cvDadosAdicionais" type="button" role="tab" aria-controls="cvDadosAdicionais" aria-selected="false">Dados Adicionais</button>
-                <button class="nav-link col" data-bs-toggle="tab" data-bs-target="#cvProdutos" type="button" role="tab" aria-controls="cvProdutos" aria-selected="false">Produtos</button>
+                <button class="nav-link col active" data-bs-toggle="tab" data-bs-target="#cvDadosCliente" type="button"
+                  role="tab" aria-controls="cvDadosCliente" aria-selected="false">Dados do cliente</button>
+                <button class="nav-link col" data-bs-toggle="tab" data-bs-target="#cvDadosServidor" type="button"
+                  role="tab" aria-controls="cvDadosServidor" aria-selected="false">Dados do servidor</button>
+                <button class="nav-link col" data-bs-toggle="tab" data-bs-target="#cvDadosDistribuidor" type="button"
+                  role="tab" aria-controls="cvDadosDistribuidor" aria-selected="false">Dados do distribuidor</button>
+                <button class="nav-link col" data-bs-toggle="tab" data-bs-target="#cvDadosAdicionais" type="button"
+                  role="tab" aria-controls="cvDadosAdicionais" aria-selected="false">Dados Adicionais</button>
+                <button class="nav-link col" data-bs-toggle="tab" data-bs-target="#cvProdutos" type="button" role="tab"
+                  aria-controls="cvProdutos" aria-selected="false">Produtos</button>
               </div>
               <div class="tab-content" id="nav-tabContent">
-                <div class="tab-pane fade show active" id="cvDadosCliente" role="tabpanel" aria-labelledby="cvDadosCliente">
-                  <form [formGroup]="formularioCadastroCliente">
+                <div class="tab-pane fade show active" id="cvDadosCliente" role="tabpanel"
+                  aria-labelledby="cvDadosCliente">
+                  <form [formGroup]="formularioCadastroCliente" class="row">
                     <div class="col-md-6 mt-3">
                       <div class="row">
-                        <label class="col-md-3">Cód. CadCli:</label>
-                        <input class="col form-control form-control-sm condensed" formControlName="codcli10" type="number">
+                        <label class="col-md-3 condensed">Cód. CadCli:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="codcli10"
+                          type="number">
 
-                        <label class="col">Cód. SgsCli:</label>
-                        <input class="col form-control form-control-sm condensed" formControlName="empresa"type="number">
+                        <label class="col condensed">Cód. SgsCli:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="empresa"
+                          type="number">
 
-                        <label class="col">CNPJ/CPF:</label>
-                        <input class="col form-control form-control-sm condensed" formControlName="cgccpf10" type="number">
+                        <label class="col condensed">CNPJ/CPF:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="cgccpf10"
+                          type="number">
                       </div>
                       <div class="row">
-                        <label class="col-md-3">Situação:</label>
-                        <input class="col form-control form-control-sm condensed" [disabled]="true" formControlName="situacao" type="text">
+                        <label class="col-md-3 condensed">Situação:</label>
+                        <input class="col form-control form-control-sm condensed" [disabled]="true"
+                          formControlName="situacao" type="text">
 
-                        <label class="col ">Data da Situação:</label>
-                        <input class="col form-control form-control-sm condensed" [disabled]="true" formControlName="dataSituacaoCliente">
+                        <label class="col condensed">Data da Situação:</label>
+                        <input class="col form-control form-control-sm condensed" [disabled]="true"
+                          formControlName="dataSituacaoCliente">
                       </div>
                       <div class="row ">
-                        <label class="col-md-3">Nome Fant:</label>
-                        <input class="col form-control form-control-sm condensed" id="txtnomefan" [disabled]="true" formControlName="nomefan10" type="text">
+                        <label class="col-md-3 condensed">Nome Fant:</label>
+                        <input class="col form-control form-control-sm condensed" id="txtnomefan" [disabled]="true"
+                          formControlName="nomefan10" type="text">
                       </div>
                       <div class="row ">
-                        <label class="col-md-3 ">Razão Social:</label>
-                        <input class="col form-control form-control-sm condensed" [disabled]="true" formControlName="razsoc10" type="text">
+                        <label class="col-md-3 condensed">Razão Social:</label>
+                        <input class="col form-control form-control-sm condensed" [disabled]="true"
+                          formControlName="razsoc10" type="text">
                       </div>
                       <div class="row">
-                        <label class="col-md-3">CEP:</label>
-                        <input class="col form-control form-control-sm condensed" [disabled]="true" formControlName="cepcli10" type="text">
+                        <label class="col-md-3 condensed">CEP:</label>
+                        <input class="col form-control form-control-sm condensed" [disabled]="true"
+                          formControlName="cepcli10" type="text">
                         <div class="col-md-2 ">
-                          <img width="20" height="20" (click)="visualizarMapa();"
-                          src="./assets/images/icons/mapa.png" class="btnImages">
-                          <img width="20" height="20" (click)="visualizarRota();"
-                          src="./assets/images/icons/rota.png" class="btnImages">
+                          <img width="20" height="20" (click)="visualizarMapa();" src="./assets/images/icons/mapa.png"
+                            class="btnImages">
+                          <img width="20" height="20" (click)="visualizarRota();" src="./assets/images/icons/rota.png"
+                            class="btnImages">
                         </div>
                       </div>
                       <div class="row">
-                        <label class="col-md-3">Endereço:</label>
-                        <input  class="col form-control form-control-sm condensed" [disabled]="true" formControlName="endcli10" type="text">
-                        <label class="col">Número:</label>
-                        <input class="col form-control form-control-sm condensed" [disabled]="true" formControlName="numendcl10" type="number">
+                        <label class="col-md-3 condensed">Endereço:</label>
+                        <input class="col form-control form-control-sm condensed" [disabled]="true"
+                          formControlName="endcli10" type="text">
+                        <label class="col condensed">Número:</label>
+                        <input class="col form-control form-control-sm condensed" [disabled]="true"
+                          formControlName="numendcl10" type="number">
                       </div>
                       <div class="row">
-                        <label class="col-md-3">Complemento::</label>
-                        <input class="col form-control form-control-sm condensed" [disabled]="true" formControlName="compleme10" type="text">
-                        <label class="col">Bairro:</label>
-                        <input class="col form-control form-control-sm condensed" [disabled]="true" formControlName="bairro10" type="text">
+                        <label class="col-md-3 condensed">Complemento::</label>
+                        <input class="col form-control form-control-sm condensed" [disabled]="true"
+                          formControlName="compleme10" type="text">
+                        <label class="col condensed">Bairro:</label>
+                        <input class="col form-control form-control-sm condensed" [disabled]="true"
+                          formControlName="bairro10" type="text">
                       </div>
                       <div class="row ">
-                        <label class="col-md-3">Cidade:</label>
-                        <input class="col form-control form-control-sm condensed" [disabled]="true" formControlName="cidade" type="text">
-                        <label class="col">Estado:</label>
-                        <input class="col form-control form-control-sm condensed" [disabled]="true" formControlName="estado" type="text">
+                        <label class="col-md-3 condensed">Cidade:</label>
+                        <input class="col form-control form-control-sm condensed" [disabled]="true"
+                          formControlName="cidade" type="text">
+                        <label class="col condensed">Estado:</label>
+                        <input class="col form-control form-control-sm condensed" [disabled]="true"
+                          formControlName="estado" type="text">
+                      </div>
+                    </div>
+                    <div class="col-md-6 mt-3">
+                      <div class="row">
+                        <label class="col-md-3 condensed">Insc. Estadual:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="insccli10"
+                          type="number">
+                        <label class="col condensed">Contato:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="nomecon10"
+                          type="text">
+                      </div>
+                      <div class="row">
+                        <label class="col condensed">Fone:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="fonecli10"
+                          type="text">
+                        <label class="col condensed">Celular:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="celcli10"
+                          type="text">
+                      </div>
+                      <div class="row">
+                        <label class="col-md-3 condensed">E-Mail:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="emailcli10"
+                          type="text">
+                      </div>
+                      <div class="row">
+                        <label class="col-md-3 condensed">Técnico:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="nomeResponsavel"
+                          type="text">
+                        <label class="col condensed">Vendedor:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="nomeVendedor"
+                          type="text">
+                      </div>
+                      <div class="row">
+                        <label class="col-md-3 condensed">Distribuidor 1:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="desctipo"
+                          type="text">
+                      </div>
+                      <div class="row">
+                        <label class="col-md-3 condensed">Distribuidor 2:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="descparceiro2"
+                          type="text">
                       </div>
                     </div>
                   </form>
                 </div>
-                <div class="tab-pane fade show" id="cvDadosServidor" role="tabpanel" aria-labelledby="cvDadosServidor">
-                  <label for="">cvDadosServidor</label>
+                <div class="tab-pane fade" id="cvDadosServidor" role="tabpanel" aria-labelledby="cvDadosServidor">
+                  <form [formGroup]="formularioClienteServidor" class="row">
+                    <div class="col-md-6 mt-3">
+                      <div class="row" *ngIf="this.exibeLocalizarServidorCentral">
+                        <label class="col-md-3 condensed">Local:</label>
+                        <input class="col-auto" id="tipo" name="tipo" formControlName="tipo" value="local" type="radio"
+                          (change)="this.listarClienteServidor()">
+                        <label class="col-md-3 condensed">Central:</label>
+                        <input class="col-auto" id="tipo" name="tipo" formControlName="tipo" value="central"
+                          type="radio" (change)="listarClienteServidorCentral()">
+                      </div>
+                      <div class="row">
+                        <label class="col-md-3 condensed">Servidor Centralizado:</label>
+                        <ng-select class="col form-control-sm condensed-select" id="cmbTipoServidor"
+                          [disabled]="apenasVisualizar" [items]="_cmbServidorCentralizado"
+                          placeholder="Digite para filtrar" type="search" formControlName="servidorCentralizado">
+                        </ng-select>
+                      </div>
+                      <div class="row">
+                        <label class="col-md-3 condensed">IP do Servidor Interno:</label>
+                        <input class="col form-control form-control-sm condensed" [disabled]="apenasVisualizar"
+                          formControlName="ipServidorInterno" type="text">
+                      </div>
+                      <div class="row">
+                        <label class="col-md-3 condensed">IP do Servidor Externo:</label>
+                        <input class="col form-control form-control-sm condensed" [disabled]="apenasVisualizar"
+                          formControlName="ipServidorExterno" type="text">
+                      </div>
+                      <div class="row">
+                        <label class="col-md-3 condensed">Senha do Root:</label>
+                        <input class="col form-control form-control-sm condensed" id="txtSenhaRoot"
+                          [disabled]="apenasVisualizar" formControlName="senhaRoot" type="text">
+                      </div>
+                      <div class="row">
+                        <label class="col-md-3 condensed">Usuário Servidor:</label>
+                        <input class="col form-control form-control-sm condensed" [disabled]="apenasVisualizar"
+                          formControlName="usuarioServidor" type="text">
+                      </div>
+                      <div class="row">
+                        <label class="col-md-3 condensed">Senha Servidor:</label>
+                        <input class="col form-control form-control-sm condensed" id="txtSenhaServidor"
+                          [disabled]="apenasVisualizar" formControlName="senhaServidor" type="text">
+                      </div>
+                      <div class="col row">
+                        <label class="col-md-3 condensed">Observação:</label>
+                        <textarea class="col form-control form-control-sm condensed-text-area"
+                          [disabled]="apenasVisualizar" style="height: 48px;" formControlName="observacao"></textarea>
+                      </div>
+                    </div>
+
+                    <div class="col-md-6 mt-3">
+                      <div class="row">
+                        <label class="col-md-6 condensed">Banco de dados DBF/Mysql:</label>
+                        <ng-select class="col form-control-sm condensed-select" id="cmbTipoBanco"
+                          [disabled]="apenasVisualizar" [items]="_cmbTipoBanco" (ngModelChange)="cmbTipoBanco_change()"
+                          formControlName="tipoBancoDados" placeholder="Digite para filtrar" type="search"></ng-select>
+                      </div>
+                      <div class="row">
+                        <label class="col-md-3 condensed">Database:</label>
+                        <input class="col form-control form-control-sm condensed" id="cmbTipoServidor"
+                          [disabled]="apenasVisualizar" formControlName="urlBanco" type="text">
+                        <label class="col condensed">Porta:</label>
+                        <input class="col form-control form-control-sm condensed" id="cmbTipoServidor"
+                          [disabled]="apenasVisualizar" formControlName="portaBanco" type="text">
+                      </div>
+                      <div class="row">
+                        <label class="col-md-3 condensed">Usuário Banco:</label>
+                        <input class="col form-control form-control-sm condensed" [disabled]="apenasVisualizar"
+                          formControlName="usuarioBanco" type="text">
+                        <label class="col condensed">Senha Banco:</label>
+                        <input class="col form-control form-control-sm condensed" [disabled]="apenasVisualizar"
+                          formControlName="senhaBanco" type="text">
+                      </div>
+                      <div class="row">
+                        <label class="col-md-3 condensed">Tef:</label>
+                        <ng-select class="col form-control-sm condensed-select" [disabled]="apenasVisualizar"
+                          [items]="_cmbTef" placeholder="Digite para filtrar" type="search"
+                          formControlName="utilizaTef"></ng-select>
+                        <label class="col condensed">Senha VPN:</label>
+                        <input class="col form-control form-control-sm condensed" [disabled]="apenasVisualizar"
+                          formControlName="senhaVPN" type="text">
+                      </div>
+                      <div class="row">
+                        <label class="col-md-3 condensed">Nome Adm. Rede:</label>
+                        <input class="col form-control form-control-sm condensed" id="cmbTipoServidor"
+                          [disabled]="apenasVisualizar" formControlName="nomeAdmRede" type="text">
+                        <label class="col condensed">Fone:</label>
+                        <input class="col form-control form-control-sm condensed" id="cmbTipoServidor"
+                          [disabled]="apenasVisualizar" formControlName="telefone" type="text">
+                      </div>
+                    </div>
+                  </form>
                 </div>
-                <div class="tab-pane fade show" id="cvDadosDistribuidor" role="tabpanel" aria-labelledby="cvDadosDistribuidor">
-                  <label for="">cvDadosDistribuidor</label>
+                <div class="tab-pane fade" id="cvDadosDistribuidor" role="tabpanel"
+                  aria-labelledby="cvDadosDistribuidor">
+                  <form [formGroup]="formularioCadastroDistribuidor" class="row">
+                    <div class="col-md-6 mt-3">
+                      <div class="row">
+                        <label class="col-md-3 condensed">Cód. CadCli:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="codcli10"
+                          type="number">
+                        <label class="col condensed">Cód. SgsCli:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="empresa"
+                          type="number">
+                        <label class="col condensed">CNPJ/CPF:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="cgccpf10"
+                          type="number">
+                      </div>
+                      <div class="row ">
+                        <label class="col-md-3 condensed">Liberação 1:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="liberacao"
+                          type="text">
+                        <label class="col condensed">Liberação 2:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="liberacao1">
+                      </div>
+                      <div class="row">
+                        <label class="col-md-3 condensed">Nome Fantasia:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="nomefan10"
+                          type="text">
+                      </div>
+                      <div class="row">
+                        <label class="col-md-3 condensed">Contato:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="nomecon10"
+                          type="text">
+                        <label class="col condensed">Vendedor:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="nomeVendedor"
+                          type="text">
+                      </div>
+                      <div class="row">
+                        <label class="col-md-3 condensed">Fone:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="fonecli10"
+                          type="text">
+                        <label class="col condensed">Celular:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="celcli10"
+                          type="text">
+                      </div>
+                      <div class="row">
+                        <label class="col-md-3 condensed">E-Mail:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="emailcli10"
+                          type="text">
+                      </div>
+                      <div class="row">
+                        <label class="col-md-3 condensed">Endereço:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="endcli10"
+                          type="text">
+                        <div class="col-md-2 ">
+                          <img width="20" height="20" (click)="visualizarMapaParceiro();"
+                            src="./assets/images/icons/mapa.png" class="btnImages">
+                          <img width="20" height="20" (click)="visualizarRotaParceiro();"
+                            src="./assets/images/icons/rota.png" class="btnImages">
+                        </div>
+                      </div>
+                      <div class="row">
+                        <label class="col-md-3 condensed">Bairro:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="bairro10"
+                          type="text">
+                        <label class="col condensed">CEP:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="cepcli10"
+                          type="text">
+                      </div>
+                    </div>
+                    <div class="col-md-6 mt-3">
+                      <div class="row">
+                        <label class="col-md-3 condensed">Inscrição Estadual:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="insccli10"
+                          type="text">
+                      </div>
+                      <div class="row">
+                        <label class="col-md-3 condensed">Situação:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="situacao"
+                          type="text">
+                        <label class="col condensed" style="text-align: right;">Data da Situação:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="dataSituacaoCliente"
+                          type="text">
+                      </div>
+                      <div class="row">
+                        <label class="col-md-3 condensed">Razao Social:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="razsoc10"
+                          type="text">
+                      </div>
+                      <div class="row">
+                        <label class="col-md-3 condensed">Técnico:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="nomeResponsavel"
+                          type="text">
+                      </div>
+                      <div class="row">
+                        <label class="col-md-3 condensed">Tipo:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="desctipo"
+                          type="text">
+                      </div>
+                      <div class="row">
+                        <label class="col-md-3 condensed">Número:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="numendcl10"
+                          type="text">
+                        <label class="col condensed">Complemento:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="compleme10"
+                          type="text">
+                      </div>
+                      <div class="row">
+                        <label class="col-md-3 condensed">Cidade:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="cidade" type="text">
+                        <label class="col condensed">Estado:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="estado" type="text">
+                      </div>
+                    </div>
+                  </form>
                 </div>
-                <div class="tab-pane fade show" id="cvDadosAdicionais" role="tabpanel" aria-labelledby="cvDadosAdicionais">
-                  <label for="">cvDadosAdicionais</label>
+                <div class="tab-pane fade" id="cvDadosAdicionais" role="tabpanel" aria-labelledby="cvDadosAdicionais">
+                  <form [formGroup]="formularioCadastroAdicionais" class="row">
+                    <div class="col-md-6 mt-3">
+                      <div class="row">
+                        <label class="col-md-3 condensed">Contador:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="contador"
+                          type="text">
+                        <label class="col condensed">Contato:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="contatoContador">
+                      </div>
+                      <div class="row">
+                        <label class="col-md-3 condensed">Celular:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="celularContador"
+                          type="text">
+                        <label class="col condensed">Telefone:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="telefoneContador">
+                      </div>
+                      <div class="row">
+                        <label class="col-md-3 condensed">E-mail:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="emailContador"
+                          type="text">
+                      </div>
+                      <div class="row">
+                        <label class="col-md-3 condensed">Cidade:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="cidadeContador"
+                          type="text">
+                      </div>
+                    </div>
+                    <div class="col-md-6 mt-3">
+                      <div class="row">
+                        <label class="col-md-3 condensed">EmpresaTi:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="empresa" type="text">
+                        <label class="col condensed">Contato:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="contatoEmpresa">
+                      </div>
+                      <div class="row">
+                        <label class="col-md-3 condensed">Celular:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="celularEmpresa"
+                          type="text">
+                        <label class="col condensed">Telefone:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="telefoneEmpresa">
+                      </div>
+                      <div class="row">
+                        <label class="col-md-3 condensed">E-mail:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="emailEmpresa"
+                          type="text">
+                      </div>
+                      <div class="row">
+                        <label class="col-md-3 condensed">Cidade:</label>
+                        <input class="col form-control form-control-sm condensed" formControlName="cidadeEmpresa"
+                          type="text">
+                      </div>
+                    </div>
+
+                  </form>
                 </div>
                 <div class="tab-pane fade show" id="cvProdutos" role="tabpanel" aria-labelledby="cvProdutos">
-                  <label for="">cvProdutos</label>
+                  <div class="row">
+                    <div class="col-md-6 mt-3 table-responsive" style="height: 200px;">
+                      <table class="table table-hover table-ligh table-sgpsweb">
+                        <thead>
+                          <tr>
+                            <th> Produto</th>
+                            <th> Submódulo</th>
+                            <th> PDV's</th>
+                            <th> Estações</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr *ngFor="let row of gdClienteProduto">
+                            <td>{{row.produto}}</td>
+                            <td>{{row.submodulo}}</td>
+                            <td>{{row.qtdpdv}}</td>
+                            <td>{{ row.qtdestac }}</td>
+                          </tr>
+                          <label *ngIf="gdClienteProduto.length <= 0">Nenhum Registro Encontrado</label>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="col-md-6 mt-3 table-responsive" style="height: 200px;">
+                      <table class="table table-hover table-ligh table-sgpsweb">
+                        <thead>
+                          <tr>
+                            <th> Módulos</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr *ngFor="let row of gdClienteModulo">
+                            <td>{{row.modulo}}</td>
+                          </tr>
+                          <label *ngIf="gdClienteModulo.length <= 0">Nenhum Registro Encontrado</label>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
                 </div>
               </div>
             </nav>
           </div>
           <!-- ------------------Aba Ordem serviço------------------- -->
           <div class="tab-pane fade" id="cvOrdemServico" role="tabpanel" aria-la0belledby="cvOrdemServico">
-
+            <div class="col mt-3 row">
+              <div class="col row">
+                <label class="col-md-4 condensed">Filtrar por:</label>
+                <ng-select class="col form-control-sm condensed-select" bindLabel="label" bindValue="value"
+                  [(ngModel)]="cmbStatus" [items]="opcoesStatusOS">
+                </ng-select>
+              </div>
+              <div class="col row">
+                <label class="col-md-2 condensed">De:</label>
+                <input class="col form-control form-control-sm condensed" type="date" [(ngModel)]="dtDataDe">
+              </div>
+              <div class="col row">
+                <label class="col-md-2 condensed">Até:</label>
+                <input class="col form-control form-control-sm condensed" type="date" [(ngModel)]="dtDataAte">
+              </div>
+              <div class="col row justify-content-center">
+                <input class="col-auto condensed-alinhado" type="checkbox" [(ngModel)]="chkTodasFiliais">
+                <label class="col condensed" for="chkTodasFiliais">Todas as Filiais (Mesmo SGSCli)</label>
+              </div>
+              <div class="col-md-1 row">
+                <input type="button" class="btn btn-primary condensed" (click)="this.listarOrdemServico(100)"
+                  value="Procurar" />
+              </div>
+            </div>
+            <div class="col mt-3 table-responsive" style="height: 200px;">
+              <table class="table table-hover table-ligh table-sgpsweb">
+                <thead>
+                  <tr>
+                    <th> Número OS</th>
+                    <th> Descrição</th>
+                    <th> Técnico</th>
+                    <th> Situação</th>
+                    <th> Data O.S</th>
+                    <th> Horário</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let row of gdOrdemServico">
+                    <td>{{row.id}}</td>
+                    <td>{{row.descricaoOS}}</td>
+                    <td>{{row.nomeTecnico}}</td>
+                    <td>{{ row.descricaoSituacao }}</td>
+                    <td>{{ row.data | date: 'dd/MM/yyyy' }}</td>
+                    <td>{{ row.hora }}</td>
+                  </tr>
+                  <label *ngIf="gdOrdemServico.length <= 0">Nenhum Registro Encontrado</label>
+                </tbody>
+              </table>
+            </div>
           </div>
           <!-- ------------------Aba Atualizacao------------------- -->
           <div class="tab-pane fade" id="cvAtualizacoes" role="tabpanel" aria-la0belledby="cvAtualizacoes">
-
+            <div class="col-md-9 mt-3 row">
+              <div class="col row">
+                <label class="col-md-2 condensed">De:</label>
+                <input class="col form-control form-control-sm condensed" type="date" [(ngModel)]="dtDataAtualizacaoDe">
+              </div>
+              <div class="col row">
+                <label class="col-md-2 condensed">Até:</label>
+                <input class="col form-control form-control-sm condensed" type="date"
+                  [(ngModel)]="dtDataAtualizacaoAte">
+              </div>
+              <div class="col-md-2 row ">
+                <input type="button" class="btn btn-primary condensed-alinhado" (click)="this.listarAtualizacao(50)"
+                  value="Procurar" />
+              </div>
+            </div>
+            <div class="col mt-3 table-responsive" style="height: 200px;">
+              <table class="table table-hover table-ligh table-sgpsweb">
+                <thead>
+                  <tr>
+                    <th> Data Atualização</th>
+                    <th> Versão</th>
+                    <th> Data Versao</th>
+                    <th> Compilador</th>
+                    <th> Distribuição</th>
+                    <th> Arquitetura</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let row of gdAtualizacoes">
+                    <td>{{row.dataAtualizacao | date: 'dd/MM/yyyy'}}</td>
+                    <td>{{row.versao}}</td>
+                    <td>{{row.dataVersao | date: 'dd/MM/yyyy'}}</td>
+                    <td>{{row.compilador}}</td>
+                    <td>{{row.distribuicaoLinux}}</td>
+                    <td>{{row.arquitetura}}</td>
+                  </tr>
+                  <label *ngIf="gdAtualizacoes.length <= 0">Nenhum Registro Encontrado</label>
+                </tbody>
+              </table>
+            </div>
           </div>
           <!-- ------------------Aba Treinamento------------------- -->
-          <div class="tab-pane fade" id="cvAnexoOrdemServico" role="tabpanel" aria-la0belledby="cvAnexoOrdemServico">
-
+          <div class="tab-pane fade" id="cvTreinamentos" role="tabpanel" aria-la0belledby="cvTreinamentos">
+            <div class="col-md-9 mt-3 row">
+              <div class="col row">
+                <label class="col-md-2 condensed">De:</label>
+                <input class="col form-control form-control-sm condensed" type="date"
+                  [(ngModel)]="dtTreinamentosDataDe">
+              </div>
+              <div class="col row">
+                <label class="col-md-2 condensed">Até:</label>
+                <input class="col form-control form-control-sm condensed" type="date"
+                  [(ngModel)]="dtTreinamentosDataAte">
+              </div>
+              <div class="col-md-2 row ">
+                <input type="button" class="btn btn-primary condensed-alinhado" (click)="this.listarTreinamentos(20)"
+                  value="Procurar" />
+              </div>
+            </div>
+            <div class="col mt-3 table-responsive" style="height: 200px;">
+              <table class="table table-hover table-ligh table-sgpsweb">
+                <thead>
+                  <tr>
+                    <th> Data</th>
+                    <th> Horário Início</th>
+                    <th> Horário Fim</th>
+                    <th> Observação</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let row of gdTreinamentos">
+                    <td>{{row.datasTreinamento}}</td>
+                    <td>{{row.horaInicial}}</td>
+                    <td>{{row.horaFinal}}</td>
+                    <td>{{row.descricao}}</td>
+                  </tr>
+                  <label *ngIf="gdTreinamentos.length <= 0">Nenhum Registro Encontrado</label>
+                </tbody>
+              </table>
+            </div>
           </div>
           <!-- ------------------Aba Trac------------------- -->
           <div class="tab-pane fade" id="cvTrac" role="tabpanel" aria-la0belledby="cvTrac">
-
+            <div class="row mt-3">
+              <div class="col">
+                <label class="condensed-col-sem-altura">Produto:</label>
+                <input [disabled]="true" id="txtProdutoTrac" class="form-control form-control-sm"
+                  [(ngModel)]="txtProdutoTrac" />
+              </div>
+              <div class="col">
+                <label class="condensed-col-sem-altura">Versão:</label>
+                <input [disabled]="true" id="txtVersaoTrac" class="form-control form-control-sm"
+                  [(ngModel)]="txtVersaoTrac" />
+              </div>
+              <div class="col">
+                <label class="condensed-col-sem-altura">Versão Git:</label>
+                <input [disabled]="true" id="txtVersaoGit" class="form-control form-control-sm"
+                  [(ngModel)]="txtVersaoGit" />
+              </div>
+              <div class="col">
+                <label class="condensed-col-sem-altura">Tipo:</label>
+                <input [disabled]="true" id="txtTipoTrac" class="form-control form-control-sm"
+                  [(ngModel)]="txtTipoTrac" />
+              </div>
+              <div class="col">
+                <label class="condensed-col-sem-altura">Ponto:</label>
+                <input [disabled]="true" id="txtPontoTrac" class="form-control form-control-sm"
+                  [(ngModel)]="txtPontoTrac" />
+              </div>
+              <div class="col">
+                <label class="condensed-col-sem-altura" title="Peso planejado teste" style="white-space: nowrap;">Peso
+                  planejado teste:</label>
+                <input [disabled]="true" id="txtPesoPlanejadoTicket" class="form-control form-control-sm"
+                  [(ngModel)]="txtPesoPlanejadoTicket" />
+              </div>
+            </div>
+            <div class="col row mt-3">
+              <div class="col-md-6">
+                <label class="condensed-col-sem-altura">Requisitos:</label>
+                <angular-editor class="angular-editor" [config]="editorConfigDisabled" [placeholder]="''"
+                  id="txtDescricaoTrac" [disabled]="true" [(ngModel)]=" txtDescricaoTrac "></angular-editor>
+              </div>
+              <div class="col-md-6">
+                <label class="condensed-col-sem-altura">Tarefa:</label>
+                <angular-editor class="angular-editor" [config]="editorConfigDisabled" [placeholder]="''"
+                  id="txtTarefaTrac" [disabled]="true" [(ngModel)]=" txtTarefaTrac "></angular-editor>
+              </div>
+            </div>
+            <div class="mt-3">
+              <div class="col row">
+                <label class="col-md-2">Release Notes:</label>
+                <input [disabled]="true" id="txtReleaseNoteTrac" class="form-control form-control-sm col"
+                  [(ngModel)]="txtReleaseNoteTrac" />
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-6 mt-3 table-responsive" style="height: 150px;">
+                <table class="table table-hover table-ligh table-sgpsweb">
+                  <thead>
+                    <tr>
+                      <th> Data</th>
+                      <th> Usuário</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let row of _gdComentariosTrac">
+                      <td>{{row.data}}</td>
+                      <td>{{row.usuario}}</td>
+                    </tr>
+                    <label *ngIf="_gdComentariosTrac.length <= 0">Nenhum Registro Encontrado</label>
+                  </tbody>
+                </table>
+              </div>
+              <div class="col-md-6 mt-3">
+                <label>Comentário:</label>
+                <textarea [disabled]="true" id="txtComentarioTrac" class="condensed-text-area"
+                  style="width: 100%; height: 150px;" [(ngModel)]="txtComentarioTrac"></textarea>
+              </div>
+            </div>
           </div>
         </div>
       </nav>
-
-
     </div>
 
   </div>
   <div class="app-card-footer">
-
+    <div class="col text-end" *ngIf="cvBotoes">
+      <div class="col-md-12"></div>
+      <img *ngIf="hBoxMotivoResultadoAlteracaoOS"
+        (click)="abrirTelaMotivoResultadoAlteracaoOS(apenasVisualizar,false,false,false)" style="margin: 10px;"
+        class="btnImages" width="20" height="20" src="{{this.hBoxMotivoResultadoAlteracaoOSImagem}}"
+        title="Motivo Alteração">
+      <img *ngIf="hBoxContinuarOS" (click)="continuarOS()" style="margin: 10px;" class="btnImages" width="20"
+        height="20" src="./assets/images/icons/continuar_os.png" title="Abrir O.S de continuação">
+      <img *ngIf="ordemServicoPrevisaoListar && hBoxAlterarPrevisao" (click)="alterarPrevisao()" style="margin: 10px;"
+        class="btnImages" width="20" height="20" src="./assets/images/icons/alterar_previsao_os.png"
+        title="Alterar Previsão">
+      <img *ngIf="hBoxTestado" (click)="abrirTelaTestadoRecriandoObjeto()" style="margin: 10px;" class="btnImages"
+        width="20" height="20" src="{{this.hBoxTestadoImagem}}" title="{{this.hBoxTestadoTitle}}">
+      <img *ngIf="btnHBoxReleaseNotes" (click)="abrirReleaseNotes()" style="margin: 10px;" class="btnImages" width="20"
+        height="20" src="./assets/images/icons/text.png" title="Release Notes">
+      <img *ngIf="!hBoxGerarSenha" (click)="gerarSenha()" style="margin: 10px;" class="btnImages" width="20" height="20"
+        src="./assets/images/icons/key1_add.png" title="Gerar senha de suporte">
+      <img *ngIf="!apenasVisualizar && !hBoxDesfazer" (click)="desfazer()" style="margin: 10px;" class="btnImages"
+        width="20" height="20" src="./assets/images/icons/desfazer.png" title="Desfazer">
+      <img *ngIf="!apenasVisualizar && !hBoxRefazer" (click)="refazer()" style="margin: 10px;" class="btnImages"
+        width="20" height="20" src="./assets/images/icons/refazer.png" title="Refazer">
+      <img *ngIf="btnHBoxTicket" (click)="abreTicket()" style="margin: 10px;" class="btnImages" width="20" height="20"
+        src="./assets/images/icons/trac2.png" title="Abrir Ticket">
+      <img *ngIf="(!apenasVisualizar || !reabrirOS) && hBoxRetorno" (click)="abrirOSRetorno()" style="margin: 10px;"
+        class="btnImages" width="20" height="20" src="./assets/images/icons/osretorno.png"
+        title="Abrir O.S. de Retorno">
+      <img *ngIf="!hBoxImprimir" (click)="imgImprimir_click()" style="margin: 10px;" class="btnImages" width="20"
+        height="20" src="./assets/images/icons/impressao24.png" title="Imprimir O.S. (CTRL + P)">
+      <img *ngIf="hBoxSalvar" (click)="salvar(false)" style="margin: 10px;" class="btnImages" width="20" height="20"
+        src="./assets/images/icons/save24.png" title="Salvar O.S. (CTRL + S ou F3)">
+      <img *ngIf="hBoxFinalizar" (click)="finalizar()" style="margin: 10px;" class="btnImages" width="20" height="20"
+        src="./assets/images/icons/accept24.png" title="Finalizar O.S.">
+      <img *ngIf="visualizarHBoxEditar" (click)="editar2()" style="margin: 10px;" class="btnImages" width="20"
+        height="20" src="./assets/images/icons/edit.png" title="Editar O.S.">
+      <img (click)="onClose()" style="margin: 10px;" class="btnImages" width="20" height="20"
+        src="./assets/images/icons/cancelar24.png" title="Cancelar Alterações">
+    </div>
   </div>
 </app-card>
+<app-tela-cadastro-detalhe-atendimento #modalDetalheAtendimento></app-tela-cadastro-detalhe-atendimento>
+<app-tela-cadastro-listagem-ordem-servico-previsao #telaCadastroListagemOrdemServicoPrevisao></app-tela-cadastro-listagem-ordem-servico-previsao>
+<app-tela-cadastro-listagem-ordem-servico-testado #telaCadastroListagemOrdemServicoTestado></app-tela-cadastro-listagem-ordem-servico-testado>
+
+

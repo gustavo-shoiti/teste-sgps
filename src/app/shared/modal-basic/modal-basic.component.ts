@@ -29,19 +29,10 @@ export class ModalBasicComponent implements OnInit {
   }
 
   // optional param for route redirecting
-  public hide(route?: string) {
+  public hide() {
     this.visibleAnimate = false;
-    setTimeout(() => {
-      this.visible = false;
-      if (route != null) {
-        this.router.navigateByUrl(route);
-      }
-    }, 300);
-  }
+    this.visible = false;
 
-  // modal closes upon pressing escape key
-  public keyEscPressed(event: any, route?: string) {
-    // this.hide(route);
   }
 
   //watch screen width and height dinamically

@@ -1,4 +1,4 @@
-<div class="row justify-content-md-center cardContainer" #cardDraggable style="margin-top: 10px;" [style.zIndex]="zIndex"
+<div class="cardContainer" [ngClass]="dialogClass" #cardDraggable style="margin-top: 10px;" [style.zIndex]="zIndex"
     [ngStyle]="{'display': visible ? 'block' : 'none'}">
     <div class="col ">
         <div class="card">
@@ -9,8 +9,8 @@
             <div class="card-body" id="body" (click)="handleClick()">
                 <ng-content select=".app-card-body" ></ng-content>
             </div>
-            <div class="card-footer" *ngIf="footer">
-                <ng-content select=".app-card-footer" ></ng-content>
+            <div class="card-footer" #cardFooterElement>
+                <ng-content select=".app-card-footer" *ngIf="footer"></ng-content>
             </div>
         </div>
     </div>

@@ -2,3 +2,16 @@
 input[type='file'] {
     display: none
 }
+
+.btnImages{
+  font-size: 15px;
+  background-color: transparent;
+  transition: all 0.5s;
+  cursor: pointer;
+  margin-left: 20px;
+}
+
+.btnImages:hover{
+  -webkit-transform: scale(1.5);
+  transform: scale(1.5);
+}

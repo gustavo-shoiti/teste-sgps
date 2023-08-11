@@ -1,4 +1,4 @@
-<app-card #alterarTicket #card>
+<app-card #alterarTicket #card [dialogClass]="'w-100'" [footer]="false">
   <div class="app-card-header col row">
     <div class="col">
       <label class="col">{{titulo}}</label>
@@ -24,9 +24,9 @@
         <form [formGroup]="formularioDados">
           <div class="row">
             <div class="col-md-2">
-              <input #event autofocus #txtTicketHTML class="form-control
+              <input #txtTicketHTML class="form-control
                 form-control-sm condensed" formControlName="txtTicket" type="number"
-                (keyup.enter)="buscarTicket(event.value)" onClick="this.select();" *ngIf="!this.loading">
+                (keyup.enter)="buscarTicket(txtTicketHTML.value)" onClick="this.select();" *ngIf="!this.loading">
               <div class="col" *ngIf="this.loading" style="text-align: center">
                 <span class="spinner-border" role="status" style="width: 15px; height: 15px;"></span>
               </div>
@@ -537,12 +537,12 @@
   <div class="app-card-footer">
     <div class="row">
       <div class="col-md-6">
-        <button class="btn btn-danger condensed col-md-12" (click)="this.cancelarAlteracoes();this.onClose()">
+        <button class="btn btn-danger condensed-button col-md-12" (click)="this.cancelarAlteracoes();this.onClose()">
           <i class="icofont icofont-minus-circle"></i> Cancelar
         </button>
       </div>
       <div class="col-md-6">
-        <button class="btn btn-primary condensed col-md-12" [disabled]="btnSalvar"
+        <button class="btn btn-primary condensed-button col-md-12" [disabled]="btnSalvar"
           (click)="this.verificarTicketNaAta()">
           <span class="spinner-border" *ngIf="salvando" role="status" style="width: 15px; height: 15px;"></span>
           <i *ngIf="!salvando" class="icofont icofont-check-circled"></i> Salvar

@@ -73,7 +73,7 @@ export class AlertService {
       confirmButtonColor: '#3085d6',
       cancelButtonColor: '#3085d6',
       confirmButtonText: 'Substituir',
-      cancelButtonText: 'Preencher..',      
+      cancelButtonText: 'Preencher..',
     }).then((result) => {
       if (result.value) {
         callbackConfirmYes();

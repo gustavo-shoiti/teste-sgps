@@ -13,9 +13,9 @@ export class VersaoSistemaComponent implements OnInit {
   visivel = false;
   @Input() index: number = 0;
   openCard =false;
-  
+
   @ViewChild('versao', { static: true }) versao!: CardComponent;
-  
+
 
   mensagem: string = "";
   mensagemRecebida: string = "";
@@ -25,11 +25,11 @@ export class VersaoSistemaComponent implements OnInit {
     this.subscription = this.sharedService.mensagem$.subscribe(mensagem => {
       this.mensagemRecebida = mensagem;
     });
-    
+
   }
 
   ngOnInit() {
-  //  this.show();   
+  //  this.show();
   }
 
   enviar() {
@@ -50,7 +50,7 @@ export class VersaoSistemaComponent implements OnInit {
   }
 
   open(){
-    this.home.openTicket()
+    // this.home.openTicket()
   }
 
 }
