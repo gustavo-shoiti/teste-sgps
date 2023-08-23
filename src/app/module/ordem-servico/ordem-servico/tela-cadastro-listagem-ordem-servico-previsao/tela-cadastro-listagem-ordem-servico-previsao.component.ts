@@ -1,4 +1,3 @@
-import { formatDate } from '@angular/common';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { FiltroConst } from 'src/app/const/filtro-const';
 import { NotificationConst } from 'src/app/const/notification-const';
@@ -111,7 +110,6 @@ export class TelaCadastroListagemOrdemServicoPrevisaoComponent implements OnInit
       if (!listarPermitirExcluir) {
 
         if (AmfUtil.validarResponse(res)) {
-          console.log('buscarTipoPrazoPrevisao')
           this.ordprev.dataversao = DateField.dateFormat("DD/MM/YYYY", this.dtPrevisao);
           this.ordprev.justificat = this.txtJustificativa.toString();
           this.ordprev.fkTipPrazo = Object.assign(new TipoPrazoPrevisao(), res.data.body).id;

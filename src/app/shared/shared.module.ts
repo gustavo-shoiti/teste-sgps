@@ -4,7 +4,7 @@ import { HomeComponent } from 'src/app/component/home/home.component';
 import { LoginComponent } from 'src/app/component/login/login.component';
 import { MenuComponent } from '../component/menu/menu.component';
 import { VersaoSistemaComponent } from '../module/geral/versao-sistema/versao-sistema.component';
-import { AlterarTicketComponent } from '../module/desenvolvimento/ticket/alterar-ticket/alterar-ticket.component';
+import { AlterarTicketComponent } from '../module/desenvolvimento/alterar-ticket/alterar-ticket.component';
 import { CardComponent } from './card/card.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ToastrModule } from 'ngx-toastr';
@@ -18,12 +18,14 @@ import { SganexoComponent } from '../component/sganexo/sganexo/sganexo.component
 import { VisualizarImagemComponent } from '../component/sganexo/sganexo/modal/visualizar-imagem/visualizar-imagem.component';
 import { RenomearAnexoComponent } from '../component/sganexo/sganexo/modal/renomear-anexo/renomear-anexo.component';
 import { BrowserModule } from '@angular/platform-browser';
-import { ModalMotivoPontoAlteradoComponent } from '../module/desenvolvimento/ticket/alterar-ticket/modal-motivo-ponto-alterado/modal-motivo-ponto-alterado.component';
-import { ModalListagemApontamentoComponent } from '../module/desenvolvimento/ticket/alterar-ticket/modal-listagem-apontamento/modal-listagem-apontamento.component';
-import { OrdemServicoComponent } from '../module/ordem-servico/module/ordem-servico/ordem-servico.component';
-import { TelaCadastroDetalheAtendimentoComponent } from '../module/ordem-servico/module/ordem-servico/tela-cadastro-detalhe-atendimento/tela-cadastro-detalhe-atendimento.component';
-import { TelaCadastroListagemOrdemServicoPrevisaoComponent } from '../module/ordem-servico/module/ordem-servico/tela-cadastro-listagem-ordem-servico-previsao/tela-cadastro-listagem-ordem-servico-previsao.component';
-import { TelaCadastroListagemOrdemServicoTestadoComponent } from '../module/ordem-servico/module/ordem-servico/tela-cadastro-listagem-ordem-servico-testado/tela-cadastro-listagem-ordem-servico-testado.component';
+import { ModalMotivoPontoAlteradoComponent } from '../module/desenvolvimento/alterar-ticket/modal-motivo-ponto-alterado/modal-motivo-ponto-alterado.component';
+import { ModalListagemApontamentoComponent } from '../module/desenvolvimento/alterar-ticket/modal-listagem-apontamento/modal-listagem-apontamento.component';
+import { OrdemServicoComponent } from '../module/ordem-servico/ordem-servico/ordem-servico.component';
+import { TelaCadastroDetalheAtendimentoComponent } from '../module/ordem-servico/ordem-servico/tela-cadastro-detalhe-atendimento/tela-cadastro-detalhe-atendimento.component';
+import { TelaCadastroListagemOrdemServicoPrevisaoComponent } from '../module/ordem-servico/ordem-servico/tela-cadastro-listagem-ordem-servico-previsao/tela-cadastro-listagem-ordem-servico-previsao.component';
+import { TelaCadastroListagemOrdemServicoTestadoComponent } from '../module/ordem-servico/ordem-servico/tela-cadastro-listagem-ordem-servico-testado/tela-cadastro-listagem-ordem-servico-testado.component';
+import { TelaCadastroListagemOsVinculadaComponent } from '../module/ordem-servico/ordem-servico/tela-cadastro-listagem-os-vinculada/tela-cadastro-listagem-os-vinculada.component';
+import { TelaCadastroMotivoAlteracaoComponent } from '../module/ordem-servico/ordem-servico/tela-cadastro-motivo-alteracao/tela-cadastro-motivo-alteracao.component';
 
 
 @NgModule({
@@ -43,7 +45,9 @@ import { TelaCadastroListagemOrdemServicoTestadoComponent } from '../module/orde
     OrdemServicoComponent,
     TelaCadastroDetalheAtendimentoComponent,
     TelaCadastroListagemOrdemServicoPrevisaoComponent,
-    TelaCadastroListagemOrdemServicoTestadoComponent
+    TelaCadastroListagemOrdemServicoTestadoComponent,
+    TelaCadastroListagemOsVinculadaComponent,
+    TelaCadastroMotivoAlteracaoComponent
   ],
   imports: [
     CommonModule,

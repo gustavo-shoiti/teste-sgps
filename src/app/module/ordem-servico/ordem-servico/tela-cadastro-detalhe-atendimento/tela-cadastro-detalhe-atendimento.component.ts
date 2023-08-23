@@ -73,7 +73,7 @@ export class TelaCadastroDetalheAtendimentoComponent implements OnInit {
 
 
     } catch (error: any) {
-      console.log(error);
+      console.error(error);
       this._notificacaoService.error(NotificationConst.TITLE_DEFAULT, error);
     }
   }
@@ -116,7 +116,7 @@ export class TelaCadastroDetalheAtendimentoComponent implements OnInit {
         this.hide();
 
       } catch (error: any) {
-        console.log(error);
+        console.error(error);
         this._notificacaoService.error(NotificationConst.TITLE_DEFAULT, error);
       }
 
@@ -140,7 +140,7 @@ export class TelaCadastroDetalheAtendimentoComponent implements OnInit {
         }
 
       } catch (error: any) {
-        console.log(error);
+        console.error(error);
         this._notificacaoService.error(NotificationConst.TITLE_DEFAULT, error);
       }
     }

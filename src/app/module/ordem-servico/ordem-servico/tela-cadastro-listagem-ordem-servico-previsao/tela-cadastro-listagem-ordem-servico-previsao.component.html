@@ -14,7 +14,7 @@
     <div class="row col">
       <div class="row col">
         <label for="" class="col-md-3 condensed-alinhado">Filtro:</label>
-        <ng-select class="col form-control-sm condensed" [items]="_cmbFiltrarPor"
+        <ng-select class="col form-control-sm condensed-select" [items]="_cmbFiltrarPor"
         bindLabel="label" bindValue="value" [(ngModel)]="cmbFiltrarPor"  (keyup.enter)="listar()"></ng-select>
       </div>
       <div class="row col">
@@ -62,7 +62,7 @@
         <button class="btn btn-primary col-md-12 condensed" (click)="salvar()"><i class="icofont icofont-check-circled size-icon-button"  style="color: greenyellow;"></i> Salvar</button>
       </div>
     </div>
-    <div class="col-md-12 mt-3 table-responsive" style="height: 150px">
+    <div class="col-md-12 mt-3 table-responsive"  style="overflow: auto; width: 100%; height: 300px;">
       <table class="table table-hover table-ligh table-sgpsweb">
         <thead>
           <tr>

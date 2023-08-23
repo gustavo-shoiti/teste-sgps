@@ -1,4 +1,4 @@
-<app-card #alterarTicket #card [dialogClass]="'w-100'" [footer]="false">
+<app-card #alterarTicket #card [dialogClass]="'w-100'">
   <div class="app-card-header col row">
     <div class="col">
       <label class="col">{{titulo}}</label>
@@ -28,7 +28,7 @@
                 form-control-sm condensed" formControlName="txtTicket" type="number"
                 (keyup.enter)="buscarTicket(txtTicketHTML.value)" onClick="this.select();" *ngIf="!this.loading">
               <div class="col" *ngIf="this.loading" style="text-align: center">
-                <span class="spinner-border" role="status" style="width: 15px; height: 15px;"></span>
+                <span class="spinner-border text-primary" role="status" style="width: 15px; height: 15px;"></span>
               </div>
             </div>
             <div class="col-md-2 row">
@@ -397,7 +397,7 @@
               <form [formGroup]="formularioAbaDetalheTicket" class="row">
 
                 <div class="col-md-6 mt-3">
-                  <div *ngIf="this.codOrd != null" class="col row">
+                  <div *ngIf="this.codOrd != 0" class="col row">
                     <button type="button" style="border: none; background-color: transparent;"
                       (click)="abrirListagemApontamento()"
                       title="A produtividade deste ticket é calculada sem considerar sprint.">
@@ -437,10 +437,10 @@
                       (ngModelChange)="changeLocalizarRevisao($event)">
                   </div>
                   <div class="row col" *ngIf="isRev">
-                    <button type="button" class="col" id="revisaoOrigem"
+                    <button type="button" class="col revisao" id="revisaoOrigem"
                       (click)="vizualizaOrdemServico(this.ticketRevisaoOrigemRetorno)"
-                      style="border: none; background-color: white;">
-                      <small>{{this._revisaoOrigemRetorno}}</small>
+                      style="border: none; text-overflow: ellipsis; white-space: nowrap; overflow: hidden;">
+                      <small title="{{this._revisaoOrigemRetorno}}">{{this._revisaoOrigemRetorno}}</small>
                     </button>
                   </div>
                   <div class="row col" *ngIf="isNp">
@@ -520,6 +520,7 @@
 
               </form>
             </div>
+            <!-- ------------------Aba Anexos------------------- -->
             <div class="tab-pane fade" id="anexos" role="tabpanel" aria-la0belledby="anexos">
               <div class="col mt-3">
                 <app-sganexo [serviceEntidade]="_serviceAnexo" [tipoFiltro]="_tipoFiltro"

@@ -3,14 +3,16 @@ import { Injectable } from '@angular/core';
 import { AmfAbstractService } from '../amf.abstract.service';
 import { ResponseAmf } from '../../model/shared/response-amf';
 import { ServiceConst } from '../../const/service-const';
+import { CookieService } from 'ngx-cookie-service';
+import { TokenCookieService } from 'src/app/cookie/token-cookie.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class EstadoService extends AmfAbstractService<ResponseAmf> {
 
-  constructor() {
-    super(EstadoService.name, ServiceConst.ESTADO);
+  constructor(_cookieService: CookieService) {
+    super(EstadoService.name, ServiceConst.ESTADO,new TokenCookieService(_cookieService));
   }
 
   listar(filtro: Filtro[]): Promise<ResponseAmf> {

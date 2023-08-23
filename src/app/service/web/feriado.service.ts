@@ -4,14 +4,16 @@ import {AmfAbstractService} from '../amf.abstract.service';
 import {ResponseAmf} from '../../model/shared/response-amf';
 import {ServiceConst} from '../../const/service-const';
 import { Feriado } from 'src/app/model/web/feriado';
+import { CookieService } from 'ngx-cookie-service';
+import { TokenCookieService } from 'src/app/cookie/token-cookie.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class FeriadoService extends AmfAbstractService<ResponseAmf> {
 
-  constructor() {
-    super(FeriadoService.name, ServiceConst.FERIADO);
+  constructor(_cookieService: CookieService) {
+    super(FeriadoService.name, ServiceConst.FERIADO,new TokenCookieService(_cookieService));
   }
 
   listar(filtro: Filtro[]): Promise<ResponseAmf> {

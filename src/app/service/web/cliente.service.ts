@@ -4,6 +4,8 @@ import {ResponseAmf} from '../../model/shared/response-amf';
 import {ServiceConst} from '../../const/service-const';
 import { Filtro } from 'src/app/model/filtro/filtro';
 import { Cliente } from 'src/app/model/sgps/cliente';
+import { CookieService } from 'ngx-cookie-service';
+import { TokenCookieService } from 'src/app/cookie/token-cookie.service';
 
 
 @Injectable({
@@ -11,8 +13,8 @@ import { Cliente } from 'src/app/model/sgps/cliente';
 })
 export class ClienteService extends AmfAbstractService<ResponseAmf> {
 
-  constructor() {
-    super(ClienteService.name, ServiceConst.CLIENTE);
+  constructor(_cookieService: CookieService) {
+    super(ClienteService.name, ServiceConst.CLIENTE,new TokenCookieService(_cookieService));
   }
 
   listar(filtro: Filtro[], quantidade?: number): Promise<ResponseAmf> {

@@ -19,6 +19,7 @@ export class ModalListagemApontamentoComponent implements OnInit {
   _apontamentoGeralDesenvolvimento: any[] = [];
   _apontamento: any[] = [];
   isChecked: boolean = false;
+  carregando: boolean = false;
 
 
   constructor(private _agendamentoGeralDesenvolvimentoService: AgendamentoGeralDesenvolvimentoService) { }
@@ -28,6 +29,15 @@ export class ModalListagemApontamentoComponent implements OnInit {
   open(codOrd: any) {
     this.listar(codOrd);
     this.modalListagemApontamento.show();
+  }
+
+  closed(){
+    this.tempoTotalFormatado = "";
+    this._apontamentoGeralDesenvolvimento = [];
+    this._apontamento = [];
+    this.isChecked = false;
+    this.carregando = false;
+    this.modalListagemApontamento.hide();
   }
 
   async verificaCheckProdutividade(event: any) {
@@ -50,6 +60,7 @@ export class ModalListagemApontamentoComponent implements OnInit {
   }
 
   async listar(codOrd: string) {
+    this.carregando = true;
     let filtros = new Array<Filtro>();
     let filtroApontamento: Filtro;
     try {
@@ -79,6 +90,7 @@ export class ModalListagemApontamentoComponent implements OnInit {
       }
     }
     this.tempoTotalFormatado = FunctionsUtil.horaNumberToString(somaTempo);
+    this.carregando = false;
   }
 }
 

@@ -39,6 +39,8 @@ export class AuthService {
 
   async login(credenciais: any){
     try {
+      console.log('AuthService this._tokenCookie.get() 2 ',this._tokenCookie.get())
+
       let res = await this._usuarioService.login(credenciais.login, credenciais.password);
 
       if (!res.data.body.ERRO) {
@@ -69,9 +71,14 @@ export class AuthService {
   }
 
   private async entrar(usuario: Usuario) {
-    this.loadAcoes()
+    await this.loadAcoes()
     await this.loadParam(usuario);
+
+    console.log('entrar ', usuario.token)
+
     this._usuarioStorageService.set(usuario);
+
+
     this._tokenCookie.set(usuario.token);
     await this._router.navigate(['/home']);
 

@@ -3,6 +3,8 @@ import {AmfAbstractService} from '../amf.abstract.service';
 import {ResponseAmf} from '../../model/shared/response-amf';
 import {ServiceConst} from '../../const/service-const';
 import { Filtro } from 'src/app/model/filtro/filtro';
+import { CookieService } from 'ngx-cookie-service';
+import { TokenCookieService } from 'src/app/cookie/token-cookie.service';
 
 @Injectable({
   providedIn: 'root'
@@ -10,8 +12,8 @@ import { Filtro } from 'src/app/model/filtro/filtro';
 
 export class ProjetoService extends AmfAbstractService<ResponseAmf>{
 
-  constructor() {
-    super(ProjetoService.name, ServiceConst.PROJETO);
+  constructor(_cookieService: CookieService) {
+    super(ProjetoService.name, ServiceConst.PROJETO,new TokenCookieService(_cookieService));
    }
 
    listar(filtro: Filtro[], qtde: number = 100): Promise<ResponseAmf> {

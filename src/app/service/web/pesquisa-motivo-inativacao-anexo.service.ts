@@ -3,14 +3,16 @@ import { AmfAbstractService } from '../amf.abstract.service';
 import { Injectable } from '@angular/core';
 import { ResponseAmf } from '../../model/shared/response-amf';
 import { Filtro } from 'src/app/model/filtro/filtro';
+import { CookieService } from 'ngx-cookie-service';
+import { TokenCookieService } from 'src/app/cookie/token-cookie.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class PesquisaMotivoInativacaoAnexoService extends AmfAbstractService<ResponseAmf> {
 
-  constructor() {
-    super(PesquisaMotivoInativacaoAnexoService.name, ServiceConst.PESQUISA_MOTIVO_INATIVACAO_ANEXO);
+  constructor(_cookieService: CookieService) {
+    super(PesquisaMotivoInativacaoAnexoService.name, ServiceConst.PESQUISA_MOTIVO_INATIVACAO_ANEXO,new TokenCookieService(_cookieService));
   }
 
   listar(filtro: Array<Filtro>, comArquivo: boolean = false): Promise<ResponseAmf> {

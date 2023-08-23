@@ -6,14 +6,16 @@ import { AmfAbstractService } from '../amf.abstract.service';
 import { Injectable } from '@angular/core';
 import { Filtro } from 'src/app/model/filtro/filtro';
 import { VinculoTecnicoProduto } from 'src/app/model/web/vinculo-tecnico-produto';
+import { CookieService } from 'ngx-cookie-service';
+import { TokenCookieService } from 'src/app/cookie/token-cookie.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class VinculoTecnicoProdutoService extends AmfAbstractService<ResponseAmf>{
 
-  constructor() {
-    super(VinculoTecnicoProdutoService.name, ServiceConst.VINCULO_TECNICO_PRODUTO);
+  constructor(_cookieService: CookieService) {
+    super(VinculoTecnicoProdutoService.name, ServiceConst.VINCULO_TECNICO_PRODUTO,new TokenCookieService(_cookieService));
   }
 
   localizar(ordemServicoProduto : string, milestone: string ): Promise<ResponseAmf>{
@@ -28,7 +30,7 @@ export class VinculoTecnicoProdutoService extends AmfAbstractService<ResponseAmf
     return super.invoke('excluir', [id]);
   }
 
-  salvar(VinculoTecnicoProduto: VinculoTecnicoProduto): Promise<ResponseAmf> {  
+  salvar(VinculoTecnicoProduto: VinculoTecnicoProduto): Promise<ResponseAmf> {
     return super.invoke('salvar', [VinculoTecnicoProduto]);
   }
 }

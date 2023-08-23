@@ -4,14 +4,16 @@ import { ServiceConst } from 'src/app/const/service-const';
 import { ResponseAmf } from 'src/app/model/shared/response-amf';
 import { AmfAbstractService } from '../amf.abstract.service';
 import { FilialService } from './cad-fil.service';
+import { CookieService } from 'ngx-cookie-service';
+import { TokenCookieService } from 'src/app/cookie/token-cookie.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AdiopeService extends AmfAbstractService<ResponseAmf>{
 
-  constructor() {
-    super(FilialService.name, ServiceConst.ADIOPE);
+  constructor(_cookieService: CookieService) {
+    super(FilialService.name, ServiceConst.ADIOPE, new TokenCookieService(_cookieService));
   }
 
   listar(tipo: Array<any>){

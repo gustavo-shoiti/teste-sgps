@@ -4,14 +4,16 @@ import { ResponseAmf } from './../../model/shared/response-amf';
 import { AmfAbstractService } from '../amf.abstract.service';
 import { ServiceConst } from './../../const/service-const';
 import { Injectable } from '@angular/core';
+import { CookieService } from 'ngx-cookie-service';
+import { TokenCookieService } from 'src/app/cookie/token-cookie.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class RevisionService extends AmfAbstractService<ResponseAmf>{
 
-  constructor() {
-    super(RevisionService.name, ServiceConst.REVISION);
+  constructor(_cookieService: CookieService) {
+    super(RevisionService.name, ServiceConst.REVISION,new TokenCookieService(_cookieService));
    }
 
    localizar(revisaoOrigemRetorno: string): Promise<ResponseAmf>{

@@ -107,5 +107,18 @@ body {
   font-size: 20px ;
 }
 
+.btnImages{
+  transition: all 0.5s;
+  cursor: pointer;
+  margin-left: 20px;
+  background-color: transparent;
+}
+
+.btnImages:hover{
+  -webkit-transform: scale(1.5);
+  transform: scale(1.5);
+}
+
+
 
 

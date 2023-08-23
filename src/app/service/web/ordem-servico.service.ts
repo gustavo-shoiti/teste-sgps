@@ -6,7 +6,8 @@ import { OrdemServico } from './../../model/web/ordem-servico';
 import { Injectable } from '@angular/core';
 import { Cliente } from 'src/app/model/sgps/cliente';
 import { OSTestadaObservacao } from 'src/app/model/web/ostestada-observacao';
-
+import { CookieService } from 'ngx-cookie-service';
+import { TokenCookieService } from 'src/app/cookie/token-cookie.service';
 
 @Injectable({
   providedIn: 'root'
@@ -14,8 +15,8 @@ import { OSTestadaObservacao } from 'src/app/model/web/ostestada-observacao';
 
 export class OrdemServicoService extends AmfAbstractService<ResponseAmf> {
 
-  constructor() {
-    super(OrdemServicoService.name, ServiceConst.ORDEM_SERVICO);
+  constructor(_cookieService: CookieService) {
+    super(OrdemServicoService.name, ServiceConst.ORDEM_SERVICO,new TokenCookieService(_cookieService));
   }
 
   listar(filtro: Filtro[], numeroMaximoOS: number, offset: number = 0, trazerTickethistorico: boolean = true): Promise<ResponseAmf> {

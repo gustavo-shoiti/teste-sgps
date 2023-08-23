@@ -7,7 +7,7 @@
       <div class="row col-md-11" *ngIf="!this.carregando" style="text-align: start;">
         <label style="font-weight:bold; margin-top: auto;margin-bottom: auto;"
           [ngStyle]="{'color': msgFinalizado ? 'red': ''}" class="col-auto">O.S.: </label>
-        <input autofocus #txtReabrirOSHTML class="col-md-1 form-control-sm" type="number" (keyup.enter)="buscarOrdemServico(txtReabrirOS)"
+        <input autofocus #txtReabrirOSHTML class="col-md-1" style="border-radius: 8px; border: solid 1px; outline: #0d6efd;" type="number" (keyup.enter)="buscarOrdemServico(txtReabrirOS)"
           [(ngModel)]="txtReabrirOS" [disabled]="txtReabrirOSDisabled"
           [ngStyle]="{'color': msgFinalizado ? 'red': ''}" />
         <label #tituloInnerHTML class="modal-title col-auto"
@@ -203,7 +203,7 @@
             <div class="row mt-3">
               <div class="col-md-6">
                 <label>Descrição dos Serviços:</label>
-                <textarea [disabled]="apenasVisualizar" id="txtDescricaoServico" class="condensed"
+                <textarea #txtDescricaoHTML [disabled]="apenasVisualizar" id="txtDescricaoServico" class="condensed"
                   style="width: 100%; height: 150px;" [(ngModel)]="txtDescricaoServico" (click)="focoCampo('descricao')"
                   (ngModelChange)="focoCampo('descricao')"></textarea>
               </div>
@@ -1040,7 +1040,9 @@
   </div>
 </app-card>
 <app-tela-cadastro-detalhe-atendimento #modalDetalheAtendimento></app-tela-cadastro-detalhe-atendimento>
-<app-tela-cadastro-listagem-ordem-servico-previsao #telaCadastroListagemOrdemServicoPrevisao></app-tela-cadastro-listagem-ordem-servico-previsao>
-<app-tela-cadastro-listagem-ordem-servico-testado #telaCadastroListagemOrdemServicoTestado></app-tela-cadastro-listagem-ordem-servico-testado>
+<app-tela-cadastro-listagem-ordem-servico-previsao #modalCadastroListagemOrdemServicoPrevisao></app-tela-cadastro-listagem-ordem-servico-previsao>
+<app-tela-cadastro-listagem-ordem-servico-testado #modalCadastroListagemOrdemServicoTestado (salvarOrdemServico)="salvarOrdemServicoRetorno($event)"></app-tela-cadastro-listagem-ordem-servico-testado>
+<app-tela-cadastro-listagem-os-vinculada #modalListagemOsVinculada></app-tela-cadastro-listagem-os-vinculada>
+<app-tela-cadastro-motivo-alteracao #modalCadastroMotivoAlteracao></app-tela-cadastro-motivo-alteracao>
 
 

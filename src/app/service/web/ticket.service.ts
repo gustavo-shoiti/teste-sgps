@@ -5,14 +5,16 @@ import { AmfAbstractService } from '../amf.abstract.service';
 import { ResponseAmf } from './../../model/shared/response-amf';
 import { ServiceConst } from './../../const/service-const';
 import { Injectable } from '@angular/core';
+import { CookieService } from 'ngx-cookie-service';
+import { TokenCookieService } from 'src/app/cookie/token-cookie.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class TicketService extends AmfAbstractService<ResponseAmf>{
 
-  constructor() {
-    super(TicketService.name, ServiceConst.TICKET);
+  constructor(_cookieService: CookieService) {
+    super(TicketService.name, ServiceConst.TICKET,new TokenCookieService(_cookieService));
   }
 
   getTipoRetrabalho(){

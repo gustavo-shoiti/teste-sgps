@@ -246,6 +246,7 @@ export class AlterarTicketComponent {
   }
 
   async abrirTelaTicket() {
+    this.objetoAnexos = [];
     this.card.show()
     await this.dadosUsuario();
     this.dadosParametro();
@@ -299,8 +300,6 @@ export class AlterarTicketComponent {
         this.objetoAnexos.push(anexo)
       }
     });
-    console.log('this.objetoAnexos',this.objetoAnexos)
-
   }
 
   public tools: object = {
@@ -444,7 +443,6 @@ export class AlterarTicketComponent {
       let res = await this._ticketService.localizar(this.codOrd);
       this.ticket = Object.assign(new Ticket(), res.data.body);
       let milestoneExiste: Boolean = false;
-      this.limparTodosCampos();
 
       if (this.ticket.id != 0) {
         this.editarInformacoes(this.ticket);
@@ -602,14 +600,20 @@ export class AlterarTicketComponent {
     this.revisaoOrigem = rev;
     let ticketDetalhes = this.formularioAbaDetalheTicket.value;
 
-    if (ticketDetalhes.revisaoOrigemRetorno) {
-      this.isRev = true;
+    if (ticketDetalhes.txtRevisaoOrigemRetorno) {
       let res = await this._revisionService.localizar(this.revisaoOrigem);
 
       let revisaoOrigemRetorno = Object.assign(new Revision(), res.data.body);
 
+      if(!revisaoOrigemRetorno.ticket){
+        this.isRev = false;
+        return;
+      }
+
       this.ticketRevisaoOrigemRetorno = revisaoOrigemRetorno.ticket;
       this._revisaoOrigemRetorno = revisaoOrigemRetorno.author + "( " + revisaoOrigemRetorno.ticket + " )";
+
+      this.isRev = true;
     }
     else {
       this.isRev = false;
@@ -864,6 +868,9 @@ export class AlterarTicketComponent {
     this.chkTeste = true;
     this.chkVisto = false;
     this.btnSalvar = true;
+    this.produtividade = "";
+    this.codOrd = 0;
+    this.abaSituacao = false;
 
     this.tabSelecionada = "requisitos";
     this.titulo = "Alterar Ticket"
@@ -1086,6 +1093,7 @@ export class AlterarTicketComponent {
         this.loading = false;
       }
     }
+    this.habilitaBotoeSalvar(false)
   }
 
   async verificaSalvarBotoesInvertidos() {
@@ -1693,7 +1701,7 @@ export class AlterarTicketComponent {
 
     this.ticket.summary = ticketForm.txtDescricao;
     this.ticket.pontos = ticketForm.cmbPontos;
-    if (ticketDetalhesForm.revisao = 'nao') {
+    if (ticketDetalhesForm.revisao == 'nao') {
       this.ticket.pesoPlanejadoTeste = "ST";
     } else {
       this.ticket.pesoPlanejadoTeste = ticketDetalhesForm.pesoPlanejadoTeste;
@@ -1786,7 +1794,7 @@ export class AlterarTicketComponent {
       return;
     }
 
-    if (ticketDetalhesForm.pontosRetrabalho != null && ticketDetalhesForm.cmbTipo.name != TicketConst.TIPO_ERRO && ticketDetalhesForm.cmbTipo.name != TicketConst.TIPO_ERRO_PARADA && ticketDetalhesForm.cmbTipo.name != TicketConst.TIPO_ERRO_RETORNO) {
+    if (ticketDetalhesForm.pontosRetrabalho != null && ticketDetalhesForm.cmbTipo != TicketConst.TIPO_ERRO && ticketDetalhesForm.cmbTipo != TicketConst.TIPO_ERRO_PARADA && ticketDetalhesForm.cmbTipo != TicketConst.TIPO_ERRO_RETORNO) {
       if ((Number(ticketDetalhesForm.pontosRetrabalho) > Number(ticketForm.cmbPontos))) {
         this.tabSelecionada = 'detalhes';
         await this._alertService.message("ATENÇÃO", "Não é permitido que a pontuação do retrabalho seja maior que a pontuação do ticket!");
@@ -2004,7 +2012,8 @@ export class AlterarTicketComponent {
   abreOrdemServico() {
     if(this.codOrd == 0)
       return;
-    this.homeComponent.openOrdemServico(this.codOrd, false, true)
+
+    this.homeComponent.openOrdemServico(this.codOrd, true, false)
   }
 
   habilitarMotivo() {
@@ -2013,6 +2022,14 @@ export class AlterarTicketComponent {
     } else {
       this.formularioAbaDetalheTicket.controls['txtMotivoPontoAlterado'].enable();
     }
+  }
+
+  vizualizaOrdemServico(ticket: string){
+    if(ticket == null)
+      return;
+
+    this.homeComponent.openOrdemServico(this.codOrd, true, true);
+
   }
 
   hide(){
@@ -2024,10 +2041,6 @@ export class AlterarTicketComponent {
   }
 
   refazer(){
-
-  }
-
-  vizualizaOrdemServico(revisao: string){
 
   }
 

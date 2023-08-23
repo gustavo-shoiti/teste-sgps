@@ -15,15 +15,12 @@ export class AuthGuard{
     this._tokenCookie = new TokenCookieService(_cookieService);
   }
 
-  canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {    
+  canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
     return this.verificaRotaAlterarSenha();
   }
-  
+
   private async verificaRotaAlterarSenha(){
     let token = this._tokenCookie.get()
-    
-    console.log('verificaRotaAlterarSenha',token)
-    
     if(token){
       return true;
     }else{

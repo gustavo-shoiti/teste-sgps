@@ -1,8 +1,8 @@
 import { Component, ComponentFactoryResolver, OnInit, ViewChild, ViewContainerRef } from '@angular/core';
 import { Router, Routes } from '@angular/router';
-import { AlterarTicketComponent } from 'src/app/module/desenvolvimento/ticket/alterar-ticket/alterar-ticket.component';
+import { AlterarTicketComponent } from 'src/app/module/desenvolvimento/alterar-ticket/alterar-ticket.component';
 import { VersaoSistemaComponent } from 'src/app/module/geral/versao-sistema/versao-sistema.component';
-import { OrdemServicoComponent } from 'src/app/module/ordem-servico/module/ordem-servico/ordem-servico.component';
+import { OrdemServicoComponent } from 'src/app/module/ordem-servico/ordem-servico/ordem-servico.component';
 
 @Component({
   selector: 'app-home',

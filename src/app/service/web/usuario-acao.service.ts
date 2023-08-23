@@ -4,14 +4,16 @@ import {ResponseAmf} from '../../model/shared/response-amf';
 import {ServiceConst} from '../../const/service-const';
 import { Filtro } from 'src/app/model/filtro/filtro';
 import { UsuarioAcao } from 'src/app/model/web/usuario-acao';
+import { CookieService } from 'ngx-cookie-service';
+import { TokenCookieService } from 'src/app/cookie/token-cookie.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class UsuarioAcaoService extends AmfAbstractService<ResponseAmf> {
 
-  constructor() {
-    super(UsuarioAcaoService.name, ServiceConst.USUARIO_ACAO);
+  constructor(_cookieService: CookieService) {
+    super(UsuarioAcaoService.name, ServiceConst.USUARIO_ACAO,new TokenCookieService(_cookieService));
   }
 
   listar(filtro: Filtro[]): Promise<ResponseAmf> {

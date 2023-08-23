@@ -7,14 +7,16 @@ import { ServiceConst } from './../../const/service-const';
 import { ResponseAmf } from './../../model/shared/response-amf';
 import { AmfAbstractService } from '../amf.abstract.service';
 import { Injectable } from '@angular/core';
+import { CookieService } from 'ngx-cookie-service';
+import { TokenCookieService } from 'src/app/cookie/token-cookie.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class UtilitarioService extends AmfAbstractService<ResponseAmf>{
 
-  constructor() {
-    super(UtilitarioService.name, ServiceConst.UTILITARIO);
+  constructor(_cookieService: CookieService) {
+    super(UtilitarioService.name, ServiceConst.UTILITARIO,new TokenCookieService(_cookieService));
   }
 
   dataAtual(formatoData: string) {

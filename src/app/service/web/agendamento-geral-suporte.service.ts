@@ -1,18 +1,20 @@
 import { Injectable } from '@angular/core';
+import { CookieService } from 'ngx-cookie-service';
 import { ServiceConst } from 'src/app/const/service-const';
 import { Filtro } from 'src/app/model/filtro/filtro';
 import { ResponseAmf } from 'src/app/model/shared/response-amf';
 import { AgendamentoGeral } from 'src/app/model/web/agendamento-geral';
 import { OrdemServico } from 'src/app/model/web/ordem-servico';
 import { AmfAbstractService } from '../amf.abstract.service';
+import { TokenCookieService } from 'src/app/cookie/token-cookie.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AgendamentoGeralSuporteService extends AmfAbstractService<ResponseAmf> {
 
-  constructor() {
-    super(AgendamentoGeralSuporteService.name, ServiceConst.AGENDAMENTO_GERAL_SUPORTE);
+  constructor(_cookieService: CookieService) {
+    super(AgendamentoGeralSuporteService.name, ServiceConst.AGENDAMENTO_GERAL_SUPORTE,new TokenCookieService(_cookieService));
   }
 
   salvar(agendamento: AgendamentoGeral, _arrayDiasSemanaSelecionado: []){

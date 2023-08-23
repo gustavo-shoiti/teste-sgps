@@ -4,14 +4,16 @@ import { ServiceConst } from 'src/app/const/service-const';
 import { Filtro } from 'src/app/model/filtro/filtro';
 import { ResponseAmf } from 'src/app/model/shared/response-amf';
 import { AmfAbstractService } from '../amf.abstract.service';
+import { CookieService } from 'ngx-cookie-service';
+import { TokenCookieService } from 'src/app/cookie/token-cookie.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class PriorizacaoService extends AmfAbstractService<ResponseAmf>{
 
-  constructor() {
-    super(PriorizacaoService.name, ServiceConst.PRIORIZACAO);
+  constructor(_cookieService: CookieService) {
+    super(PriorizacaoService.name, ServiceConst.PRIORIZACAO,new TokenCookieService(_cookieService));
    }
 
   listar(filtros: Filtro[]){

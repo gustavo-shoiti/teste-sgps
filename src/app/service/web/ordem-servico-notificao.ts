@@ -3,6 +3,8 @@ import { ResponseAmf } from './../../model/shared/response-amf';
 import { AmfAbstractService } from '../amf.abstract.service';
 import { ServiceConst } from './../../const/service-const';
 import { Injectable } from '@angular/core';
+import { CookieService } from 'ngx-cookie-service';
+import { TokenCookieService } from 'src/app/cookie/token-cookie.service';
 
 
 @Injectable({
@@ -11,8 +13,8 @@ import { Injectable } from '@angular/core';
 
 export class OrdemServicoServiceNotificacao extends AmfAbstractService<ResponseAmf> {
 
-  constructor() {
-    super(OrdemServicoServiceNotificacao.name, ServiceConst.ORDEM_SERVICO_NOTIFICACAO);
+  constructor(_cookieService: CookieService) {
+    super(OrdemServicoServiceNotificacao.name, ServiceConst.ORDEM_SERVICO_NOTIFICACAO,new TokenCookieService(_cookieService));
   }
 
   listar(filtro: Filtro[]): Promise<ResponseAmf> {

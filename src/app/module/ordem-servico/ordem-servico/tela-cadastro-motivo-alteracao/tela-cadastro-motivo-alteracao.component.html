@@ -1,0 +1,28 @@
+<app-modal-basic #modal [dialogClass]="'modal-lg'">
+  <div class="app-modal-header col row">
+    <div class="col">
+      <label class="col">Motivo e Resultado esperado da alteração</label>
+    </div>
+    <div class="col-auto align-content-end">
+      <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;"
+        (click)="this.modal.hide()">
+        <span style="font-size: 15px;">&times;</span>
+      </button>
+    </div>
+  </div>
+  <div class="app-modal-body">
+    <div class="row col">
+      <label class="col-auto">Motivo da Alteração: </label>
+      <textarea class="col condensed-alinhado" (disabled)="apenasVisualizar" [(ngModel)]="txtMotivoAlteracao" rows="8" title="O campo 'Motivo da alteração' deve ter no mínimo 6 caracteres"></textarea>
+    </div>
+    <div class="row col">
+      <label class="col-auto" for="">Resultado esperado: </label>
+      <textarea class="col condensed-alinhado" (disabled)="apenasVisualizar" [(ngModel)]="txtResultadoEsperado" rows="8" title="O campo 'Resultado esperado' deve ter no mínimo 6 caracteres"></textarea>
+    </div>
+  </div>
+  <div class="col app-modal-footer" >
+    <button id="btnSalvar" class="col-12 btn btn-primary condensed-button" (disabled)="apenasVisualizar" (click)="salvar()">
+      <i class="icofont icofont-check-circle"></i> Salvar
+    </button>
+  </div>
+</app-modal-basic>

@@ -4,14 +4,16 @@ import {AmfAbstractService} from '../amf.abstract.service';
 import {ResponseAmf} from '../../model/shared/response-amf';
 import { Filtro } from 'src/app/model/filtro/filtro';
 import { ServiceConst } from 'src/app/const/service-const';
+import { TokenCookieService } from 'src/app/cookie/token-cookie.service';
+import { CookieService } from 'ngx-cookie-service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class UsuarioService extends AmfAbstractService<ResponseAmf> {
 
-  constructor() {
-    super(UsuarioService.name, ServiceConst.USUARIO);
+  constructor(_cookieService: CookieService) {
+    super(UsuarioService.name, ServiceConst.USUARIO,new TokenCookieService(_cookieService));
   }
 
   salvar(usuario: Usuario, salvaPermissao = true): Promise<ResponseAmf> {
@@ -49,5 +51,5 @@ export class UsuarioService extends AmfAbstractService<ResponseAmf> {
   atualizarStatusMonitor(atulizaMonitor: String, usuarioId: number): Promise<ResponseAmf>{
     return super.invoke('atualizarStatusMonitor',[atulizaMonitor,usuarioId])
   }
-  
+
 }

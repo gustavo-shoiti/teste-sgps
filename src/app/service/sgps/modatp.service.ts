@@ -4,14 +4,16 @@ import { Injectable } from '@angular/core';
 import { ServiceConst } from 'src/app/const/service-const';
 import { ResponseAmf } from 'src/app/model/shared/response-amf';
 import { AmfAbstractService } from '../amf.abstract.service';
+import { CookieService } from 'ngx-cookie-service';
+import { TokenCookieService } from 'src/app/cookie/token-cookie.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ModatpService extends AmfAbstractService<ResponseAmf>{
 
-  constructor() {
-    super(ModatpService.name, ServiceConst.MODULO);
+  constructor(_cookieService: CookieService) {
+    super(ModatpService.name, ServiceConst.MODULO,new TokenCookieService(_cookieService));
 
    }
 

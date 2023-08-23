@@ -3,14 +3,16 @@ import { AmfAbstractService } from '../amf.abstract.service';
 import { ServiceConst } from './../../const/service-const';
 import { Injectable } from '@angular/core';
 import { Ordprev } from 'src/app/model/sgps/ordprev';
+import { CookieService } from 'ngx-cookie-service';
+import { TokenCookieService } from 'src/app/cookie/token-cookie.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class OrdPrevService extends AmfAbstractService<ResponseAmf>{
 
-  constructor() {
-    super(OrdPrevService.name, ServiceConst.ORDPREV);
+  constructor(_cookieService: CookieService) {
+    super(OrdPrevService.name, ServiceConst.ORDPREV,new TokenCookieService(_cookieService));
    }
 
   listar (filtro: any[]): Promise<ResponseAmf>{

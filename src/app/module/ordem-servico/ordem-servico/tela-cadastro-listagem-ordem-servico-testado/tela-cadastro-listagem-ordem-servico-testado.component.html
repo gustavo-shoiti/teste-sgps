@@ -106,13 +106,13 @@
           <div class="col row mt-3">
             <div class="col-md-6" >
               <label class="col-md-12">Status:</label>
-              <ng-select id="cmbStatus" class="form-control-sm condensed"
+              <ng-select id="cmbStatus" class="form-control-sm condensed-select"
                 [items]="_cmbStatus" [(ngModel)]="cmbStatus" bindLabel="label" bindValue="value" required>
               </ng-select>
             </div>
             <div class="col-md-6">
               <label class="col-md-12">Versão:</label>
-              <ng-select id="cmbVersao" class="form-control-sm condensed" [(ngModel)]="cmbVersao"
+              <ng-select id="cmbVersao" class="form-control-sm condensed-select" [(ngModel)]="cmbVersao"
                 [items]="_cmbVersao" bindLabel="label" bindValue="value">
               </ng-select>
             </div>
@@ -125,7 +125,7 @@
             <button class="btn btn-primary condensed-alinhado col-md-2" (click)="adicionarSubirVersao()">
               <i class="icofont icofont-plus-circle size-icon-button"></i> Adicionar</button>
           </div>
-          <div class="col row mt-3 table-responsive " style="height: 200px;">
+          <div class="col row mt-3 table-responsive " style="overflow: auto; width: 100%; height: 300px;">
             <table class="table table-hover table-ligh table-sgpsweb">
               <thead>
                 <tr>
@@ -156,6 +156,10 @@
                 <label *ngIf="_gdSubirVersaoOs.length <= 0">Nenhum Registro Encontrado</label>
               </tbody>
             </table>
+          </div>
+          <div class="col mt-3">
+            <button class="btn btn-primary btn-block condensed col-12" (click)="salvarSubirVersao()">
+              <i class="icofont icofont-plus-circle size-icon-button"></i> Salvar</button>
           </div>
         </div>
       </div>

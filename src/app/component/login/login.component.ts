@@ -1,22 +1,12 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { ActivationStart, Router, RouterOutlet } from '@angular/router';
-import { FiltroConst } from 'src/app/const/filtro-const';
+import { RouterOutlet } from '@angular/router';
 import { NotificationConst } from 'src/app/const/notification-const';
 import { TokenCookieService } from 'src/app/cookie/token-cookie.service';
-import { Filtro } from 'src/app/model/filtro/filtro';
-import { Parametro } from 'src/app/model/web/parametro';
-import { Usuario } from 'src/app/model/web/usuario';
-import { UsuarioAcao } from 'src/app/model/web/usuario-acao';
+
 import { AuthService } from 'src/app/service/auth/auth.service';
 import { NotificationService } from 'src/app/service/shared/notification.service';
 import { AtualizacaoBancoService } from 'src/app/service/web/atualizacao-banco.service';
-import { ParametroService } from 'src/app/service/web/parametro.service';
-import { UsuarioAcaoService } from 'src/app/service/web/usuario-acao.service';
-import { UsuarioService } from 'src/app/service/web/usuario.service';
-import { ParametroStorageService } from 'src/app/storage/web/parametro-storage.service';
-import { UsuarioAcaoStorageService } from 'src/app/storage/web/usuario-acao-storage.service';
-import { UsuarioStorageService } from 'src/app/storage/web/usuario-storage.service';
 import { AmfUtil } from 'src/app/util/amf-util';
 import { environment } from 'src/environments/environment';
 import {CookieService} from 'ngx-cookie-service';
@@ -37,14 +27,7 @@ export class LoginComponent implements OnInit {
   readonly VERSION_BUILD = 5;
 
   constructor(private _atualizacaoBancoService: AtualizacaoBancoService,
-              private _usuarioAcaoService: UsuarioAcaoService,
-              private _usuarioAcaoStorage: UsuarioAcaoStorageService,
-              private _usuarioService: UsuarioService,
               private _notificationService: NotificationService,
-              private _usuarioStorage: UsuarioStorageService,
-              private _parametroService: ParametroService,
-              private _parametroStorage: ParametroStorageService,
-              private _router: Router,
               private _authService: AuthService,
               private _cookieService: CookieService) {
 
@@ -70,6 +53,46 @@ export class LoginComponent implements OnInit {
 
   async logar(){
     await this._authService.login(this.formGroup.value);
+  }
+
+  async onSubmit() {
+    if (this.formGroup.valid) {
+      try {
+        this.isLoading = true;
+        let res = await this._atualizacaoBancoService.obterEstadoAtualizacaoSistemaBanco(this.onGetVersion());
+
+        if (AmfUtil.validarResponse(res)) {
+          if (this.validVersao(res.data.body)) {
+            await this.logar();
+          }
+        }
+
+      } catch (e: any) {
+        console.error(e);
+        this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
+      } finally {
+        this.isLoading = false;
+      }
+    }
+  }
+
+  private validVersao(retornoVersao: number): boolean {
+    let VERSAO_FRONT_MAIS_ATUALIZADO = 1;
+    let VERSAO_FRONT_DESATUALIZADO = 2;
+    let VERSAO_FRONT_IGUAL = 3;
+
+    switch (retornoVersao) {
+      case VERSAO_FRONT_DESATUALIZADO:
+        this._notificationService.warning(NotificationConst.TITLE_WARNING, 'A versão do front está desatualizado.');
+        return false;
+      case VERSAO_FRONT_IGUAL:
+        return true;
+      case VERSAO_FRONT_MAIS_ATUALIZADO:
+        this._notificationService.warning(NotificationConst.TITLE_WARNING, 'A versão do banco está desatualizado.');
+        return false;
+      default:
+        return false;
+    }
   }
 
   onGetImgFestiva() {

@@ -1,5 +1,5 @@
 import { formatDate } from '@angular/common';
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
 import { NotificationConst } from 'src/app/const/notification-const';
 import { OSTestada } from 'src/app/model/web/ostestada';
 import { OSTestadaObservacao } from 'src/app/model/web/ostestada-observacao';
@@ -26,6 +26,9 @@ import { OrdemServicoComponent } from '../ordem-servico.component';
 export class TelaCadastroListagemOrdemServicoTestadoComponent implements OnInit {
 
   @ViewChild('modal') modal!: ModalBasicComponent;
+  @Output() salvarOrdemServico = new EventEmitter<{ automatico: boolean, imprimirOSEmSeguida: boolean }>();
+
+  // telaAnterior!: OrdemServicoComponent;
 
   irParaAbaSubirVersao: boolean = false;
   fecharTelaOrdemServico: boolean = false;
@@ -68,7 +71,6 @@ export class TelaCadastroListagemOrdemServicoTestadoComponent implements OnInit 
 
   osTestadaObservacao = new OSTestadaObservacao();
   callback: Function = new Function();
-  telaAnterior!: OrdemServicoComponent;
 
   constructor(private _usuarioStorage: UsuarioStorageService,
               private _alertService: AlertService,
@@ -163,13 +165,12 @@ export class TelaCadastroListagemOrdemServicoTestadoComponent implements OnInit 
     try {
       let res = await this._ordemServicoService.localizarObservacaoOSTestada(this.idOrdemServico)
         if(AmfUtil.validarResponse(res)){
-          console.log('entro')
           this.osTestadaObservacao = Object.assign(OSTestadaObservacao, res.data.body);
           this.txtTesteAutomatizado = this.osTestadaObservacao.observacao.toString();
         }
       this.listarSubirVersao(this.idOrdemServico);
     } catch (error: any) {
-      console.error('error 2',error.message);
+      console.error(error)
       this._notificacaoService.error(NotificationConst.TITLE_DEFAULT, error.message);
     }
   }
@@ -181,7 +182,7 @@ export class TelaCadastroListagemOrdemServicoTestadoComponent implements OnInit 
         this._gdSubirVersaoOs = Object.assign(new Array(), res.data.body);
       }
     } catch (error: any) {
-      console.error('error 3',error.message);
+      console.error(error);
       this._notificacaoService.error(NotificationConst.TITLE_DEFAULT, error.message);
     }
   }
@@ -290,7 +291,9 @@ export class TelaCadastroListagemOrdemServicoTestadoComponent implements OnInit 
         await this.inserirTeste();
       } else {
         this.callback(this._gdOrdemServicoTestado);
-        this.telaAnterior.salvar(false)
+        let dados = {automatico: false , imprimirOSEmSeguida: false}
+        this.jaFoiAberta = true;
+        this.salvarOrdemServico.emit(dados);
         this.modal.hide();
       }
     } catch (error: any) {
@@ -304,7 +307,9 @@ export class TelaCadastroListagemOrdemServicoTestadoComponent implements OnInit 
       await this._ordemServicoService.inserirTeste(this._gdOrdemServicoTestado);
       this.callback(this._gdOrdemServicoTestado);
       if(this.fecharTelaOrdemServico){
-        this.telaAnterior.salvar(false)
+        this.jaFoiAberta = true;
+        let dados = {automatico: false , imprimirOSEmSeguida: false}
+        this.salvarOrdemServico.emit(dados);
       }
       this.modal.hide();
 
@@ -376,7 +381,8 @@ export class TelaCadastroListagemOrdemServicoTestadoComponent implements OnInit 
         await this._subirVersaoOsService.salvar(this._gdSubirVersaoOs, this.subirVersaoOSRemovidos);
         this.subirVersaoOSRemovidos = new Array();
         this.jaFoiAberta = true;
-        this.telaAnterior.salvar(false,this.imprimirOSEmSeguida);
+        let dados = {automatico: false , imprimirOSEmSeguida: this.imprimirOSEmSeguida}
+        this.salvarOrdemServico.emit(dados);
         this.modal.hide();
       } catch (error: any) {
         console.error(error);

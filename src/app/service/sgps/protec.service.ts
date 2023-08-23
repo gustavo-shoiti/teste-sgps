@@ -4,14 +4,16 @@ import {ResponseAmf} from '../../model/shared/response-amf';
 import {ServiceConst} from '../../const/service-const';
 import {Filtro} from '../../model/filtro/filtro'
 import { Protec } from 'src/app/model/sgps/protec';
+import { CookieService } from 'ngx-cookie-service';
+import { TokenCookieService } from 'src/app/cookie/token-cookie.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ProtecService extends AmfAbstractService<ResponseAmf> {
 
-  constructor() {
-    super(ProtecService.name, ServiceConst.PROTEC);
+  constructor(_cookieService: CookieService) {
+    super(ProtecService.name, ServiceConst.PROTEC,new TokenCookieService(_cookieService));
   }
 
   listar(filtros: Array<Filtro>) {
