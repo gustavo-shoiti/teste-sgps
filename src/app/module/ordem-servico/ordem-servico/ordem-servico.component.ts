@@ -1,4 +1,4 @@
-import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { AngularEditorConfig } from '@kolkov/angular-editor';
 import { SelectionType } from '@swimlane/ngx-datatable';
@@ -65,6 +65,15 @@ import { TelaCadastroListagemOrdemServicoPrevisaoComponent } from './tela-cadast
 import { TelaCadastroListagemOrdemServicoTestadoComponent } from './tela-cadastro-listagem-ordem-servico-testado/tela-cadastro-listagem-ordem-servico-testado.component';
 import { TelaCadastroListagemOsVinculadaComponent } from './tela-cadastro-listagem-os-vinculada/tela-cadastro-listagem-os-vinculada.component';
 import { TelaCadastroMotivoAlteracaoComponent } from './tela-cadastro-motivo-alteracao/tela-cadastro-motivo-alteracao.component';
+import { TelaCadastroReleaseNotesComponent } from './tela-cadastro-release-notes/tela-cadastro-release-notes.component';
+import { TelaDetalheRetornoProgramadoComponent } from './tela-detalhe-retorno-programado/tela-detalhe-retorno-programado.component';
+import { TelaFormatoArquivoOrdemServicoComponent } from './tela-formato-arquivo-ordem-servico/tela-formato-arquivo-ordem-servico.component';
+import { TelaInformativaAtendimentoComponent } from './tela-informativa-atendimento/tela-informativa-atendimento.component';
+import { TelaListagemAtendimentoHistoricoPesquisaComponent } from './tela-listagem-atendimento-historico-pesquisa/tela-listagem-atendimento-historico-pesquisa.component';
+import { TelaMotivoOsNaoAceitaComponent } from './tela-motivo-os-nao-aceita/tela-motivo-os-nao-aceita.component';
+import { TelaOrdemServicoInformacoesTracComponent } from './tela-ordem-servico-informacoes-trac/tela-ordem-servico-informacoes-trac.component';
+import { TelaSenhaSuporteComponent } from './tela-senha-suporte/tela-senha-suporte.component';
+import { TelaSLAComponent } from './tela-sla/tela-sla.component';
 
 
 export class TipoDeAtendimento {
@@ -87,17 +96,26 @@ export class OrdemServicoComponent {
   @ViewChild('modalCadastroListagemOrdemServicoTestado') modalCadastroListagemOrdemServicoTestado!: TelaCadastroListagemOrdemServicoTestadoComponent;
   @ViewChild('modalListagemOsVinculada') modalListagemOsVinculada!: TelaCadastroListagemOsVinculadaComponent;
   @ViewChild('modalCadastroMotivoAlteracao') modalCadastroMotivoAlteracao!: TelaCadastroMotivoAlteracaoComponent;
+  @ViewChild('modalCadastroreleaseNotes') modalCadastroreleaseNotes!: TelaCadastroReleaseNotesComponent;
+  @ViewChild('modalDetalheRetornoProgramado') modalDetalheRetornoProgramado!: TelaDetalheRetornoProgramadoComponent;
+  @ViewChild('modalFormatoArquivoOrdemServico') modalFormatoArquivoOrdemServico!: TelaFormatoArquivoOrdemServicoComponent;
+  @ViewChild('telaInformativaAtendtimento') telaInformativaAtendtimento!: TelaInformativaAtendimentoComponent;
+  @ViewChild('modalListagemAtendimentoHistoricoPesquisa') modalListagemAtendimentoHistoricoPesquisa!: TelaListagemAtendimentoHistoricoPesquisaComponent;
+  @ViewChild('telaMotivoOSNaoAceita') telaMotivoOSNaoAceita!: TelaMotivoOsNaoAceitaComponent;
+  @ViewChild('telaOrdemServicoInformacaoTrac') telaOrdemServicoInformacaoTrac!: TelaOrdemServicoInformacoesTracComponent;
+  @ViewChild('modalSenhaSuporte') modalSenhaSuporte!: TelaSenhaSuporteComponent;
+  @ViewChild('modalTelaSLA') modalTelaSLA!: TelaSLAComponent;
 
   @ViewChild('tituloInnerHTML') tituloInnerHTML!: ElementRef;
   @ViewChild('tituloButtonContDaInnerHTML') tituloButtonContDaInnerHTML!: ElementRef;
   @ViewChild('tituloButtonContNaInnerHTML') tituloButtonContNaInnerHTML!: ElementRef;
   @ViewChild('tituloButtonRetornoDaInnerHTML') tituloButtonRetornoDaInnerHTML!: ElementRef;
   @ViewChild('tituloButtonOrigenRetornoInnerHTML') tituloButtonOrigenRetornoInnerHTML!: ElementRef;
-  @ViewChild("txtSolucaoHTML") txtSolucaoHTML!: ElementRef<HTMLInputElement>;
-  @ViewChild("txtDescricaoHTML") txtDescricaoHTML!: ElementRef<HTMLInputElement>;
-  @ViewChild("txtReabrirOSHTML") txtReabrirOSHTML!: ElementRef<HTMLInputElement>;
-  @ViewChild("txtClienteHTML") txtClienteHTML!: ElementRef<HTMLInputElement>;
-  @ViewChild("txtContatoHTML") txtContatoHTML!: ElementRef<HTMLInputElement>;
+  @ViewChild("txtSolucaoHTML", { static: false }) txtSolucaoHTML!: ElementRef;
+  @ViewChild("txtDescricaoHTML", { static: false }) txtDescricaoHTML!: ElementRef;
+  @ViewChild("txtReabrirOSHTML", { static: false }) txtReabrirOSHTML!: ElementRef;
+  @ViewChild("txtClienteHTML", { static: false }) txtClienteHTML!: ElementRef;
+  @ViewChild("txtContatoHTML", { static: false }) txtContatoHTML!: ElementRef;
   @ViewChild("tituloAtendimentoAbertoInnerHTML") tituloAtendimentoAbertoInnerHTML!: ElementRef;
 
   @Output() close = new EventEmitter();
@@ -375,32 +393,32 @@ export class OrdemServicoComponent {
   };
 
   constructor(private _ordemservicoService: OrdemServicoService,
-              private _usuarioStorage: UsuarioStorageService,
-              public _protecService: ProtecService,
-              private _notificationService: NotificationService,
-              private _moduloService: ModuloService,
-              private _ticketService: TicketService,
-              private _ordprevService: OrdPrevService,
-              private _alertService: AlertService,
-              private _ticketHistoricoService: TicketHistoricoService,
-              private _priorizacaoService: PriorizacaoService,
-              private _treinamentoService: TreinamentoService,
-              private _ordemServicoAnexoService: OrdemServicoAnexoService,
-              private _departamentoService: DepartamentoService,
-              private _usuarioService: UsuarioService,
-              private _ordemServicoNotificacao: OrdemServicoServiceNotificacao,
-              private _atualizacaoSistemaService: AtualizacaoSistemaService,
-              private _clienteService: ClienteService,
-              private _produtoService: ProdutoSGService,
-              private _clienteServidorService: ClienteServidorService,
-              private _parametroStorageService: ParametroStorageService,
-              private _usuarioAcaoStorageService: UsuarioAcaoStorageService,
-              private _motivoResultadoAlteracaoOS: MotivoResultadoAlteracaoOSService,
-              private _tipoPrazoPrevisaoService: TipoPrazoPrevisaoService,
-              private _ordemServicoNotificacaoService: OrdemServicoNotificacaoService,
-              private _agendamentoGeralSuporteService: AgendamentoGeralSuporteService,
-              private _notificacaoGloboService: NotificacaoGloboService,
-              private _home: HomeComponent) {
+    private _usuarioStorage: UsuarioStorageService,
+    public _protecService: ProtecService,
+    private _notificationService: NotificationService,
+    private _moduloService: ModuloService,
+    private _ticketService: TicketService,
+    private _ordprevService: OrdPrevService,
+    private _alertService: AlertService,
+    private _ticketHistoricoService: TicketHistoricoService,
+    private _priorizacaoService: PriorizacaoService,
+    private _treinamentoService: TreinamentoService,
+    private _ordemServicoAnexoService: OrdemServicoAnexoService,
+    private _departamentoService: DepartamentoService,
+    private _usuarioService: UsuarioService,
+    private _ordemServicoNotificacao: OrdemServicoServiceNotificacao,
+    private _atualizacaoSistemaService: AtualizacaoSistemaService,
+    private _clienteService: ClienteService,
+    private _produtoService: ProdutoSGService,
+    private _clienteServidorService: ClienteServidorService,
+    private _parametroStorageService: ParametroStorageService,
+    private _usuarioAcaoStorageService: UsuarioAcaoStorageService,
+    private _motivoResultadoAlteracaoOS: MotivoResultadoAlteracaoOSService,
+    private _tipoPrazoPrevisaoService: TipoPrazoPrevisaoService,
+    private _ordemServicoNotificacaoService: OrdemServicoNotificacaoService,
+    private _agendamentoGeralSuporteService: AgendamentoGeralSuporteService,
+    private _notificacaoGloboService: NotificacaoGloboService,
+    private _home: HomeComponent) {
     this.carregarFormulario();
     this.loadPermissao();
   }
@@ -410,13 +428,14 @@ export class OrdemServicoComponent {
     this.card.hide()
   }
 
-  open(){
+  open() {
     this.carregarFormulario();
     this.loadPermissao();
     this.abrirOrdemServico()
+
   }
 
-  abrirOrdemServico(){
+  abrirOrdemServico() {
     this.txtReabrirOS = "";
     this.loadAgregado();
 
@@ -815,13 +834,13 @@ export class OrdemServicoComponent {
   async buscarOrdemServico(idCodOrd: string) {
     const regex = new RegExp('^[0-9]+$');
 
-    if(!regex.test(idCodOrd))
+    if (!regex.test(idCodOrd))
       return;
 
     this.card.show()
     this.abrirOrdemServico()
 
-    if(idCodOrd == '0')
+    if (idCodOrd == '0')
       return;
 
     this.txtReabrirOS = idCodOrd;
@@ -843,7 +862,7 @@ export class OrdemServicoComponent {
         }
         this.ordemServico = Object.assign(new OrdemServico(), res.data.body);
 
-        if(this.ordemServico.suptec.codsit == 1)
+        if (this.ordemServico.suptec.codsit == 1)
           this.apenasVisualizar = true;
 
         this.codCatAnterior = this.ordemServico.suptec.codcat;
@@ -914,7 +933,6 @@ export class OrdemServicoComponent {
   }
 
   limparTela() {
-    this.carregarFormulario();
     this.txtDescricaoServico = "";
     this.txtDetalhesDoAtendimento = "";
     this.txtSolucao = "";
@@ -922,6 +940,16 @@ export class OrdemServicoComponent {
     this.ordemServico = new OrdemServico();
     this._gdComentariosTrac = new Array();
     this.objetoAnexos = new Array<Anexo>();
+    this.txtReabrirOSHTML.nativeElement.innerHTML = "";
+    this.tituloInnerHTML.nativeElement.innerHTML = "";
+    this.tituloAtendimentoAbertoInnerHTML.nativeElement.innerHTML = "";
+    this.tituloButtonOrigenRetornoInnerHTML.nativeElement.innerHTML = "";
+    this.tituloButtonRetornoDaInnerHTML.nativeElement.innerHTML = "";
+    this.tituloButtonContDaInnerHTML.nativeElement.innerHTML = "";
+    this.tituloButtonContNaInnerHTML.nativeElement.innerHTML = "";
+
+    this.carregarFormulario();
+
   }
 
   private desabilitarComboBox() {
@@ -1313,9 +1341,9 @@ export class OrdemServicoComponent {
   }
 
   private abrirAtendimentos() {
-    // this.telaInformativaAtendtimento.codCli = this.ordemServico.cliente.cadcli.codcli10;
-    // this.telaInformativaAtendtimento.telaAnterior = this;
-    // this.telaInformativaAtendtimento.open();
+    this.telaInformativaAtendtimento.codCli = this.ordemServico.cliente.cadcli.codcli10;
+    this.telaInformativaAtendtimento.telaAnterior = this;
+    this.telaInformativaAtendtimento.open();
   }
 
   private async verificarPrazo(codord: string) {
@@ -1426,14 +1454,14 @@ export class OrdemServicoComponent {
     this.txtDetalhesDoAtendimento = detalhes;
   }
 
-  abrirTelaSlaOS(automatico: Boolean, fecharTelaOrdemServico: Boolean) {
-    // this.modalTelaSLA.ordemServico = this.ordemServico;
-    // this.modalTelaSLA.fkIdCategoria = this.formularioProduto.controls.cmbCategoria.value;
-    // this.modalTelaSLA.fecharTelaOrdemServico = fecharTelaOrdemServico;
-    // this.modalTelaSLA.tecnicoSLA = this._tecnicos.find(tecnico => tecnico.codigo == this.formularioProduto.controls.cmbTecnicos.value).fkIdUsuario;
-    // this.modalTelaSLA.telaAnterior = this;
+  abrirTelaSlaOS(automatico: boolean, fecharTelaOrdemServico: boolean) {
+    this.modalTelaSLA.ordemServico = this.ordemServico;
+    this.modalTelaSLA.fkIdCategoria = this.formularioProduto.controls['cmbCategoria'].value;
+    this.modalTelaSLA.fecharTelaOrdemServico = fecharTelaOrdemServico;
+    this.modalTelaSLA.tecnicoSLA = this._tecnicos.find(tecnico => tecnico.codigo == this.formularioProduto.controls['cmbTecnicos'].value).fkIdUsuario;
+    this.modalTelaSLA.telaAnterior = this;
 
-    // this.modalTelaSLA.open(sla => sla ? this.setSla(sla) : "");
+    this.modalTelaSLA.open((sla: any) => sla ? this.setSla(sla) : "");
   }
 
   setSla(sla: string) {
@@ -1564,8 +1592,8 @@ export class OrdemServicoComponent {
   }
 
   visualizaHistoricoAtendimento() {
-    // this.modalListagemAtendimentoHistoricoPesquisa.idOS = this.ordemServico ? this.ordemServico.id.toString() : '0';
-    // this.modalListagemAtendimentoHistoricoPesquisa.open();
+    this.modalListagemAtendimentoHistoricoPesquisa.idOS = this.ordemServico ? this.ordemServico.id.toString() : '0';
+    this.modalListagemAtendimentoHistoricoPesquisa.open();
   }
 
   vincularOS() {
@@ -1651,7 +1679,7 @@ export class OrdemServicoComponent {
     let valorParam: Parametro = this.parametro.find((parametro) => parametro.nomeParametro == "categoriaOSSolicitarMotivo") || new Parametro;
     this.hBoxMotivoResultadoAlteracaoOS = false;
     let isVisible = false;
-    let valorParametro =valorParam.valorParametro.split(",")
+    let valorParametro = valorParam.valorParametro.split(",")
     valorParametro.forEach(parametro => {
       if (this.formularioProduto.controls['cmbCategoria'].value != "" && this.formularioProduto.controls['cmbCategoria'].value == parametro) {
         if (this.motivoResultadoAlteracaoOS != null && this.preenchido(this.motivoResultadoAlteracaoOS)) {
@@ -1690,12 +1718,6 @@ export class OrdemServicoComponent {
   }
 
   imgImprimir_click() {
-    if (this.apenasVisualizar) {
-      this.imprimirOS();
-    } else {
-      this.salvar(false, true, false, "Salvando na IMPRESSÃO")
-    }
-
     if (this.apenasVisualizar) {
       this.imprimirOS();
     } else {
@@ -2212,8 +2234,13 @@ export class OrdemServicoComponent {
   }
 
   private motivoOSNaoAceitaValido(automatico: boolean): boolean {
-    let parametro = (this.parametro.find((parametro) => parametro.nomeParametro == ParametroConst.PARAMETRO_SITUACAO_OS_SOLICITA_MOTIVO_NAO_ACEITA));
+    console.log('this.parametro ', this.parametro);
+
+    let parametro = this.parametro.find((parametro) => parametro.nomeParametro == ParametroConst.PARAMETRO_SITUACAO_OS_SOLICITA_MOTIVO_NAO_ACEITA);
     let situacaoOSMotivoNaoAceita = parametro ? parametro.valorParametro : "";
+    console.log('parametro ', parametro);
+    console.log('situacaoOSMotivoNaoAceita ', situacaoOSMotivoNaoAceita);
+
     return automatico || this.telaMotivoOSNaoAceitaValidar != null || situacaoOSMotivoNaoAceita != this.formularioOs.controls['cmbSitAtual'].value;
   }
 
@@ -2258,27 +2285,27 @@ export class OrdemServicoComponent {
   //---ordemServicoTelaFilhas-------
 
   private abrirTelaAgregado(apenasVisualizar: boolean, automatico: boolean, fecharTelaOrdemServico: boolean, imprimirEmSeguida: boolean, eventoF3: boolean): boolean {
-    // if (!this.abrirTelaMotivoOSNaoAceita(automatico, fecharTelaOrdemServico)) {
-    //   return false;
-    // }
+    if (!this.abrirTelaMotivoOSNaoAceita(automatico, fecharTelaOrdemServico)) {
+      return false;
+    }
     // if (!this.abrirTelaSla(automatico, fecharTelaOrdemServico)) {
     //   return false;
     // }
     // if (!this.abrirTelaTestado(false, automatico, fecharTelaOrdemServico)) {
     //   return false;
     // }
-    // if (!this.abrirTelaRetornoProgramado(automatico, fecharTelaOrdemServico)) {
-    //   return false;
-    // }
+    if (!this.abrirTelaRetornoProgramado(automatico, fecharTelaOrdemServico)) {
+      return false;
+    }
     if (!this.abrirTelaMotivoResultadoAlteracaoOS(apenasVisualizar, automatico, imprimirEmSeguida, fecharTelaOrdemServico)) {
       return false;
     }
     if (!this.abrirTelaSubirVersao(automatico, imprimirEmSeguida, fecharTelaOrdemServico)) {
       return false;
     }
-    // if (!this.abrirTelaInformacoesTrac(automatico, eventoF3, imprimirEmSeguida)) {
-    //   return false;
-    // }
+    if (!this.abrirTelaInformacoesTrac(automatico, eventoF3, imprimirEmSeguida)) {
+      return false;
+    }
     // if (!this.abrirTelaReabrirRetorno()) {
     //   return false;
     // }
@@ -2287,14 +2314,14 @@ export class OrdemServicoComponent {
   }
 
   private abrirTelaMotivoOSNaoAceita(automatico: boolean, fecharTelaOrdemServico: boolean): boolean {
-    if(this.motivoOSNaoAceitaValido(automatico)){
+    if (this.motivoOSNaoAceitaValido(automatico)) {
       return true;
     }
-    // this.telaMotivoOSNaoAceita.ordemServico = this.ordemServico;
-    // this.telaMotivoOSNaoAceita.fecharTelaOrdemServico = fecharTelaOrdemServico;
-    // this.telaMotivoOSNaoAceita.telaAnterior = this;
-    // this.telaMotivoOSNaoAceitaValidar = "";
-    // this.telaMotivoOSNaoAceita.open();
+    this.telaMotivoOSNaoAceita.ordemServico = this.ordemServico;
+    this.telaMotivoOSNaoAceita.fecharTelaOrdemServico = fecharTelaOrdemServico;
+    this.telaMotivoOSNaoAceita.telaAnterior = this;
+    this.telaMotivoOSNaoAceitaValidar = null;
+    this.telaMotivoOSNaoAceita.open();
 
     this.habilitaSalvar(true);
 
@@ -2316,17 +2343,29 @@ export class OrdemServicoComponent {
   }
 
   private abrirTelaRetornoProgramado(automatico: boolean, fecharTelaOrdemServico: boolean): boolean {
-    // if (this.retornoProgramadoValido(automatico)) {
-    //   return true;
-    // }
-    // this.telaDetalheRetornoProgramado.ticketHistorico = this.ordemServico.ultimoHistorico;
-    // this.telaDetalheRetornoProgramado.ordemServico = this;
-    // this.telaDetalheRetornoProgramado.open();
+    if (this.retornoProgramadoValido(automatico)) {
+      return true;
+    }
+
+    console.log('abrirTelaRetornoProgramado');
+
+
+    this.modalDetalheRetornoProgramado.ticketHistorico = this.ordemServico.ultimoHistorico;
+    this.modalDetalheRetornoProgramado.ordemServico = this;
+    this.modalDetalheRetornoProgramado.open();
+
     this.habilitaSalvar(true);
     return false;
   }
 
   private retornoProgramadoValido(automatico: boolean): boolean {
+    console.log('retornoProgramadoValido', automatico || (this.formularioOs.controls['cmbTipoAtendimento'].value != TipoAtendimento.VALOR_RETORNOPROGRAMADO) || (this.ordemServico.ultimoHistorico.dataRetornoProgramado != null && this.ordemServico.ultimoHistorico.horaRetornoProgramado != ""));
+    console.log('automatico ' + automatico,
+      '\n this.formularioOs.controls[cmbTipoAtendimento].value ' + this.formularioOs.controls['cmbTipoAtendimento'].value,
+      '\n TipoAtendimento.VALOR_RETORNOPROGRAMADO ' + TipoAtendimento.VALOR_RETORNOPROGRAMADO,
+      '\n this.ordemServico.ultimoHistorico.dataRetornoProgramado ' + this.ordemServico.ultimoHistorico.dataRetornoProgramado,
+      '\n this.ordemServico.ultimoHistorico.horaRetornoProgramado  ' + this.ordemServico.ultimoHistorico.horaRetornoProgramado);
+
     return automatico || (this.formularioOs.controls['cmbTipoAtendimento'].value != TipoAtendimento.VALOR_RETORNOPROGRAMADO) || (this.ordemServico.ultimoHistorico.dataRetornoProgramado != null && this.ordemServico.ultimoHistorico.horaRetornoProgramado != "");
   }
 
@@ -2341,6 +2380,7 @@ export class OrdemServicoComponent {
     this.modalCadastroListagemOrdemServicoTestado.fecharTelaOrdemServico = fecharTelaOrdemServico;
     this.modalCadastroListagemOrdemServicoTestado.ticketFoiTestado = this.ordemServicoTestada;
     this.modalCadastroListagemOrdemServicoTestado.idOrdemServico = this.ordemServico.id.toString();
+    this.modalCadastroListagemOrdemServicoTestado.telaAnterior = this;
 
     if (this.ordemServico.suptec.codsit != 0) {
       this.modalCadastroListagemOrdemServicoTestado.apenasVisualizar = true;
@@ -2357,19 +2397,19 @@ export class OrdemServicoComponent {
   }
 
   private abrirTelaInformacoesTrac(automatico: boolean, eventoF3: boolean, imprimirEmSeguida: boolean): boolean {
-    // if (this.informacoesTracValido()) {
-    //   return true;
-    // }
+    if (this.informacoesTracValido()) {
+      return true;
+    }
 
-    // let produto = this._produtos.find(produto => produto.codigo == this.formularioProduto.controls.cmbProduto.value)
+    let produto = this._produtos.find(produto => produto.codigo == this.formularioProduto.controls['cmbProduto'].value)
 
-    // this.telaOrdemServicoInformacaoTrac.ordemServicoComponent = this;
-    // this.telaOrdemServicoInformacaoTrac.ordemServico = this.ordemServico;
-    // this.telaOrdemServicoInformacaoTrac.eventoF3 = eventoF3;
-    // this.telaOrdemServicoInformacaoTrac.produto = produto.descricao;
-    // this.telaOrdemServicoInformacaoTrac.imprimirEmSeguida = imprimirEmSeguida;
-    // this.telaOrdemServicoInformacaoTrac.open();
-	  this.habilitaSalvar( true );
+    this.telaOrdemServicoInformacaoTrac.ordemServicoComponent = this;
+    this.telaOrdemServicoInformacaoTrac.ordemServico = this.ordemServico;
+    this.telaOrdemServicoInformacaoTrac.eventoF3 = eventoF3;
+    this.telaOrdemServicoInformacaoTrac.produto = produto.descricao;
+    this.telaOrdemServicoInformacaoTrac.imprimirEmSeguida = imprimirEmSeguida;
+    this.telaOrdemServicoInformacaoTrac.open();
+    this.habilitaSalvar(true);
 
     return false;
   }
@@ -2398,10 +2438,6 @@ export class OrdemServicoComponent {
   }
 
   //--------
-
-  salvarOrdemServicoRetorno(event: any){
-    this.salvar(event.automatico, event.imprimirOSEmSeguida);
-  }
 
   async salvar(automatico: boolean = false, imprimirEmSeguida: boolean = false, eventoF3: boolean = false, logDeOndeEstaSalvando: String = "Não definido") {
     try {
@@ -2922,11 +2958,11 @@ export class OrdemServicoComponent {
   }
 
   private imprimirOS() {
-    // this.modalFormatoArquivoOrdemServico.telaOrdemServico = true;
-    // this.modalFormatoArquivoOrdemServico.listaOSImpressao = new Array();
-    // this.modalFormatoArquivoOrdemServico.listaOSImpressao.push(this.ordemServico.suptec.codord);
+    this.modalFormatoArquivoOrdemServico.telaOrdemServico = true;
+    this.modalFormatoArquivoOrdemServico.listaOSImpressao = new Array();
+    this.modalFormatoArquivoOrdemServico.listaOSImpressao.push(this.ordemServico.suptec.codord);
 
-    // this.modalFormatoArquivoOrdemServico.open((callback) => callback ? this.fecharTelaAposInsercao() : null);
+    this.modalFormatoArquivoOrdemServico.open((callback: any) => callback ? this.fecharTelaAposInsercao() : null);
   }
 
   private fecharTelaAposInsercao() {
@@ -3110,7 +3146,6 @@ export class OrdemServicoComponent {
           this._alertService.message(NotificationConst.TITLE_SUCCESS, "O.S " + this.ordemServico.id + " foi gerada!!");
         }
       }
-
     } catch (error: any) {
       console.error(error);
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, error.message);
@@ -3118,12 +3153,6 @@ export class OrdemServicoComponent {
   }
 
   abreTicket() {
-    // this._router.navigate(['/desenvolvimento/ticket/alterar-ticket']);
-    // this.telaAlterarTicket.localizarPelaListagem(Number(this.ordemServico.suptec.codticket));
-
-    // this.modalTicket.abrirTicket(this.ordemServico.id);
-
-    // this._notificationService.warning(NotificationConst.TITLE_ATENCAO, "Falta vinculo com a tela Alterar Ticket");
     this._home.openTicket(this.ordemServico.id)
   }
 
@@ -3229,9 +3258,9 @@ export class OrdemServicoComponent {
   }
 
   gerarSenha() {
-    // this.modalSenhaSuporte.open();
-    // this.modalSenhaSuporte.formulario.controls.txtCodigoClienteSgsCli.setValue(this.ordemServico.cliente.sgscli.empresa.toString());
-    // this.modalSenhaSuporte.buscaCliente();
+    this.modalSenhaSuporte.open();
+    this.modalSenhaSuporte.formulario.controls['txtCodigoClienteSgsCli'].setValue(this.ordemServico.cliente.sgscli.empresa.toString());
+    this.modalSenhaSuporte.buscaCliente();
   }
 
   continuarOS() {
@@ -3240,9 +3269,9 @@ export class OrdemServicoComponent {
   }
 
   abrirReleaseNotes() {
-    // this.modalCadastroreleaseNotes.open();
-    // this.modalCadastroreleaseNotes.releaseNotes.ticket = Number(this.ordemServico.suptec.codticket);
-    // this.modalCadastroreleaseNotes.localizarReleaseNotes(this.ordemServico.suptec.codticket);
+    this.modalCadastroreleaseNotes.releaseNotes.ticket = Number(this.ordemServico.suptec.codticket);
+    this.modalCadastroreleaseNotes.localizarReleaseNotes(this.ordemServico.suptec.codticket);
+    this.modalCadastroreleaseNotes.open();
   }
 
   // Botao Testado
@@ -3342,7 +3371,7 @@ export class OrdemServicoComponent {
     let valorParametro = this.parametro.find((parametro) => parametro.nomeParametro == "categoriaOSSolicitarMotivo") || new Parametro;
     let valorParametroCategoria = valorParametro.valorParametro.split(",")
     let valorParametroSit = this.parametro.find((parametro) => parametro.nomeParametro == "situacaoOSSolicitarMotivo") || new Parametro;
-    let valorParametroSituacao =  valorParametro.valorParametro.split(",")
+    let valorParametroSituacao = valorParametroSit.valorParametro.split(",")
 
     valorParametroCategoria.forEach(parametro => {
       valorParametroSituacao.forEach(parametro2 => {
@@ -3414,7 +3443,7 @@ export class OrdemServicoComponent {
       return;
     }
 
-    if(this._gdOrdemServicoNotificacao.length > 0){
+    if (this._gdOrdemServicoNotificacao.length > 0) {
       this._gdOrdemServicoNotificacao.forEach(usuario => {
         let ordemServicoNotificacao: OrdemServicoNotificacao = new OrdemServicoNotificacao();
         ordemServicoNotificacao.fkIdUsuario = usuario.id;
@@ -3439,7 +3468,7 @@ export class OrdemServicoComponent {
     this._cmbUsuario = new Array<any>();
     this._cmbUsuarioOption = new Array<any>();
 
-    this.cmbDepartamento = new Option('','');
+    this.cmbDepartamento = new Option('', '');
 
   }
 

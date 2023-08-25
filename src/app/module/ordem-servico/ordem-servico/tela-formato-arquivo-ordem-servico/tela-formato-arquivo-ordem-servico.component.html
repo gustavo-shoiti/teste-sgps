@@ -1,0 +1,39 @@
+<app-modal-basic #modal [dialogClass]="'modal-sm'">
+  <div class="app-modal-header col row">
+    <div class="col">
+      <label class="col">Escolha uma opção</label>
+    </div>
+    <div class="col-auto align-content-end">
+      <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;"
+        (click)="this.modal.hide()">
+        <span style="font-size: 15px;">&times;</span>
+      </button>
+    </div>
+  </div>
+  <div class="app-modal-body">
+    <div class="form-row col">
+      <label class="condensed-col-sem-altura col-md-6">Impressoara:</label>
+      <select class="form-control form-control-sm condensed col-md-6" [(ngModel)]="impressoraSelect">
+        <option *ngFor="let impressora of this.impressoras" [ngValue]="impressora.nome">
+          {{impressora.nome}}
+        </option>
+      </select>
+    </div>
+    <div class="col form-row">
+      <input type="checkbox" class="col-md-1" [(ngModel)]="ckImpimir" (change)="chkDetalhesDoAtendimento_clickHandler()">
+      <small class="condensed-col-sem-altura col-md-11">Imprimir Detalhes do Atendimento</small>
+    </div>
+  </div>
+
+  <div class="app-modal-footer col" style="text-align: center;">
+    <button class="btn waves-effect waves-light" [disabled]="rbPrn" title="Imprimir Normal" (click)="imprimirPrn()" style="padding-top: 0; padding-bottom: 0;">
+      <img class="print" src="./assets/images/icons/printerII.png" width="30" height="30" >
+    </button>
+    <button *ngIf="impressaoMultipla" class="btn waves-effect waves-light" title="imprimir Resumido" (click)="imprimirPrnResumo()" style="padding-top: 0; padding-bottom: 0;">
+      <img class="print" src="./assets/images/icons/printerIII.png" width="30" height="30">
+    </button>
+    <button *ngIf="imprimeUmaOs" [disabled]="rbPdf" class="btn waves-effect waves-light" title="Abrir em PDF" (click)="imprimirPdf()" style="padding-top: 0; padding-bottom: 0;">
+      <img class="print" src="./assets/images/icons/pdf_file.png" width="30" height="30">
+    </button>
+  </div>
+</app-modal-basic>

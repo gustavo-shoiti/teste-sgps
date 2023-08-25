@@ -13,7 +13,7 @@ import { TokenCookieService } from 'src/app/cookie/token-cookie.service';
 export class UsuarioAcaoService extends AmfAbstractService<ResponseAmf> {
 
   constructor(_cookieService: CookieService) {
-    super(UsuarioAcaoService.name, ServiceConst.USUARIO_ACAO,new TokenCookieService(_cookieService));
+    super(UsuarioAcaoService.name, ServiceConst.USUARIO_ACAO, new TokenCookieService(_cookieService));
   }
 
   listar(filtro: Filtro[]): Promise<ResponseAmf> {

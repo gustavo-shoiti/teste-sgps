@@ -1,0 +1,71 @@
+<app-modal-basic #modalSenhaSuporte [dialogClass]="'modal-md'">
+  <div class="app-modal-header col row">
+    <div class="col">
+      <label class="col">Gerar senha de suporte</label>
+    </div>
+    <div class="col-auto align-content-end">
+      <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;"
+        (click)="this.modalSenhaSuporte.hide()">
+        <span style="font-size: 15px;">&times;</span>
+      </button>
+    </div>
+  </div>
+  <div class="app-modal-body">
+    <form [formGroup]="formulario">
+      <div class="row col">
+        <div class="col">
+          <label for="" class="condensed col">Cód. SgsCli:</label>
+          <input type="number" class="form-control form-control-sm condensed col"
+            (keyup.enter)="this.codigoClienteSgsCli_KeyDown();"
+            [ngClass]="!this.formulario.controls['txtCodigoClienteSgsCli'].valid && this.formulario.controls['txtCodigoClienteSgsCli'].touched ? 'is-invalid':
+          this.formulario.controls['txtCodigoClienteSgsCli'].touched && this.formulario.controls['txtCodigoClienteSgsCli'].valid ? 'is-valid' : null"
+            formControlName="txtCodigoClienteSgsCli">
+        </div>
+        <div class="col">
+          <label for="" class="condensed col">CPF/CNPJ:</label>
+          <input type="text" class="form-control form-control-sm condensed col"
+            (keyup.enter)="this.cpfCliente_KeyDown();" [ngClass]="!this.formulario.controls['txtCPF'].valid && this.formulario.controls['txtCPF'].touched ? 'is-invalid':
+          this.formulario.controls['txtCPF'].touched && this.formulario.controls['txtCPF'].valid ? 'is-valid' : null"
+            formControlName="txtCPF">
+        </div>
+      </div>
+      <div class="col">
+        <div class="col row justify-content-end">
+          <button class="btn btn-primary btn-block condensed-alinhado col" (click)="this.modalListagem.open()">
+            <i class="icofont icofont-search"></i> Pesquisar
+          </button>
+        </div>
+      </div>
+      <div class="col">
+        <label for="" class="condensed col">Nome Fantasia:</label>
+        <input type="text" class="form-control form-control-sm condensed col"
+          (keyup.enter)="this.fantasiaCliente_KeyDown();" [ngClass]="!this.formulario.controls['txtNome'].valid && this.formulario.controls['txtNome'].touched ? 'is-invalid':
+          this.formulario.controls['txtNome'].touched && this.formulario.controls['txtNome'].valid ? 'is-valid' : null"
+          formControlName="txtNome">
+      </div>
+
+      <div class="col">
+        <label for="" class="condensed col">Motivo:</label>
+        <textarea class="condensed" style="width: 100%; height: 100px;" formControlName="txtMotivo"
+          [ngClass]="!this.formulario.controls['txtMotivo'].valid && this.formulario.controls['txtMotivo'].touched ? 'is-invalid':
+        this.formulario.controls['txtMotivo'].touched && this.formulario.controls['txtMotivo'].valid ? 'is-valid' : null"></textarea>
+      </div>
+    </form>
+    <div class="col">
+      <label for="" class="condensed col">Senha:</label>
+      <angular-editor class="angular-editor" [config]="editorConfig" id="txtSenha" [(ngModel)]="txtSenha"
+        style="width: 100%; height: 150px;"></angular-editor>
+    </div>
+
+  </div>
+  <div class="app-modal-footer col">
+    <div class="row">
+      <button type="button" class="btn btn-primary col condensed-alinhado" (click)="gerarSenha()"
+        [disabled]="!this.formulario.valid" [ngClass]="this.formulario.invalid ? 'disabled' : ''">
+        <i class="icofont icofont-check-circled size-icon-button"></i> Gerar senha</button>
+      <button type="button" class="btn btn-danger col condensed-alinhado" (click)="this.modalSenhaSuporte.hide()">
+        <i class="icofont icofont-close-circled size-icon-button"></i> Cancelar</button>
+    </div>
+  </div>
+</app-modal-basic>
+<app-modal-listagem-cliente-pesquisa #modalListagem (close)="this.onCloseModal()"></app-modal-listagem-cliente-pesquisa>

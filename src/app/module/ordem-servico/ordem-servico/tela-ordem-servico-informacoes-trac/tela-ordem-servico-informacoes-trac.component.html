@@ -1,0 +1,69 @@
+<app-modal-basic #modal [dialogClass]="'modal-md'">
+  <div class="app-modal-header col row">
+    <div class="col">
+      <label class="col">Informações para enviar ao Trac</label>
+    </div>
+    <div class="col-auto align-content-end">
+      <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;"
+        (click)="this.modal.hide()">
+        <span style="font-size: 15px;">&times;</span>
+      </button>
+    </div>
+  </div>
+  <div class="app-modal-body">
+    <div class="col row">
+      <label class="col-md-4">Tipo:</label>
+      <ng-select #cmbTipoHTML class="col form-control-sm condensed-select" [items]="_cmbTipo" bindLabel="label"
+        bindValue="value" [(ngModel)]="cmbTipo" (keyup.enter)="SGFilterComboBox_keyDownHandler('cmbTipo')"
+        (ngModelChange)="cmbTipo_changeHandler()"></ng-select>
+    </div>
+    <div class="col row">
+      <label class="col-md-4">Milestone:</label>
+      <ng-select class="col form-control-sm condensed-select" [items]="_cmbMilestone" bindLabel="label"
+        bindValue="value" [(ngModel)]="cmbMilestone" (keyup.enter)="SGFilterComboBox_keyDownHandler('cmbMilestone')">
+      </ng-select>
+    </div>
+    <div class="col row">
+      <label class="col-md-4">Prioridade:</label>
+      <ng-select class="col form-control-sm condensed-select" [items]="_cmbPrioridade" bindLabel="label"
+        bindValue="value" [(ngModel)]="cmbPrioridade" (keyup.enter)="SGFilterComboBox_keyDownHandler('cmbPrioridade')">
+      </ng-select>
+    </div>
+    <div class="col row" *ngIf="isNP">
+      <label class="col-md-4">Motivo:</label>
+      <input type="text" class="col form-control form-control-sm condensed" [(ngModel)]="txtMotivo"
+        (keyup.enter)="SGFilterComboBox_keyDownHandler('txtMotivo')">
+    </div>
+    <div class="col mt-3" *ngIf="isErro">
+      <div class="col-12 row">
+        <label class="col-12">Erro encontrado:</label>
+      </div>
+      <div class="col row">
+        <div class="col row">
+          <input class="col-auto condensed-alinhado" [(ngModel)]="erroSelect" type="radio" value="I">
+          <label class="col-auto"> Interno</label>
+        </div>
+        <div class="col row">
+          <input class="col-auto condensed-alinhado" [(ngModel)]="erroSelect" type="radio" value="C">
+          <label class="col"> No Cliente</label>
+        </div>
+        <div class="col-auto">
+          <input class="col-auto condensed-alinhado" [(ngModel)]="erroSelect" type="radio" value="A">
+          <label class="col-auto"> Teste Automatizado</label>
+        </div>
+      </div>
+    </div>
+    <div class="col mt-3 row" *ngIf="erroSelect == 'A'">
+      <label class="col-md-4">Observação:</label>
+      <textarea name="" id="" class="col condensed" [(ngModel)]="txtTesteAutomatizado"></textarea>
+    </div>
+  </div>
+  <div class="col app-modal-footer">
+    <div class="col row">
+      <button class="btn btn-primary btn-block condensed-alinhado col" (click)="salvar()">
+        <i class="icofont icofont-check-circled"></i> Salvar</button>
+      <button class="btn btn-danger btn-block condensed-alinhado col" (click)="this.modal.hide()">
+        <i class="icofont icofont-minus-circle"></i> Cancelar</button>
+    </div>
+  </div>
+</app-modal-basic>

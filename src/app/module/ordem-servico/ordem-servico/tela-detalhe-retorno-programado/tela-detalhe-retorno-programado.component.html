@@ -1,0 +1,40 @@
+<app-modal-basic #modal [dialogClass]="'modal-md'">
+  <div class="app-modal-header col row">
+    <div class="col">
+      <label class="col">Retorno Programado</label>
+    </div>
+    <div class="col-auto align-content-end">
+      <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;"
+        (click)="this.modal.hide()">
+        <span style="font-size: 15px;">&times;</span>
+      </button>
+    </div>
+  </div>
+  <div class="app-modal-body">
+    <div class="col row">
+      <div class="col-md-6">
+        <label for="">Data Retorno:</label>
+        <input #dtDataRetornoHTML class="form-control form-control-sm condensed" type="date" [(ngModel)]="dtDataRetorno">
+      </div>
+      <div  class="col-md-6">
+        <label for="">Horário Retorno:</label>
+        <input #txtHorarioRetornoHTML class="form-control form-control-sm condensed" type="time" [(ngModel)]="txtHorarioRetorno">
+      </div>
+    </div>
+    <div class="col">
+      <label class="col-md-12">Observação Retorno</label>
+      <input class="col-md-12 condensed form-control form-control-sm" type="text" [(ngModel)]="txtObservacao">
+    </div>
+  </div>
+
+  <div class="col app-modal-footer" >
+    <div class="col row">
+      <button type="button" class="btn btn-primary condensed-alinhado col" (click)="salvar()">
+        <i class="icofont icofont-plus-circle size-icon-button"></i> Salvar</button>
+      <button type="button" class="btn btn-danger condensed-alinhado col" (click)="this.modal.hide();">
+        <i class="icofont icofont-minus-circle size-icon-button"></i> Cancelar</button>
+    </div>
+  </div>
+
+
+</app-modal-basic>

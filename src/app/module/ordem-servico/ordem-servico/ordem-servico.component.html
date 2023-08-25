@@ -1,4 +1,4 @@
-  <app-card #ordemServicoComponet #card [dialogClass]="'w-75'">
+<app-card #ordemServicoComponet #card [dialogClass]="'w-75'">
   <div class="app-card-header col row">
     <div class="col">
       <div class="text-center col " *ngIf="this.carregando" style="width: 100%;">
@@ -7,8 +7,9 @@
       <div class="row col-md-11" *ngIf="!this.carregando" style="text-align: start;">
         <label style="font-weight:bold; margin-top: auto;margin-bottom: auto;"
           [ngStyle]="{'color': msgFinalizado ? 'red': ''}" class="col-auto">O.S.: </label>
-        <input autofocus #txtReabrirOSHTML class="col-md-1" style="border-radius: 8px; border: solid 1px; outline: #0d6efd;" type="number" (keyup.enter)="buscarOrdemServico(txtReabrirOS)"
-          [(ngModel)]="txtReabrirOS" [disabled]="txtReabrirOSDisabled"
+        <input autofocus #txtReabrirOSHTML class="col-md-1"
+          style="border-radius: 8px; border: solid 1px; outline: #0d6efd;" type="number"
+          (keyup.enter)="buscarOrdemServico(txtReabrirOS)" [(ngModel)]="txtReabrirOS" [disabled]="txtReabrirOSDisabled"
           [ngStyle]="{'color': msgFinalizado ? 'red': ''}" />
         <label #tituloInnerHTML class="modal-title col-auto"
           style="font-weight:bold; margin-top: auto;margin-bottom: auto;"
@@ -134,17 +135,15 @@
             <label class="" style="color: #FFFFFF">Atendimento:</label>
             <div class="col row">
               <div class="col-md-9">
-                <select id="cmbTipoAtendimento" class="form-control form-control-sm ondensed-select"
-                  formControlName="cmbTipoAtendimento" (ngModelChange)="trocaAtendimento()">
-                  <option *ngFor="let option of _tipoDeAtendimento" value="option.valor">{{option.label}}</option>
-                </select>
+                <ng-select id="cmbTipoAtendimento" class="form-control-sm condensed-select"
+                  formControlName="cmbTipoAtendimento" [items]="_tipoDeAtendimento" bindLabel="label" bindValue="value"
+                  (ngModelChange)="trocaAtendimento()">
+                </ng-select>
               </div>
-              <div class="col-md-3">
+              <div class="col-md-3" style="margin: auto;">
                 <img class="btnImages" id="imgAtendimentoHistorico" width="20" height="20"
                   (click)="visualizaHistoricoAtendimento()" src="./assets/icon/ticket/history.png"
-                  title="Histórico de atendimentos" style="display: block;
-                    margin-left: auto;
-                    margin-right: auto;">
+                  title="Histórico de atendimentos" style="margin-left: auto;">
               </div>
             </div>
           </div>
@@ -226,9 +225,8 @@
               <div class="col-md-6">
                 <label class="" style="color: transparent;">novo detalhe</label>
                 <button [disabled]="apenasVisualizar" id="btnAbrirTelaDetalheAtendimento" type="button"
-                  class="btn btn-primary col-md-12 condensed-button"
-                  (click)="abrirTelaCadastroDetalheAtendimento()" style="white-space: nowrap;"><i
-                    class="icofont icofont-pencil-alt-2 "></i>Novo
+                  class="btn btn-primary col-md-12 condensed-button" (click)="abrirTelaCadastroDetalheAtendimento()"
+                  style="white-space: nowrap;"><i class="icofont icofont-pencil-alt-2 "></i>Novo
                   Detalhe</button>
               </div>
             </div>
@@ -287,7 +285,7 @@
                   <label class="col-auto condensed">Departamento:</label>
                   <ng-select [items]="_cmbDepartamento" [(ngModel)]="cmbDepartamento" (ngModelChange)="listarUsuario();"
                     placeholder="Digite para filtrar" type="search" class="col form-control-sm condensed-select"
-                    [disabled]="apenasVisualizar"></ng-select>
+                    [disabled]="apenasVisualizar"  bindLabel="label" bindValue="value"></ng-select>
                   <div class="col-md-2">
                     <img class="btnImages" src="./assets/images/add2.png" width="20" height="20"
                       (click)="btnInserirTecnico_click();">
@@ -297,7 +295,7 @@
                   <label class="col-auto condensed">Usuário:</label>
                   <ng-select [items]="_cmbUsuarioOption" [(ngModel)]="cmbUsuario" (ngModelChange)="adicionarUsuario()"
                     placeholder="Digite para filtrar" type="search" class="col form-control-sm condensed-select"
-                    [disabled]="apenasVisualizar"></ng-select>
+                    [disabled]="apenasVisualizar"  bindLabel="label" bindValue="value"></ng-select>
                 </div>
               </div>
             </div>
@@ -337,10 +335,11 @@
 
           </div>
           <!-- ------------------Aba Anexos------------------- -->
-          <div class="tab-pane fade mt-3" id="cvAnexoOrdemServico" role="tabpanel" aria-labelledby="cvAnexoOrdemServico">
-            <app-sganexo [serviceEntidade]="_serviceAnexo" [tipoFiltro]="_tipoFiltro"
-              [valorFiltro]="this.codord" [diretorio]="this.diretorioAnexo" [entidadeAnexo]="this.entidadeAnexo"
-              [visivel]="this.apenasVisualizar" [_rows_anexo]="this.objetoAnexos" [releaseNotes]="false" [height]="20">
+          <div class="tab-pane fade mt-3" id="cvAnexoOrdemServico" role="tabpanel"
+            aria-labelledby="cvAnexoOrdemServico">
+            <app-sganexo [serviceEntidade]="_serviceAnexo" [tipoFiltro]="_tipoFiltro" [valorFiltro]="this.codord"
+              [diretorio]="this.diretorioAnexo" [entidadeAnexo]="this.entidadeAnexo" [visivel]="this.apenasVisualizar"
+              [_rows_anexo]="this.objetoAnexos" [releaseNotes]="false" [height]="20">
             </app-sganexo>
           </div>
           <!-- ------------------Aba Cadastro cliente------------------- -->
@@ -1041,8 +1040,15 @@
 </app-card>
 <app-tela-cadastro-detalhe-atendimento #modalDetalheAtendimento></app-tela-cadastro-detalhe-atendimento>
 <app-tela-cadastro-listagem-ordem-servico-previsao #modalCadastroListagemOrdemServicoPrevisao></app-tela-cadastro-listagem-ordem-servico-previsao>
-<app-tela-cadastro-listagem-ordem-servico-testado #modalCadastroListagemOrdemServicoTestado (salvarOrdemServico)="salvarOrdemServicoRetorno($event)"></app-tela-cadastro-listagem-ordem-servico-testado>
+<app-tela-cadastro-listagem-ordem-servico-testado #modalCadastroListagemOrdemServicoTestado></app-tela-cadastro-listagem-ordem-servico-testado>
 <app-tela-cadastro-listagem-os-vinculada #modalListagemOsVinculada></app-tela-cadastro-listagem-os-vinculada>
 <app-tela-cadastro-motivo-alteracao #modalCadastroMotivoAlteracao></app-tela-cadastro-motivo-alteracao>
-
-
+<app-tela-cadastro-release-notes #modalCadastroreleaseNotes></app-tela-cadastro-release-notes>
+<app-tela-detalhe-retorno-programado #modalDetalheRetornoProgramado></app-tela-detalhe-retorno-programado>
+<app-tela-formato-arquivo-ordem-servico #modalFormatoArquivoOrdemServico></app-tela-formato-arquivo-ordem-servico>
+<app-tela-informativa-atendimento #telaInformativaAtendtimento></app-tela-informativa-atendimento>
+<app-tela-listagem-atendimento-historico-pesquisa #modalListagemAtendimentoHistoricoPesquisa></app-tela-listagem-atendimento-historico-pesquisa>
+<app-tela-motivo-os-nao-aceita #telaMotivoOSNaoAceita></app-tela-motivo-os-nao-aceita>
+<app-tela-ordem-servico-informacoes-trac #telaOrdemServicoInformacaoTrac></app-tela-ordem-servico-informacoes-trac>
+<app-tela-senha-suporte #modalSenhaSuporte></app-tela-senha-suporte>
+<app-tela-sla #modalTelaSLA></app-tela-sla>

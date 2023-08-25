@@ -1467,7 +1467,7 @@ export class AlterarTicketComponent {
       case TicketConst.STATUS_NEW:
         {
           this.ticketNovo = true;
-          this.formularioAbaSituacao.controls['rbgAcao'].value.setValue('manterNovo')
+          this.formularioAbaSituacao.controls['rbgAcao'].setValue('manterNovo')
 
           if (!this.telaListagemTicketSelecionado) {
 
@@ -1496,9 +1496,6 @@ export class AlterarTicketComponent {
           //   rbgAcao: "manterFechada"
           // })
           this.formularioAbaSituacao.controls['rbgAcao'].setValue('manterFechada')
-          console.log('this.formularioAbaSituacao ', this.formularioAbaSituacao.value)
-
-
 
           this.listarVinculoTecnicoProduto();
           if (this.ticket.tecnico != this.vinculoTecnicoProduto.codTecnicoPreteste && this.ticket.sitant != 60) {

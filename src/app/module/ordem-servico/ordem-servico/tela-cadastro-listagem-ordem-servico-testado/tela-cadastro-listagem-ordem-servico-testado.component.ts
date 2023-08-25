@@ -26,9 +26,8 @@ import { OrdemServicoComponent } from '../ordem-servico.component';
 export class TelaCadastroListagemOrdemServicoTestadoComponent implements OnInit {
 
   @ViewChild('modal') modal!: ModalBasicComponent;
-  @Output() salvarOrdemServico = new EventEmitter<{ automatico: boolean, imprimirOSEmSeguida: boolean }>();
 
-  // telaAnterior!: OrdemServicoComponent;
+  telaAnterior!: OrdemServicoComponent;
 
   irParaAbaSubirVersao: boolean = false;
   fecharTelaOrdemServico: boolean = false;
@@ -291,15 +290,15 @@ export class TelaCadastroListagemOrdemServicoTestadoComponent implements OnInit 
         await this.inserirTeste();
       } else {
         this.callback(this._gdOrdemServicoTestado);
-        let dados = {automatico: false , imprimirOSEmSeguida: false}
         this.jaFoiAberta = true;
-        this.salvarOrdemServico.emit(dados);
+        this.telaAnterior.salvar(false)
         this.modal.hide();
       }
     } catch (error: any) {
       console.error(error.message);
       this._notificacaoService.error(NotificationConst.TITLE_DEFAULT, error.message);
     }
+    this.limpar()
   }
 
   private async inserirTeste(){
@@ -308,15 +307,15 @@ export class TelaCadastroListagemOrdemServicoTestadoComponent implements OnInit 
       this.callback(this._gdOrdemServicoTestado);
       if(this.fecharTelaOrdemServico){
         this.jaFoiAberta = true;
-        let dados = {automatico: false , imprimirOSEmSeguida: false}
-        this.salvarOrdemServico.emit(dados);
+        this.telaAnterior.salvar(false)
+
       }
       this.modal.hide();
-
     } catch (error: any) {
       console.error(error.message);
       this._notificacaoService.error(NotificationConst.TITLE_DEFAULT, error.message);
     }
+    this.limpar()
   }
 
   private async salvarOSTestadaObservacao(){
@@ -381,8 +380,8 @@ export class TelaCadastroListagemOrdemServicoTestadoComponent implements OnInit 
         await this._subirVersaoOsService.salvar(this._gdSubirVersaoOs, this.subirVersaoOSRemovidos);
         this.subirVersaoOSRemovidos = new Array();
         this.jaFoiAberta = true;
-        let dados = {automatico: false , imprimirOSEmSeguida: this.imprimirOSEmSeguida}
-        this.salvarOrdemServico.emit(dados);
+        this.telaAnterior.salvar(false, this.imprimirOSEmSeguida)
+
         this.modal.hide();
       } catch (error: any) {
         console.error(error);
@@ -391,6 +390,7 @@ export class TelaCadastroListagemOrdemServicoTestadoComponent implements OnInit 
     }else{
       this.modal.hide();
     }
+    this.limpar()
   }
 
   responderSolicitacaoSubirVersaoOs(versao: string){
@@ -401,6 +401,7 @@ export class TelaCadastroListagemOrdemServicoTestadoComponent implements OnInit 
     this.txtMotivoSubirVersao = "";
     this.cmbStatus = "";
     this.cmbVersao = "";
+    this.jaFoiAberta = false;
   }
 
   onGetMessages(): any {

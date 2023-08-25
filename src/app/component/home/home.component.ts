@@ -17,9 +17,9 @@ export class HomeComponent{
   @ViewChild('container', { read: ViewContainerRef }) container!: ViewContainerRef;
   ticketCount = 0;
 
-  openTicket(idCodOrd: number = 0){
-    this.ticket.abrirTicket(idCodOrd)
-    this.ticket.localizarPelaListagem(idCodOrd);
+  async openTicket(idCodOrd: number = 0){
+    await this.ticket.abrirTicket(idCodOrd)
+    await this.ticket.localizarPelaListagem(idCodOrd);
 
   }
   openVersao(){

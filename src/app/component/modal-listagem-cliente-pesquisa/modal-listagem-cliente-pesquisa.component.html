@@ -1,0 +1,96 @@
+<app-modal-basic #modal [dialogClass]="'modal-xl'" [hideFooter]="true">
+  <div class="app-modal-header col row">
+    <div class="col">
+      <label class="col">{{this._title}}</label>
+    </div>
+    <div class="col-auto align-content-end">
+      <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;"
+        (click)="this.modal.hide()">
+        <span style="font-size: 15px;">&times;</span>
+      </button>
+    </div>
+  </div>
+  <div class="app-modal-body">
+    <span style="float: right;" (click)="abrirColunas()">
+      <i class="fa fa-cog m-l-5 fa-2x"></i>
+    </span>
+    <div class="row">
+      <div class="col">
+        <label class="col condensed-alinhado">Filtros</label>
+        <ng-select name="select" class="form-control-sm condensed condensed-alinhado" [(ngModel)]="this.filtroSelecionado"
+          (change)="this.textoFiltro = ''" [items]="this.filtro" bindLabel="label" bindValue="value" placeholder="Selecione o Filtro">
+        </ng-select>
+      </div>
+      <div class="col">
+        <label class="col condensed-alinhado">Texto</label>
+        <input type="search" class="form-control form-control-sm col condensed-alinhado" [(ngModel)]="this.textoFiltro"
+          (keyup.enter)="this.loadClienteService();this.botaoPesquisa=false" />
+      </div>
+      <div class="col">
+        <label class="col-12 condensed-alinhado">Procurar</label>
+        <button class="btn btn-primary btn-block condensed-alinhado col-6" type="button"
+          (click)="this.loadClienteService();this.botaoPesquisa=false">
+          <i class="icofont icofont-search"></i> Procurar
+        </button>
+      </div>
+    </div>
+    <div [hidden]="!this.colunas">
+      <div class="row align-self-center">
+        <div class="checkbox-zoom zoom-primary col-sm-2" *ngFor="let col of this.checkBoxClick; index as i">
+          <label>
+            <input type="checkbox" [checked]="checkBoxClick[i].situacao"
+            (click)="this.mudarCheckBox(i)">
+            <span class="cr">
+              <i class="cr-icon icofont icofont-ui-check txt-primary"></i>
+            </span>
+            <span class="f-10">{{checkBoxClick[i].nome}}</span>
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="col mt-3" *ngIf="this._rows.length == 0 && this.botaoPesquisa == false" style="text-align: center">
+      <span class="spinner-border text-primary" role="status" style="width: 15px; height: 15px;"></span>
+    </div>
+    <div class="col-md-12 mt-3 table-responsive" *ngIf="this._rows.length > 0 && this.botaoPesquisa == true" style="overflow: auto; width: 100%; height: 300px;">
+      <table class="table table-hover table-ligh table-sgpsweb">
+        <thead>
+          <tr>
+            <th> Cód. SgsCli</th>
+            <th> Cód. CadCli</th>
+            <th> Nome Fantasia</th>
+            <th> Razão Social</th>
+            <th> Situação</th>
+            <th> CNPJ/CPF</th>
+            <th> Cidade</th>
+            <th> Endereço</th>
+            <th> Bairro</th>
+            <th> Cep</th>
+            <th> Telefone</th>
+            <th> E-mail</th>
+            <th> Responsável</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of _rows" (dblclick)="onActivate(row)">
+            <td>{{row.sgscli.empresa}}</td>
+            <td>{{row.cadcli.codcli10}}</td>
+            <td>{{row.cadcli.nomefan10}}</td>
+            <td>{{row.cadcli.razsoc10}}</td>
+            <td>{{row.situacao}}</td>
+            <td>{{row.cadcli.cgccpf10}}</td>
+            <td>{{row.cidade}}</td>
+            <td>{{row.cadcli.endcli10}}</td>
+            <td>{{row.cadcli.bairro10}}</td>
+            <td>{{row.cadcli.cepcli10}}</td>
+            <td>{{row.cadcli.fonecli10}}</td>
+            <td>{{row.cadcli.emailcli10}}</td>
+            <td>{{row.nomeResponsavel}}</td>
+          </tr>
+          <label *ngIf="_rows.length <= 0">Nenhum Registro Encontrado</label>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="app-modal-footer">
+  </div>
+</app-modal-basic>

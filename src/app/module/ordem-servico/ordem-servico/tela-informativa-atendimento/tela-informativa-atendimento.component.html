@@ -1,0 +1,43 @@
+<app-modal-basic #modal [dialogClass]="'modal-sm'">
+  <div class="app-modal-header col row">
+    <div class="col">
+      <label class="col">Atendimento em aberto</label>
+    </div>
+    <div class="col-auto align-content-end">
+      <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;"
+        (click)="this.modal.hide()">
+        <span style="font-size: 15px;">&times;</span>
+      </button>
+    </div>
+  </div>
+  <div class="app-modal-body">
+    <div class="d-flex justify-content-center" *ngIf="carregando">
+      <span class="spinner-border text-primary" role="status"></span>
+    </div>
+    <div class="col" *ngIf="!this.carregando" style="overflow: auto; width: 100%; max-height: 300px;">
+      <table class="col table table-hover table-sgpsweb" >
+        <thead class="col">
+          <tr class="col">
+            <th class="col-md-6">O.S</th>
+            <th class="col-md-6">Técnico</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let atendimento of _atendimentos;">
+            <td>
+              <label style="font-weight: bold;" (click)="abrirOsTitulo(atendimento.fkIdCodord)">{{atendimento.fkIdCodord}}</label>
+            </td>
+            <td>
+              <label>{{atendimento.nomeTecnico}}</label>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+  <div class="col app-modal-footer" >
+    <button class="btn btn-danger btn-block condensed col-12" style="margin: auto;" (click)="this.modal.hide()">
+      <i class="icofont icofont-close-circled size-icon-button"></i> Fechar</button>
+  </div>
+</app-modal-basic>

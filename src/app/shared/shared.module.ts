@@ -26,6 +26,16 @@ import { TelaCadastroListagemOrdemServicoPrevisaoComponent } from '../module/ord
 import { TelaCadastroListagemOrdemServicoTestadoComponent } from '../module/ordem-servico/ordem-servico/tela-cadastro-listagem-ordem-servico-testado/tela-cadastro-listagem-ordem-servico-testado.component';
 import { TelaCadastroListagemOsVinculadaComponent } from '../module/ordem-servico/ordem-servico/tela-cadastro-listagem-os-vinculada/tela-cadastro-listagem-os-vinculada.component';
 import { TelaCadastroMotivoAlteracaoComponent } from '../module/ordem-servico/ordem-servico/tela-cadastro-motivo-alteracao/tela-cadastro-motivo-alteracao.component';
+import { TelaCadastroReleaseNotesComponent } from '../module/ordem-servico/ordem-servico/tela-cadastro-release-notes/tela-cadastro-release-notes.component';
+import { TelaDetalheRetornoProgramadoComponent } from '../module/ordem-servico/ordem-servico/tela-detalhe-retorno-programado/tela-detalhe-retorno-programado.component';
+import { TelaFormatoArquivoOrdemServicoComponent } from '../module/ordem-servico/ordem-servico/tela-formato-arquivo-ordem-servico/tela-formato-arquivo-ordem-servico.component';
+import { TelaInformativaAtendimentoComponent } from '../module/ordem-servico/ordem-servico/tela-informativa-atendimento/tela-informativa-atendimento.component';
+import { TelaListagemAtendimentoHistoricoPesquisaComponent } from '../module/ordem-servico/ordem-servico/tela-listagem-atendimento-historico-pesquisa/tela-listagem-atendimento-historico-pesquisa.component';
+import { TelaMotivoOsNaoAceitaComponent } from '../module/ordem-servico/ordem-servico/tela-motivo-os-nao-aceita/tela-motivo-os-nao-aceita.component';
+import { TelaOrdemServicoInformacoesTracComponent } from '../module/ordem-servico/ordem-servico/tela-ordem-servico-informacoes-trac/tela-ordem-servico-informacoes-trac.component';
+import { TelaSenhaSuporteComponent } from '../module/ordem-servico/ordem-servico/tela-senha-suporte/tela-senha-suporte.component';
+import { ModalListagemClientePesquisaComponent } from '../component/modal-listagem-cliente-pesquisa/modal-listagem-cliente-pesquisa.component';
+import { TelaSLAComponent } from '../module/ordem-servico/ordem-servico/tela-sla/tela-sla.component';
 
 
 @NgModule({
@@ -47,7 +57,17 @@ import { TelaCadastroMotivoAlteracaoComponent } from '../module/ordem-servico/or
     TelaCadastroListagemOrdemServicoPrevisaoComponent,
     TelaCadastroListagemOrdemServicoTestadoComponent,
     TelaCadastroListagemOsVinculadaComponent,
-    TelaCadastroMotivoAlteracaoComponent
+    TelaCadastroMotivoAlteracaoComponent,
+    TelaCadastroReleaseNotesComponent,
+    TelaDetalheRetornoProgramadoComponent,
+    TelaFormatoArquivoOrdemServicoComponent,
+    TelaInformativaAtendimentoComponent,
+    TelaListagemAtendimentoHistoricoPesquisaComponent,
+    TelaMotivoOsNaoAceitaComponent,
+    TelaOrdemServicoInformacoesTracComponent,
+    TelaSenhaSuporteComponent,
+    ModalListagemClientePesquisaComponent,
+    TelaSLAComponent
   ],
   imports: [
     CommonModule,
