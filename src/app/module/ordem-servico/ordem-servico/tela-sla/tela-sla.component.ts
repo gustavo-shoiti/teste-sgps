@@ -76,7 +76,7 @@ export class TelaSLAComponent implements OnInit  {
           });
         }
       } catch (error: any) {
-        console.log(error);
+        console.error(error);
         await this._notificacaoService.error(NotificationConst.TITLE_DEFAULT, error.message);
       }
     }

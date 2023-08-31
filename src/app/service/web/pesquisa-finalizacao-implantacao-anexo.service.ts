@@ -20,7 +20,6 @@ export class PesquisaFinalizacaoImplantacaoAnexoService extends AmfAbstractServi
   }
 
   salvar(anexo: any) {
-    console.log('anexo  ',anexo);
     return super.invoke('salvar', [anexo]);
   }
 

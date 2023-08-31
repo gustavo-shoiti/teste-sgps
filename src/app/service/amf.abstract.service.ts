@@ -18,7 +18,6 @@ export class AmfAbstractService<U> {
 
   public async invoke(methodName: string, args: any[]){
     try {
-      console.log(' AmfAbstractService this._tokenCookie ', this.tokenCookieService)
       return await this._AMF.invoke(this._CLASSNAME, methodName, args, this.tokenCookieService.get());
     } catch (e) {
       if (!this.validError(e)) {

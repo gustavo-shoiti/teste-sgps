@@ -58,7 +58,7 @@ export class ServiceConst {
 	public static AREA_CMMI: string = "web.AreaCmmiService";
 	public static ARQUIVO_PROSPECCAO: string = "web.ArquivoProspeccaoService";
 	public static ATA_ACAO_CORRETIVA: string = "web.AtaAcaoCorretivaService";
-	public static ATA_ANALISE_RISC0: string = "web.AtaAnaliseRiscoService";
+	public static ATA_ANALISE_RISCO: string = "web.AtaAnaliseRiscoService";
 	public static ATA_AMBIENTE_TRABALHO: string = "web.AtaAmbienteTrabalhoService";
 	public static ATA_TREINAMENTO_ATA_REUNIAO: string = "web.AtaTreinamentoAtaReuniaoService";
 	public static ATA_INOVACAO: string = "web.AtaInovacaoService";

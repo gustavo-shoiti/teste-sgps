@@ -63,14 +63,24 @@ export class CardComponent {
     this.visible = false;
   }
 
-  handleClick() {
-    console.log("Button clicked!");
-  }
-
   public show(){
     this.zIndex = CardComponent.zIndexCounter ++;
     this.setElementDraggable();
 
     this.visible = true;
+  }
+
+  doubleClick(){
+    switch (this.dialogClass) {
+      case 'w-100':
+        this.dialogClass = 'w-75'
+        break;
+      case 'w-75':
+        this.dialogClass = 'w-50'
+        break;
+      default:
+        this.dialogClass = 'w-100'
+        break;
+    }
   }
 }

@@ -39,20 +39,14 @@ export class AuthService {
 
   async login(credenciais: any){
     try {
-      console.log('AuthService this._tokenCookie.get() 2 ',this._tokenCookie.get())
-
       let res = await this._usuarioService.login(credenciais.login, credenciais.password);
 
       if (!res.data.body.ERRO) {
         let usuario = Object.assign(new Usuario(), res.data.body);
-
-        console.log('usuario', usuario)
-
         if (this.validUsuario(usuario)) {
           await this.entrar(usuario);
         }
       } else {
-        console.log('usuario não encontrado')
         this._notificationService.warning(NotificationConst.TITLE_WARNING, `${res.data.body.ERRO} A senha foi alterado em ${res.data.body.dataUtlAlteracaoSenha}`);
       }
 
@@ -73,15 +67,9 @@ export class AuthService {
   private async entrar(usuario: Usuario) {
     await this.loadAcoes()
     await this.loadParam(usuario);
-
-    console.log('entrar ', usuario.token)
-
     this._usuarioStorageService.set(usuario);
-
-
     this._tokenCookie.set(usuario.token);
     await this._router.navigate(['/home']);
-
     this.getPermissionsMenu()
   }
 
@@ -112,9 +100,6 @@ export class AuthService {
   }
 
   getPermissionsMenu(){
-    console.log(this._usuarioStorageService.get().permissoes);
-
-    console.log(this._usuarioStorageService.get().permissoes.find(permissao => permissao.permissao.rotina == 'Ticket'));
   }
 
   logOff(){

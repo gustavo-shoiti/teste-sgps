@@ -114,8 +114,6 @@ export class TelaOrdemServicoInformacoesTracComponent implements OnInit {
         if (usuarioFiltro.nomeTela == UsuarioFiltro.TELA_ORDEM_SERVICO_INFORMACOES_TRAC) {
           if (usuarioFiltro.nomeFiltro == UsuarioFiltro.TIPO_ORDEM_SERVICO) {
             this.cmbTipo = usuarioFiltro.valorFiltro;
-            console.log('cmbTipo ', this.cmbTipo);
-
           } else if (usuarioFiltro.nomeFiltro == UsuarioFiltro.MILLESTONE) {
             this.cmbMilestone = usuarioFiltro.valorFiltro;
           }
@@ -317,8 +315,6 @@ export class TelaOrdemServicoInformacoesTracComponent implements OnInit {
     this.isTesteAutomatizado = false;
     this.erroSelect = "";
     this.txtTesteAutomatizado = "";
-
-    console.log('tipo', this.cmbTipo);
 
     if (this.cmbTipo != "" && this.cmbTipo == Ticket.TIPO_NP) {
       this.isNP = true;

@@ -66,7 +66,6 @@ export class TelaListagemAtendimentoHistoricoPesquisaComponent implements OnInit
       let res = await this._ticketHistoricoService.listar(filtro);
       if(AmfUtil.validarResponse(res)){
         this._gdAtendimentoHistorico = res.data.body;
-        console.log('this._gdAtendimentoHistorico', this._gdAtendimentoHistorico)
       }
     } catch (error: any) {
       console.error(error)

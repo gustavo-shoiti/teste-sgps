@@ -1,0 +1,220 @@
+<app-card #card [dialogClass]="'w-100'" [footer]="canvasAta">
+  <div class="app-card-header col row">
+    <div class="col">
+      <label class="col">{{tituloJanela}}</label>
+    </div>
+    <div class="col-auto align-content-end">
+      <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;"
+        (click)="onCloseModal()">
+        <span style="font-size: 15px;">&times;</span>
+      </button>
+    </div>
+  </div>
+  <div class="app-card-body">
+    <form [formGroup]="formulario">
+      <div class="row">
+        <div class="col-sm-3">
+          <label>Equipe</label>
+          <ng-select class="form-control-sm condensed-select" [items]="_equipesSelectOptions"
+            (ngModelChange)="this.loadParticipantes(); localizarAtas();" formControlName="equipe"></ng-select>
+        </div>
+        <div class="col-sm-3">
+          <label>Milestone</label>
+          <ng-select class="form-control-sm condensed-select" [items]="_milestoneSelectOptions"
+            (ngModelChange)="localizarAtas()" formControlName="milestone">
+          </ng-select>
+        </div>
+        <div class="col-sm-1">
+          <label>Sprint</label>
+          <ng-select class="form-control-sm condensed-select" [items]="sprint" (ngModelChange)="localizarAtas()"
+            formControlName="sprint"></ng-select>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-sm-2">
+          <label>Data</label>
+          <input type="date" class="form-control form-control-sm condensed" formControlName="data">
+        </div>
+        <div class="col-sm-1">
+          <label>Ata #</label>
+          <input type="number" name="ata" class="form-control form-control-sm condensed" formControlName="ata">
+        </div>
+        <div class="col-sm-2">
+          <label>SP1 Relacionada #</label>
+          <input type="number" class="form-control form-control-sm condensed" formControlName="sp1">
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-sm-12">
+          <label>Impacto</label>
+          <input type="text" class="form-control form-control-sm condensed" formControlName="impacto">
+        </div>
+      </div>
+    </form>
+    <div class="row">
+      <div class="col-sm-12" *ngIf="canvasAta">
+        <nav class="mt-3">
+          <div class="nav nav-tabs" id="nav-tab" role="tablist">
+            <button class="nav-link col-auto active" data-bs-toggle="tab" data-bs-target="#participantes" type="button"
+              role="tab" aria-controls="participantes" aria-selected="false">Participantes</button>
+            <button class="nav-link col-auto" data-bs-toggle="tab" data-bs-target="#subTickets" type="button" role="tab"
+              aria-controls="subTickets" aria-selected="false">Substituição de Tickets</button>
+          </div>
+          <div class="tab-content" id="nav-tabContent">
+            <div class="tab-pane fade show active" id="participantes" role="tabpanel" aria-labelledby="participantes">
+              <div class="row col">
+                <input class="col-auto condensed-alinhado" type="checkbox" [checked]="marcarTodos"
+                  (change)="marcarTodosCheck()">
+                <label class="condensed col-auto condensed-alinhado"> Marcar todos</label>
+              </div>
+              <div class="col mt-3 table-responsive" style="height: 40vh;">
+                <table class="table table-hover table-ligh table-sgpsweb">
+                  <thead>
+                    <tr>
+                      <th></th>
+                      <th> Nome</th>
+                      <th> Currículo</th>
+                      <th> Email</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let row of participantes">
+                      <td><input type="checkbox" [checked]="row.check" (change)="chkMarcar_change(row)"></td>
+                      <td style="white-space: nowrap">{{row.nome}}</td>
+                      <td style="max-width: 100vh; text-overflow: ellipsis; white-space: nowrap; overflow: hidden;"
+                        title="{{row.urlCurriculo}}">{{row.urlCurriculo}}</td>
+                      <td>{{row.email}}</td>
+                    </tr>
+                    <label *ngIf="participantes.length <= 0">Nenhum Registro Encontrado</label>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="tab-pane fade col row" id="subTickets" role="tabpanel" aria-labelledby="subTickets">
+              <div class="col row">
+                <div class="col-md-6">
+                  <div class="col row">
+                    <label class="col-auto condensed-alinhado">Ticket: # </label>
+                    <input type="number" [(ngModel)]="txtTicketRemove" (keyup.enter)="validarTicket(2)"
+                      class="form-control form-control-sm condensed col">
+                    <label class="col-auto condensed-alinhado">Pontos: {{lblPontosRemove}}</label>
+                    <button type="button" class="btn btn-primary condensed col" (click)="validarTicket(2)"><i
+                        class="icofont icofont-ui-add"></i> Inserir</button>
+                    <label class="col-auto condensed-alinhado">Total: {{lblQtdeTicketRemovidos}}</label>
+                  </div>
+                  <div class="col mt-3 table-responsive" style="height: 40vh;">
+                    <table class="table table-hover table-ligh table-sgpsweb">
+                      <thead>
+                        <tr>
+                          <th> # Retirada</th>
+                          <th> Pontos</th>
+                          <th> Opções</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let row of ticktesRemovidos">
+                          <td> {{row.id}}</td>
+                          <td>{{row.pontos}}</td>
+                          <td class="text-center">
+                            <button type="button" class="btnImages border-0" title="'Visualizar ordem de serviço'"
+                              (click)="visualizarOS(row.id, 'S')" style="color: green;">
+                              <i class="icofont icofont icofont-eye"></i>
+                            </button>
+                            <button type="button" class="btnImages border-0" title="'Alterar ordem de serviço'"
+                              (click)="visualizarOS(row.id, 'N')" style="color:  #0d6efd;">
+                              <i class="icofont icofont-ui-edit border-0"></i>
+                            </button>
+                            <button type="button" class="btnImages border-0" title="'Excluir'"
+                              (click)="imgExcluirClick(row, TICKET_REMOVE)" style="color: red;">
+                              <i class="icofont icofont-ui-delete border-0"></i>
+                            </button>
+                          </td>
+                        </tr>
+                        <label *ngIf="ticktesRemovidos.length <= 0">Nenhum Registro Encontrado</label>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="col row">
+                    <label class="col-auto condensed-alinhado">Ticket: # </label>
+                    <input type="number" [(ngModel)]="txtTicketSubst" (keyup.enter)="validarTicket(3)"
+                      class="form-control form-control-sm condensed col">
+                    <label class="col-auto condensed-alinhado">Pontos: {{lblPontosSubst}}</label>
+                    <button type="button" class="btn btn-primary condensed col" (click)="validarTicket(3)"><i
+                        class="icofont icofont-ui-add"></i> Inserir</button>
+                    <label class="col-auto condensed-alinhado">Total: {{lblQtdeTicketSubstituidos}}</label>
+                  </div>
+                  <div class="col mt-3 table-responsive" style="height: 40vh;">
+                    <table class="table table-hover table-ligh table-sgpsweb">
+                      <thead>
+                        <tr>
+                          <th> # Inclusão</th>
+                          <th> Pontos</th>
+                          <th> Motivo</th>
+                          <th> Opções</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let row of ticktesSubstitutos">
+                          <td>{{row.id}}</td>
+                          <td>{{row.pontos}}</td>
+                          <td>{{row.motivo }}</td>
+                          <td class="text-center">
+                            <button type="button" class="btnImages border-0" title="'Visualizar ordem de serviço'"
+                              (click)="visualizarOS(row.id, 'S')" style="color: green;">
+                              <i class="icofont icofont icofont-eye"></i>
+                            </button>
+                            <button type="button" class="btnImages border-0" title="'Alterar ordem de serviço'"
+                              (click)="visualizarOS(row.id, 'N')" style="color:  #0d6efd;">
+                              <i class="icofont icofont-ui-edit border-0"></i>
+                            </button>
+                            <button type="button" class="btnImages border-0" title="'Excluir'"
+                              (click)="imgExcluirClick(row, TICKET_SUBS)" style="color: red;">
+                              <i class="icofont icofont-ui-delete border-0"></i>
+                            </button>
+                          </td>
+                        </tr>
+                        <label *ngIf="ticktesSubstitutos.length <= 0">Nenhum Registro Encontrado</label>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </div>
+    <div *ngIf="canvasPreview">
+      <div class="col-sm-12">
+        <input #event class="form-control form-control-sm condensed" name="txtTitulo" value="{{txtTitulo}}"
+          (change)="previewChange(event.value)">
+      </div>
+      <div class="col-sm-12">
+        <textarea style="height: 40vmin !important;" class="form-control condensed-text-area"
+          name="txtAtaPreview">{{txtAtaPreview}}</textarea>
+        <div class="mt-3">
+          <input type="checkbox" name="linkPorEmail" [ngModel]="chkEnviarLink" class="mr-2">
+          <span> Enviar link por e-mail aos participantes</span>
+        </div>
+      </div>
+      <div class="row col-12">
+        <button type="button" class="btn btn-danger condensed-alinhado col"
+        (click)="voltarTelaAbas()">
+        <i class="icofont icofont-arrow-left"></i> Voltar</button>
+        <button type="button" class="btn btn-primary condensed-alinhado col" (click)="exportar()"><i
+            class="icofont icofont-external"></i> Exportar</button>
+      </div>
+    </div>
+  </div>
+  <div class="app-card-footer col row justify-content-end">
+    <div class="col-6 row ">
+      <button type="button" class="btn btn-danger condensed-alinhado col" (click)="cancelar()">
+        <i class="icofont icofont-minus-circle"></i> Cancelar</button>
+      <button type="button" class="btn btn-primary condensed-alinhado col"
+        (click)="preVisualizarAta()" [disabled]="!this.formulario.valid"
+        [ngClass]="!this.formulario.valid ? 'disabled' : ''"><i class="icofont icofont-eye"></i> Pré-Visualizar</button>
+    </div>
+  </div>
+</app-card>

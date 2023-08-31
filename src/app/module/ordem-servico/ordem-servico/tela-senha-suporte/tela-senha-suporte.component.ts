@@ -110,7 +110,7 @@ export class TelaSenhaSuporteComponent {
     try {
       await this._logService.gravarLog(empresa, this.formulario.controls['txtCPF'].value, this.formulario.controls['txtCodigoClienteSgsCli'].value, this.formulario.controls['txtNome'].value, this.formulario.controls['txtMotivo'].value)
     } catch (error: any) {
-      console.log();
+      console.error(error);
       this._notificacaoService.error(NotificationConst.TITLE_DEFAULT, error.message);
     }
   }

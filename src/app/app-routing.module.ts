@@ -23,8 +23,6 @@ const routes: Routes = [
   }
 ];
 
-console.log('routes')
-
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
   exports: [RouterModule]

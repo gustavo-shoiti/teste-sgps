@@ -172,28 +172,29 @@
       <nav>
         <div class="nav nav-tabs" id="nav-tab" role="tablist">
           <button (click)="mudaAbaSelecionada('cvDescricao')" class="nav-link col active" data-bs-toggle="tab"
-            data-bs-target="#cvDescricao" type="button" role="tab" aria-controls="cvDescricao"
+            data-bs-target="#cvDescricao" type="button" role="tab" aria-controls="cvDescricao" [disabled]="!this.txtReabrirOS"
             aria-selected="false">Descrição</button>
           <button (click)="mudaAbaSelecionada('cvMovimentacao')" class="nav-link col" data-bs-toggle="tab"
-            data-bs-target="#cvMovimentacao" type="button" role="tab" aria-controls="cvMovimentacao"
+            data-bs-target="#cvMovimentacao" type="button" role="tab" aria-controls="cvMovimentacao" [disabled]="!this.txtReabrirOS"
             aria-selected="false">Movimentação</button>
           <button (click)="mudaAbaSelecionada('cvAnexoOrdemServico')" class="nav-link col" data-bs-toggle="tab"
-            data-bs-target="#cvAnexoOrdemServico" type="button" role="tab" aria-controls="cvAnexoOrdemServico"
+            data-bs-target="#cvAnexoOrdemServico" type="button" role="tab" aria-controls="cvAnexoOrdemServico" [disabled]="!this.txtReabrirOS"
             aria-selected="false">Anexos</button>
           <button (click)="mudaAbaSelecionada('cvCadastroCliente')" class="nav-link col" data-bs-toggle="tab"
-            data-bs-target="#cvCadastroCliente" type="button" role="tab" aria-controls="cvCadastroCliente"
+            data-bs-target="#cvCadastroCliente" type="button" role="tab" aria-controls="cvCadastroCliente" [disabled]="!this.txtReabrirOS"
             aria-selected="false">Cadastro cliente</button>
           <button (click)="mudaAbaSelecionada('cvOrdemServico')" class="nav-link col" data-bs-toggle="tab"
-            data-bs-target="#cvOrdemServico" type="button" role="tab" aria-controls="cvOrdemServico"
+            data-bs-target="#cvOrdemServico" type="button" role="tab" aria-controls="cvOrdemServico" [disabled]="!this.txtReabrirOS"
             aria-selected="false">Ordem serviço</button>
           <button (click)="mudaAbaSelecionada('cvAtualizacoes')" class="nav-link col" data-bs-toggle="tab"
-            data-bs-target="#cvAtualizacoes" type="button" role="tab" aria-controls="cvAtualizacoes"
+            data-bs-target="#cvAtualizacoes" type="button" role="tab" aria-controls="cvAtualizacoes" [disabled]="!this.txtReabrirOS"
             aria-selected="false">Atualização</button>
           <button (click)="mudaAbaSelecionada('cvTreinamentos')" class="nav-link col" data-bs-toggle="tab"
-            data-bs-target="#cvTreinamentos" type="button" role="tab" aria-controls="cvTreinamentos"
+            data-bs-target="#cvTreinamentos" type="button" role="tab" aria-controls="cvTreinamentos" [disabled]="!this.txtReabrirOS"
             aria-selected="false">Treinamento</button>
           <button (click)="mudaAbaSelecionada('cvTrac')" class="nav-link col" data-bs-toggle="tab"
-            data-bs-target="#cvTrac" type="button" role="tab" aria-controls="cvTrac" aria-selected="false">Trac</button>
+            data-bs-target="#cvTrac" type="button" role="tab" aria-controls="cvTrac" [disabled]="!this.txtReabrirOS"
+            aria-selected="false">Trac</button>
 
         </div>
         <div class="tab-content" id="nav-tabContent">

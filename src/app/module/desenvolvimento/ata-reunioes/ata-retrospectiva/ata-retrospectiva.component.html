@@ -1,0 +1,320 @@
+<app-card #card [dialogClass]="'w-100'" [footer]="vbAbas">
+  <div class="app-card-header col row">
+    <div class="col">
+      <label class="col">{{tituloJanela}}</label>
+    </div>
+    <div class="col-auto align-content-end">
+      <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;"
+        (click)="onClose()">
+        <span style="font-size: 15px;">&times;</span>
+      </button>
+    </div>
+  </div>
+  <div class="app-card-body">
+    <form [formGroup]="formulario">
+      <div class="row">
+        <div class="col-sm-2">
+          <label class="label-control condensed">Equipe</label>
+          <ng-select class="form-control-sm condensed-select" [items]="_equipesSelectOptions" bindLabel="label"
+            bindValue="value" (ngModelChange)="listarParticipantes(true);verificaAlterou();localizarAta()"
+            formControlName="cmbEquipe" [ngClass]="!this.formulario.controls['cmbEquipe'].valid &&
+                                                    this.formulario.controls['cmbEquipe'].touched
+                                                    ? 'is-invalid'
+                                                    : this.formulario.controls['cmbEquipe'].touched &&
+                                                      this.formulario.controls['cmbEquipe'].valid
+                                                    ? 'is-valid'
+                                                    : null">
+          </ng-select>
+        </div>
+        <div class="col-sm-2">
+          <label class="label-control condensed">Milestone</label>
+          <ng-select class="form-control-sm condensed-select" [items]="_milestoneSelectOptions"
+            (ngModelChange)="listarMetas();listarGridAcaoCorretiva();listarGridAnaliseRisco();verificaAlterou();localizarAta()"
+            bindLabel="label" bindValue="value" formControlName="cmbMilestone"
+            [ngClass]="!this.formulario.controls['cmbMilestone'].valid &&
+                        this.formulario.controls['cmbMilestone'].touched
+                        ? 'is-invalid'
+                        : this.formulario.controls['cmbMilestone'].touched &&
+                          this.formulario.controls['cmbMilestone'].valid
+                        ? 'is-valid'
+                        : null">
+          </ng-select>
+        </div>
+        <div class="col-sm-1">
+          <label class="label-control condensed">Sprint</label>
+          <ng-select class="form-control-sm condensed-select" [items]="sprint" formControlName="cmbSprint"
+            (ngModelChange)="listarMetas();verificaAlterou();localizarAta()" bindLabel="label" bindValue="value"
+            [ngClass]="!this.formulario.controls['cmbSprint'].valid &&
+                        this.formulario.controls['cmbSprint'].touched
+                        ? 'is-invalid'
+                        : this.formulario.controls['cmbSprint'].touched &&
+                          this.formulario.controls['cmbSprint'].valid
+                        ? 'is-valid'
+                        : null">
+          </ng-select>
+        </div>
+        <div class="col-sm-2">
+          <label class="label-control condensed">Local</label>
+          <input class="form-control form-control-sm condensed" type="text" formControlName="cmbLocal"
+            (change)="verificaAlterou()">
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-sm-1">
+          <label class="label-control condensed">Data</label>
+          <input type="date" class="form-control form-control-sm condensed" formControlName="dtData"
+            (change)="verificaAlterou()" [ngClass]="!this.formulario.controls['dtData'].valid &&
+                                                    this.formulario.controls['dtData'].touched
+                                                    ? 'is-invalid'
+                                                    : this.formulario.controls['dtData'].touched &&
+                                                      this.formulario.controls['dtData'].valid
+                                                    ? 'is-valid'
+                                                    : null">
+        </div>
+        <div class="col-sm-1">
+          <label class="label-control condensed">Ata #</label>
+          <input type="number" name="ata" class="form-control form-control-sm condensed" formControlName="txtAta"
+            (change)="verificaAlterou()" [ngClass]="!this.formulario.controls['txtAta'].valid &&
+                                                    this.formulario.controls['txtAta'].touched
+                                                    ? 'is-invalid'
+                                                    : this.formulario.controls['txtAta'].touched &&
+                                                      this.formulario.controls['txtAta'].valid
+                                                    ? 'is-valid'
+                                                    : null">
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-sm-1">
+          <label class="label-control condensed ">Início</label>
+          <input type="time" class="form-control form-control-sm condensed" formControlName="txtInicio"
+            (change)="verificaAlterou()">
+        </div>
+        <div class="col-sm-1">
+          <label class="label-control condensed">Pausa</label>
+          <input type="time" class="form-control form-control-sm condensed" formControlName="txtPausa"
+            (change)="verificaAlterou()">
+        </div>
+        <div class="col-sm-1">
+          <label class="label-control condensed">Retomada</label>
+          <input type="time" class="form-control form-control-sm condensed" formControlName="txtRetomada"
+            (change)="verificaAlterou()">
+        </div>
+        <div class="col-sm-1">
+          <label class="label-control condensed">Término</label>
+          <input type="time" class="form-control form-control-sm condensed" formControlName="txtTermino"
+            (change)="verificaAlterou()">
+        </div>
+        <div class="col-sm-4">
+          <label class="label-control condensed" style="color: transparent;">Ação</label>
+          <div class="col">
+            <button class="btn btn btn-primary condensed-alinhado col" *ngIf="this.bntNovaAcao"
+              (click)="adicionarAcaoCorretiva()"><i class="icofont icofont-ui-add"></i> Nova
+              Ação</button>
+            <button class="btn btn btn-primary condensed-alinhado col" *ngIf="this.bntNovoAnalise"
+              (click)="adicionarAnaliseRisco()"><i class="icofont icofont-ui-add"></i> Novo
+              Risco</button>
+          </div>
+        </div>
+      </div>
+    </form>
+    <div id="abas" *ngIf="vbAbas">
+      <nav class="mt-3">
+        <div class="nav nav-tabs" id="nav-tab" role="tablist">
+          <button class="nav-link col-auto active" data-bs-toggle="tab" data-bs-target="#participante" type="button"
+            role="tab" aria-controls="participante" aria-selected="false" (click)="changeTabButton('tabParticipante')">Participantes</button>
+          <button class="nav-link col-auto" data-bs-toggle="tab" data-bs-target="#indicadores" type="button" role="tab"
+            aria-controls="indicadores" aria-selected="false" (click)="changeTabButton('tabIndicadores')">Indicadores do Projeto</button>
+          <button class="nav-link col-auto" data-bs-toggle="tab" data-bs-target="#acoes" type="button" role="tab"
+            aria-controls="acoes" aria-selected="false" (click)="changeTabButton('tabAcao')">Ações Corretivas</button>
+          <button class="nav-link col-auto" data-bs-toggle="tab" data-bs-target="#analise" type="button" role="tab"
+            aria-controls="analise" aria-selected="false" (click)="changeTabButton('tabAnalise')">Análise de Risco</button>
+          <button class="nav-link col-auto" data-bs-toggle="tab" data-bs-target="#melhorar" type="button" role="tab"
+            aria-controls="melhorar" aria-selected="false" (click)="changeTabButton('tabMelhor')">O que foi bom e o que pode melhorar</button>
+          <button class="nav-link col-auto" data-bs-toggle="tab" data-bs-target="#anexo" type="button" role="tab"
+            aria-controls="anexo" aria-selected="false" (click)="changeTabButton('tabAnexo')" [disabled]="vbAnexo">Anexos</button>
+        </div>
+        <div class="tab-content" id="nav-tabContent">
+          <div class="tab-pane fade show active" id="participante" role="tabpanel" aria-labelledby="participante">
+            <div class="row col">
+              <input class="col-auto condensed-alinhado" type="checkbox" [checked]="marcarTodos"
+                (change)="marcarTodosCheck()">
+              <label class="condensed col-auto condensed-alinhado"> Marcar todos</label>
+            </div>
+            <div class="col mt-3 table-responsive" style="height: 40vh;">
+              <table class="table table-hover table-ligh table-sgpsweb">
+                <thead>
+                  <tr>
+                    <th></th>
+                    <th> Nome</th>
+                    <th> Currículo</th>
+                    <th> Email</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let row of _participantes">
+                    <td><input type="checkbox" [checked]="row.check" (change)="chkMarcar_change(row)"></td>
+                    <td style="white-space: nowrap">{{row.nome}}</td>
+                    <td style="max-width: 100vh; text-overflow: ellipsis; white-space: nowrap; overflow: hidden;"
+                      title="{{row.urlCurriculo}}">{{row.urlCurriculo}}</td>
+                    <td>{{row.email}}</td>
+                  </tr>
+                  <label *ngIf="_participantes.length <= 0">Nenhum Registro Encontrado</label>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="tab-pane fade col row" id="indicadores" role="tabpanel" aria-labelledby="indicadores">
+            <div class="col mt-3 table-responsive" style="height: 40vh;">
+              <table class="table table-hover table-ligh table-sgpsweb">
+                <thead>
+                  <tr>
+                    <th> Indicador</th>
+                    <th> Critério de Decisão</th>
+                    <th> Meta</th>
+                    <th> Realizado</th>
+                    <th> Análise</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let row of _indicadoresProjeto">
+                    <td> {{row.indicador}}</td>
+                    <td style="max-width: 100vh; text-overflow: ellipsis; white-space: nowrap; overflow: hidden;" title="{{row.criterioDecisao}}">{{row.criterioDecisao}}</td>
+                    <td>{{row.meta}}</td>
+                    <td>{{row.realizado}}</td>
+                    <td>{{row.analise}}</td>
+                  </tr>
+                  <label *ngIf="_indicadoresProjeto.length <= 0">Nenhum Registro Encontrado</label>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="acoes" role="tabpanel" aria-labelledby="acoes">
+            <div class="col mt-3 table-responsive" style="height: 40vh;">
+              <table class="table table-hover table-ligh table-sgpsweb">
+                <thead>
+                  <tr>
+                    <th> Data</th>
+                    <th> Fonte</th>
+                    <th> Ação</th>
+                    <th> Ocorrência</th>
+                    <th> Status</th>
+                    <th> Responsável</th>
+                    <th> Prazo</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let row of _acaoCorretiva">
+                    <td><input type="date" class="form-control form-control-sm condensed" value="{{row.dataAcaoCorretiva}}" disabled></td>
+                    <td><input type="text" #event class="form-control form-control-sm condensed" value="{{row.fonte}}" (keyup)="salvaNoArray(row, 'fonte', event.value)"></td>
+                    <td><input type="text" #event class="form-control form-control-sm condensed" value="{{row.acao}}" (keyup)="salvaNoArray(row, 'acao', event.value)"></td>
+                    <td><input type="text" #event class="form-control form-control-sm condensed" value="{{row.ocorrencia}}" (keyup)="salvaNoArray(row, 'ocorrencia', event.value)"></td>
+                    <td><select name="" #event class="form-control form-control-sm condensed" [(ngModel)]="row.status" (change)="salvaNoArray(row, 'status', event.value)" [disabled]="!row.disable">
+                      <option *ngFor="let status of statusOption" [ngValue]="status.value"
+                        [selected]="row.status == status.value">
+                        {{status.value}}
+                      </option>
+                    </select>
+                    </td>
+                    <td><input type="text" #event class="form-control form-control-sm condensed" value="{{row.responsavel}}" (keyup)="salvaNoArray(row, 'responsavel', event.value)"></td>
+                    <td><input type="date" #event class="form-control form-control-sm condensed" value="{{row.dataPrazo}}" (change)="salvaNoArray(row, 'dataPrazo', event.value)" (keyup)="salvaNoArray(row, 'dataPrazo', event.value)"></td>
+                    <td><button style="background-color: transparent;border-radius: 100%; border: none;"
+                      (click)="finalizarAcaoCorretiva(row)" *ngIf="row.disable" class="condensed-alinhado col">
+                      <i style="font-size: 20px; color: green;" class="icofont icofont-check-circled"></i></button></td>
+                  </tr>
+                  <label *ngIf="_acaoCorretiva.length <= 0">Nenhum Registro Encontrado</label>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="analise" role="tabpanel" aria-labelledby="analise">
+            <div class="col mt-3 table-responsive" style="height: 40vh;">
+              <table class="table table-hover table-ligh table-sgpsweb">
+                <thead>
+                  <tr>
+                    <th> Data de Identificação</th>
+                    <th> Risco</th>
+                    <th> Ocorrência</th>
+                    <th> Análise</th>
+                    <th> Status</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let row of _analiseRisco">
+                    <td><input type="date" #event class="form-control form-control-sm condensed" value="{{row.dataIdentificacao}}" (change)="salvaNoArrayRisco(row, 'dataIdentificacao', event.value)"></td>
+                    <td><input type="text" #event class="form-control form-control-sm condensed" value="{{row.risco}}" (keyup)="salvaNoArrayRisco(row, 'risco', event.value)"></td>
+                    <td><input type="text" #event class="form-control form-control-sm condensed" value="{{row.ocorrencia}}" (keyup)="salvaNoArrayRisco(row, 'ocorrencia', event.value)"></td>
+                    <td><input type="text" #event class="form-control form-control-sm condensed" value="{{row.analise}}" (keyup)="salvaNoArrayRisco(row, 'analise', event.value)"></td>
+                    <td><select #event class="form-control form-control-sm condensed" [ngModel]="row.situacao"
+                          (change)="salvaNoArrayRisco(row, 'situacao', event.value)" [disabled]="!row.disable">
+                          <option *ngFor="let situacao of situacaoOption" [ngValue]="situacao.value"
+                            [selected]="row.situacao == situacao.value">
+                            {{situacao.value}}
+                          </option>
+                        </select>
+                    </td>
+                    <td><button style="background-color: transparent;border-radius: 100%; border: none;"
+                          (click)="finalizarAnaliseRisco(row)" *ngIf="row.disable" class="condensed-alinhado col">
+                          <i style="font-size: 20px; color: green;" class="icofont icofont-check-circled"></i>
+                        </button>
+                    </td>
+                  </tr>
+                  <label *ngIf="_analiseRisco.length <= 0">Nenhum Registro Encontrado</label>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="melhorar" role="tabpanel" aria-labelledby="melhorar">
+            <div style=" height: 55vh">
+              <label for="" style="margin: 10px;width: 100%; text-align: center;">O Que Foi Bom e o Que Pode
+                Melhorar:</label>
+              <textarea name="txtOQueFoiBom" [(ngModel)]="txtOQueFoiBom" id="txtOQueFoiBom"
+                style="width: 100%; height: 90%;"></textarea>
+            </div>
+          </div>
+          <div class="tab-pane fade col row" id="anexo" role="tabpanel" aria-labelledby="anexo">
+            <div class="row col-md-3 mt-3">
+              <label class="condensed col-auto">Número da revisão:</label>
+              <input type="text" class="form-control form-control-sm col condensed" [(ngModel)]="txtNumeroRevisao"
+                value="{{txtNumeroRevisao}}" (keyup)="validador()">
+            </div>
+            <div class="row col-md-3 mt-3">
+              <label class="condensed col-auto">Apresentação dos Indicadores:</label>
+              <button class="btn btn-danger condensed-alinhado col m-0 p-0" (click)="redirecionarLink('Indicadores')"> * Indicadores</button>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+    <div *ngIf="telaPreview" class="mt-3 col">
+      <div style="height: 45vmin;" class="col-12">
+        <textarea name="txtAtaPreview" id="txtAtaPreview" [(ngModel)]="txtAtaPreview" style="width: 100%; height: 100%;"
+          (ngModelChange)="previewChange()"></textarea>
+      </div>
+      <div class="mt-3">
+        <input type="checkbox" [checked]="chkEnviarLink" (ngModelChange)="chkEnviarLink_change()"
+          title="Enviar link por e-mail aos participantes">
+        <label class="condensed" for="">Enviar link por e-mail aos participantes</label>
+      </div>
+      <div class="mt-3 col row">
+        <button class="btn btn-danger condensed-alinhado col" (click)="voltarTelaAbas()">
+          <i class="icofont icofont-arrow-left"></i> Voltar</button>
+        <button class="btn btn btn-primary condensed-alinhado col" (disabled)="!this.btnExportar" (click)="salvarGridAcaoCorretiva(false)"
+          (ngClass)="!this.formulario.controls['cmbEquipe'].valid && !this.formulario.controls['cmbMilestone'].valid && !this.formulario.controls['cmbSprint'].valid ? 'disabled' : ''">
+          <i class="icofont icofont-external"></i> Exportar</button>
+      </div>
+    </div>
+  </div>
+  <div class="app-card-footer row col justify-content-end">
+    <div class="row col-6 ">
+      <button class="btn btn-primary condensed-alinhado col" [disabled]="!this.habilitarSalvar"
+        (click)="salvarGridAcaoCorretiva(true)"><i class="icofont icofont-check-circled"></i>Salvar</button>
+      <button class="btn btn-danger condensed-alinhado col" (click)="confirmarCancelar()">
+        <i class="icofont icofont-minus-circle"></i>Cancelar</button>
+      <button class="btn btn btn-primary condensed-alinhado col" (click)="preVisualizarAta()"
+        [disabled]="!this.formulario.valid" [ngClass]="!this.formulario.valid ? 'disabled' : ''"><i
+          class="icofont icofont-eye"></i>Pré-visualizar</button>
+    </div>
+  </div>
+</app-card>

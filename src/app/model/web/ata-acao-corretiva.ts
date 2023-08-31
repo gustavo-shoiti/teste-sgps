@@ -4,31 +4,35 @@ export class AtaAcaoCorretiva {
 
   id: number;
   fkIdUsuario: number;
-  dataInclusao: String;
-  dataAcaoCorretiva: String;
-  fonte: String;
-  acao: String;
-  status: String;
-  responsavel: String;
-  dataPrazo: String;
+  dataInclusao: string;
+  dataAcaoCorretiva: string;
+  fonte: string;
+  acao: string;
+  status: string;
+  responsavel: string;
+  dataPrazo: string;
   fkIdProjetoAtivo: number;
-  dataFinalizacao: String;
+  dataFinalizacao: string;
   fkIdWebEquipe: number;
-  ocorrencia: String;
+  ocorrencia: string;
+  idx: number;
+  disable: boolean;
 
   constructor(id?: number,
               fkIdUsuario?: number,
-              dataInclusao?: String,
-              dataAcaoCorretiva?: String,
+              dataInclusao?: string,
+              dataAcaoCorretiva?: string,
               fonte?: string,
               acao?: string,
-              status?: String,
-              responsavel?: String,
-              dataPrazo?: String,
+              status?: string,
+              responsavel?: string,
+              dataPrazo?: string,
               fkIdProjetoAtivo?: number,
               dataFinalizacao?: string,
               fkIdWebEquipe?: number,
-              ocorrencia?: string) {
+              ocorrencia?: string,
+              idx?: number,
+              disable?: boolean) {
     this.id = id || 0;
     this.fkIdUsuario = fkIdUsuario || 0;
     this.dataInclusao = dataInclusao  || '';
@@ -42,6 +46,8 @@ export class AtaAcaoCorretiva {
     this.dataFinalizacao = dataFinalizacao || '';
     this.fkIdWebEquipe = fkIdWebEquipe || 0;
     this.ocorrencia = ocorrencia || '';
+    this.idx =idx || 0;
+    this.disable = disable || false;
   }
 
 }

@@ -44,7 +44,6 @@ export class ExportaGrid{
       arrayDados.push(row);
       row = '';
     });
-    console.log(arrayDados);
     this.exportarListagemParaXLS(colunasSelecionadas, arrayDados, nomeArquivo, nomePlanilha);
   }
 

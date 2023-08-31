@@ -88,14 +88,10 @@ export class SganexoComponent {
               private _ordemServicoAnexoService: OrdemServicoAnexoService,
               private _pesquisaFinalizacaoImplantacaoAnexoService: PesquisaFinalizacaoImplantacaoAnexoService,
               private _pesquisaMotivoInativacaoAnexoService: PesquisaMotivoInativacaoAnexoService) {
-                console.log('this.releaseNotes constructor', this.releaseNotes)
-
               }
 
   open(valor: any) {
     this.valorFiltro = valor;
-    console.log('this.releaseNotes open', this.releaseNotes)
-
   }
 
   onGetMessages(): any {
@@ -103,7 +99,6 @@ export class SganexoComponent {
   }
 
   setarServiceeModel() {
-    console.log('this.serviceEntidade ',this.serviceEntidade)
     switch (this.serviceEntidade) {
       case "web.PesquisaChecklistValidacaoVendaAnexoService":
         this.service = this._pesquisaChecklistValidacaoVendaAnexoService;
@@ -127,13 +122,10 @@ export class SganexoComponent {
   // ADICIONAR
 
   async validarAnexo(event: any) {
-    console.log('validarAnexo',event);
-
     await this.setarServiceeModel();
     let file = event.target.files[0];
     let type = file.name.slice(file.name.indexOf("."));
     if (event.target.files) {
-      console.log('this.releaseNotes', this.releaseNotes)
       if (type.toLowerCase() != ".pdf" && this.releaseNotes){
         this._notificacaoService.error("Atenção", "Somente arquivos PDF podem ser anexados");
         return;
@@ -199,14 +191,8 @@ export class SganexoComponent {
         this._alertService.message("Erro", "Formato não suportado");
         return;
     }
-
-    console.log('this.calorFiltro ', this.valorFiltro);
-    console.log('this.model ', this.model);
-
     //não pode mais estanciar model fora do construtor
     this.model = new OrdemServicoAnexo;
-
-
     this.valorFiltro = this.valorFiltro ? this.valorFiltro : 0;
     this.model.fkIdOrigem = this.valorFiltro.toString();
     this.model.fkIdWebOrdemServico = this.valorFiltro.toString();
@@ -226,18 +212,12 @@ export class SganexoComponent {
     let fileAnexoModel = new Array<OrdemServicoAnexo>();
     this.model.arquivo = arquivo;
     fileAnexoModel.push(this.model);
-    console.log('this._rows_anexo',this._rows_anexo)
     this.filesAnexo = [... this._rows_anexo];
     this.filesAnexo.push(this.model);
-
-    console.log('model', this.model)
-
     try {
       this.rowsAnexo.emit(this.filesAnexo);
       this._rows_anexo = [... this.filesAnexo];
       this._rows_anexo = [... this._rows_anexo];
-          console.log('this._rows_anexo 2 ',this._rows_anexo)
-
 
       this.salvarAnexo(fileAnexoModel);
     } catch (error: any) {

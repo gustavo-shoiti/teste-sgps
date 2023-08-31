@@ -23,7 +23,6 @@ export class VisualizarImagemComponent {
   }
 
   open(row: any, diretorio: string, valorFiltro: string, img: boolean) {
-    console.log('opwn')
     if(row.id != 0){
         this.diretorio = environment.urlAnexo + diretorio + valorFiltro + "/" + row.nome + row.tipo;
       this.titulo = row.nome;

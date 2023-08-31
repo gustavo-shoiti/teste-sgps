@@ -1,0 +1,54 @@
+<app-modal-basic #modal [dialogClass]="'modal-xl'">
+  <div class="app-modal-header">
+    <label class="modal-title" id="modal-basic-title" style="text-align: center;">Lista Participantes da Ata</label>
+    <span aria-hidden="true" class="close basic-close col-md-1" style="padding:
+      0px; text-align: end;" (click)="this.onClosed()">&times;</span>
+  </div>
+  <div class="app-modal-body">
+    <div class="col form-row">
+      <div class="col-md-4 form-row mr-2">
+        <label for="" class="col-md-3">Projeto</label>
+        <ng-select class="form-control form-control-sm condensed-select col-md-9"
+          [options]="this.milestonesOption" [allowClear]="true" [(ngModel)]="projetos"
+          [ngClass]="!projetos ? 'is-invalid' : 'is-valid'">
+        </ng-select>
+      </div>
+      <div class="col-md-3 form-row mr-2">
+        <label for="" class="col-md-3">Ata</label>
+        <ng-select class="form-control form-control-sm condensed-select col-md-9" [options]="this.atasOption"
+          [allowClear]="true" [(ngModel)]="atas" [ngClass]="!atas ? 'is-invalid' : 'is-valid'">
+        </ng-select>
+      </div>
+      <div class="col-md-2 form-row mr-2">
+        <label for="" class="col-md-6">Sprint</label>
+        <ng-select class="form-control form-control-sm condensed-select col-md-6" [options]="this.sprintOption"
+          [allowClear]="true" [(ngModel)]="sprint" [ngClass]="!sprint ? 'is-invalid' : 'is-valid'">
+        </ng-select>
+      </div>
+      <div class="col-md-2">
+        <button class="btn btn-primary condensed" type="button" style="width: 100%;" (click)="localizarAtaProjeto()"
+          [disabled]="!projetos || !atas || !sprint">
+          <i class="icofont icofont-search" aria-hidden="true"></i>Procurar
+        </button>
+      </div>
+    </div>
+    <ngx-datatable id="datatable" #datatable class="data-table table-responsive" [rows]="this.participantesAta"
+      [columnMode]="this.tableConfig.columnMode" [headerHeight]="25" [footerHeight]="this.tableConfig.footerHeight"
+      [rowHeight]="this.tableConfig.rowHeight" [limit]="this.tableConfig.limit" [messages]="this.onGetMessages()"
+      [scrollbarV]="true" [scrollbarH]="true" style="height: 70vh; padding-bottom: 0px !important;"
+      (activate)="abrirAta($event)">
+      <ngx-datatable-column name="Participante" [prop]="'nome'">
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          <span title="dois click para abrir a ata" [ngStyle]="{'color': row.visto ? '' : 'red'}">
+            {{ row.nome }}</span>
+        </ng-template>
+      </ngx-datatable-column>
+      <ngx-datatable-column name="Visto" [prop]="'visto'">
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          <span title="dois click para abrir a ata" [ngStyle]="{'color': row.visto ? '' : 'red'}">
+            {{ row.visto ? 'Assinado' : 'Não Assinado' }}</span>
+        </ng-template>
+      </ngx-datatable-column>
+    </ngx-datatable>
+  </div>
+</app-modal-basic>

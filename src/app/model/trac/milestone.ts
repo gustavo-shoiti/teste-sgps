@@ -5,18 +5,18 @@ export class Milestone {
 
   _explicitType: string = 'trac.Milestone';
 
-  name: String;
-  due: String;
-  completed: String;
-  description: String;
+  name: string;
+  due: string;
+  completed: string;
+  description: string;
   projetoAtivo: Projeto;
   projeto: Projeto;
   equipe: Equipe;
 
-  constructor(name?: String,
-              due?: String,
-              completed?: String,
-              description?: String,
+  constructor(name?: string,
+              due?: string,
+              completed?: string,
+              description?: string,
               projetoAtivo?: Projeto,
               projeto?: Projeto,
               equipe?: Equipe){

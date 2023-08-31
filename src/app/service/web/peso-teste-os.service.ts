@@ -20,8 +20,6 @@ export class PesoTesteOsService extends AmfAbstractService<ResponseAmf>{
   }
 
   salvar (arrayPesos: PesoTesteOS[]): Promise<ResponseAmf>{
-    console.log(arrayPesos);
-
     return super.invoke('salvar',[arrayPesos]);
   }
 }

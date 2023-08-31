@@ -20,7 +20,6 @@ export class PesquisaMotivoInativacaoAnexoService extends AmfAbstractService<Res
   }
 
   salvarAnexo(anexo: Array<any>) {
-    console.log('anexo  ',anexo);
     return super.invoke('salvarAnexo', [anexo]);
   }
 

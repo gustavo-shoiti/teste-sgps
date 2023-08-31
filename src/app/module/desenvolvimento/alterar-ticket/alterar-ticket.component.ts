@@ -410,7 +410,6 @@ export class AlterarTicketComponent {
   }
 
   private limparAnexos() {
-    console.log('limparAnexos')
     this.objetoAnexos = new Array<Anexo>();
     this.objetoAnexosReleaseNote = new Array<Anexo>();
   }
@@ -440,7 +439,7 @@ export class AlterarTicketComponent {
         codTicket = this.ordemServico.suptec.codord;
       }
 
-      let res = await this._ticketService.localizar(this.codOrd);
+      let res = await this._ticketService.localizar(this.codOrd.toString());
       this.ticket = Object.assign(new Ticket(), res.data.body);
       let milestoneExiste: Boolean = false;
 
@@ -652,8 +651,6 @@ export class AlterarTicketComponent {
   }
 
   rgbAcao_itemClick(event: string) {
-
-    console.log('rgbAcao_itemClick ', event)
     this.atribuirPara = event == "atribuirPara";
     this.reabrirPara = event == "reabrirPara";
     this.resolverComoTeste = event == "resolverComoTeste";

@@ -165,7 +165,6 @@ export class TelaCadastroListagemOsVinculadaComponent implements OnInit {
     try {
       let res = await this._ordemServicoService.excluirVinculo(idVinculo);
       if (AmfUtil.validarResponse(res)) {
-        console.log(res.data.body);
         this._notificationService.success(NotificationConst.TITLE_SUCCESS, res.data.body);
         this.listar();
       }
@@ -173,21 +172,13 @@ export class TelaCadastroListagemOsVinculadaComponent implements OnInit {
       console.error(error);
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, error.message);
     }
-
-    // objetoRemoto = new ObjetoRemoto( onResultExcluir, Service.ORDEM_SERVICO, true );
-    // objetoRemoto.getOperation( "excluirVinculo" ).send( gdDados.selectedItem.idVinculo );
   }
 
   visualizarOS(evento: any) {
     if (evento.type == "dblclick") {
-      console.log(evento.row.id);
       let call: Object = new Object({ codord: evento.row.id, apenasVisualizar: this.apenasVisualizar, atualizaCamposTela: true })
       this.callback(call);
       this.hide();
-
-      // 	telaOrdemServico.apenasVisualizar = apenasVisualizar;
-      // 	telaOrdemServico.atualizaCamposTela = true;
-      // 	telaOrdemServico.alterarRegistro( Number( gdDados.selectedItem.id ));
     }
 
   }

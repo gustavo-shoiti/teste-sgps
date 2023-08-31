@@ -1,0 +1,239 @@
+<app-card #card [dialogClass]="'w-100'">
+  <div class="app-card-header col row">
+    <div class="col">
+      <label class="col">{{tituloJanela}}</label>
+    </div>
+    <div class="col-auto align-content-end">
+      <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;"
+        (click)="onClose()">
+        <span style="font-size: 15px;">&times;</span>
+      </button>
+    </div>
+  </div>
+  <div class="app-card-body">
+    <form [formGroup]="formulario">
+      <div class="row col-md-10">
+        <div class="col marging-sides condensed-col-sem-altura">
+          <label class="label-control condensed">Equipe:</label>
+          <ng-select class="form-control-sm condensed-select" [items]="this._cmbEquipeSelectOption"
+            [multiple]="false" type="text" (ngModelChange)="atualizarListagens();listarAta()" bindLabel="label" bindValue="value"
+            formControlName="cmbEquipe" (remove)="atualizarListagens();listarAta()" [ngClass]="!this.formulario.controls['cmbEquipe'].valid &&
+            this.formulario.controls['cmbEquipe'].touched
+            ? 'is-invalid'
+            : this.formulario.controls['cmbEquipe'].touched &&
+              this.formulario.controls['cmbEquipe'].valid
+            ? 'is-valid'
+            : null">
+          </ng-select>
+        </div>
+        <div class="col marging-sides condensed-col-sem-altura">
+          <label class="label-control condensed">Milestone:</label>
+          <ng-select class="form-control-sm condensed-select" [items]="this._cmbMilestoneSelectOption"
+            (ngModelChange)="atualizaTickets();listarAta()" bindLabel="label" bindValue="value"
+            formControlName="cmbMilestone" [ngClass]="!this.formulario.controls['cmbMilestone'].valid &&
+          this.formulario.controls['cmbMilestone'].touched
+          ? 'is-invalid'
+          : this.formulario.controls['cmbMilestone'].touched &&
+            this.formulario.controls['cmbMilestone'].valid
+          ? 'is-valid'
+          : null">
+          </ng-select>
+        </div>
+        <div class="col marging-sides condensed-col-sem-altura">
+          <label class="label-control condensed">Sprint:</label>
+          <ng-select class="form-control-sm condensed-select" [items]="_cmbSprint" formControlName="cmbSprint"
+            (ngModelChange)="atualizaTickets();listarAta()" bindLabel="label" bindValue="value"
+            [ngClass]="!this.formulario.controls['cmbSprint'].valid &&
+          this.formulario.controls['cmbSprint'].touched
+          ? 'is-invalid'
+          : this.formulario.controls['cmbSprint'].touched &&
+            this.formulario.controls['cmbSprint'].valid
+          ? 'is-valid'
+          : null">
+          </ng-select>
+        </div>
+        <div class="col marging-sides condensed-col-sem-altura">
+          <label class="label-control condensed">Local:</label>
+          <input class="form-control form-control-sm condensed" type="text" formControlName="txtLocal">
+        </div>
+      </div>
+      <div class="row col-md-4">
+        <div class="col marging-sides condensed-col-sem-altura">
+          <label class="label-control condensed">Data:</label>
+          <input type="date" class="form-control form-control-sm condensed" formControlName="dtData"
+          [ngClass]="!this.formulario.controls['dtData'].valid &&
+                      this.formulario.controls['dtData'].touched
+                      ? 'is-invalid'
+                      : this.formulario.controls['dtData'].touched &&
+                        this.formulario.controls['dtData'].valid
+                      ? 'is-valid'
+                      : null">
+        </div>
+        <div class="col marging-sides condensed-col-sem-altura">
+          <label class="label-control condensed">Ata #</label>
+          <input type="number" name="ata" class="form-control form-control-sm condensed" formControlName="txtAta"
+            [disabled]="ativaTxtAta"
+            [ngClass]="!this.formulario.controls['txtAta'].valid &&
+                        this.formulario.controls['txtAta'].touched
+                        ? 'is-invalid'
+                        : this.formulario.controls['txtAta'].touched &&
+                          this.formulario.controls['txtAta'].valid
+                        ? 'is-valid'
+                        : null">
+        </div>
+        <div class="col marging-sides condensed-col-sem-altura" *ngIf="txtRevisaoDoEscopo">
+          <label class="label-control condensed">Revisão do Escopo:</label>
+          <input class="form-control form-control-sm condensed" type="text" formControlName="txtRevisaoDoEscopo">
+        </div>
+      </div>
+      <div class="row col-md-8">
+        <div class="col marging-sides condensed-col-sem-altura">
+          <label class="label-control condensed ">Início SP1:</label>
+          <input type="time" class="form-control form-control-sm condensed" formControlName="txtInicioSp1">
+        </div>
+        <div class="col marging-sides condensed-col-sem-altura">
+          <label class="label-control condensed">Pausa SP1:</label>
+          <input type="time" class="form-control form-control-sm condensed" formControlName="txtPausaSp1">
+        </div>
+        <div class="col marging-sides condensed-col-sem-altura">
+          <label class="label-control condensed">Retomada SP1:</label>
+          <input type="time" class="form-control form-control-sm condensed" formControlName="txtRetomadaSp1">
+        </div>
+        <div class="col marging-sides condensed-col-sem-altura">
+          <label class="label-control condensed">Término SP1:</label>
+          <input type="time" class="form-control form-control-sm condensed" formControlName="txtTerminoSp1">
+        </div>
+      </div>
+      <div class="row col-md-8">
+        <div class="col marging-sides condensed-col-sem-altura">
+          <label class="label-control condensed ">Início SP2:</label>
+          <input type="time" class="form-control form-control-sm condensed" formControlName="txtInicioSp2">
+        </div>
+        <div class="col marging-sides condensed-col-sem-altura">
+          <label class="label-control condensed">Pausa SP2:</label>
+          <input type="time" class="form-control form-control-sm condensed" formControlName="txtPausaSp2">
+        </div>
+        <div class="col marging-sides condensed-col-sem-altura">
+          <label class="label-control condensed">Retomada SP2:</label>
+          <input type="time" class="form-control form-control-sm condensed" formControlName="txtRetomadaSp2">
+        </div>
+        <div class="col marging-sides condensed-col-sem-altura">
+          <label class="label-control condensed">Término SP2:</label>
+          <input type="time" class="form-control form-control-sm condensed" formControlName="txtTerminoSp2">
+        </div>
+      </div>
+    </form>
+    <div id="abas" *ngIf="vbAbas">
+      <nav class="mt-3">
+        <div class="nav nav-tabs" id="nav-tab" role="tablist">
+          <button class="nav-link col-auto active" data-bs-toggle="tab" data-bs-target="#tabParticipantes" type="button"
+            role="tab" aria-controls="tabParticipantes" aria-selected="false">Participantes</button>
+          <button class="nav-link col-auto" data-bs-toggle="tab" data-bs-target="#tabComprometidos" type="button" role="tab"
+            aria-controls="tabComprometidos" aria-selected="false">Tickets Comprometidos</button>
+          <button class="nav-link col-auto" data-bs-toggle="tab" data-bs-target="#tabAceite" type="button" role="tab"
+            aria-controls="tabAceite" aria-selected="false">Critério de Aceite</button>
+        </div>
+        <div class="tab-content" id="nav-tabContent">
+          <div class="tab-pane fade show active" id="tabParticipantes" role="tabpanel" aria-labelledby="tabParticipantes">
+            <div class="row col-12">
+              <input class="col-auto condensed-alinhado" type="checkbox" [checked]="marcarTodosSP1" (change)="marcarTodosSP1Check()">
+              <label class="condensed-alinhado col-auto">SP1</label>
+              <input class="col-auto condensed-alinhado" type="checkbox" [checked]="marcarTodosSP2" (change)="marcarTodosSP2Check()">
+              <label class="condensed-alinhado col">SP2</label>
+            </div>
+            <div class="col mt-3 table-responsive" style="height: 40vh;">
+              <table class="table table-hover table-ligh table-sgpsweb">
+                <thead>
+                  <tr>
+                    <th> SP1</th>
+                    <th> SP2</th>
+                    <th> Nome</th>
+                    <th> Currículo</th>
+                    <th> Email</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let row of _gdParticipante">
+                    <td><input type="checkbox" [checked]="row.checkSp1" (change)="ckbMarcarDesmarcar_clickHandlerSp1(row)"></td>
+                    <td><input type="checkbox" [checked]="row.checkSp2" (change)="ckbMarcarDesmarcar_clickHandlerSp2(row)"></td>
+                    <td style="white-space: nowrap">{{row.nome}}</td>
+                    <td style="max-width: 100vh; text-overflow: ellipsis; white-space: nowrap; overflow: hidden;"
+                      title="{{row.urlCurriculo}}">{{row.urlCurriculo}}</td>
+                    <td>{{row.email}}</td>
+                  </tr>
+                  <label *ngIf="_gdParticipante.length <= 0">Nenhum Registro Encontrado</label>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="tabComprometidos" role="tabpanel" aria-labelledby="tabComprometidos">
+            <div class="col mt-3 table-responsive" style="height: 40vh;">
+              <table class="table table-hover table-ligh table-sgpsweb">
+                <thead>
+                  <tr>
+                    <th> SP1</th>
+                    <th> SP2</th>
+                    <th> #</th>
+                    <th> Summary</th>
+                    <th> Pontos</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let row of _gdTicket">
+                    <td><input type="checkbox" [checked]="row.checkSp1" (change)="marcarDesmarcarTicketSp1(row)"></td>
+                    <td><input type="checkbox" [checked]="row.checkSp2" (change)="marcarDesmarcarTicketSp2(row)"></td>
+                    <td>{{row.id}}</td>
+                    <td style="max-width: 100vh; text-overflow: ellipsis; white-space: nowrap; overflow: hidden;"
+                      title="{{row.summary}}">{{row.summary}}</td>
+                    <td>{{row.pontos}}</td>
+                  </tr>
+                  <label *ngIf="_gdTicket.length <= 0">Nenhum Registro Encontrado</label>
+                </tbody>
+              </table>
+            </div>
+            <div class="col row mt-1 justify-content-center">
+              <div class="col-md-6 row">
+                <label class="col condensed-alinhado">Total de ordens de serviço: {{totalDeOrdensDeServico}}</label>
+                <label class="col condensed-alinhado">Total de pontos: {{totalDePontos}}</label>
+              </div>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="tabAceite" role="tabpanel" aria-labelledby="tabAceite">
+            <label class="center">Critério:</label>
+            <textarea id="txtCriterioDeAceite" class="condensed" style="width: 100%; height: 40vh;"
+              [(ngModel)]="this.txtCriterioAceite"></textarea>
+          </div>
+        </div>
+      </nav>
+    </div>
+    <div *ngIf="telaPreview" class="mt-3">
+      <div style="height: 45vmin;" class="col-12">
+        <textarea name="txtAtaPreview" id="txtAtaPreview" [(ngModel)]="txtAtaPreview" style="width: 100%; height: 100%;"
+          (change)="previewChange()"></textarea>
+      </div>
+      <div class="mt-3">
+        <input class="condensed" type="checkbox" [(ngModel)]="chkEnviarLink" [checked]="chkEnviarLink"
+          (change)="chkEnviarLink_change()" title="Enviar link por e-mail aos participantes">
+        <label class="label-control condensed" for="">Enviar link por e-mail aos participantes</label>
+      </div>
+      <div class="mt-3 row col">
+        <div class="col-12 row">
+          <button type="button" class="btn btn-danger condensed-alinhado col"
+            (click)="voltar()"><i class="icofont icofont-arrow-left"></i>Voltar</button>
+          <button type="button" class="btn btn-primary condensed-alinhado col"
+            [disabled]="!this.btnExportar" (click)="exportar()">
+            <i class="icofont icofont-external"></i>Exportar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="app-card-footer col row justify-content-end">
+    <div class="row col-md-6" *ngIf="vbAbas">
+      <button type="button" class="btn btn-danger condensed-alinhado col" (click)="confirmarCancelar()">
+        <i class="icofont icofont-minus-circle"></i>Cancelar</button>
+      <button type="button" class="btn btn-primary condensed-alinhado col" (click)="preVisualizarAta()"
+        [disabled]="!this.formulario.valid" [ngClass]="!this.formulario.valid ? 'disabled' : ''" style="width: 200px"><i
+          class="icofont icofont-eye"></i>Pré-visualizar</button>
+    </div>
+  </div>
+  </app-card>

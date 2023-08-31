@@ -1,24 +1,95 @@
-.menu ul ul{
-    display: none;
-}
-.menu ul li:hover > ul{
-    display: block;
+.menu {
+  position: relative;
+  display: inline-block;
 }
 
-.menu ul ul{
-    margin-left: 100%;
-    top: 0px;
-    position: absolute;
-    background-color: white;
-    width: 170px;
-    height: 50px;
-    border-radius: 5px;
-    font-size: 18px;
-    text-decoration: none;
-    list-style-type: none;
-
+.menu-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
-.menu ul ul li a{
-    border: none;
+.menu-item {
+  position: relative;
+  display: inline-block;
+  margin-right: 20px;
+  color: white;
+}
+
+.submenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: white;
+  border: 1px solid #ddd;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  text-decoration: none;
+  list-style-type: none;
+  width:max-content;
+  border-radius: 5px;
+}
+
+.menu-item:hover .submenu {
+  display: block;
+  z-index: 99999;
+}
+
+.submenu-item {
+  position: relative;
+}
+
+.submenu-item > a {
+  display: block;
+  padding: 10px;
+  text-decoration: none;
+  list-style-type: none;
+  color: black;
+}
+
+.submenu-subitem {
+  display: none;
+  position: absolute;
+  top: 6px;
+  left: 100%;
+  background-color: white;
+  border: 1px solid #ddd;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  width:max-content;
+  border-radius: 5px;
+}
+
+.submenu-item:hover .submenu-subitem {
+  display: block;
+}
+
+.submenu-subitem li {
+  padding: 10px;
+}
+
+.submenu-subitem li a {
+  color: #333;
+  text-decoration: none;
+}
+
+.submenu li:hover {
+  background-color: #d5e5ed;
+  cursor: pointer;
+}
+
+.submenu-subitem li:hover {
+  background-color: #d5e5ed;
+  cursor: pointer;
+}
+
+.dropdown-toggle {
+  text-decoration: none;
+  list-style-type: none;
+  color: white;
 }

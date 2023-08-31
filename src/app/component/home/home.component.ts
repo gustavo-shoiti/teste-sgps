@@ -1,6 +1,9 @@
-import { Component, ComponentFactoryResolver, OnInit, ViewChild, ViewContainerRef } from '@angular/core';
-import { Router, Routes } from '@angular/router';
+import { Component, ViewChild, ViewContainerRef } from '@angular/core';
 import { AlterarTicketComponent } from 'src/app/module/desenvolvimento/alterar-ticket/alterar-ticket.component';
+import { AtaAlteracoesTicketComponent } from 'src/app/module/desenvolvimento/ata-reunioes/ata-alteracoes-ticket/ata-alteracoes-ticket.component';
+import { AtaRetrospectivaComponent } from 'src/app/module/desenvolvimento/ata-reunioes/ata-retrospectiva/ata-retrospectiva.component';
+import { AtaReviewComponent } from 'src/app/module/desenvolvimento/ata-reunioes/ata-review/ata-review.component';
+import { AtaSp1Sp2Component } from 'src/app/module/desenvolvimento/ata-reunioes/ata-sp1-sp2/ata-sp1-sp2.component';
 import { VersaoSistemaComponent } from 'src/app/module/geral/versao-sistema/versao-sistema.component';
 import { OrdemServicoComponent } from 'src/app/module/ordem-servico/ordem-servico/ordem-servico.component';
 
@@ -13,6 +16,10 @@ export class HomeComponent{
   @ViewChild('ticket', { static: true }) ticket!: AlterarTicketComponent;
   @ViewChild('versao', { static: true }) versao!: VersaoSistemaComponent;
   @ViewChild('ordemServico', { static: true }) ordemServico!: OrdemServicoComponent;
+  @ViewChild('ataAlterarTicket', { static: true }) ataAlterarTicket!: AtaAlteracoesTicketComponent;
+  @ViewChild('ataRetrospectiva', { static: true }) ataRetrospectiva!: AtaRetrospectivaComponent;
+  @ViewChild('ataReview', { static: true}) ataReview!: AtaReviewComponent;
+  @ViewChild('ataSP1SP', {static: true }) ataSP1SP!: AtaSp1Sp2Component;
 
   @ViewChild('container', { read: ViewContainerRef }) container!: ViewContainerRef;
   ticketCount = 0;
@@ -31,6 +38,22 @@ export class HomeComponent{
     this.ordemServico.alterarOS = alterarOS;
     this.ordemServico.atualizaCamposTela = atualizaCamposTela;
     this.ordemServico.situacaoGeraOutroProcedimento = situacaoGeraOutroProcedimento;
+  }
+
+  openAtaAlteracaoTicket(){
+    this.ataAlterarTicket.open();
+  }
+
+  openAtaRetrospectiva(){
+    this.ataRetrospectiva.open();
+  }
+
+  openAtaReview(){
+    this.ataReview.open();
+  }
+
+  openAtaSp1Sp2(){
+    this.ataSP1SP.open()
   }
 }
 

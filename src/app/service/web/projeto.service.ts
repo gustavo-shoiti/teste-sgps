@@ -5,6 +5,7 @@ import {ServiceConst} from '../../const/service-const';
 import { Filtro } from 'src/app/model/filtro/filtro';
 import { CookieService } from 'ngx-cookie-service';
 import { TokenCookieService } from 'src/app/cookie/token-cookie.service';
+import { Projeto } from 'src/app/model/web/projeto';
 
 @Injectable({
   providedIn: 'root'
@@ -32,7 +33,7 @@ export class ProjetoService extends AmfAbstractService<ResponseAmf>{
     return super.invoke('listarAbertos', [filtro]);
   }
 
-  salvar(projeto: []): Promise<ResponseAmf>{
+  salvar(projeto: Projeto): Promise<ResponseAmf>{
     return super.invoke('salvar', [projeto]);
   }
   localizar(id: number): Promise<ResponseAmf>{

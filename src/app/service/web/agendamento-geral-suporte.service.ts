@@ -14,7 +14,7 @@ import { TokenCookieService } from 'src/app/cookie/token-cookie.service';
 export class AgendamentoGeralSuporteService extends AmfAbstractService<ResponseAmf> {
 
   constructor(_cookieService: CookieService) {
-    super(AgendamentoGeralSuporteService.name, ServiceConst.AGENDAMENTO_GERAL_SUPORTE,new TokenCookieService(_cookieService));
+    super(AgendamentoGeralSuporteService.name, ServiceConst.AGENDAMENTO_GERAL_SUPORTE, new TokenCookieService(_cookieService));
   }
 
   salvar(agendamento: AgendamentoGeral, _arrayDiasSemanaSelecionado: []){

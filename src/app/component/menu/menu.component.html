@@ -4,21 +4,16 @@
       aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav me-auto mb-2 mb-lg-0 menu">
-        <li class="nav-item dropdown" *ngFor="let item of getMenu()">
-          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"
-            style="color: white;">
-            {{item.name}}
-          </a>
-          <ul class="dropdown-menu submenu" *ngFor="let itenSub of item.children" >
-            <li>
-              <a class="dropdown-item" 
-                (click)="open(itenSub, itenSub.type == 'link', item)" >{{itenSub.name}}
-              </a>
-              <ul class="dropdown-menu submenu submenu2" *ngFor="let itenSub2 of itenSub.children ">
-                <li>
-                  <a class="dropdown-item" (click)="open(itenSub2, itenSub2.type == 'link', item)">{{itenSub2.name}}</a>
+    <div class="menu collapse navbar-collapse">
+      <ul class="menu-list navbar-nav me-auto mb-2 mb-lg-0" >
+        <li class="menu-item dropdown" *ngFor="let item of MENUITEMS">
+          <a class="dropdown-toggle">{{item.name}}</a>
+          <ul class="submenu">
+            <li class="submenu-item" *ngFor="let itenSub of item.children">
+              <a (click)="open(itenSub, itenSub.type == 'link', item)">{{itenSub.name}}</a>
+              <ul class="submenu-subitem" >
+                <li *ngFor="let itenSub2 of itenSub.children " (click)="open(itenSub2, itenSub2.type == 'link', item)">
+                  <a>{{itenSub2.name}}</a>
                 </li>
               </ul>
             </li>
@@ -26,7 +21,14 @@
         </li>
       </ul>
       <ul class="navbar-nav">
-        <a class="dropdown-item" (click)="logOff()" style="color: white;">Sair</a>
+        <li class="menu-item">
+          {{usuario.nome}}
+          <ul class="submenu">
+            <li class="submenu-item" style="width:150px;">
+              <a (click)="logOff()">Sair</a>
+            </li>
+          </ul>
+        </li>
       </ul>
     </div>
   </div>

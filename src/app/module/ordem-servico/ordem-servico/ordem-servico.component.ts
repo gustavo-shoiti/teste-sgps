@@ -425,7 +425,9 @@ export class OrdemServicoComponent {
 
   onClose() {
     this.limparTela();
-    this.card.hide()
+    this.card.hide();
+    this.habilitaSalvar(false);
+
   }
 
   open() {
@@ -1373,9 +1375,9 @@ export class OrdemServicoComponent {
     }
   }
 
-  private async localizarTicket(ticket: String) {
+  private async localizarTicket(ticket: string) {
     try {
-      let res = await this._ticketService.localizar(Number(ticket));
+      let res = await this._ticketService.localizar(ticket);
       if (AmfUtil.validarResponse(res)) {
         let ticketPesquisado = new Ticket();
         ticketPesquisado = Object.assign(new Ticket(), res.data.body);
@@ -1578,14 +1580,6 @@ export class OrdemServicoComponent {
       }
     }
   }
-
-  closed() {
-    this.onClose();
-  }
-
-  // hide(){
-  //   this.modal.hide();
-  // }
 
   private async funcaoNaoimplementada() {
     await this._notificationService.warning(NotificationConst.TITLE_ATENCAO, "Não implementado");
@@ -2234,13 +2228,8 @@ export class OrdemServicoComponent {
   }
 
   private motivoOSNaoAceitaValido(automatico: boolean): boolean {
-    console.log('this.parametro ', this.parametro);
-
     let parametro = this.parametro.find((parametro) => parametro.nomeParametro == ParametroConst.PARAMETRO_SITUACAO_OS_SOLICITA_MOTIVO_NAO_ACEITA);
     let situacaoOSMotivoNaoAceita = parametro ? parametro.valorParametro : "";
-    console.log('parametro ', parametro);
-    console.log('situacaoOSMotivoNaoAceita ', situacaoOSMotivoNaoAceita);
-
     return automatico || this.telaMotivoOSNaoAceitaValidar != null || situacaoOSMotivoNaoAceita != this.formularioOs.controls['cmbSitAtual'].value;
   }
 
@@ -2346,10 +2335,6 @@ export class OrdemServicoComponent {
     if (this.retornoProgramadoValido(automatico)) {
       return true;
     }
-
-    console.log('abrirTelaRetornoProgramado');
-
-
     this.modalDetalheRetornoProgramado.ticketHistorico = this.ordemServico.ultimoHistorico;
     this.modalDetalheRetornoProgramado.ordemServico = this;
     this.modalDetalheRetornoProgramado.open();
@@ -2359,13 +2344,6 @@ export class OrdemServicoComponent {
   }
 
   private retornoProgramadoValido(automatico: boolean): boolean {
-    console.log('retornoProgramadoValido', automatico || (this.formularioOs.controls['cmbTipoAtendimento'].value != TipoAtendimento.VALOR_RETORNOPROGRAMADO) || (this.ordemServico.ultimoHistorico.dataRetornoProgramado != null && this.ordemServico.ultimoHistorico.horaRetornoProgramado != ""));
-    console.log('automatico ' + automatico,
-      '\n this.formularioOs.controls[cmbTipoAtendimento].value ' + this.formularioOs.controls['cmbTipoAtendimento'].value,
-      '\n TipoAtendimento.VALOR_RETORNOPROGRAMADO ' + TipoAtendimento.VALOR_RETORNOPROGRAMADO,
-      '\n this.ordemServico.ultimoHistorico.dataRetornoProgramado ' + this.ordemServico.ultimoHistorico.dataRetornoProgramado,
-      '\n this.ordemServico.ultimoHistorico.horaRetornoProgramado  ' + this.ordemServico.ultimoHistorico.horaRetornoProgramado);
-
     return automatico || (this.formularioOs.controls['cmbTipoAtendimento'].value != TipoAtendimento.VALOR_RETORNOPROGRAMADO) || (this.ordemServico.ultimoHistorico.dataRetornoProgramado != null && this.ordemServico.ultimoHistorico.horaRetornoProgramado != "");
   }
 
@@ -2443,7 +2421,6 @@ export class OrdemServicoComponent {
     try {
 
       this.ordemServico.usuarioLogado = this._usuario.id;
-      this.habilitaSalvar(false);
 
       let fecharTelaOrdemServico = this.fecharTelaOrdemServicoAposSalvarTelaFilha(automatico, eventoF3);
 
@@ -3888,7 +3865,7 @@ export class OrdemServicoComponent {
 
   private async listarDadosTrac() {
     try {
-      let res = await this._ticketService.localizar(Number(this.txtReabrirOS));
+      let res = await this._ticketService.localizar(this.txtReabrirOS);
       if (AmfUtil.validarResponse(res)) {
         let ticket = new Ticket();
         ticket = Object.assign(new Ticket(), res.data.body);

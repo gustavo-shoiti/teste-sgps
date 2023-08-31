@@ -36,6 +36,10 @@ import { TelaOrdemServicoInformacoesTracComponent } from '../module/ordem-servic
 import { TelaSenhaSuporteComponent } from '../module/ordem-servico/ordem-servico/tela-senha-suporte/tela-senha-suporte.component';
 import { ModalListagemClientePesquisaComponent } from '../component/modal-listagem-cliente-pesquisa/modal-listagem-cliente-pesquisa.component';
 import { TelaSLAComponent } from '../module/ordem-servico/ordem-servico/tela-sla/tela-sla.component';
+import { AtaAlteracoesTicketComponent } from '../module/desenvolvimento/ata-reunioes/ata-alteracoes-ticket/ata-alteracoes-ticket.component';
+import { AtaRetrospectivaComponent } from '../module/desenvolvimento/ata-reunioes/ata-retrospectiva/ata-retrospectiva.component';
+import { AtaReviewComponent } from '../module/desenvolvimento/ata-reunioes/ata-review/ata-review.component';
+import { AtaSp1Sp2Component } from '../module/desenvolvimento/ata-reunioes/ata-sp1-sp2/ata-sp1-sp2.component';
 
 
 @NgModule({
@@ -67,7 +71,11 @@ import { TelaSLAComponent } from '../module/ordem-servico/ordem-servico/tela-sla
     TelaOrdemServicoInformacoesTracComponent,
     TelaSenhaSuporteComponent,
     ModalListagemClientePesquisaComponent,
-    TelaSLAComponent
+    TelaSLAComponent,
+    AtaAlteracoesTicketComponent,
+    AtaRetrospectivaComponent,
+    AtaReviewComponent,
+    AtaSp1Sp2Component
   ],
   imports: [
     CommonModule,

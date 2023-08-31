@@ -50,7 +50,7 @@ export class TicketService extends AmfAbstractService<ResponseAmf>{
   }
   //------------
 
-  localizar(ticket : number) {
+  localizar(ticket: string) {
     return super.invoke('localizar', [ticket]);
   }
 
@@ -94,7 +94,7 @@ export class TicketService extends AmfAbstractService<ResponseAmf>{
     return super.invoke('localizarAtaSp1', [filtros]);
   }
 
-  listarTicketRetirado(dadosTicketRetirado: []): Promise<ResponseAmf>  {
+  listarTicketRetirado(dadosTicketRetirado: any[]): Promise<ResponseAmf>  {
     return super.invoke('listarTicketRetirado', [dadosTicketRetirado]);
   }
 
