@@ -16,18 +16,18 @@
         <div class="col-sm-3">
           <label>Equipe</label>
           <ng-select class="form-control-sm condensed-select" [items]="_equipesSelectOptions"
-            (ngModelChange)="this.loadParticipantes(); localizarAtas();" formControlName="equipe"></ng-select>
+            (ngModelChange)="this.loadParticipantes(); localizarAtas();" formControlName="equipe" bindLabel="label" bindValue="value"></ng-select>
         </div>
         <div class="col-sm-3">
           <label>Milestone</label>
           <ng-select class="form-control-sm condensed-select" [items]="_milestoneSelectOptions"
-            (ngModelChange)="localizarAtas()" formControlName="milestone">
+            (ngModelChange)="localizarAtas()" formControlName="milestone" bindLabel="label" bindValue="value">
           </ng-select>
         </div>
         <div class="col-sm-1">
           <label>Sprint</label>
           <ng-select class="form-control-sm condensed-select" [items]="sprint" (ngModelChange)="localizarAtas()"
-            formControlName="sprint"></ng-select>
+            formControlName="sprint" bindLabel="label" bindValue="value"></ng-select>
         </div>
       </div>
       <div class="row">

@@ -1,0 +1,76 @@
+<app-modal-basic #modal [dialogClass]="'modal-xl'" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+  <div class="app-modal-header">
+    <label class="modal-title" id="modal-basic-title">O.S para o Projeto {{ titulo }}</label>
+    <span aria-hidden="true" class="close basic-close col-sm-1" style="padding: 0px; text-align: end;"
+      (click)="this.hide()">&times;</span>
+  </div>
+  <div class="app-modal-body">
+    <div class="row m-t-20">
+      <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+        <label for="ticket">Milestone: <b>{{ ticket.milestone }}</b></label>
+      </div>
+      <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+        <label for="descricao">Status: <b>{{ ticket.status }}</b></label>
+      </div>
+    </div>
+
+    <div class="row m-t-20">
+      <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+        <label for="ticket">Owner: <b>{{ ticket.owner }}</b></label>
+      </div>
+      <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+        <label for="descricao">Componente: <b>{{ ticket.component }}</b></label>
+      </div>
+    </div>
+
+    <div class="row m-t-20">
+      <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+        <label for="ticket">Type: <b>{{ ticket.type }}</b></label>
+      </div>
+      <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+      </div>
+    </div>
+
+    <div class="row col scroll">
+      <ngx-datatable #myTable class="data-table table-responsive table-item-cotacao" *ngIf="_arrayOrdensServico.length > 0"  [rows]="_arrayOrdensServico"
+        [columnMode]="this._tableConfig.columnMode" [headerHeight]="this._tableConfig.headerHeight"
+        [rowHeight]="this._tableConfig.rowHeight" [scrollbarV]="true" [scrollbarH]="true"
+        [messages]="this.onGetMessages()">
+
+        <ngx-datatable-column name="Descrição" [prop]="'descricao'" [width]="500" [maxWidth]="1000">
+          <ng-template let-row="row" ngx-datatable-cell-template>
+            {{ row.descricaoOS }}
+          </ng-template>
+        </ngx-datatable-column>
+
+        <ngx-datatable-column name="Data" [prop]="'data'" [width]="200" [maxWidth]="200">
+          <ng-template let-row="row" ngx-datatable-cell-template>
+            <input id="data" value="{{ row.data }}" type="date" class="form-control form-control-sm condensed"
+              (change)='mudarData(row, $event.target.value)' />
+          </ng-template>
+        </ngx-datatable-column>
+      </ngx-datatable>
+    </div>
+
+  </div>
+
+  <div class="app-modal-footer form-row col-12">
+    <div class="col-md-6" >
+      <label class="col" style="color: red;">{{ tituloFeriado }} </label>
+    </div>
+    <div class="col-md-6 form-row" style="text-align: end;" >
+      <div class="col-md-6">
+        <button id="btnNovo" class="btn btn-danger condensed col" type="button" value="Salvar"
+        (click)="this.hide()"><i class="icofont icofont-close-circled"></i>Voltar</button>  
+      </div>
+     <div class="col-md-6">
+      <button id="btnSalvar" class="btn btn-primary condensed col" type="button" value="Salvar"
+      (click)="this.btnAbrirOS_clickHandler()">
+      <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true" *ngIf="this.loadSave" style="margin-right: 10px;"></span>
+      <i class="icofont icofont-check-circled"  *ngIf="!this.loadSave"></i>Salvar</button>
+     </div>
+      
+    </div>
+  </div>
+
+</app-modal-basic>

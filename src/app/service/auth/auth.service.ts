@@ -42,6 +42,7 @@ export class AuthService {
       let res = await this._usuarioService.login(credenciais.login, credenciais.password);
 
       if (!res.data.body.ERRO) {
+        console.log(res.data.body)
         let usuario = Object.assign(new Usuario(), res.data.body);
         if (this.validUsuario(usuario)) {
           await this.entrar(usuario);

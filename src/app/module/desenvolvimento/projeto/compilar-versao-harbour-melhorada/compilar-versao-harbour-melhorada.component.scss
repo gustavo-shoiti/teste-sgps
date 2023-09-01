@@ -1,0 +1,87 @@
+#delete{
+  background-image: url("../../../../../../assets/images/icons/delete.png");
+  width: 20px;
+  height: 20px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-color: white;
+  border: none;
+
+}
+
+#add{
+  background-image: url("../../../../../../assets/images/icons/add.png");
+  width: 20px;
+  height: 20px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-color: white;
+  border: none;
+}
+
+.refresh{
+  background-image: url("../../../../../../assets/icon/compilacao-harbour/arrow_refresh.png");
+  width: 18px;
+  height: 18px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  border: none;
+}
+
+.compilar{
+  background-image: url("../../../../../../assets/icon/compilacao-harbour/hammer2.png");
+  width: 18px;
+  height: 18px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  border: none;
+}
+
+.finalizar{
+  background-image: url("../../../../../../assets/icon/compilacao-harbour/delete.png");
+  width: 18px;
+  height: 18px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  border: none;
+}
+
+.botao--alinhamento-central{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 2.5em;
+}
+
+.ngxdatatable{
+  background-color: red;
+}
+
+.linha-filtro, .linha-marcar-todos{
+  display: flex;
+  align-items: baseline;
+}
+
+.linha-filtro__label{
+  margin-right: 2px;
+  width: 38px;
+}
+
+.linha-botao{
+  display: block;
+}
+
+.linha-botao__botao{
+  margin-left: 40px;
+}
+
+::ng-deep .modal-xxl {
+  max-width: 90% !important;
+  width: 100% !important;
+  height: 90% !important;
+}

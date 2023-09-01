@@ -4,6 +4,8 @@ import { AtaAlteracoesTicketComponent } from 'src/app/module/desenvolvimento/ata
 import { AtaRetrospectivaComponent } from 'src/app/module/desenvolvimento/ata-reunioes/ata-retrospectiva/ata-retrospectiva.component';
 import { AtaReviewComponent } from 'src/app/module/desenvolvimento/ata-reunioes/ata-review/ata-review.component';
 import { AtaSp1Sp2Component } from 'src/app/module/desenvolvimento/ata-reunioes/ata-sp1-sp2/ata-sp1-sp2.component';
+import { ListaParcipantesAtasComponent } from 'src/app/module/desenvolvimento/ata-reunioes/lista-parcipantes-atas/lista-parcipantes-atas.component';
+import { ListarProjetosComponent } from 'src/app/module/desenvolvimento/projeto/listar-projetos/listar-projetos.component';
 import { VersaoSistemaComponent } from 'src/app/module/geral/versao-sistema/versao-sistema.component';
 import { OrdemServicoComponent } from 'src/app/module/ordem-servico/ordem-servico/ordem-servico.component';
 
@@ -20,6 +22,8 @@ export class HomeComponent{
   @ViewChild('ataRetrospectiva', { static: true }) ataRetrospectiva!: AtaRetrospectivaComponent;
   @ViewChild('ataReview', { static: true}) ataReview!: AtaReviewComponent;
   @ViewChild('ataSP1SP', {static: true }) ataSP1SP!: AtaSp1Sp2Component;
+  @ViewChild('listaParticipantesAta', {static: true }) listaParticipantesAta !: ListaParcipantesAtasComponent;
+  @ViewChild('listaProjetos', {static: true }) listaProjetos !: ListarProjetosComponent;
 
   @ViewChild('container', { read: ViewContainerRef }) container!: ViewContainerRef;
   ticketCount = 0;
@@ -54,6 +58,14 @@ export class HomeComponent{
 
   openAtaSp1Sp2(){
     this.ataSP1SP.open()
+  }
+
+  openListaParticipantesAta(){
+    this.listaParticipantesAta.open();
+  }
+
+  openListaProjetos(){
+    this.listaProjetos.open();
   }
 }
 

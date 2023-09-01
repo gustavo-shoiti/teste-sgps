@@ -1,0 +1,63 @@
+<app-modal-basic #modalCompilacaoHarbourRepositorio [dialogClass]="'modal-lg'">
+  <div class="app-modal-header">
+    <label class="modal-title" id="modal-basic-title">{{titulo}}</label>
+    <span aria-hidden="true" class="close basic-close col-sm-1" style="padding:
+      0px; text-align: end;" (click)="this.hide()">&times;</span>
+  </div>
+
+  <div class="app-modal-body" *ngIf="!this.carregando">
+    <div class="form-row m-t-10" *ngIf="!this.carregando" style="text-align: left;">
+      <div style="padding-right: 5px;">
+        <input type="checkbox" [checked]="marcarTodos" (change)="marcarTodosCheck()">
+        <label class="p-l-5">Marcar Todos</label>
+      </div>
+    </div>
+
+    <div class="m-t-10" *ngIf="!this.carregando" style="height: 400px; overflow: auto;">
+      <ngx-datatable #myTable class="data-table table-responsive" [rows]="this._gdCompilacao"
+        [columnMode]="tableConfig.columnMode" [headerHeight]="tableConfig.headerHeight"
+        [footerHeight]="tableConfig.footerHeight" [rowHeight]="tableConfig.rowHeight" [scrollbarV]="false"
+        [scrollbarH]="true" [messages]="onGetMessages()">
+
+        <ngx-datatable-column name="Marcar" [prop]="marcar" [width]="50" [maxWidth]="200">
+          <ng-template let-row="row" ngx-datatable-cell-template>
+            <input type="checkbox" [checked]="marcarTodos" (change)="chkMarcar_change(row)">
+          </ng-template>
+        </ngx-datatable-column>
+
+        <ngx-datatable-column name="Versão" [prop]="versao" [width]="50" [maxWidth]="200">
+          <ng-template let-row="row" ngx-datatable-cell-template>
+            <p style="overflow: hidden;text-overflow: ellipsis;">
+              {{row.name}}
+            </p>
+          </ng-template>
+        </ngx-datatable-column>
+
+        <ngx-datatable-column name="Sistema Operacional" [prop]="sistemaOperacional" [width]="50" [maxWidth]="200">
+          <ng-template let-row="row" ngx-datatable-cell-template>
+            <p style="overflow: hidden;text-overflow: ellipsis;">
+              {{row.operatingsystem}}
+            </p>
+          </ng-template>
+        </ngx-datatable-column>
+
+        <ngx-datatable-column name="Compilador" [prop]="compilador" [width]="50" [maxWidth]="200">
+          <ng-template let-row="row" ngx-datatable-cell-template>
+            <p style="overflow: hidden;text-overflow: ellipsis;">
+              {{row.compiler}}
+            </p>
+          </ng-template>
+        </ngx-datatable-column>
+
+      </ngx-datatable>
+    </div>
+  </div>
+  <div class="app-modal-footer">
+    <div class="col-12">
+      <div class="form-row">
+        <button class="col btn btn-danger condensed-button" (click)="fecharTela()"><i class="icofont icofont-minus-circle"></i>Cancelar</button>
+        <button class="col btn btn-success condensed-button" (click)="acaoBotaoConfirmar()"><i class="icofont icofont-check-circled"></i>Confirmar</button>
+      </div>
+    </div>
+  </div>
+</app-modal-basic>

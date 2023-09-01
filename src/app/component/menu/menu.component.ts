@@ -86,6 +86,63 @@ export class MenuComponent {
           },
         },
         {
+          state: "projeto",
+          short_label: "P",
+          name: "Projeto",
+          type: "sub",
+          children: [
+            {
+              state: "novo-projeto",
+              name: "Novo Projeto",
+              type: "link",
+              permission: {
+                rotina: "Projeto",
+                item: "inserir",
+              },
+            },
+            {
+              state: "listar-projetos",
+              name: "Listar Projetos",
+              type: "link",
+              permission: {
+                rotina: "Projeto",
+                item: "listar",
+              },
+            },
+            {
+              state: "gerar-plano-projeto",
+              name: "Gerar Plano de Projeto",
+              type: "link",
+              permission: {
+                rotina: "GerarPlanoProjeto",
+                item: "inserir",
+              },
+            },
+            {
+              state: "compilar-versao-harbour-melhorada",
+              name: "New Compilar Versão Harbour",
+              type: "link",
+              permission: {
+                rotina: "compilarVersaoHarbour",
+                item: "listar",
+              },
+            },
+            {
+              state: "release-notes",
+              name: "Release Notes",
+              type: "link",
+              permission: {
+                rotina: "ReleaseNotes",
+                item: "listar",
+              },
+            },
+          ],
+          permission: {
+            rotina: "",
+            item: "",
+          },
+        },
+        {
           state: "ata-reunioes",
           name: "Ata de Reuniões",
           type: "sub",
@@ -124,6 +181,15 @@ export class MenuComponent {
               permission: {
                 rotina: 'AtaSp1Sp2',
                 item: 'inserir'
+              }
+            },
+            {
+              state: "lista-participantes-ata",
+              name: "Lista participantes da ata",
+              type: "link",
+              permission: {
+                rotina: '',
+                item: ''
               }
             },
           ],
@@ -184,6 +250,12 @@ export class MenuComponent {
         case 'ata-sp1-sp2':
           this.home.openAtaSp1Sp2()
           break;
+        case 'lista-participantes-ata':
+          this.home.openListaParticipantesAta()
+        break;
+        case 'listar-projetos':
+          this.home.openListaProjetos()
+        break;
         default:
           break;
       }
@@ -192,10 +264,6 @@ export class MenuComponent {
 
   permissoes(){
     let permissao = this.usuarioStorageService.get().permissoes;
-    let menu
-    permissao.forEach(element => {
-
-    });
   }
 
   logOff(){

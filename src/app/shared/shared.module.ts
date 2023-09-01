@@ -40,6 +40,9 @@ import { AtaAlteracoesTicketComponent } from '../module/desenvolvimento/ata-reun
 import { AtaRetrospectivaComponent } from '../module/desenvolvimento/ata-reunioes/ata-retrospectiva/ata-retrospectiva.component';
 import { AtaReviewComponent } from '../module/desenvolvimento/ata-reunioes/ata-review/ata-review.component';
 import { AtaSp1Sp2Component } from '../module/desenvolvimento/ata-reunioes/ata-sp1-sp2/ata-sp1-sp2.component';
+import { ListaParcipantesAtasComponent } from '../module/desenvolvimento/ata-reunioes/lista-parcipantes-atas/lista-parcipantes-atas.component';
+import { SgListagemComponent } from '../component/sg-listagem/sg-listagem.component';
+import { ListarProjetosComponent } from '../module/desenvolvimento/projeto/listar-projetos/listar-projetos.component';
 
 
 @NgModule({
@@ -75,7 +78,10 @@ import { AtaSp1Sp2Component } from '../module/desenvolvimento/ata-reunioes/ata-s
     AtaAlteracoesTicketComponent,
     AtaRetrospectivaComponent,
     AtaReviewComponent,
-    AtaSp1Sp2Component
+    AtaSp1Sp2Component,
+    ListaParcipantesAtasComponent,
+    SgListagemComponent,
+    ListarProjetosComponent
   ],
   imports: [
     CommonModule,
@@ -102,7 +108,8 @@ import { AtaSp1Sp2Component } from '../module/desenvolvimento/ata-reunioes/ata-s
     SganexoComponent,
     VisualizarImagemComponent,
     RenomearAnexoComponent,
-    OrdemServicoComponent
+    OrdemServicoComponent,
+    SgListagemComponent
   ],
   providers:[
 

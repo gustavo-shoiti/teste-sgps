@@ -12,15 +12,16 @@ import { UsuarioStorageService } from 'src/app/storage/web/usuario-storage.servi
 import { AmfUtil } from 'src/app/util/amf-util';
 import { TableUtil } from 'src/app/util/table-util';
 import { Router } from '@angular/router';
+import { CardComponent } from 'src/app/shared/card/card.component';
 
 export class UsuarioAta {
-  nome: String;
+  nome: string;
   visto: boolean;
 
-  constructor(nome?: String,
+  constructor(nome?: string,
     visto?: boolean) {
-    this.nome = nome;
-    this.visto = visto;
+    this.nome = nome || "";
+    this.visto = visto || false;
   }
 }
 
@@ -30,9 +31,8 @@ export class UsuarioAta {
   styleUrls: ['./lista-parcipantes-atas.component.scss']
 })
 
-export class ListaParcipantesAtasComponent implements OnInit {
-
-  @ViewChild('modal') modal;
+export class ListaParcipantesAtasComponent {
+  @ViewChild('card') card!: CardComponent;
 
   rows = new Array();
   participante = new Array();
@@ -46,7 +46,9 @@ export class ListaParcipantesAtasComponent implements OnInit {
   projetos: string = "";
   sprint: string = "";
 
-  ticketAta: number;
+  ticketAta: number = 0;
+
+  loading: boolean = false;
 
   tableConfig = TableUtil.getConfig();
 
@@ -69,20 +71,20 @@ export class ListaParcipantesAtasComponent implements OnInit {
     this.usuario = this._usuarioStorage.get();
   }
 
-  ngOnInit() {
-    this.modal.show();
+  open(){
+    this.card.show();
     this.listarMilestones();
     this.listarParticipantes();
   }
 
-  async abrirAta(event) {
+  async abrirAta(event: any) {
     if (event.type == "dblclick") {
       window.open("http://projetos.sgsistemas.com.br/sgsistemas/ticket/" + this.ticketAta, '_blank');
     }
   }
 
   onClosed() {
-    this._router.navigate(['/home']);
+    this.card.hide();
   }
 
   onGetMessages() {
@@ -91,32 +93,35 @@ export class ListaParcipantesAtasComponent implements OnInit {
 
   async localizarAtaProjeto() {
     try {
+      this.loading = true
       let res = await this._ticketchangeService.localizarAtaProjeto(this.projetos, this.atas, this.sprint);
       if (AmfUtil.validarResponse(res)) {
         this.ticketAta = res.data.body
         await this.localizarParticipantesAtaAssinado();
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error(error);
       this._notificacaoService.error(NotificationConst.TITLE_DEFAULT, error.message);
     }
+    this.loading = false;
   }
 
   async listarMilestones() {
     let filtros = new Array<Filtro>();
     filtros.push(new Filtro(FiltroConst.MILESTONE_COMPLETED, "0"));
     filtros.push(new Filtro(FiltroConst.MILESTONE_DUE, "0"));
-    filtros.push(new Filtro(FiltroConst.PROJETO_ID_EQUIPE, (this.usuario.equipeSelecionada.equipe ? this.usuario.equipeSelecionada.equipe.id : this.usuario.equipes[0].equipe.id).toString()));
+    filtros.push(new Filtro(FiltroConst.PROJETO_ID_EQUIPE, (this.usuario.equipeSelecionada.equipe.id != 0 ? this.usuario.equipeSelecionada.equipe.id : this.usuario.equipes[0].equipe.id).toString()));
 
     try {
       let res = await this._projetoService.listlistarMilestonear(filtros);
       if (AmfUtil.validarResponse(res)) {
-        this.milestonesOption = res.data.body.map(milestone => new Option(`${milestone.name}`, milestone.name));
+        this.milestonesOption = res.data.body.map((milestone: any) => new Option(`${milestone.name}`, milestone.name));
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error(error);
       this._notificacaoService.error(NotificationConst.TITLE_DEFAULT, error.message);
     }
+
   }
 
   async localizarParticipantesAtaAssinado() {
@@ -125,7 +130,7 @@ export class ListaParcipantesAtasComponent implements OnInit {
     try {
       let res = await this._ticketchangeService.localizarParticipantesAtaAssinado(this.ticketAta);
       if (AmfUtil.validarResponse(res)) {
-        res.data.body.ticket.forEach(user => {
+        res.data.body.ticket.forEach((user: any) => {
           if (user.newvalue.toLocaleLowerCase().indexOf("visto") != -1) {
             let part = new UsuarioAta;
             part.nome = user.author;
@@ -135,7 +140,7 @@ export class ListaParcipantesAtasComponent implements OnInit {
         });
         await this.localizarParticipantes();
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error(error);
       this._notificacaoService.error(NotificationConst.TITLE_DEFAULT, error.message);
     }
@@ -164,7 +169,7 @@ export class ListaParcipantesAtasComponent implements OnInit {
           })
         })
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error(error);
       this._notificacaoService.error(NotificationConst.TITLE_DEFAULT, error.message);
     }
@@ -180,10 +185,9 @@ export class ListaParcipantesAtasComponent implements OnInit {
       if (AmfUtil.validarResponse(res)) {
         this.participante = Object.assign(new Array(), res.data.body);
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error(error);
       this._notificacaoService.error(NotificationConst.TITLE_DEFAULT, error.message);
     }
   }
-
 }

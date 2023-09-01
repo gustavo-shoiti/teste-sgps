@@ -1,0 +1,170 @@
+<app-modal-basic #modal [dialogClass]="'modal-xxl'">
+  <div class="app-modal-header">
+    <label class="modal-title" id="modal-basic-title">Release Notes</label>
+    <span aria-hidden="true" class="close basic-close col-sm-1" style="padding:
+      0px; text-align: end;" (click)="this.close()">&times;</span>
+  </div>
+  <div class="app-modal-body">
+    <div class="rn-header">
+      <div class="col form-row">
+        <div class="col-md-2">
+          <label class="col">Equipe:</label>
+          <ng-select id="filtroEquipe" class="condensed-select form-control-sm form-control col" [multiple]="false"
+            bindLabel="label" bindValue="value" placeholder="Digite para filtrar" [(ngModel)]="valorFiltroEquipe"
+            [options]="opcoesFiltroEquipe" [allowClear]="true" (ngModelChange)="listarParticipantes()">
+          </ng-select>
+        </div>
+        <div class="col-md-2">
+          <label class="col">Filtro: </label>
+          <ng-select id="filtroOpcao" [multiple]="false" bindLabel="label" bindValue="value"
+            placeholder="Digite para filtrar" [(ngModel)]="valorFiltroOpcao" [options]="opcoesFiltroOpcao"
+            (ngModelChange)="filtrarPor(valorFiltroOpcao)" [allowClear]="true"
+            class="condensed-select form-control-sm form-control col"></ng-select>
+        </div>
+        <div class="col-md-2" *ngIf="isProjeto; else isProduto">
+          <label class="col" style="color: transparent;">-</label>
+          <ng-select id="filtroProjeto" [multiple]="false" bindLabel="label" bindValue="value"
+            placeholder="Digite para filtrar" [allowClear]="true" [(ngModel)]="valorFiltroProjeto" [options]="opcoesFiltroProdutoProjeto"
+            class="condensed-select form-control-sm form-control col"></ng-select>
+        </div>
+        <div class="col-md-2">
+          <label class="col" style="color: transparent;">-</label>
+          <ng-select id="filtroProduto" [multiple]="true" bindLabel="label" bindValue="value"
+            placeholder="Selecione um item" [allowClear]="true" class="col condensed-select form-control-sm form-control"
+            [(ngModel)]="valorFiltroProduto" [options]="opcoesFiltroProdutoProjeto">
+          </ng-select>
+        </div>
+        <div class="col-md-2">
+          <label class="col" style="color: transparent;">-</label>
+          <ng-select id="filtroTipo" [multiple]="false" bindLabel="label" bindValue="value"
+            placeholder="Selecione um item" [allowClear]="true" [(ngModel)]="valorFiltroTipo" [options]="opcoesFiltroTipo"
+            class="condensed-select form-control-sm form-control col">
+          </ng-select>
+        </div>
+        <div class="col-md-1">
+          <label class="col">Versão: </label>
+          <ng-select id="filtroVersao" [multiple]="false" bindLabel="label" bindValue="value"
+            [(ngModel)]="valorFiltroVersaoDe" [allowClear]="true" [options]="opcoesFiltroVersoes"
+            class="condensed-select form-control-sm form-control col">
+          </ng-select>
+        </div>
+        <div class="col-md-1">
+          <label class="col">Até: </label>
+          <ng-select id="filtroVersao" [multiple]="false" bindLabel="label" bindValue="value"
+            [(ngModel)]="valorFiltroVersaoAte" [allowClear]="true" [options]="opcoesFiltroVersoes"
+            class="condensed-select form-control-sm form-control col">
+          </ng-select>
+        </div>
+
+        <div class="col-md-2">
+          <label class="col" style="color: transparent;">-</label>
+          <button class="btn btn-primary condensed col" type="button" (click)="listar()">
+            <i class="fa fa-search" aria-hidden="true"></i>
+            Procurar
+          </button>
+        </div>
+      </div>
+      <div class="col form-row">
+        <div class="col-md-11">
+          <input type="checkbox" class="mr-2" [(ngModel)]="ckExibirHTML">
+          <label>Exibir em HTML</label>
+        </div>
+        <div class="col-md-1" style="text-align: end;">
+          <a [ngClass]="permiteExportar ? '': 'rn-disabled'" data-toggle="tooltip" title="Exportar para site"
+            (click)="exportarReleaseNotes()">
+            <i class="fa fa-globe text-primary" aria-hidden="true" style="font-size: 2em;"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="row rn-content" style="min-height: 63vh !important;">
+      <ngb-tabset class="col nav-right" #ngbTab>
+        <ngb-tab title="Participantes" id="participantes">
+          <ng-template ngbTabContent>
+            <ngx-datatable class="form-row col-12 row m-t-5 data-table table-responsive"
+              [columnMode]="tableConfig.columnMode" [headerHeight]="tableConfig.headerHeight" [footerHeight]="null"
+              [rowHeight]="tableConfig.rowHeight" [scrollbarV]="true" [scrollbarH]="true" [rows]="listaParticipantes"
+              [columns]="colunasParticipantes" style="height: 58vh !important;">
+              <ngx-datatable-column prop="marcado">
+                <ng-template ngx-datatable-header-template>
+                  <input type="checkbox" (change)="onMarcarTodosChange($event)" [(ngModel)]="ckMarcarTodos" />
+                  Marcar todos
+                </ng-template>
+                <ng-template let-row="row" ngx-datatable-cell-template>
+                  <input type="checkbox" [checked]="row.marcado" (click)="atualizarParticipantes(row)" />
+                </ng-template>
+              </ngx-datatable-column>
+              <ngx-datatable-column prop="nome"></ngx-datatable-column>
+              <ngx-datatable-column prop="email"></ngx-datatable-column>
+            </ngx-datatable>
+          </ng-template>
+        </ngb-tab>
+
+        <ngb-tab title="Notes" id="notes">
+          <ng-template ngbTabContent>
+            <div class="text-center m-t-25" *ngIf="isLoading">
+              <div class="spinner-border" style="width: 3rem; height: 3rem;" role="status">
+              </div>
+            </div>
+            <div *ngIf="!isLoading">
+              <div *ngIf="!ckExibirHTML; else exibirHTML">
+                <ngx-datatable class="form-row col-12 row m-t-5 data-table table-responsive"
+                  [columnMode]="tableConfig.columnMode" [headerHeight]="tableConfig.headerHeight" [footerHeight]="null"
+                  [rowHeight]="tableConfig.rowHeight" [scrollbarV]="true" [scrollbarH]="true" [rows]="listaNotes"
+                  [columns]="colunasNotes" style="height: 58vh !important;">
+                  <ngx-datatable-column prop="check">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                      <input #ticketCheckbox type="checkbox" [checked]="row.check"
+                        (click)="atualizaTicketsSelecionados(row)" [disabled]="(row.id == '0')" />
+                    </ng-template>
+                  </ngx-datatable-column>
+                  <ngx-datatable-column prop="id"></ngx-datatable-column>
+                  <ngx-datatable-column [width]="400" [maxWidth]="600" prop="releaseNotes"></ngx-datatable-column>
+                  <ngx-datatable-column prop="version"></ngx-datatable-column>
+                  <ngx-datatable-column prop="produto"></ngx-datatable-column>
+                  <ngx-datatable-column prop="Opções">
+                    <ng-template let-value="value" let-row="row" ngx-datatable-cell-template>
+                      <a data-toggle="tooltip" [title]="(row.id == '0') ? '' : 'Abrir ticket ' + row.id"
+                        [ngStyle]="(row.id == '0') ? {display: 'none'} : ''" (click)="abreTicket(row.id)">
+                        <i class="icofont icofont-paw ml-2" style="color: darkred"></i>
+                      </a>
+                      <a data-toggle="tooltip"
+                        [title]="((row.id == '0' && row.anexo.length == 0) || row.anexo.length == 0) ? '' : 'Abrir ' + row.anexo[0].nome"
+                        [ngStyle]="((row.id == '0' && row.anexo.length == 0) || row.anexo.length == 0) ? {display: 'none'} : ''"
+                        (click)="buscarAnexos(row)">
+                        <i class="fa fa-paperclip mx-2"></i>
+                      </a>
+                    </ng-template>
+                  </ngx-datatable-column>
+                </ngx-datatable>
+              </div>
+              <ng-template #exibirHTML>
+                <textarea class="rn-textarea" rows="20">{{ taReleaseNotes }}</textarea>
+              </ng-template>
+            </div>
+          </ng-template>
+        </ngb-tab>
+      </ngb-tabset>
+    </div>
+  </div>
+
+  <div class="app-modal-footer col" style="text-align: end;">
+    <div class="col">
+      <button class="btn btn-success condensed col-md-2 mr-2" type="button" (click)="enviarEmail()">
+        <i class="fa fa-envelope" aria-hidden="true"></i>
+        Enviar E-mail
+      </button>
+      <button class="btn btn-danger condensed col-md-2 mr-2" type="button" (click)="confirmarCancelar()">
+        <i class="fa fa-minus-circle" aria-hidden="true"></i>
+        Cancelar
+      </button>
+      <button class="btn btn-primary condensed col-md-2" type="button" (click)="tipoEmailRelease()">
+        <i class="fa fa-eye" aria-hidden="true"></i>
+        Pré-visualizar
+      </button>
+    </div>
+  </div>
+</app-modal-basic>
+<app-altear-ticket #alterarTicket [abrirModal]="N"></app-altear-ticket>
+<ng2-toasty></ng2-toasty>

@@ -1,0 +1,35 @@
+<app-modal-basic #modal>
+  <div class="app-modal-header">
+    <label class="modal-title" id="modal-basic-title">{{titulo}}</label>
+    <span aria-hidden="true" class="close basic-close col-sm-1" style="padding: 0px; text-align: end;"
+      (click)="this.closed()">&times;</span>
+  </div>
+  <div class="app-modal-body">
+    <div class="col-12 projetoInput">
+      <div>
+        Equipe:
+        <select class="form-control form-control-sm condensed-select col-md-12 " name="selectEquipes" [(ngModel)]="selectedEquipe"
+          (change)="this.cmbEquipe_changeHandler()">
+          <option *ngFor="let option of selectEquipes" [ngValue]="option">{{option.equipe.descricao}}</option>
+        </select>
+      </div>
+      <div class="projetoInput">
+        <div class="projetoInput">
+          Projeto:
+          <select class="form-control form-control-sm condensed-select col-md-12" name="selectedProjeto"
+            [(ngModel)]="this.selectedProjeto" (change)="this.cmbProjeto_changeHandler()">
+            <option *ngFor="let option of projetos" [(ngValue)]="option">{{option.milestoneAtivo}}</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="app-modal-footer">
+    <div class="">
+      <button type="button" class="btn btn-primary condensed" (click)="this.validarCampos()"
+       [disabled]="selectedEquipe == null || selectedProjeto.fkIdWebEquipe == null ? true : false "><i class="fa fa-eye"
+          aria-hidden="true"></i> Pré-Visualizar O.S</button>
+    </div>
+  </div>
+</app-modal-basic>
+<app-modal-tela-listagem-abrir-os-projeto #modalTelaAbririOSProjeto></app-modal-tela-listagem-abrir-os-projeto>

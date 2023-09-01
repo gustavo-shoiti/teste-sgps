@@ -1,0 +1,34 @@
+::ng-deep .mat-form-field-wrapper{
+    margin-bottom: -1.25em !important;
+}
+
+.row > *{
+    margin-left: 1em;
+}
+
+.rn-content{
+    mat-tab-group{
+        width: 100%;
+    }
+}
+
+.rn-textarea{
+    margin: 1em;
+    width: 97%;
+    min-height: 100%;
+}
+
+.rn-disabled{
+    pointer-events: none;
+    filter: opacity(25%);
+}
+
+a:hover{
+    cursor: pointer;
+}
+
+::ng-deep .modal-xxl {
+    max-width: 90% !important;
+    width: 100% !important;
+    height: 90% !important;
+  }

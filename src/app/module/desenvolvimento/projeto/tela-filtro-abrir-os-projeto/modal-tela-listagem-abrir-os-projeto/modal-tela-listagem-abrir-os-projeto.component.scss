@@ -1,0 +1,23 @@
+.text-center {
+    text-align: center;
+}
+
+.table-descricao {
+    width: 100px;
+}
+
+th, td {
+    white-space: normal !important;
+}
+
+::ng-deep tbody {
+    overflow: scroll;
+    display: table-row-group;
+    vertical-align: middle;
+    border-color: inherit;
+}
+
+.scroll {
+    height: 350px;
+    overflow: auto;
+}

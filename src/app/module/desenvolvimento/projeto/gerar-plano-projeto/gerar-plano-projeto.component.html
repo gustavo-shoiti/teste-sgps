@@ -1,0 +1,195 @@
+<app-modal-basic #modalGerarPlanoProjeto [dialogClass]="'modal-xl'">
+  <div class="app-modal-header">
+    <label class="modal-title" id="modal-basic-title">Geração de Plano de Projeto</label>
+    <span aria-hidden="true" class="close basic-close col-sm-1" style="padding:
+      0px; text-align: end;" (click)="this.close()">&times;</span>
+  </div>
+  <div class="app-modal-body">
+    <div class="row col">
+      <div id="selecionarPesquisa" class="col">
+        <form [formGroup]="formulario">
+          <div class="col-12 form-row">
+            <div class="col-md-4 form-row">
+              <label class="col-md-4">Equipe: </label>
+              <ng-select [options]="_cmbEquipeOption" formControlName="equipe" (ngModelChange)="listarMilestones();verificaAlterou()"
+                class="col-md-8 form-control form-control-sm condensed-select" [allowClear]="true" style="text-align: start;">
+              </ng-select>
+            </div>
+            <div class="col-md-4 form-row ml-2">
+              <label class="col-md-4">Milestone: </label>
+              <ng-select [options]="_cmdMilestoneOption" formControlName="milestone" (ngModelChange)="listarGridEquipe();verificaAlterou();habilitarBtnTreinamento()"
+              class="col-md-8 form-control form-control-sm condensed-select" [allowClear]="true" style="text-align: start;">
+            </ng-select>
+            </div>
+            <div class="col-md-3 ml-2" *ngIf="tabSelecionada == 'tabTreinamento'">
+              <button class="btn btn-primary condensed" (click)="addLinhaTreinamento()" [disabled]='btnTreinamento'>Novo Treinamento</button>
+            </div>
+            <div class="col-md-3 ml-2" *ngIf="tabSelecionada == 'tabAnalise'">
+              <button class="btn btn-primary condensed" (click)="addLinhaAnalise()" [disabled]='btnAnalise'>Nova Análise de Risco</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div id="Abas" class="col-md-12">
+        <ngb-tabset #ctdTabset="" style="font-size: 12px; " [activeId]="tabSelecionada"
+          (tabChange)="tabSelecionada = $event.nextId" >
+          <ngb-tab title="Equipe" id="tabEquipe">
+            <ng-template ngbTabContent >
+              <div class="col-12">
+                <div class="m-t-20">
+                  <div class="text-center" *ngIf="carregando" style="height: 600px;">
+                    <div class="spinner-border" style="width: 2rem; height: 2rem;" role="status">
+                      <span class="sr-only"></span>
+                    </div>
+                  </div>
+                  <ngx-datatable #myTable *ngIf="!carregando" class="data-table table-responsive"
+                    [rows]="this._gdEquipe" [columnMode]="this._tableConfig.columnMode"
+                    [headerHeight]="this._tableConfig.headerHeight" [rowHeight]="this._tableConfig.rowHeight"
+                    [scrollbarV]="true" [scrollbarH]="true" [messages]="this.onGetMessages()" [ngStyle]="{'height': '600px'}">
+
+                    <ngx-datatable-column name="Colaborador" [prop]="'colaborador'" [width]="200" [maxWidth]="400">
+                      <ng-template let-row="row" ngx-datatable-cell-template>
+                        <p style="overflow: hidden;text-overflow: ellipsis;"
+                          [ngStyle]="{'font-weight': row.nomeUsuario == 'Total Equipe' || row.nomeUsuario == 'SWI Processos e Qualidade' || row.nomeUsuario == 'Total Geral' ? 'bold' : ''}">
+                          <span (click)="tratarLink(row.curriculoUsuario)"
+                            [ngStyle]="{ 'color':  row.nomeUsuario != 'Total Equipe' && row.nomeUsuario != 'SWI Processos e Qualidade' && row.nomeUsuario != 'Total Geral' ? 'blue' : '' }">
+                            {{row.nomeUsuario}}
+                          </span>
+                        </p>
+                      </ng-template>
+                    </ngx-datatable-column>
+
+                    <ngx-datatable-column name="Papel" [prop]="'papel'" [width]="100" [maxWidth]="250">
+                      <ng-template let-row="row" ngx-datatable-cell-template>
+                        <p style="overflow: hidden;text-overflow: ellipsis;"
+                          [ngStyle]="{'font-weight': row.nomeUsuario == 'Total Equipe' || row.nomeUsuario == 'SWI Processos e Qualidade' || row.nomeUsuario == 'Total Geral' ? 'bold' : '' , color:  row.nomeUsuario != 'Total Equipe' && row.nomeUsuario != 'SWI Processos e Qualidade' && row.nomeUsuario != 'Total Geral' ? 'blue' : '' }">
+                          <span (click)="tratarLink(row.linkFuncao)"
+                            [ngStyle]="{ 'color':  row.nomeUsuario != 'Total Equipe' && row.nomeUsuario != 'SWI Processos e Qualidade' && row.nomeUsuario != 'Total Geral' ? 'blue' : '' }">
+                            {{row.funcaoUsuario}}
+                          </span>
+                        </p>
+                      </ng-template>
+                    </ngx-datatable-column>
+
+                    <ngx-datatable-column name="Sprint 1" [prop]="'sprint 1'" [width]="100" [maxWidth]="250">
+                      <ng-template let-row="row" ngx-datatable-cell-template >
+                        <p style="overflow: hidden;text-overflow: ellipsis;"
+                          [ngStyle]="{'font-weight': row.nomeUsuario == 'Total Equipe' || row.nomeUsuario == 'SWI Processos e Qualidade' || row.nomeUsuario == 'Total Geral' ? 'bold' : ''}">
+                          {{row.horasSprint1}}
+                        </p>
+                      </ng-template>
+                    </ngx-datatable-column>
+
+                    <ngx-datatable-column name="Sprint 2" [prop]="'sprint 2'" [width]="100" [maxWidth]="250">
+                      <ng-template let-row="row" ngx-datatable-cell-template>
+                        <p style="overflow: hidden;text-overflow: ellipsis;"
+                          [ngStyle]="{'font-weight': row.nomeUsuario == 'Total Equipe' || row.nomeUsuario == 'SWI Processos e Qualidade' || row.nomeUsuario == 'Total Geral' ? 'bold' : ''}">
+                          {{row.horasSprint2}}
+                        </p>
+                      </ng-template>
+                    </ngx-datatable-column>
+
+                    <ngx-datatable-column name="Sprint 3" [prop]="'sprint 3'" [width]="100" [maxWidth]="250">
+                      <ng-template let-row="row" ngx-datatable-cell-template>
+                        <p style="overflow: hidden;text-overflow: ellipsis;"
+                          [ngStyle]="{'font-weight': row.nomeUsuario == 'Total Equipe' || row.nomeUsuario == 'SWI Processos e Qualidade' || row.nomeUsuario == 'Total Geral' ? 'bold' : ''}">
+                          {{row.horasSprint3}}
+                        </p>
+                      </ng-template>
+                    </ngx-datatable-column>
+
+                    <ngx-datatable-column name="Sprint 4" [prop]="'sprint 4'" [width]="100" [maxWidth]="250">
+                      <ng-template let-row="row" ngx-datatable-cell-template>
+                        <p style="overflow: hidden;text-overflow: ellipsis;"
+                          [ngStyle]="{'font-weight': row.nomeUsuario == 'Total Equipe' || row.nomeUsuario == 'SWI Processos e Qualidade' || row.nomeUsuario == 'Total Geral' ? 'bold' : ''}">
+                          {{row.horasSprint4}}
+                        </p>
+                      </ng-template>
+                    </ngx-datatable-column>
+
+                    <ngx-datatable-column name="Total" [prop]="'total'" [width]="100" [maxWidth]="250">
+                      <ng-template let-row="row" ngx-datatable-cell-template>
+                        <p style="overflow: hidden;text-overflow: ellipsis;"
+                          [ngStyle]="{'font-weight': row.nomeUsuario == 'Total Equipe' || row.nomeUsuario == 'SWI Processos e Qualidade' || row.nomeUsuario == 'Total Geral' ? 'bold' : ''}">
+                          {{row.horasTotal}}
+                        </p>
+                      </ng-template>
+                    </ngx-datatable-column>
+
+                  </ngx-datatable>
+                </div>
+              </div>
+            </ng-template>
+          </ngb-tab>
+
+          <ngb-tab title="Treinamento" id="tabTreinamento">
+            <ng-template ngbTabContent>
+              <div class="col-12 m-t-20">
+                <sg-grid [columns]="columnsTreinamento" [rows]="this._gdTreinamentos" [confirmEdit]="confirmarEdit"
+                  [height]="'600px'" [configureRefreshModel]="configureRefreshModel"></sg-grid>
+              </div>
+            </ng-template>
+          </ngb-tab>
+
+          <ngb-tab title="Análise de Riscos" id="tabAnalise">
+            <ng-template ngbTabContent>
+              <div class="col-12 m-t-20">
+                <sg-grid [columns]="columnsAnalise" [rows]="this._gdAnaliseRisco" [confirmEdit]="confirmarEdit"
+                  [height]="'600px'" [configureRefreshModel]="configureRefreshModel"></sg-grid>
+              </div>
+            </ng-template>
+          </ngb-tab>
+
+          <ngb-tab title="Revisão" id="tabRevisao">
+            <ng-template ngbTabContent>
+
+              <div class="col-12" style="height: 600px;">
+                <form [formGroup]="formularioRevisao" class="m-t-20">
+                  <div class="col-8">
+                    <div class="col-md-12 form-row">
+                      <label class="col-md-4" (click)="redirecionarLink('Escopo')"
+                        style="color: red; font-weight: bold;">* Número de revisão do escopo </label>
+                      <input type="text" class="form-control col-md-8 form-control-sm condensed" formControlName="numeroRevisaoEscopo"
+                        pattern="[a-zA-Z0-9]+">
+                    </div>
+                    <div class="col-md-12 m-t-20 form-row">
+                      <label class="col-md-4" (click)="redirecionarLink('Esforco')"
+                        style="color: red; font-weight: bold;">* Número de revisão do esforço </label>
+                      <input type="text" class="form-control col-md-8 form-control-sm condensed" formControlName="numeroRevisaoEsforco"
+                        pattern="[a-zA-Z0-9]+">
+                    </div>
+                  </div>
+
+                </form>
+              </div>
+            </ng-template>
+          </ngb-tab>
+          <ngb-tab title="Página Gerada" id="tabPaginaGerada">
+            <ng-template ngbTabContent>
+              <div class="col-12" style="height: 600px;">
+                <form class="m-t-20" [formGroup]="formularioPaginaGerada">
+                  <div class="col-12">
+                    <textarea name="" id="" style="width: 100%; height: 600px;"
+                      formControlName="paginaGerada"></textarea>
+                  </div>
+                </form>
+              </div>
+            </ng-template>
+          </ngb-tab>
+        </ngb-tabset>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-modal-footer col" style="text-align: end;" >
+    <div class="col-md-12">
+        <button id="btnCancelar" class="btn btn-danger condensed col-md-3 mr-2" type="button" value="cancelar"
+        (click)="close()"><i class="icofont icofont-close-circled"></i>Cancelar</button>
+        <button id="btnSalvar" class="btn btn-primary condensed col-md-3" type="button" value="Salvar"
+        (click)="salvarEGerarPlanoProjeto()" [ngClass]="this.formulario.invalid ? 'false' : 'true'">
+        <i class="icofont icofont-check-circled"></i>Gerar Plano de Projeto</button>    
+    </div>
+  </div>
+
+</app-modal-basic>
