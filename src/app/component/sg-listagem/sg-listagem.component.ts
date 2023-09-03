@@ -14,9 +14,11 @@ export class SgListagemComponent {
   @Input() columnHeaders = new Array<ColumnHeaders>() ;
   @Input() data: { [key: string]: any }[] = [];
   @Input() height: string = "40";
+  @Input() opcoes: boolean =  false;
 
   ordenacao = "";
   colunm = "";
+
   constructor(){
     // this.columnHeaders.push(
     //   { name: `Nome`, value: `nome` },
