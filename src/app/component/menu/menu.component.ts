@@ -198,6 +198,27 @@ export class MenuComponent {
             item: "",
           },
         },
+        {
+          state: "apontamento-horas",
+          short_label: "A",
+          name: "Apontamento Desenvolv.",
+          type: "sub",
+          children: [
+            {
+              state: "novo-apontamento",
+              name: "Novo Apontamento",
+              type: "link",
+              permission: {
+                rotina: "ApontamentoDesenvolvimento",
+                item: "inserir",
+              },
+            }
+          ],
+          permission: {
+            rotina: "",
+            item: "",
+          },
+        },
       ],
       permission: {
         rotina: "",
@@ -255,6 +276,12 @@ export class MenuComponent {
         break;
         case 'listar-projetos':
           this.home.openListaProjetos()
+        break;
+        case 'novo-apontamento':
+          this.home.openApontamentoHoras()
+        break;
+        case 'novo-projeto':
+          this.home.openNovoProjeto()
         break;
         default:
           break;

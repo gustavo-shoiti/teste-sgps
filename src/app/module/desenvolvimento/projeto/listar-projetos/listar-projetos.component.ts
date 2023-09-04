@@ -20,7 +20,6 @@ import { Equipe } from 'src/app/model/web/equipe';
   styleUrls: ['./listar-projetos.component.scss']
 })
 export class ListarProjetosComponent{
-  // @ViewChild('modal') modal;
   // @ViewChild('novoProjeto') novoProjeto: NovoProjetoComponent;
   @ViewChild('card') card!: CardComponent;
 

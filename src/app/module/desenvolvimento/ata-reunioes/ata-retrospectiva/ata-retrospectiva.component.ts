@@ -33,7 +33,7 @@ import { CardComponent } from 'src/app/shared/card/card.component';
   templateUrl: './ata-retrospectiva.component.html',
   styleUrls: ['./ata-retrospectiva.component.scss']
 })
-export class AtaRetrospectivaComponent implements OnInit {
+export class AtaRetrospectivaComponent {
   @ViewChild('card', { static: true }) card: CardComponent = new CardComponent();
 
   formulario!: FormGroup;
@@ -131,8 +131,6 @@ export class AtaRetrospectivaComponent implements OnInit {
   ) {
     this.loadFormulario();
   }
-
-  ngOnInit() {}
 
   open(){
     this.tituloBase = "Ata de Retrospectiva";

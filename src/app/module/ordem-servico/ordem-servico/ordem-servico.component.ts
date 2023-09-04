@@ -418,7 +418,7 @@ export class OrdemServicoComponent {
     private _ordemServicoNotificacaoService: OrdemServicoNotificacaoService,
     private _agendamentoGeralSuporteService: AgendamentoGeralSuporteService,
     private _notificacaoGloboService: NotificacaoGloboService,
-    private _home: HomeComponent) {
+    private _homeComponent: HomeComponent) {
     this.carregarFormulario();
     this.loadPermissao();
   }
@@ -3130,7 +3130,7 @@ export class OrdemServicoComponent {
   }
 
   abreTicket() {
-    this._home.openTicket(this.ordemServico.id)
+    this._homeComponent.openTicket(this.ordemServico.id)
   }
 
   refazer() {

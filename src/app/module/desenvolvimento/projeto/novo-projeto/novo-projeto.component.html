@@ -1,47 +1,53 @@
-<app-modal-basic #modalNovoProjeto [dialogClass]="'modal-xl'">
-  <div class="app-modal-header">
-    <label class="modal-title" id="modal-basic-title">{{this.title}}</label>
-    <span aria-hidden="true" class="close basic-close col-sm-1" style="padding:
-      0px; text-align: end;" (click)="this.home()">&times;</span>
+<app-card #card [dialogClass]="'w-100'">
+  <div class="app-card-header col row">
+    <div class="col">
+      <label class="col">{{this.title}}</label>
+    </div>
+    <div class="col-auto align-content-end">
+      <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;"
+        (click)="onClosed()">
+        <span style="font-size: 15px;">&times;</span>
+      </button>
+    </div>
   </div>
-  <div class="app-modal-body">
+  <div class="app-card-body">
     <div class="row col">
       <div id="selecionarPesquisa" class="col">
         <form [formGroup]="this.formulario">
-          <div class=" form-row col-12 " style="text-align: end;">
+          <div class=" row col-12 " style="text-align: end;">
             <div class="col-md-6">
-              <div class="form-row">
+              <div class="row">
                 <label class="col-md-4">Milestone:</label>
-                <ng-select [options]="_milestoneOptions" formControlName="milestone" 
-                  class="col-md-8 form-control form-control-sm condensed-select" [allowClear]="true" style="text-align: start;">
+                <ng-select [items]="_milestoneOptions" formControlName="milestone" bindLabel="label" bindValue="value"
+                  class="col-md-8 form-control form-control-sm condensed-select" style="text-align: start;">
                 </ng-select>
               </div>
-              <div class="form-row">
+              <div class="row">
                 <label class="col-md-4">Período do projeto:</label>
                 <input type="date" class="form-control form-control-sm col-md-4 condensed"
                   formControlName="dtInicioPrejeto">
                 <input type="date" class="form-control form-control-sm col-md-4 condensed"
                   formControlName="dtFimProjeto">
               </div>
-              <div class="form-row">
+              <div class="row">
                 <label class="col-md-4">Técnico</label>
-                <ng-select [options]="_tecnicoOptions" formControlName="tecnico" 
-                  class="form-control form-control-sm col-md-8 condensed-select" [allowClear]="true" style="text-align: start;">
+                <ng-select [items]="_tecnicoOptions" formControlName="tecnico" bindLabel="label" bindValue="value"
+                  class="form-control form-control-sm col-md-8 condensed-select" style="text-align: start;">
                 </ng-select>
               </div>
-              <div class="form-row">
+              <div class="row">
                 <label class="col-md-4">Produto</label>
-                <ng-select [options]="_produtoOption" formControlName="produto" (change)="listarModulo()" 
-                  class="form-control form-control-sm col-md-8 condensed-select" [allowClear]="true" style="text-align: start;">
+                <ng-select [items]="_produtoOption" formControlName="produto" (change)="listarModulo()" bindLabel="label" bindValue="value"
+                  class="form-control form-control-sm col-md-8 condensed-select" style="text-align: start;">
                 </ng-select>
               </div>
-              <div class="form-row">
+              <div class="row">
                 <label class="col-md-4">Categoria</label>
-                <ng-select [options]="_categoriaOption" formControlName="categoria"
-                  class="form-control form-control-sm col-md-8 condensed-select" [allowClear]="true" style="text-align: start;">
+                <ng-select [items]="_categoriaOption" formControlName="categoria" bindLabel="label" bindValue="value"
+                  class="form-control form-control-sm col-md-8 condensed-select" style="text-align: start;">
                 </ng-select>
               </div>
-              <div class="form-row">
+              <div class="row">
                 <label class="col-md-4">Equipe Reunião Mês</label>
                 <input type="text" class="form-control form-control-sm col-md-8 condensed"
                   formControlName="equipeReuniaoMes">
@@ -49,12 +55,12 @@
             </div>
 
             <div class="col-md-6">
-              <div class="form-row">
+              <div class="row">
                 <label class="col-md-5">Url Itens de Configuração:</label>
                 <input type="text" class="col-md-7 condensed" placeholder="source:trunk/XXXXXXX/ItensConfiguracao"
                   formControlName="urlItensConsiguracao">
               </div>
-              <div class="form-row col">
+              <div class="row col">
                 <label class="col-md-4 mr-2" style="font-size: 12px;">Qtde. de Baselines:</label>
 
                 <input type="radio" name="rbgQtdeBaseline" class="" formControlName="rbgQtdeBaseline" value="1">
@@ -64,60 +70,60 @@
                 <input type="radio" name="rbgQtdeBaseline" formControlName="rbgQtdeBaseline" value="4">
                 <label class="col-md-2" style="text-align: start;">4 Baseline</label>
               </div>
-              <div class="form-row">
+              <div class="row">
                 <label class="col-md-4">Contato:</label>
                 <input type="text" class="col-md-8 form-control form-control-sm condensed" formControlName="contato">
               </div>
-              <div class="form-row">
+              <div class="row">
                 <label class="col-md-4">Módulo:</label>
-                <ng-select [options]="_moduloOption" formControlName="modulo"
-                  class="form-control form-control-sm col-md-8 condensed-select" [allowClear]="true" style="text-align: start;">
+                <ng-select [items]="_moduloOption" formControlName="modulo" bindLabel="label" bindValue="value"
+                  class="form-control form-control-sm col-md-8 condensed-select" style="text-align: start;">
                 </ng-select>
               </div>
-              <div class="form-row">
+              <div class="row">
                 <label class="col-md-4">SLA:</label>
-                <ng-select [options]="_slaOption" formControlName="sla"
-                  class="form-control form-control-sm col-md-8 condensed-select" [allowClear]="true" style="text-align: start;">
+                <ng-select [items]="_slaOption" formControlName="sla" bindLabel="label" bindValue="value"
+                  class="form-control form-control-sm col-md-8 condensed-select" style="text-align: start;">
                 </ng-select>
               </div>
-              <div class="form-row">
+              <div class="row">
                 <label class="col-md-4">Equipe:</label>
-                <ng-select [options]="_equipeOption" formControlName="equipe"
-                  class="form-control form-control-sm col-md-8 condensed-select" [allowClear]="true" style="text-align: start;">
+                <ng-select [items]="_equipeOption" formControlName="equipe" bindLabel="label" bindValue="value"
+                  class="form-control form-control-sm col-md-8 condensed-select" style="text-align: start;">
                 </ng-select>
               </div>
             </div>
           </div>
           <div style="border-top: 1px solid black;">
-            <div class="form-row col-12 m-t-10" style="text-align: end;">
+            <div class="row col-12 m-t-10" style="text-align: end;">
               <div class="col-md-6">
                 <label class="col-md-12" style="font-weight:bold; text-align: center;">Metas</label>
-                <div class="form-row col-md-12">
+                <div class="row col-md-12">
                   <div class="col-md-6">
-                    <div class="form-row">
+                    <div class="row">
                       <label class="col-md-8">Limite Superior 2:</label>
                       <input type="number" class="form-control form-control-sm col-md-3 condensed"
                         formControlName="metaProdutividadeLS2">
                       <label class="col-md-1">%</label>
                     </div>
-                    <div class="form-row">
+                    <div class="row">
                       <label class="col-md-8">Limite Superior:</label>
                       <input type="number" class="form-control form-control-sm col-md-3 condensed"
                         formControlName="metaProdutividadeLS">
                       <label class="col-md-1">%</label>
                     </div>
-                    <div class="form-row">
+                    <div class="row">
                       <label class="col-md-8">Produtividade:</label>
                       <input type="number" class="form-control form-control-sm col-md-3 condensed"
                         formControlName="metaProdutividade">
                     </div>
-                    <div class="form-row">
+                    <div class="row">
                       <label class="col-md-8">Limite Inferior:</label>
                       <input type="number" class="form-control form-control-sm col-md-3 condensed"
                         formControlName="metaProdutividadeLI">
                       <label class="col-md-1">%</label>
                     </div>
-                    <div class="form-row">
+                    <div class="row">
                       <label class="col-md-8">NC:</label>
                       <input type="number" class="form-control form-control-sm col-md-3 condensed"
                         formControlName="metaNC">
@@ -125,30 +131,30 @@
                   </div>
 
                   <div class="col-md-6">
-                    <div class="form-row">
+                    <div class="row">
                       <label class="col-md-8">Limite Superior:</label>
                       <input type="number" class="form-control form-control-sm col-md-3 condensed"
                         formControlName="metaBugLS">
                       <label class="col-md-1">%</label>
                     </div>
-                    <div class="form-row">
+                    <div class="row">
                       <label class="col-md-8">Pontos de Erro:</label>
                       <input type="number" class="form-control form-control-sm col-md-3 condensed"
                         formControlName="metaBug">
                     </div>
-                    <div class="form-row">
+                    <div class="row">
                       <label class="col-md-8">Limite Inferior:</label>
                       <input type="number" class="form-control form-control-sm col-md-3 condensed"
                         formControlName="metaBugLI">
                       <label class="col-md-1">%</label>
                     </div>
-                    <div class="form-row">
+                    <div class="row">
                       <label class="col-md-8">Limite Inferior 2:</label>
                       <input type="number" class="form-control form-control-sm col-md-3 condensed"
                         formControlName="metaBugLI2">
                       <label class="col-md-1">%</label>
                     </div>
-                    <div class="form-row">
+                    <div class="row">
                       <label class="col-md-8">Limite inferior:</label>
                       <input type="number" class="form-control form-control-sm col-md-3 condensed"
                         formControlName="metaNCLI">
@@ -160,19 +166,19 @@
 
               <div class="col-md-6" style="text-align: end;">
                 <label class="col-md-12" style="font-weight:bold; text-align: center;">Pontos</label>
-                <div class="form-row">
+                <div class="row">
                   <div class="col-md-6">
-                    <div class="form-row">
+                    <div class="row">
                       <label class="col-md-8">Projetos:</label>
                       <input type="number" class="form-control form-control-sm col-md-4 condensed"
                         formControlName="pontosProjeto">
                     </div>
-                    <div class="form-row">
+                    <div class="row">
                       <label class="col-md-8">Sprint 1:</label>
                       <input type="number" class="form-control form-control-sm col-md-4 condensed"
                         formControlName="pontosSprint1">
                     </div>
-                    <div class="form-row">
+                    <div class="row">
                       <label class="col-md-8">Sprint 2:</label>
                       <input type="number" class="form-control form-control-sm col-md-4 condensed"
                         formControlName="pontosSprint2">
@@ -180,12 +186,12 @@
                   </div>
 
                   <div class="col-md-6">
-                    <div class="form-row">
+                    <div class="row">
                       <label class="col-md-8">Sprint 3:</label>
                       <input type="number" class="form-control form-control-sm col-md-4 condensed"
                         formControlName="pontosSprint3">
                     </div>
-                    <div class="form-row">
+                    <div class="row">
                       <label class="col-md-8">Sprint 4:</label>
                       <input type="number" class="form-control form-control-sm col-md-4 condensed"
                         formControlName="pontosSprint4">
@@ -193,16 +199,16 @@
                   </div>
 
                   <div class="col-md-12">
-                    <div class="form-row">
+                    <div class="row">
                       <label class="col-md-4">Auditor DD:</label>
-                      <ng-select [options]="_auditorDDOptions" formControlName="auditorDD" 
-                        class="col-md-8 form-control form-control-sm condensed-select" [allowClear]="true" style="text-align: start;">
+                      <ng-select [items]="_auditorDDOptions" formControlName="auditorDD" bindLabel="label" bindValue="value"
+                        class="col-md-8 form-control form-control-sm condensed-select" style="text-align: start;">
                       </ng-select>
                     </div>
-                    <div class="form-row">
+                    <div class="row">
                       <label class="col-md-4">Auditor GC:</label>
-                      <ng-select [options]="_auditorGCOptions" formControlName="auditorGC" 
-                        class="col-md-8 form-control form-control-sm condensed-select" [allowClear]="true" style="text-align: start;">
+                      <ng-select [items]="_auditorGCOptions" formControlName="auditorGC" bindLabel="label" bindValue="value"
+                        class="col-md-8 form-control form-control-sm condensed-select" style="text-align: start;">
                       </ng-select>
                     </div>
                   </div>
@@ -210,11 +216,11 @@
               </div>
             </div>
 
-            <div class="form-row col-12">
-              <div class="form-row col-md-6" style="text-align: end;">
+            <div class="row col-12">
+              <div class="row col-md-6" style="text-align: end;">
                 <label class="col-md-12" style="font-weight:bold; text-align: center;">Dia das Atas</label>
                 <div class="col-md-6">
-                  <div class="form-row ">
+                  <div class="row ">
                     <label class="col-md-6">Planejamento:</label>
                     <select class="col-md-6 form-control form-control-sm condensed-select"
                       formControlName="diaPlanejamento">
@@ -223,7 +229,7 @@
                       </option>
                     </select>
                   </div>
-                  <div class="form-row ">
+                  <div class="row ">
                     <label class="col-md-6">Encerramento:</label>
                     <select class="col-md-6 form-control form-control-sm condensed-select"
                       formControlName="diaEncerramento">
@@ -232,7 +238,7 @@
                       </option>
                     </select>
                   </div>
-                  <div class="form-row ">
+                  <div class="row ">
                     <label class="col-md-6">Ger. Baseline:</label>
                     <select class="col-md-6 form-control form-control-sm condensed-select"
                       formControlName="diaGeracaoBaseline">
@@ -241,7 +247,7 @@
                       </option>
                     </select>
                   </div>
-                  <div class="form-row ">
+                  <div class="row ">
                     <label class="col-md-6">Auditoria GQA:</label>
                     <select class="col-md-6 form-control form-control-sm condensed-select"
                       formControlName="diaAuditoriaGQA">
@@ -250,7 +256,7 @@
                       </option>
                     </select>
                   </div>
-                  <div class="form-row ">
+                  <div class="row ">
                     <label class="col-md-6">Retrospectiva:</label>
                     <select class="col-md-6 form-control form-control-sm condensed-select"
                       formControlName="diaRetrospectiva">
@@ -262,7 +268,7 @@
                 </div>
 
                 <div class="col-md-6" >
-                  <div class="form-row ">
+                  <div class="row ">
                     <label class="col-md-6">Baseline:</label>
                     <select class="col-md-6 form-control form-control-sm condensed-select"
                       formControlName="diaBaseline">
@@ -271,7 +277,7 @@
                       </option>
                     </select>
                   </div>
-                  <div class="form-row">
+                  <div class="row">
                     <label class="col-md-6">SP1:</label>
                     <select class="col-md-6 form-control form-control-sm condensed-select" formControlName="diaSP1">
                       <option *ngFor="let diasDaSemana of _diasDaSemana" [ngValue]="diasDaSemana.data">
@@ -279,7 +285,7 @@
                       </option>
                     </select>
                   </div>
-                  <div class="form-row">
+                  <div class="row">
                     <label class="col-md-6">Review:</label>
                     <select class="col-md-6 form-control form-control-sm condensed-select" formControlName="diaReview">
                       <option *ngFor="let diasDaSemana of _diasDaSemana" [ngValue]="diasDaSemana.data">
@@ -287,7 +293,7 @@
                       </option>
                     </select>
                   </div>
-                  <div class="form-row">
+                  <div class="row">
                     <label class="col-md-6">Auditoria GC:</label>
                     <select class="col-md-6 form-control form-control-sm condensed-select"
                       formControlName="diaAuditoriaGC">
@@ -296,7 +302,7 @@
                       </option>
                     </select>
                   </div>
-                  <div class="form-row">
+                  <div class="row">
                     <label class="col-md-6">Reunião Mês:</label>
                     <select class="col-md-6 form-control form-control-sm condensed-select"
                       formControlName="diaReuniaoMensal">
@@ -308,11 +314,11 @@
                 </div>
               </div>
 
-              <div class="col-md-6 form-row" >
+              <div class="col-md-6 row" >
                 <div class="col-md-2"></div>
                 <div class="col-md-10">
                   <label class="col-md-12" style="font-weight:bold; text-align: center;">Versões ativas</label>
-                  <ngx-datatable #myTable class="data-table table-responsive table-item-cotacao"
+                  <!-- <ngx-datatable #myTable class="data-table table-responsive table-item-cotacao"
                     [rows]="this._versoes" [columnMode]="this._tableConfig.columnMode" [headerHeight]="0"
                     [rowHeight]="this._tableConfig.rowHeight" [scrollbarV]="true" [scrollbarH]="false" [selected]="_rowSelected"
                     [selectionType]="'checkbox'" [ngStyle]="{'height': '150px'}">
@@ -333,52 +339,52 @@
                         {{ row.name }}
                       </ng-template>
                     </ngx-datatable-column>
-                  </ngx-datatable>
+                  </ngx-datatable> -->
                 </div>
               </div>
             </div>
             <div class="col" style="text-align: center; border-top: 1px solid black;">
               <label style="font-weight:bold;">OS Pontuada</label>
             </div>
-            <div class="col form-row" style="text-align: end;">
+            <div class="col row" style="text-align: end;">
               <div class="col-md-6">
-                <div class="col form-row">
+                <div class="col row">
                   <label  class="col-md-5">Técnico Sizing:</label>
-                  <ng-select [options]="_tecnicoOptions" formControlName="cmbTecnicoSizing" 
-                    class="form-control form-control-sm col-md-5 condensed-select" [allowClear]="true" style="text-align: start;">
+                  <ng-select [items]="_tecnicoOptions" formControlName="cmbTecnicoSizing" bindLabel="label" bindValue="value"
+                    class="form-control form-control-sm col-md-5 condensed-select" style="text-align: start;">
                   </ng-select>
                 </div>
-                <div class="col form-row">
+                <div class="col row">
                   <label  class="col-md-5">Técnico Backlog:</label>
-                  <ng-select [options]="_tecnicoOptions" formControlName="cmbTecnicoBacklog" 
-                    class="form-control form-control-sm col-md-5 condensed-select" [allowClear]="true" style="text-align: start;">
+                  <ng-select [items]="_tecnicoOptions" formControlName="cmbTecnicoBacklog" bindLabel="label" bindValue="value"
+                    class="form-control form-control-sm col-md-5 condensed-select" style="text-align: start;">
                   </ng-select>
                 </div>
-                <div class="col form-row">
+                <div class="col row">
                   <label  class="col-md-5">Técnico PRE-VR:</label>
-                  <ng-select [options]="_tecnicoOptions" formControlName="cmbTecnicoPrevr" 
-                    class="form-control form-control-sm col-md-5 condensed-select" [allowClear]="true" style="text-align: start;">
+                  <ng-select [items]="_tecnicoOptions" formControlName="cmbTecnicoPrevr" bindLabel="label" bindValue="value"
+                    class="form-control form-control-sm col-md-5 condensed-select" style="text-align: start;">
                   </ng-select>
                 </div>
-                <div class="col form-row">
+                <div class="col row">
                   <label  class="col-md-5">Técnico Backlog Pontuada:</label>
-                  <ng-select [options]="_tecnicoOptions" formControlName="cmbTecnicoBacklogPontuado" 
-                    class="form-control form-control-sm col-md-5 condensed-select" [allowClear]="true" style="text-align: start;">
+                  <ng-select [items]="_tecnicoOptions" formControlName="cmbTecnicoBacklogPontuado" bindLabel="label" bindValue="value"
+                    class="form-control form-control-sm col-md-5 condensed-select" style="text-align: start;">
                   </ng-select>
                 </div>
               </div>
               <div class="col-md-6" style="text-align: end;">
-                <div class="col form-row">
+                <div class="col row">
                   <label for="" class="col-md-4">Limite Superior:</label>
                   <input type="number" class="form-control col-md-2 form-control-sm condensed" formControlName="metaOSPLS">
                   <label for="" class="col-md-1">%</label>
                 </div>
-                <div class="col form-row">
+                <div class="col row">
                   <label for="" class="col-md-4">Meta O.S Pontuada:</label>
                   <input type="number" class="form-control col-md-2 form-control-sm condensed" formControlName="metaOSP">
                   <label for="" class="col-md-1">%</label>
                 </div>
-                <div class="col form-row">
+                <div class="col row">
                   <label for="" class="col-md-4">Limite Inferior:</label>
                   <input type="number" class="form-control col-md-2 form-control-sm condensed" formControlName="metaOSPLI">
                   <label for="" class="col-md-1">%</label>
@@ -392,9 +398,9 @@
     </div>
   </div>
 
-  <div class="app-modal-footer">
-    <div class="form-row">
-      <div class="form-row">
+  <div class="app-card-footer">
+    <div class="row">
+      <div class="row">
         <div class="col col-md-3" *ngIf="this.btnSalvarEditar">
           <button id="btnSalvar" class="btn btn-primary condensed mr-2" type="button" value="Salvar"
             style="width: 170px;" (click)="validarCampos()"><i class="icofont icofont-check-circled"></i>Salvar</button>
@@ -412,4 +418,4 @@
     </div>
   </div>
 
-</app-modal-basic>
+</app-card>

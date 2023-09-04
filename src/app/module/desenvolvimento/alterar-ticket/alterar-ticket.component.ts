@@ -1,4 +1,4 @@
-import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, ViewChild } from '@angular/core';
 import { HomeComponent } from 'src/app/component/home/home.component';
 import { CardComponent } from 'src/app/shared/card/card.component';
 import { AngularEditorConfig } from '@kolkov/angular-editor';
@@ -59,7 +59,6 @@ import { ModalMotivoPontoAlteradoComponent } from './modal-motivo-ponto-alterado
   styleUrls: ['./alterar-ticket.component.scss']
 })
 export class AlterarTicketComponent {
-  @ViewChild('alterarTicket', { static: true }) alterarTicket!: AlterarTicketComponent;
   @ViewChild('card', { static: true }) card: CardComponent = new CardComponent();
 
   @ViewChild('modalListagemApontamento') modalListagemApontamento!: ModalListagemApontamentoComponent;

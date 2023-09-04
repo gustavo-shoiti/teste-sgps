@@ -8,7 +8,7 @@ import { ModalBasicComponent } from 'src/app/shared/modal-basic/modal-basic.comp
   templateUrl: './modal-motivo-ponto-alterado.component.html',
   styleUrls: ['./modal-motivo-ponto-alterado.component.scss']
 })
-export class ModalMotivoPontoAlteradoComponent implements OnInit {
+export class ModalMotivoPontoAlteradoComponent{
 
   @ViewChild('modalMotivoPontoAlterado') modalMotivoPontoAlterado!: ModalBasicComponent;
   numeroOS: number = 0;
@@ -18,9 +18,6 @@ export class ModalMotivoPontoAlteradoComponent implements OnInit {
   motivoAlteracao: string = "";
 
   constructor(private _ticketPontoAlteradoService: TicketPontoAlteradoServiceService) { }
-
-  ngOnInit() {
-  }
 
   preencherGridComDadosPontoAlterado( idTicket: number){
     this.numeroOS = idTicket;

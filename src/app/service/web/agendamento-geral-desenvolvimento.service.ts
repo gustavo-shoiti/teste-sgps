@@ -29,7 +29,7 @@ export class AgendamentoGeralDesenvolvimentoService extends AmfAbstractService<R
     return super.invoke('listar', [filtro]);
   }
 
-  excluirLista(id: number){
+  excluirLista(id: any[]){
     return super.invoke('excluirLista', [id]);
   }
 

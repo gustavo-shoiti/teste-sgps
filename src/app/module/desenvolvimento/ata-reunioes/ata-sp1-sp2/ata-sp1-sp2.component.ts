@@ -32,7 +32,7 @@ import { OrdemServicoService } from 'src/app/service/web/ordem-servico.service';
   templateUrl: './ata-sp1-sp2.component.html',
   styleUrls: ['./ata-sp1-sp2.component.scss']
 })
-export class AtaSp1Sp2Component implements OnInit {
+export class AtaSp1Sp2Component {
 
   @ViewChild('card') card!: CardComponent;
 
@@ -120,14 +120,9 @@ export class AtaSp1Sp2Component implements OnInit {
     private _usuarioStorage: UsuarioStorageService,
     private _ordemServicoService: OrdemServicoService,
     private _notificationService: NotificationService,
-    private _ticketChangeService: TicketChangeService,
-    private _router: Router
+    private _ticketChangeService: TicketChangeService
   ) {
     this.loadFormulario();
-  }
-
-  ngOnInit() {
-
   }
 
   open(){

@@ -7,7 +7,6 @@ import { Projeto } from 'src/app/model/web/projeto';
 import { UsuarioService } from 'src/app/service/web/usuario.service';
 import { Filtro } from 'src/app/model/filtro/filtro';
 import { EquipeService } from 'src/app/service/web/equipe.service';
-import { ModatpService } from 'src/app/service/web/modatp.service';
 import { AlertService } from 'src/app/service/shared/alert.service';
 import { AgendamentoGeral } from 'src/app/model/web/agendamento-geral';
 import { VersaoAtiva } from 'src/app/model/web/versao-ativa';
@@ -19,60 +18,63 @@ import { ListarSGPSService } from 'src/app/service/sgps/listar-sgps.service';
 import { AgendamentoGeralDesenvolvimentoService } from 'src/app/service/web/agendamento-geral-desenvolvimento.service';
 import { ProjetoService } from 'src/app/service/web/projeto.service';
 import { FiltroConst } from 'src/app/const/filtro-const';
+import { ModatpService } from 'src/app/service/sgps/modatp.service';
+import { CardComponent } from 'src/app/shared/card/card.component';
 
 @Component({
   selector: 'app-novo-projeto',
   templateUrl: './novo-projeto.component.html',
   styleUrls: ['./novo-projeto.component.scss']
 })
-export class NovoProjetoComponent implements OnInit {
+export class NovoProjetoComponent{
+  @ViewChild('card', { static: true }) card: CardComponent = new CardComponent();
 
   rowsVersao = new Array<any>();
   _tableConfig = TableUtil.getConfig();
-  formulario: FormGroup;
+  formulario!: FormGroup;
 
-  @ViewChild('modalNovoProjeto') modalNovoProjeto;
+  // @ViewChild('modalNovoProjeto') modalNovoProjeto;
 
-  title: String;
+  title: string = "";
 
-  _versoes: Array<any>;
-  _milestone: Array<any>;
-  _milestoneOptions: Array<any>;
-  _tecnico: Array<any>;
-  _tecnicoOptions: Array<any>;
-  _produto: Array<any>;
-  _produtoOption: Array<any>;
-  _categoria: Array<any>;
-  _categoriaOption: Array<any>;
-  _equipe: Array<any>;
-  _equipeOption: Array<any>;
-  _modulo: Array<any>;
-  _moduloOption: Array<any>;
-  arrayApontamentosDoPeriodo: Array<any>;
-  _versoesAtivas: Array<any> = new Array<any>();
-  _sla: Array<any>;
-  _slaOption: Array<any>;
-  _auditorGC: Array<any>;
-  _auditorGCOptions: Array<any>;
-  _auditorDD: Array<any>;
-  _auditorDDOptions: Array<any>;
-  _rowSelected: Array<any>;
+  _versoes = new Array<any>;
+  _milestone = new Array<any>;
+  _milestoneOptions = new Array<any>;
+  _tecnico = new Array<any>;
+  _tecnicoOptions = new Array<any>;
+  _produto = new Array<any>;
+  _produtoOption = new Array<any>;
+  _categoria = new Array<any>;
+  _categoriaOption = new Array<any>;
+  _equipe = new Array<any>;
+  _equipeOption = new Array<any>;
+  _modulo = new Array<any>;
+  _moduloOption = new Array<any>;
+  arrayApontamentosDoPeriodo = new Array<any>;
+  _versoesAtivas = new Array<any>();
+  _sla = new Array<any>;
+  _slaOption = new Array<any>;
+  _auditorGC = new Array<any>;
+  _auditorGCOptions = new Array<any>;
+  _auditorDD = new Array<any>;
+  _auditorDDOptions = new Array<any>;
+  _rowSelected = new Array<any>;
 
 
-  codModulo: number;
-  codSla: number;
-  idProjeto: number;
+  codModulo: number = 0;
+  codSla: number = 0;
+  idProjeto: number = 0;
 
   copiarProjeto: Boolean = false;
   btnSalvarEditar: boolean = true;
   apenasVisualizar = false;
   checkVersao: boolean = false;
 
-  dtInicioProjSemAlteracao: Date;
-  dtFimProjSemAlteracao: Date;
+  dtInicioProjSemAlteracao: Date = new Date();
+  dtFimProjSemAlteracao: Date = new Date();
 
   projeto: Projeto = new Projeto();
-  versaoAtiva: VersaoAtiva;
+  versaoAtiva: VersaoAtiva = new VersaoAtiva();
 
   _diasDaSemana: Array<any> = [{ data: "Dom", label: "Domingo" }, { data: "Seg", label: "Segunda-Feira" }, { data: "Ter", label: "Terça-Feira" }, { data: "Qua", label: "Quarta-Feira" }, { data: "Qui", label: "Quinta-Feira" }, { data: "Sex", label: "Sexta-Feira" }, { data: "Sab", label: "Sábado" }];
 
@@ -98,20 +100,19 @@ export class NovoProjetoComponent implements OnInit {
     this.carregarFormulario();
   }
 
-  ngOnInit() {
-    if (this.abrirModal == "S"){
-      this.modalNovoProjeto.show();
-    }
-      this.title = "Novo Projeto";
-      this.listarMilestones();
-      this.listarUsuario();
-      this.listarProdutos();
-      this.listarCategorias();
-      this.listarEquipes();
-      this.listarSla();
-      this.listarVersoesAtivas();
-      this.dtInicioProjSemAlteracao = new Date;
-      this.dtFimProjSemAlteracao = new Date;
+  open(){
+    this.card.show();
+
+    this.title = "Novo Projeto";
+    this.listarMilestones();
+    this.listarUsuario();
+    this.listarProdutos();
+    this.listarCategorias();
+    this.listarEquipes();
+    this.listarSla();
+    this.listarVersoesAtivas();
+    this.dtInicioProjSemAlteracao = new Date;
+    this.dtFimProjSemAlteracao = new Date;
   }
 
   novoProjeto(){
@@ -127,19 +128,11 @@ export class NovoProjetoComponent implements OnInit {
     this.listarVersoesAtivas();
     this.dtInicioProjSemAlteracao = new Date;
     this.dtFimProjSemAlteracao = new Date;
-    this.modalNovoProjeto.show();
+    // this.modalNovoProjeto.show();
   }
 
-  home() {
-    if(this.abrirModal == "S"){
-      this._router.navigate(['/home']);
-    }else{
-      this.hide();
-    }
-  }
-
-  hide() {
-    this.modalNovoProjeto.hide();
+  onClosed() {
+    this.card.hide()
   }
 
   onGetMessages(): any {
@@ -164,7 +157,7 @@ export class NovoProjetoComponent implements OnInit {
         }
       }
 
-    } catch (e) {
+    } catch (e: any) {
       console.error(e);
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
 
@@ -175,11 +168,11 @@ export class NovoProjetoComponent implements OnInit {
     try {
       let res = await this._tracService.listarMilestone(new Array(FiltroConst.MILESTONE_COMPLETED, "0"));
       if (res != null) {
-        this._milestoneOptions = res.data.body.map(milestone => new Option(`${milestone.name}`, milestone.name));
+        this._milestoneOptions = res.data.body.map((milestone: any) => new Option(`${milestone.name}`, milestone.name));
         this._milestone = Object.assign(new Array, res.data.body);
       }
 
-    } catch (e) {
+    } catch (e: any) {
       console.error(e);
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
 
@@ -202,7 +195,7 @@ export class NovoProjetoComponent implements OnInit {
         this._auditorDDOptions = this._tecnico.map(tecnico => new Option(`${tecnico.tabven.codigo} - ${tecnico.tabven.nome}`, tecnico.id))
       }
 
-    } catch (e) {
+    } catch (e: any) {
       console.error(e);
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
 
@@ -217,7 +210,7 @@ export class NovoProjetoComponent implements OnInit {
         this._produtoOption = this._produto.map(produto => new Option(`${produto.codigo} - ${produto.descricao}`, produto.codigo))
       }
       this.listarModulo();
-    } catch (e) {
+    } catch (e: any) {
       console.error(e);
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
 
@@ -233,7 +226,7 @@ export class NovoProjetoComponent implements OnInit {
         this._categoriaOption = this._categoria.map(categoria => new Option(`${categoria.codigo} - ${categoria.descricao}`, categoria.codigo))
       }
 
-    } catch (e) {
+    } catch (e: any) {
       console.error(e);
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
 
@@ -248,7 +241,7 @@ export class NovoProjetoComponent implements OnInit {
         this._equipeOption = this._equipe.map(equipe => new Option(`${equipe.descricao}`, equipe.id))
       }
 
-    } catch (e) {
+    } catch (e: any) {
       console.error(e);
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
 
@@ -272,22 +265,22 @@ export class NovoProjetoComponent implements OnInit {
         this.onResultListarModuloProduto(res);
       }
 
-    } catch (e) {
+    } catch (e: any) {
       console.error(e);
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
 
     }
   }
 
-  onResultListarModuloProduto(res) {
-    let modulo = this.formulario.get('modulo').value;
+  onResultListarModuloProduto(res: any) {
+    let modulo = this.formulario.controls['modulo'].value;
 
     if (res != null) {
       this._modulo = Object.assign(res.data.body);
       this._moduloOption = this._modulo.map(modulo => new Option(`${modulo.codigo} - ${modulo.descricao}`,modulo.codigo))
     }
     if (modulo != "") {
-      this.formulario.controls.modulo.setValue(this.codModulo.toString());
+      this.formulario.controls['modulo'].setValue(this.codModulo.toString());
     }
   }
 
@@ -296,65 +289,65 @@ export class NovoProjetoComponent implements OnInit {
     if (this.copiarProjeto) {
       this.projeto.id = 0;
     }
-      this.formulario.controls.urlItensConsiguracao.setValue(this.projeto.urlItensConfiguracao);
+      this.formulario.controls['urlItensConsiguracao'].setValue(this.projeto.urlItensConfiguracao);
 
-      this.formulario.controls.dtInicioPrejeto.setValue(this.projeto.dtInicioProj);
-      this.formulario.controls.dtFimProjeto.setValue(this.projeto.dtFimProj);
+      this.formulario.controls['dtInicioPrejeto'].setValue(this.projeto.dtInicioProj);
+      this.formulario.controls['dtFimProjeto'].setValue(this.projeto.dtFimProj);
 
       this.dtFimProjSemAlteracao = new Date(this.projeto.dtFimProj);
       this.dtInicioProjSemAlteracao = new Date(this.projeto.dtInicioProj);
 
-      this.formulario.controls.milestone.setValue(this.projeto.milestoneAtivo);
+      this.formulario.controls['milestone'].setValue(this.projeto.milestoneAtivo);
 
-      this.formulario.controls.pontosProjeto.setValue(this.projeto.pontosProjeto);
-      this.formulario.controls.pontosSprint1.setValue(this.projeto.pontosSprint1);
-      this.formulario.controls.pontosSprint2.setValue(this.projeto.pontosSprint2);
-      this.formulario.controls.pontosSprint3.setValue(this.projeto.pontosSprint3);
-      this.formulario.controls.pontosSprint4.setValue(this.projeto.pontosSprint4);
+      this.formulario.controls['pontosProjeto'].setValue(this.projeto.pontosProjeto);
+      this.formulario.controls['pontosSprint1'].setValue(this.projeto.pontosSprint1);
+      this.formulario.controls['pontosSprint2'].setValue(this.projeto.pontosSprint2);
+      this.formulario.controls['pontosSprint3'].setValue(this.projeto.pontosSprint3);
+      this.formulario.controls['pontosSprint4'].setValue(this.projeto.pontosSprint4);
 
-      this.formulario.controls.equipeReuniaoMes.setValue(this.projeto.equipeReuniaoMensal);
-      this.formulario.controls.contato.setValue(this.projeto.contato);
-      this.formulario.controls.rbgQtdeBaseline.setValue(this.projeto.qtdeBaseline);
-      this.formulario.controls.metaProdutividade.setValue(this.projeto.metaProdutividade);
-      this.formulario.controls.metaProdutividade.setValue(this.projeto.metaProdutividade);
-      this.formulario.controls.metaProdutividadeLI.setValue(this.projeto.metaProdutividadeLI * 100);
-      this.formulario.controls.metaProdutividadeLS.setValue(this.projeto.metaProdutividadeLS * 100);
-      this.formulario.controls.metaProdutividadeLS2.setValue(this.projeto.metaProdutividadeLS2 * 100);
+      this.formulario.controls['equipeReuniaoMes'].setValue(this.projeto.equipeReuniaoMensal);
+      this.formulario.controls['contato'].setValue(this.projeto.contato);
+      this.formulario.controls['rbgQtdeBaseline'].setValue(this.projeto.qtdeBaseline);
+      this.formulario.controls['metaProdutividade'].setValue(this.projeto.metaProdutividade);
+      this.formulario.controls['metaProdutividade'].setValue(this.projeto.metaProdutividade);
+      this.formulario.controls['metaProdutividadeLI'].setValue(this.projeto.metaProdutividadeLI * 100);
+      this.formulario.controls['metaProdutividadeLS'].setValue(this.projeto.metaProdutividadeLS * 100);
+      this.formulario.controls['metaProdutividadeLS2'].setValue(this.projeto.metaProdutividadeLS2 * 100);
 
-      this.formulario.controls.metaBug.setValue(this.projeto.metaReducaoBugs);
-      this.formulario.controls.metaBugLI.setValue(this.projeto.metaReducaoBugsLI * 100);
-      this.formulario.controls.metaBugLI2.setValue(this.projeto.metaReducaoBugsLI2 * 100);
-      this.formulario.controls.metaBugLS.setValue(this.projeto.metaReducaoBugsLS * 100);
+      this.formulario.controls['metaBug'].setValue(this.projeto.metaReducaoBugs);
+      this.formulario.controls['metaBugLI'].setValue(this.projeto.metaReducaoBugsLI * 100);
+      this.formulario.controls['metaBugLI2'].setValue(this.projeto.metaReducaoBugsLI2 * 100);
+      this.formulario.controls['metaBugLS'].setValue(this.projeto.metaReducaoBugsLS * 100);
 
-      this.formulario.controls.metaNC.setValue(this.projeto.metaReducaoNc);
-      this.formulario.controls.metaNCLI.setValue(this.projeto.metaReducaoNcLI * 100);
+      this.formulario.controls['metaNC'].setValue(this.projeto.metaReducaoNc);
+      this.formulario.controls['metaNCLI'].setValue(this.projeto.metaReducaoNcLI * 100);
 
-      this.formulario.controls.metaOSPLS.setValue(this.projeto.metaOSPLS);
-      this.formulario.controls.metaOSP.setValue(this.projeto.metaOSP);
-      this.formulario.controls.metaOSPLI.setValue(this.projeto.metaOSPLI);
+      this.formulario.controls['metaOSPLS'].setValue(this.projeto.metaOSPLS);
+      this.formulario.controls['metaOSP'].setValue(this.projeto.metaOSP);
+      this.formulario.controls['metaOSPLI'].setValue(this.projeto.metaOSPLI);
 
-      this.formulario.controls.tecnico.setValue(this.projeto.codTecnico.toString());
-      this.formulario.controls.produto.setValue(this.projeto.codProdPadrao.toString());
-      this.formulario.controls.diaPlanejamento.setValue(this.projeto.diaPlanejamento);
-      this.formulario.controls.diaEncerramento.setValue(this.projeto.diaEncerramento);
-      this.formulario.controls.diaBaseline.setValue(this.projeto.diaBaseline);
-      this.formulario.controls.diaGeracaoBaseline.setValue(this.projeto.diaGeracaoBaseline);
-      this.formulario.controls.diaAuditoriaGC.setValue(this.projeto.diaAuditoriaGC);
-      this.formulario.controls.diaAuditoriaGQA.setValue(this.projeto.diaAuditoriaGQA);
-      this.formulario.controls.diaRetrospectiva.setValue(this.projeto.diaRetrospectiva);
-      this.formulario.controls.diaReuniaoMensal.setValue(this.projeto.diaReuniaoMensal);
-      this.formulario.controls.diaSP1.setValue(this.projeto.diaSp1);
-      this.formulario.controls.diaReview.setValue(this.projeto.diaReview);
-      this.formulario.controls.equipe.setValue(this.projeto.fkIdWebEquipe.toString());
-      this.formulario.controls.auditorGC.setValue(this.projeto.fkIdUsuarioAuditorGC.toString());
-      this.formulario.controls.auditorDD.setValue(this.projeto.fkIdUsuarioAuditorDD.toString());
-      this.formulario.controls.modulo.setValue(this.projeto.codModuloPadrao);
-      this.formulario.controls.categoria.setValue(this.projeto.codCategoriaPadrao.toString());
+      this.formulario.controls['tecnico'].setValue(this.projeto.codTecnico.toString());
+      this.formulario.controls['produto'].setValue(this.projeto.codProdPadrao.toString());
+      this.formulario.controls['diaPlanejamento'].setValue(this.projeto.diaPlanejamento);
+      this.formulario.controls['diaEncerramento'].setValue(this.projeto.diaEncerramento);
+      this.formulario.controls['diaBaseline'].setValue(this.projeto.diaBaseline);
+      this.formulario.controls['diaGeracaoBaseline'].setValue(this.projeto.diaGeracaoBaseline);
+      this.formulario.controls['diaAuditoriaGC'].setValue(this.projeto.diaAuditoriaGC);
+      this.formulario.controls['diaAuditoriaGQA'].setValue(this.projeto.diaAuditoriaGQA);
+      this.formulario.controls['diaRetrospectiva'].setValue(this.projeto.diaRetrospectiva);
+      this.formulario.controls['diaReuniaoMensal'].setValue(this.projeto.diaReuniaoMensal);
+      this.formulario.controls['diaSP1'].setValue(this.projeto.diaSp1);
+      this.formulario.controls['diaReview'].setValue(this.projeto.diaReview);
+      this.formulario.controls['equipe'].setValue(this.projeto.fkIdWebEquipe.toString());
+      this.formulario.controls['auditorGC'].setValue(this.projeto.fkIdUsuarioAuditorGC.toString());
+      this.formulario.controls['auditorDD'].setValue(this.projeto.fkIdUsuarioAuditorDD.toString());
+      this.formulario.controls['modulo'].setValue(this.projeto.codModuloPadrao);
+      this.formulario.controls['categoria'].setValue(this.projeto.codCategoriaPadrao.toString());
 
-      this.formulario.controls.cmbTecnicoSizing.setValue(this.projeto.codTecnicoSizing.toString());
-      this.formulario.controls.cmbTecnicoBacklog.setValue(this.projeto.codTecnicoBacklog.toString());
-      this.formulario.controls.cmbTecnicoPrevr.setValue(this.projeto.codTecnicoPrevr.toString());
-      this.formulario.controls.cmbTecnicoBacklogPontuado.setValue(this.projeto.codTecnicoBacklogPontuado.toString());
+      this.formulario.controls['cmbTecnicoSizing'].setValue(this.projeto.codTecnicoSizing.toString());
+      this.formulario.controls['cmbTecnicoBacklog'].setValue(this.projeto.codTecnicoBacklog.toString());
+      this.formulario.controls['cmbTecnicoPrevr'].setValue(this.projeto.codTecnicoPrevr.toString());
+      this.formulario.controls['cmbTecnicoBacklogPontuado'].setValue(this.projeto.codTecnicoBacklogPontuado.toString());
 
       this.codSla = this.projeto.prioridade;
       this.copiarProjeto = false;
@@ -362,13 +355,13 @@ export class NovoProjetoComponent implements OnInit {
 
       this._categoria.forEach(categoria => {
         if (categoria.descricao == this.projeto.componentPadrao) {
-          this.formulario.controls.categoria.setValue(categoria.codigo);
+          this.formulario.controls['categoria'].setValue(categoria.codigo);
         }
       });
 
       this._sla.forEach(sla => {
         if (sla.id == this.projeto.prioridade) {
-          this.formulario.controls.sla.setValue(sla.id);
+          this.formulario.controls['sla'].setValue(sla.id);
         }
       });
 
@@ -533,14 +526,14 @@ export class NovoProjetoComponent implements OnInit {
 
     if ((new Date(formulario.dtInicioPrejeto).getTime() != this.dtInicioProjSemAlteracao.getTime() || new Date(formulario.dtFimProjeto).getTime() != this.dtFimProjSemAlteracao.getTime())) {
 
-      let apontamentoDiaDeString: String = formulario.dtInicioPrejeto;
-      let apontamentoDiaAteString: String = formulario.dtFimProjeto;
-      let apontamentoIdProjetoString;
+      let apontamentoDiaDeString: string = formulario.dtInicioPrejeto;
+      let apontamentoDiaAteString: string = formulario.dtFimProjeto;
+      let apontamentoIdProjetoString = "";
 
       if (this.projeto.id != null) {
         apontamentoIdProjetoString = this.projeto.id.toString();
       } else {
-        apontamentoIdProjetoString = null;
+        apontamentoIdProjetoString = "";
       }
 
       let filtroDataDe: Filtro = new Filtro(FiltroConst.APONTAMENTO_DIA_DE, apontamentoDiaDeString.toString());
@@ -562,7 +555,7 @@ export class NovoProjetoComponent implements OnInit {
         } else {
           this.salvar();
         }
-      } catch (e) {
+      } catch (e: any) {
         console.error(e);
         this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
 
@@ -582,7 +575,7 @@ export class NovoProjetoComponent implements OnInit {
 
     try {
       this._agendamentoGeralDesenvolvimentoService.excluirLista(_idApontamentoParaExcluir);
-    } catch (e) {
+    } catch (e: any) {
       console.error(e);
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
 
@@ -677,9 +670,9 @@ export class NovoProjetoComponent implements OnInit {
       let res = await this._projetoService.salvar(this.projeto);
       if (res != null) {
         await this._alertService.message(NotificationConst.TITLE_SUCCESS, "Projeto salvo com sucesso!");
-        this.hide();
+        this.onClosed();
       }
-    } catch (e) {
+    } catch (e: any) {
       console.error(e);
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
 
@@ -701,20 +694,20 @@ export class NovoProjetoComponent implements OnInit {
         this.onResultListarSla(res);
       }
 
-    } catch (e) {
+    } catch (e: any) {
       console.error(e);
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
 
     }
   }
 
-  onResultListarSla(res) {
+  onResultListarSla(res: any) {
     if (res != null) {
       this._sla = Object.assign(new Array, res.data.body)
       this._slaOption = this._sla.map(sla => new Option(`${sla.tipo}`,sla.id))
     }
     if (this.codSla >= 0) {
-      this.formulario.controls.sla.setValue(this.codSla.toString())
+      this.formulario.controls['sla'].setValue(this.codSla.toString())
     }
   }
 
@@ -824,7 +817,7 @@ export class NovoProjetoComponent implements OnInit {
       this.btnSalvarEditar = true;
       this.editar();
     }
-    this.modalNovoProjeto.show();
+    // this.modalNovoProjeto.show();
 
   }
 
@@ -859,7 +852,7 @@ export class NovoProjetoComponent implements OnInit {
 
       this.popularCampos();
 
-    } catch (e) {
+    } catch (e: any) {
       console.error(e);
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
 
@@ -867,7 +860,7 @@ export class NovoProjetoComponent implements OnInit {
   }
 
   async localizarMilestone() {
-    let filtros: Array<Filtro>;
+    let filtros = new Array<Filtro>;
     let filtro: Filtro;
 
     try {
@@ -876,11 +869,11 @@ export class NovoProjetoComponent implements OnInit {
       let res = await this._projetoService.localizarMilestone(filtros);
 
       if (res != null) {
-        let milestone = Object.assign(new String, res.data.body);
+        let milestone = Object.assign(new String(), res.data.body);
         this._milestone.push(milestone[0]);
-        this.formulario.controls.milestone.setValue(milestone.projeto);
+        this.formulario.controls['milestone'].setValue(milestone.projeto);
       }
-    } catch (e) {
+    } catch (e: any) {
       console.error(e);
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
 

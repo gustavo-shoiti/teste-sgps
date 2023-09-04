@@ -11,7 +11,7 @@ import { FunctionsUtil } from 'src/app/util/functions-util';
   templateUrl: './modal-listagem-apontamento.component.html',
   styleUrls: ['./modal-listagem-apontamento.component.scss']
 })
-export class ModalListagemApontamentoComponent implements OnInit {
+export class ModalListagemApontamentoComponent {
 
   @ViewChild('modalListagemApontamento') modalListagemApontamento!: ModalBasicComponent;
 
@@ -23,8 +23,6 @@ export class ModalListagemApontamentoComponent implements OnInit {
 
 
   constructor(private _agendamentoGeralDesenvolvimentoService: AgendamentoGeralDesenvolvimentoService) { }
-
-  ngOnInit() {}
 
   open(codOrd: any) {
     this.listar(codOrd);

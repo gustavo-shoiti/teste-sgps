@@ -43,6 +43,8 @@ import { AtaSp1Sp2Component } from '../module/desenvolvimento/ata-reunioes/ata-s
 import { ListaParcipantesAtasComponent } from '../module/desenvolvimento/ata-reunioes/lista-parcipantes-atas/lista-parcipantes-atas.component';
 import { SgListagemComponent } from '../component/sg-listagem/sg-listagem.component';
 import { ListarProjetosComponent } from '../module/desenvolvimento/projeto/listar-projetos/listar-projetos.component';
+import { ApontamentoHorasComponent } from '../module/desenvolvimento/apontamento-horas/apontamento-horas/apontamento-horas.component';
+import { NovoProjetoComponent } from '../module/desenvolvimento/projeto/novo-projeto/novo-projeto.component';
 
 
 @NgModule({
@@ -81,7 +83,9 @@ import { ListarProjetosComponent } from '../module/desenvolvimento/projeto/lista
     AtaSp1Sp2Component,
     ListaParcipantesAtasComponent,
     SgListagemComponent,
-    ListarProjetosComponent
+    ListarProjetosComponent,
+    ApontamentoHorasComponent,
+    NovoProjetoComponent
   ],
   imports: [
     CommonModule,

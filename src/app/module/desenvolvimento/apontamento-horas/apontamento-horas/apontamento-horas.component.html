@@ -1,0 +1,258 @@
+<app-card #card [dialogClass]="'w-75'">
+  <div class="app-card-header col row">
+    <div class="col">
+      <label class="col">Apontamento de Desenvolvimento</label>
+    </div>
+    <div class="col-auto align-content-end">
+      <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;"
+        (click)="closed()">
+        <span style="font-size: 15px;">&times;</span>
+      </button>
+    </div>
+  </div>
+  <div class="app-card-body">
+    <form [formGroup]="formulario">
+      <div class="row col-10">
+        <div class="col">
+          <label class="condensed">Técnico:</label>
+          <ng-select [items]="_cmbUsuarios" (ngModelChange)="this.cmbUsuario_change()" bindLabel="label"
+            bindValue="value" formControlName="cmbUsuario" class="form-control-sm condensed-select" [ngClass]="!this.formulario.controls['cmbUsuario'].valid &&
+            this.formulario.controls['cmbUsuario'].touched
+            ? 'is-invalid'
+            : this.formulario.controls['cmbUsuario'].touched &&
+              this.formulario.controls['cmbUsuario'].valid
+            ? 'is-valid'
+            : null"></ng-select>
+        </div>
+        <div class="col" *ngIf="!equipeSemProjeto">
+          <label class="condensed" for="atividadeGeral">Projeto:</label>
+          <ng-select [items]="_cmbProjeto" (ngModelChange)="this.cmbProjeto_change()"
+            placeholder="Digite para pesquisar" formControlName="cmbProjeto" bindLabel="label" bindValue="value"
+            class="form-control-sm condensed-select" [ngClass]="!this.formulario.controls['cmbProjeto'].valid &&
+            this.formulario.controls['cmbProjeto'].touched
+            ? 'is-invalid'
+            : this.formulario.controls['cmbProjeto'].touched &&
+              this.formulario.controls['cmbProjeto'].valid
+            ? 'is-valid'
+            : null"></ng-select>
+        </div>
+        <div class="col" *ngIf="equipeSemProjeto">
+          <label class="condensed col" for="atividadeGeral">Projeto:</label>
+          <label for="" class="col" style="text-align: center; color: grey;">Equipe sem projeto!</label>
+        </div>
+        <div class="col">
+          <label class="condensed" for="atividadeGeral">Atividade de apontamento:</label>
+          <ng-select [items]="cmbAtividadeApontamentoOptions" formControlName="cmbAtividadeApontamento"
+            bindLabel="label" bindValue="value" placeholder="Digite para pesquisar"
+            class=" form-control-sm condensed-select" [ngClass]="!this.formulario.controls['cmbAtividadeApontamento'].valid &&
+            this.formulario.controls['cmbAtividadeApontamento'].touched
+            ? 'is-invalid'
+            : this.formulario.controls['cmbAtividadeApontamento'].touched &&
+              this.formulario.controls['cmbAtividadeApontamento'].valid
+            ? 'is-valid'
+            : null">
+          </ng-select>
+        </div>
+      </div>
+      <div class="row col">
+        <div class="col-md-3 row">
+          <div class="col-md-2 m-auto">
+            <label for="" class="col-12" style="color: transparent;">. </label>
+            <button type="button" title="Anterior" style="border: none; background-color: transparent;"
+              (click)="this.voltaDia()" class="mt-2">
+              <i class="icofont icofont-arrow-left"></i>
+            </button>
+          </div>
+          <div class="col-md-8">
+            <label class="condensed">Data:</label>
+            <input type="date" class="form-control form-control-sm condensed" formControlName="dtData"
+              (blur)="this.dtData_change()" [ngClass]="!this.formulario.controls['dtData'].valid &&
+              this.formulario.controls['dtData'].touched
+              ? 'is-invalid'
+              : this.formulario.controls['dtData'].touched &&
+                this.formulario.controls['dtData'].valid
+              ? 'is-valid'
+              : null" />
+          </div>
+          <div class="col-md-2 m-auto">
+            <label class="col-12" style="color: transparent;">.</label>
+            <button type="button" class="mt-2" title="Próximo" style="border: none; background-color: transparent;"
+              (click)="this.adiantaDia()">
+              <i class="icofont icofont-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+        <div class="col-2">
+          <label class="condensed">Hora Inicial:</label>
+          <input type="time" class="form-control form-control-sm condensed linha-data__input-hora-ini"
+            formControlName="txtHorarioInicio" [ngClass]="!this.formulario.controls['txtHorarioInicio'].valid &&
+            this.formulario.controls['txtHorarioInicio'].touched
+            ? 'is-invalid'
+            : this.formulario.controls['txtHorarioInicio'].touched &&
+              this.formulario.controls['txtHorarioInicio'].valid
+            ? 'is-valid'
+            : null" />
+        </div>
+
+        <div class="col-2">
+          <label class="condensed">Hora Final:</label>
+          <input type="time" class="form-control form-control-sm condensed linha-data__input-hora-fim"
+            formControlName="txtHorarioFim" [ngClass]="!this.formulario.controls['txtHorarioFim'].valid &&
+            this.formulario.controls['txtHorarioFim'].touched
+            ? 'is-invalid'
+            : this.formulario.controls['txtHorarioFim'].touched &&
+              this.formulario.controls['txtHorarioFim'].valid
+            ? 'is-valid'
+            : null" />
+        </div>
+
+        <div class="col-2" *ngIf="!equipeSemProjeto">
+          <label class="condensed">Sprint:</label>
+          <input type="number" class="form-control form-control-sm condensed linha-data__input-sprint"
+            formControlName="cmbSprint" readonly />
+        </div>
+      </div>
+
+      <div class="row col">
+        <div class="row col-md-3">
+          <div *ngIf="!this.selectTicket" class="col-3">
+            <label class="condensed">Ticket:</label>
+            <input type="number" class="form-control form-control-sm condensed" formControlName="txtTicket" [ngClass]="!this.formulario.controls['txtTicket'].valid &&
+              this.formulario.controls['txtTicket'].touched
+              ? 'is-invalid'
+              : this.formulario.controls['txtTicket'].touched &&
+                this.formulario.controls['txtTicket'].valid
+              ? 'is-valid'
+              : null" />
+          </div>
+          <div *ngIf="!this.selectTicket" class="col-1">
+            <label for="" class="col"></label>
+            <button class="mt-2 btnImages" style="background-color: transparent; border: none;" type="button"
+              (click)="this.listTicket(true)">
+              <i class="icofont icofont-search" style="color: #7AA4B9;"></i>
+            </button>
+          </div>
+          <div *ngIf="this.selectTicket" class="col-10">
+            <label class="condensed">Lista de ticket(s) em seu nome:</label>
+            <ng-select [items]="ticketSelectOptions" formControlName="txtTicket" placeholder="Digite para pesquisar"
+              bindLabel="label" bindValue="value" type="search" class="form-control-sm condensed"
+              (ngModelChange)="this.listTicket(false)">
+            </ng-select>
+          </div>
+          <div *ngIf="this.selectTicket" class="col-sm-1 btn-marge">
+            <label for="" class="col"></label>
+            <button class="mt-2 btnImages" type="button" style="background-color: transparent; border: none;"
+              (click)="this.listTicket(false)">
+              <i class="icofont icofont-close-circled" style="color: #ff0000;"></i>
+            </button>
+          </div>
+          <div *ngIf="this.exibeComponenteEquipeQualidade" class="col-2">
+            <label class="condensed">O.S.:</label>
+            <input type="search" class="form-control form-control-sm condensed" formControlName="txtTicket" />
+          </div>
+        </div>
+
+        <div class="col-6">
+          <label class="col condensed">Descrição:</label>
+          <input class="form-control form-control-sm condensed col" type="text" formControlName="txtObservacao"
+            (keydown.enter)="this.salvar()" (keydown.tab)="this.salvar()" [ngClass]="!this.formulario.controls['txtObservacao'].valid &&
+          this.formulario.controls['txtObservacao'].touched
+          ? 'is-invalid'
+          : this.formulario.controls['txtObservacao'].touched &&
+            this.formulario.controls['txtObservacao'].valid
+          ? 'is-valid'
+          : null" />
+        </div>
+      </div>
+
+      <div class="row mt-3">
+        <div class="col-12">
+          <div class="text-center">
+            <b>Apontamentos do dia</b>
+          </div>
+          <div class="col mt-3 table-responsive" style="height: 40vh;">
+            <table class="table table-hover table-ligh table-sgpsweb">
+              <thead>
+                <tr>
+                  <th> Atividade de Apontamento</th>
+                  <th> Data</th>
+                  <th> Hora Início</th>
+                  <th> Hora Fim</th>
+                  <th> Ticket</th>
+                  <th> Opções</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let row of gdApontamentosDia">
+                  <td>{{row.nomeAtividadeGeral}}</td>
+                  <td>{{ row.dataInicio | date: 'dd/MM/yyyy'}}</td>
+                  <td>{{ row.horaInicio }}</td>
+                  <td>{{ row.horaFim }}</td>
+                  <td>{{ row.ticket }}</td>
+                  <td class="text-center">
+                    <!-- <button type="button" class="btnImages border-0" title="'Visualizar ordem de serviço'"
+                      (click)="visualizarOS(row.id, 'S')" style="color: green;">
+                      <i class="icofont icofont icofont-eye"></i>
+                    </button>
+                    <button type="button" class="btnImages border-0" title="'Alterar ordem de serviço'"
+                      (click)="visualizarOS(row.id, 'N')" style="color:  #0d6efd;">
+                      <i class="icofont icofont-ui-edit border-0"></i>
+                    </button>
+                    <button type="button" class="btnImages border-0" title="'Excluir'"
+                      (click)="imgExcluirClick(row, TICKET_SUBS)" style="color: red;">
+                      <i class="icofont icofont-ui-delete border-0"></i>
+                    </button> -->
+                    <button type="button" *ngIf="row.ticket" class="btnImages border-0"
+                      title="Abrir Ticket do Apontamento" style="color: red" (click)="this.onOpenTicket(row.ticket)">
+                      <i class="icofont icofont-paw border-0"></i>
+                    </button>
+                    <button type="button" *ngIf="row.ticket" class="btnImages border-0" title="Abrir O.S do Apontamento"
+                      style="color: #0d6efd" (click)="this.alterarOrdemServico(row.ticket)">
+                      <i class="icofont icofont-listine-dots border-0"></i>
+                    </button>
+                    <button type="button" *ngIf="visualizarIcones" class="btnImages border-0" title="Editar Apontamento"
+                      style="color: #0d6efd" (click)="this.editarAgendamento(row)">
+                      <i class="icofont icofont-ui-edit border-0"></i>
+                    </button>
+                    <button type="button" *ngIf="visualizarIcones" style="color: red" class="btnImages border-0"
+                      title="Excluir Apontamento" (click)="this.excluir(row)">
+                      <i class="icofont icofont-trash border-0"></i>
+                    </button>
+                    <button type="button" *ngIf="visualizarIcones" style="color: #0d6efd" class="btnImages border-0"
+                      title="Copiar Apontamento" (click)="this.copiar(row)">
+                      <i class="icofont icofont-ebook border-0"></i>
+                    </button>
+                    <button type="button" *ngIf="!visualizarIcones" style="color: green" class="btnImages border-0"
+                      title="Alterar Descrição" (click)="this.salvarNovaDescricaoApontamento(row)">
+                      <i class="icofont icofont-refresh border-0"></i>
+                    </button>
+                  </td>
+                </tr>
+                <label *ngIf="gdApontamentosDia.length <= 0">Nenhum Registro Encontrado</label>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+  <div class="app-card-footer col row ">
+    <div class="col-6">
+      <label class="condensed"><b>Total de Horas Apontadas: </b></label>
+      <label>{{lblTotalHorasApontadas}} h</label>
+    </div>
+    <div class="col-6 row justify-content-end">
+      <button type="button" class="btn btn-primary condensed-alinhado col" (click)="this.novoAgendamento()">
+        <i class="icofont icofont-plus-circle"></i>Novo
+      </button>
+      <button [disabled]="!visualizarIcones" type="button" class="btn btn-success condensed-alinhado col"
+        (click)="this.salvar()">
+        <i class="icofont icofont-check-circled"></i>Salvar
+      </button>
+      <button type="button" class="btn btn btn-danger condensed-alinhado col" (click)="this.closed()">
+        <i class="icofont icofont-close-circled"></i>
+        Cancelar
+      </button>
+    </div>
+  </div>
+</app-card>

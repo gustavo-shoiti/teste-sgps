@@ -66,8 +66,7 @@ export class ListaParcipantesAtasComponent {
     private _notificacaoService: NotificationService,
     private _usuarioService: UsuarioService,
     private _projetoService: ProjetoService,
-    private _usuarioStorage: UsuarioStorageService,
-    private _router: Router) {
+    private _usuarioStorage: UsuarioStorageService) {
     this.usuario = this._usuarioStorage.get();
   }
 

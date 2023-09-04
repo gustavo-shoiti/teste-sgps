@@ -30,7 +30,7 @@ import { TableUtil } from 'src/app/util/table-util';
   templateUrl: './ata-review.component.html',
   styleUrls: ['./ata-review.component.scss']
 })
-export class AtaReviewComponent implements OnInit {
+export class AtaReviewComponent {
   @ViewChild('card') card!: CardComponent
   formulario!: FormGroup;
 
@@ -121,14 +121,10 @@ export class AtaReviewComponent implements OnInit {
               private _ordemServicoService: OrdemServicoService,
               private _alertService: AlertService,
               private _usuarioStorageService: UsuarioStorageService,
-              private _ticketChangeService: TicketChangeService,
-              private _router: Router)
+              private _ticketChangeService: TicketChangeService)
   {
     this.usuario = _usuarioStorageService.get();
     this.loadFormulario();
-  }
-
-  ngOnInit() {
   }
 
   open(){
