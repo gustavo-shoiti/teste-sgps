@@ -1,38 +1,46 @@
-<app-modal-basic #modal [dialogClass]="'modal-xxl'">
-  <div class="app-modal-header">
-    <label class="modal-title" id="modal-basic-title">Release Notes</label>
-    <span aria-hidden="true" class="close basic-close col-sm-1" style="padding:
-      0px; text-align: end;" (click)="this.close()">&times;</span>
-  </div>
-  <div class="app-modal-body">
+<app-card #card [dialogClass]="'w-75'">
+  <div class="app-card-header col row">
     <div class="col">
-      <div class="col-md-4">
-        <div class="col" *ngFor="let indexLinha of this.quantidadeLinhaFiltro; let i = index" [attr.data-index]="i">
-          <div class="form-row col">
-            <label for="" class="col-md-2">Filtro Por: </label>
-            <select class="form-control form-control-sm condensed-select col-md-4"
-              (change)="selecionarFiltro($event.target.value, i)" [ngModel]="filtroUm">
+      <label class="col">Compilar Versão Harbour</label>
+    </div>
+    <div class="col-auto align-content-end">
+      <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;"
+        (click)="closed()">
+        <span style="font-size: 15px;">&times;</span>
+      </button>
+    </div>
+  </div>
+  <div class="app-card-body">
+    <div class="col">
+        <div class="col row" *ngFor="let indexLinha of this.quantidadeLinhaFiltro; let i = index" [attr.data-index]="i">
+          <div class="col-auto row">
+            <label for="" class="col-auto condensed-alinhado">Filtro Por: </label>
+            <select class="form-control form-control-sm condensed-select col" #eventFiltroPor
+              (change)="selecionarFiltro(eventFiltroPor.value, i)" [ngModel]="filtroUm">
               <option [value]="">
               </option>
               <option *ngFor="let filtro of this.filtros" [value]="filtro.index">
                 {{filtro.label}}
               </option>
             </select>
-            <input type="text" class="form-control form-control-sm condensed col-md-4" *ngIf="this.filtroValor[i] == ''"
+          </div>
+          <div class="col-auto" *ngIf="this.filtroValor[i] == '' || this.filtroValor[i]">
+            <input type="text" class="form-control form-control-sm condensed col" *ngIf="this.filtroValor[i] == ''"
               [(ngModel)]="filtroProduto">
-            <app-select-checkbox *ngIf="this.filtroValor[i]" class="col-md-4" [(_filtroValue)]="this.filtroValor[i]">
+            <app-select-checkbox *ngIf="this.filtroValor[i]" [_filtroValue]="this.filtroValor[i]">
             </app-select-checkbox>
-            <i class="icofont icofont-minus-circle col-md-1" style="color: red; text-align: center;"
+          </div>
+          <div class="col-auto row justify-content-start">
+            <i class="icofont icofont-minus-circle col-auto mt-auto mb-auto" style="color: red; text-align: center;"
               (click)="removerLinha(i)"></i>
-            <i class="icofont icofont-plus-circle col-md-1" style="color: green; text-align: center;"
+            <i class="icofont icofont-plus-circle col-auto mt-auto mb-auto" style="color: green; text-align: center;"
               (click)="adicionarLinha()"></i>
           </div>
         </div>
-      </div>
-      <div class="col-md-2">
-        <button class="btn btn-primary condensed-button col" (click)="atualizarGrid()"><i
-            class="icofont icofont-search"></i> Filtrar</button>
-      </div>
+        <div class="col row">
+          <button class="btn btn-primary condensed-alinhado col-auto" (click)="atualizarGrid()"><i
+              class="icofont icofont-search"></i> Filtrar</button>
+        </div>
     </div>
     <div class="col" *ngIf="this.carregando" style="text-align: center;">
       <div class="spinner-border" style="width: 2rem; height: 2rem;" role="status">
@@ -40,156 +48,85 @@
       </div>
     </div>
 
-    <div class="col form-row" *ngIf="!this.carregando">
-      <div class="col-md-1">
-        <input class="mr-2" type="checkbox" [checked]="marcarTodos" (change)="marcarTodosCheck()">
+    <div class="col mt-3 row" *ngIf="!this.carregando">
+      <div class="col-auto">
+        <input class="col-auto condensed-alinhado" type="checkbox" [checked]="marcarTodos" (change)="marcarTodosCheck()">
         <span>Marcar Todos</span>
       </div>
-      <div class="col-md-1">
-        <input class="mr-2" type="checkbox" [checked]="rebuildTodos" (change)="rebuildTodosCheck()">
+      <div class="col-auto">
+        <input class="col-auto condensed-alinhado" type="checkbox" [checked]="rebuildTodos" (change)="rebuildTodosCheck()">
         <span>Rebuild Todos</span>
       </div>
     </div>
 
-    <div class="m-t-10" *ngIf="!this.carregando" style="overflow: hidden;">
-      <ngx-datatable #myTable class="data-table table-responsive" [rows]="this._gdCompilacao"
-        [columnMode]="tableConfig.columnMode" [headerHeight]="tableConfig.headerHeight" [footerHeight]="null"
-        [rowHeight]="tableConfig.rowHeight" [scrollbarV]="true" [scrollbarH]="true" [messages]="onGetMessages()"
-        style="height: 400px;">
-
-        <ngx-datatable-column name="Marcar" [prop]="marcar" [width]="100" [maxWidth]="200">
-          <ng-template let-row="row" ngx-datatable-cell-template>
-            <input type="checkbox" [checked]="marcarTodos" (change)="chkMarcar_change(row)">
-          </ng-template>
-        </ngx-datatable-column>
-
-        <ngx-datatable-column name="Rebuild" [prop]="rebuild" [width]="100" [maxWidth]="200">
-          <ng-template let-row="row" ngx-datatable-cell-template>
-            <input type="checkbox" [checked]="rebuildTodos" (change)="chkRebuild_change(row)">
-          </ng-template>
-        </ngx-datatable-column>
-
-        <ngx-datatable-column name="Produto" [prop]="produto" [width]="100" [maxWidth]="200">
-          <ng-template let-row="row" ngx-datatable-cell-template>
-            <p style="overflow: hidden;text-overflow: ellipsis;" title="{{row.outputfile}}">
-              {{row.outputfile}}
-            </p>
-          </ng-template>
-        </ngx-datatable-column>
-
-        <ngx-datatable-column name="Tipo" [prop]="tipo" [width]="75" [maxWidth]="200">
-          <ng-template let-row="row" ngx-datatable-cell-template>
-            <p style="overflow: hidden;text-overflow: ellipsis;" title="{{row.outputtype}}">
-              {{row.outputtype}}
-            </p>
-          </ng-template>
-        </ngx-datatable-column>
-
-        <ngx-datatable-column name="Versão" [prop]="versao" [width]="100" [maxWidth]="200">
-          <ng-template let-row="row" ngx-datatable-cell-template>
-            <p style="overflow: hidden;text-overflow: ellipsis;" title="{{row.name}}">
-              {{row.name}}
-            </p>
-          </ng-template>
-        </ngx-datatable-column>
-
-        <ngx-datatable-column name="Data Compilação" [prop]="dataCompilacao" [width]="175" [maxWidth]="200">
-          <ng-template let-row="row" ngx-datatable-cell-template>
-            <p style="overflow: hidden;text-overflow: ellipsis;" title="{{row.timestamp}}">
-              {{row.timestamp}}
-            </p>
-          </ng-template>
-        </ngx-datatable-column>
-
-        <ngx-datatable-column name="Prioridade" [prop]="prioridade" [width]="125" [maxWidth]="200">
-          <ng-template let-row="row" ngx-datatable-cell-template>
-            <p style="overflow: hidden;text-overflow: ellipsis;" title="{{row.priority}}">
-              {{row.priority}}
-            </p>
-          </ng-template>
-        </ngx-datatable-column>
-
-        <ngx-datatable-column name="Status" [prop]="status" [width]="100" [maxWidth]="200">
-          <ng-template let-row="row" ngx-datatable-cell-template>
-            <p style="overflow: hidden;text-overflow: ellipsis;" title="{{row.state}}">
-              {{row.state}}
-            </p>
-          </ng-template>
-        </ngx-datatable-column>
-
-        <ngx-datatable-column name="Revisão" [prop]="revisao" [width]="100" [maxWidth]="200">
-          <ng-template let-row="row" ngx-datatable-cell-template>
-            <p style="overflow: hidden;text-overflow: ellipsis;" title="{{row.revision}}">
-              {{row.revision}}
-            </p>
-          </ng-template>
-        </ngx-datatable-column>
-
-        <ngx-datatable-column name="Sistema Operacional" [prop]="sistemaOperacional" [width]="200" [maxWidth]="200">
-          <ng-template let-row="row" ngx-datatable-cell-template>
-            <p style="overflow: hidden;text-overflow: ellipsis;" title="{{row.operatingsystem}}">
-              {{row.operatingsystem}}
-            </p>
-          </ng-template>
-        </ngx-datatable-column>
-
-        <ngx-datatable-column name="Compilador" [prop]="compilador" [width]="150" [maxWidth]="200">
-          <ng-template let-row="row" ngx-datatable-cell-template>
-            <p style="overflow: hidden;text-overflow: ellipsis;" title="{{row.compiler}}">
-              {{row.compiler}}
-            </p>
-          </ng-template>
-        </ngx-datatable-column>
-
-        <ngx-datatable-column name="Comando" [prop]="comando" [width]="125" [maxWidth]="200">
-          <ng-template let-row="row" ngx-datatable-cell-template>
-            <p style="overflow: hidden;text-overflow: ellipsis;" title="{{row.command}}">
-              {{row.command}}
-            </p>
-          </ng-template>
-        </ngx-datatable-column>
-
-        <ngx-datatable-column name="Resultado" [prop]="resultado" [width]="125" [maxWidth]="200">
-          <ng-template let-row="row" ngx-datatable-cell-template [ngbTooltip]="'row.result'">
-            <p style="overflow: hidden;text-overflow: ellipsis;" title="{{row.result}}">
-              {{row.result}}
-            </p>
-          </ng-template>
-        </ngx-datatable-column>
-
-        <ngx-datatable-column name="Arquivo" [prop]="arquivo" [width]="100" [maxWidth]="200">
-          <ng-template let-row="row" ngx-datatable-cell-template>
-            <button class="m-l-5 b-r-2 btn-icon btn-primary" [ngbTooltip]="'Visualizar'"
-              (click)="visualizarProblemaCompilacaoHarbour(row.id)">
-              <i class="icofont icofont-eye-alt"></i>
-            </button>
-          </ng-template>
-        </ngx-datatable-column>
-      </ngx-datatable>
-    </div>
+      <div class="col mt-3 table-responsive" style="height: 40vh;" *ngIf="!this.carregando">
+        <table class="table table-hover table-ligh table-sgpsweb">
+          <thead>
+            <tr>
+              <th> Marcar </th>
+              <th> Rebuild</th>
+              <th> Produto</th>
+              <th> Tipo</th>
+              <th> Versão</th>
+              <th style="white-space: nowrap;"> Data Compilação</th>
+              <th> Prioridade</th>
+              <th> Status</th>
+              <th> Revisão</th>
+              <th style="white-space: nowrap;"> Sistema operacional</th>
+              <th> Compilador</th>
+              <th> Comando</th>
+              <th> Resultado</th>
+              <th> Arquivo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of _gdCompilacao">
+              <td><input type="checkbox" [checked]="marcarTodos" (change)="chkMarcar_change(row)"></td>
+              <td><input type="checkbox" [checked]="rebuildTodos" (change)="chkRebuild_change(row)"></td>
+              <td style="max-width: 100vh; text-overflow: ellipsis; white-space: nowrap; overflow: hidden;" title="{{row.outputfile}}">{{row.outputfile}}</td>
+              <td tyle="overflow: hidden;text-overflow: ellipsis;" title="{{row.outputtype}}">{{row.outputtype}}</td>
+              <td style="overflow: hidden;text-overflow: ellipsis;" title="{{row.name}}">{{row.name}}</td>
+              <td style="overflow: hidden;text-overflow: ellipsis;" title="{{row.timestamp}}">{{row.timestamp}}</td>
+              <td style="overflow: hidden;text-overflow: ellipsis;" title="{{row.priority}}">{{row.priority}}</td>
+              <td style="overflow: hidden;text-overflow: ellipsis;" title="{{row.state}}">{{row.state}}</td>
+              <td style="overflow: hidden;text-overflow: ellipsis;" title="{{row.revision}}">{{row.revision}}</td>
+              <td style="overflow: hidden;text-overflow: ellipsis;" title="{{row.operatingsystem}}">{{row.operatingsystem}} </td>
+              <td style="overflow: hidden;text-overflow: ellipsis;" title="{{row.compiler}}">{{row.compiler}}</td>
+              <td style="overflow: hidden;text-overflow: ellipsis;" title="{{row.command}}">{{row.command}}</td>
+              <td style="overflow: hidden;text-overflow: ellipsis;" title="{{row.result}}">{{row.result}}</td>
+              <td>
+                <button class="border-0 btnImages" title="Visualizar"
+                  (click)="visualizarProblemaCompilacaoHarbour(row.id)" style="color: #0d6efd">
+                  <i class="icofont icofont-eye-alt border-0"></i>
+                </button>
+              </td>
+            </tr>
+            <label *ngIf="_gdCompilacao.length <= 0">Nenhum Registro Encontrado</label>
+          </tbody>
+        </table>
+      </div>
   </div>
-  <div class="app-modal-footer col">
+  <div class="app-card-footer col">
     <div class="col-12 m-t-10">
-      <div class="form-row">
+      <div class="row">
         <button class="col btn btn-primary condensed-button" (click)="atualizarGrid()"><i
-            class="icofont icofont-refresh" style="color: green"></i>Atualizar Grid</button>
+            class="icofont icofont-refresh" style="color: greenyellow"></i> Atualizar Grid</button>
         <button class="col btn btn-primary condensed-button" (click)="compilar()"><i class="icofont icofont-hammer"
-            style="color: black"></i>Compilar</button>
+            style="color: black"></i> Compilar</button>
         <button class="col btn btn-primary condensed-button" (click)="finalizarProcessos_click()"><i
-            class="icofont icofont-minus-circle" style="color: red"></i>Finalizar Proc.</button>
+            class="icofont icofont-minus-circle" style="color: red"></i> Finalizar Proc.</button>
         <button class="col btn btn-primary condensed-button" (click)="atualizarCompilar()"><i
-            class="icofont icofont-refresh" style="color: green"></i>Atualizar/Compilar</button>
+            class="icofont icofont-refresh" style="color: greenyellow"></i> Atualizar/Compilar</button>
         <button class="col btn btn-primary condensed-button" (click)="regerarCompilar()"><i
-            class="icofont icofont-refresh" style="color: green"></i>Regerar/Compilar</button>
+            class="icofont icofont-refresh" style="color: greenyellow"></i> Regerar/Compilar</button>
         <button class="col btn btn-primary condensed-button" (click)="telaDeSwitch()"><i class="icofont icofont-refresh"
-            style="color: green"></i>Switch</button>
+            style="color: greenyellow"></i> Switch</button>
         <button class="col btn btn-primary condensed-button" (click)="telaDeCheckout()"><i
-            class="icofont icofont-refresh" style="color: green"></i>Checkout</button>
+            class="icofont icofont-refresh" style="color: greenyellow"></i> Checkout</button>
       </div>
     </div>
   </div>
-</app-modal-basic>
+</app-card>
 <app-visualizar-problema-compilacao-harbour #modalVisualizarProblemasCompilacaoHarbour>
 </app-visualizar-problema-compilacao-harbour>
 <app-compilacao-harbour-repositorio #modalCompilacaoHarbourRepositorio></app-compilacao-harbour-repositorio>
-<ng2-toasty></ng2-toasty>

@@ -1,8 +1,14 @@
-<app-modal-basic #modalVisualizarProblemasCompilacaoHarbour [dialogClass]="'modal-lg'">
-  <div class="app-modal-header">
-    <label class="modal-title" id="modal-basic-title">{{titulo}}</label>
-    <span aria-hidden="true" class="close basic-close col-sm-1" style="padding:
-      0px; text-align: end;" (click)="this.hide()">&times;</span>
+<app-modal-basic #modalVisualizarProblemasCompilacaoHarbour [dialogClass]="'modal-lg'" [hideFooter]="true">
+  <div class="app-modal-header col row">
+    <div class="col">
+      <label class="col">{{titulo}}</label>
+    </div>
+    <div class="col-auto align-content-end">
+      <button type="button" aria-hidden="true" class="col border-0" style="width: 20; background-color: transparent;"
+        (click)="this.hide()">
+        <span style="font-size: 15px;">&times;</span>
+      </button>
+    </div>
   </div>
   <div class="app-modal-body">
     <form class="col-12" [formGroup]="formulario">

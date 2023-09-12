@@ -2,13 +2,15 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { TableUtil } from 'src/app/util/table-util';
 import { FiltroConst } from 'src/app/const/filtro-const';
 import { Filtro } from 'src/app/model/filtro/filtro';
-import { CompilacaoHarbourService } from 'src/app/service/web/compilacao-harbour.service';
-import { VisualizarProblemaCompilacaoHarbourComponent } from './modal/visualizar-problema-compilacao-harbour/visualizar-problema-compilacao-harbour.component';
-import { CompilacaoHarbourRepositorioComponent } from './modal/compilacao-harbour-repositorio/compilacao-harbour-repositorio.component';
 import { AlertService } from 'src/app/service/shared/alert.service';
 import { NotificationService } from 'src/app/service/shared/notification.service';
 import { NotificationConst } from 'src/app/const/notification-const';
 import { Router } from '@angular/router';
+import { CompilacaoHarbourService } from 'src/app/service/web/compilacao-harbour.service';
+import { CardComponent } from 'src/app/shared/card/card.component';
+import { AmfUtil } from 'src/app/util/amf-util';
+import { VisualizarProblemaCompilacaoHarbourComponent } from './modal/visualizar-problema-compilacao-harbour/visualizar-problema-compilacao-harbour.component';
+import { CompilacaoHarbourRepositorioComponent } from './modal/compilacao-harbour-repositorio/compilacao-harbour-repositorio.component';
 
 @Component({
   selector: 'app-compilar-versao-harbour-melhorada',
@@ -16,28 +18,28 @@ import { Router } from '@angular/router';
   styleUrls: ['./compilar-versao-harbour-melhorada.component.scss']
 })
 
-export class CompilarVersaoHarbourMelhoradaComponent implements OnInit {
-  @ViewChild('modal') model;
-  @ViewChild('modalVisualizarProblemasCompilacaoHarbour') modalVisualizarProblemasCompilacaoHarbour: VisualizarProblemaCompilacaoHarbourComponent;
-  @ViewChild('modalCompilacaoHarbourRepositorio') modalCompilacaoHarbourRepositorio: CompilacaoHarbourRepositorioComponent;
+export class CompilarVersaoHarbourMelhoradaComponent {
+  @ViewChild('card', { static: true }) card: CardComponent = new CardComponent();
+  @ViewChild('modalVisualizarProblemasCompilacaoHarbour') modalVisualizarProblemasCompilacaoHarbour!: VisualizarProblemaCompilacaoHarbourComponent;
+  @ViewChild('modalCompilacaoHarbourRepositorio') modalCompilacaoHarbourRepositorio!: CompilacaoHarbourRepositorioComponent;
 
   rowsVersaoHarbour = new Array<any>();
 
   tableConfig = TableUtil.getConfig();
-  selectAberto: boolean;
+  selectAberto: boolean = false;
 
   filtros = new Array();
   valorFiltro = new Array();
 
   _gdCompilacao = new Array();
-  dataInicioCompilacao: String = "";
+  dataInicioCompilacao: string = "";
 
-  marcarTodos: boolean;
-  rebuildTodos: boolean;
+  marcarTodos: boolean = false;
+  rebuildTodos: boolean = false;
 
   carregando: boolean = true;
-  versoesCompilacao: String = "";
-  usuarioDesenvolvimento: boolean;
+  versoesCompilacao: string = "";
+  usuarioDesenvolvimento: boolean = false;
   filtrosComponente = new Array();
 
   filtroPor = new Array();
@@ -52,38 +54,47 @@ export class CompilarVersaoHarbourMelhoradaComponent implements OnInit {
 
   constructor(private _compilacaoHarbourService: CompilacaoHarbourService,
               private _alertService: AlertService,
-              private  _notificationService: NotificationService,
-              private _router: Router) {}
+              private  _notificationService: NotificationService) {}
 
-  ngOnInit() {
+  open(){
     this.carregarFiltros();
     this.atualizarGrid();
-    this.model.show();
+    this.card.show();
   }
 
-  private adicionarLinha(){
+  adicionarLinha(){
+    if(!this.filtroValor[this.quantidadeLinhaFiltro.length - 1])
+      return
+
     this.quantidadeLinhaFiltro.push({index: this.quantidadeLinhaFiltro.length})
   }
 
-  private removerLinha(indexRow){
+  removerLinha(indexRow: number){
     if(this.quantidadeLinhaFiltro.length == 1)
       return;
 
-    this.filtroValor[indexRow].forEach(valor => {
-      valor.selected = false;
-    });
-
-    this.filtroValor.splice(indexRow, 1);
     this.quantidadeLinhaFiltro.splice(indexRow, 1);
+
+    if(this.filtroValor[indexRow]){
+      this.filtroValor[indexRow].forEach((valor: any) => {
+        valor.selected = false;
+      });
+      this.filtroValor.splice(indexRow, 1);
+    }
+
     this.filtroSelecionados.splice(indexRow,1);
   }
 
-  private async selecionarFiltro(indexValor: any, indexRow: number){
+  async selecionarFiltro(indexValor: any, indexRow: number){
+    if(!indexValor){
+      this.filtroValor.splice(indexRow, 1);
+      return;
+    }
     this.filtroSelecionados[indexRow] = {indexValor: indexValor};
     this.filtroValor[indexRow] = this.filtros[indexValor].values;
   }
 
-  private marcarTodosCheck() {
+  marcarTodosCheck() {
     if (this.marcarTodos) {
       this.marcarTodos = false;
       this._gdCompilacao.forEach(linha => {
@@ -99,7 +110,7 @@ export class CompilarVersaoHarbourMelhoradaComponent implements OnInit {
     }
   }
 
-  private rebuildTodosCheck() {
+  rebuildTodosCheck() {
     if (this.rebuildTodos) {
       this.rebuildTodos = false;
 
@@ -124,35 +135,37 @@ export class CompilarVersaoHarbourMelhoradaComponent implements OnInit {
     this.marcarTodos = marcar;
   }
 
-  private async atualizarGrid() {
+  async atualizarGrid() {
     let filtros = new Array();
 
     try {
       this.carregando = true;
 
       filtros.push(new Filtro(FiltroConst.COMPILACAO_TIMESTAMP, this.dataInicioCompilacao.toString()));
-      
+
       if(this.filtroSelecionados.length > 0){
         this.obterValorSelecionado().forEach((filtro) =>{
           filtros.push(new Filtro(filtro.code, filtro.valor.toString()));
         });
       }
+
       let res = await this._compilacaoHarbourService.verificarEstadoCompilacao(filtros);
 
-      let estados = res.data.body.map(row => Object.assign(new Array(), row));
-
-      this.carregando = false;
-      this._gdCompilacao = estados;
+      if(AmfUtil.validarResponse(res)){
+        let estados = res.data.body.map((row: any) => Object.assign(new Array(), row));
+        this.carregando = false;
+        this._gdCompilacao = estados;
+      }
 
       this.botaoMarcarTodos(false);
 
       this._notificationService.success(NotificationConst.TITLE_SUCCESS, "A grid foi atualizada");
       await this._notificationService.success("Grid Atualizada", "A grid foi atualizada");
 
-    } catch (error) {
+    } catch (error: any) {
       this.carregando = false;
-      await this._notificationService.error(NotificationConst.TITLE_DEFAULT, error.message);
       console.error(error);
+      await this._notificationService.error(NotificationConst.TITLE_DEFAULT, error.message);
     }
   }
 
@@ -165,14 +178,14 @@ export class CompilarVersaoHarbourMelhoradaComponent implements OnInit {
         if(filtro.index == filtroSelecionado.indexValor){
           if(filtro.code != "17023"){
             if (filtro.values.length > 0) {
-              filtro.values.forEach(valor => {
+              filtro.values.forEach((valor: any) => {
                 if (valor.texto) {
                   if (valor.selected) {
                     valorRegExp = valorRegExp == ""? "^" + valor.texto: valorRegExp +  "$|^" + valor.texto;
                   }
                 }
               });
-              if(valorRegExp != ""){  
+              if(valorRegExp != ""){
                 arrayFiltro.push({code: filtro.code,valor: valorRegExp + "$"});
                 valorRegExp = "";
               }
@@ -204,7 +217,7 @@ export class CompilarVersaoHarbourMelhoradaComponent implements OnInit {
     return false;
   }
 
-  private compilar() {
+  compilar() {
     if (!this.nenhumProjetoFoiMarcado()) {
       this.compilaMarcados();
     }
@@ -254,7 +267,7 @@ export class CompilarVersaoHarbourMelhoradaComponent implements OnInit {
       try {
         await this._compilacaoHarbourService.compilarPorId(listaIdCheckRebuild.toString(), 1);
         this.atualizarGrid();
-      } catch (error) {
+      } catch (error: any) {
         await this._notificationService.error(NotificationConst.TITLE_DEFAULT, error.message)
         console.error(error);
       }
@@ -264,14 +277,14 @@ export class CompilarVersaoHarbourMelhoradaComponent implements OnInit {
       try {
         await this._compilacaoHarbourService.compilarPorId(listaIdSemRebuild.toString(), 0);
         this.atualizarGrid();
-      } catch (error) {
+      } catch (error: any) {
         await this._notificationService.error(NotificationConst.TITLE_DEFAULT, error.message)
         console.error(error);
       }
     }
   }
 
-  private async finalizarProcessos_click() {
+  async finalizarProcessos_click() {
     let listaIdCheck = new Array();
 
     this._gdCompilacao.forEach(linha => {
@@ -288,17 +301,17 @@ export class CompilarVersaoHarbourMelhoradaComponent implements OnInit {
     await this._alertService.questionYesNo("Atenção", "Deseja mesmo FINALIZAR os processos selecionados?", () => this.finalizarProcessos(listaIdCheck), null);
   }
 
-  private async finalizarProcessos(listaIdCheck) {
+  private async finalizarProcessos(listaIdCheck: any[]) {
     try {
-      await this._compilacaoHarbourService.finalizarProcessos(listaIdCheck.toString());
+      await this._compilacaoHarbourService.finalizarProcessos(listaIdCheck);
       this.atualizarGrid();
-    } catch (error) {
+    } catch (error: any) {
       await this._notificationService.error(NotificationConst.TITLE_DEFAULT, error.message)
       console.error(error);
     }
   }
 
-  private atualizarCompilar() {
+  atualizarCompilar() {
     if (!this.nenhumProjetoFoiMarcado()) {
       this.atualizarRepositorio();
     }
@@ -308,7 +321,7 @@ export class CompilarVersaoHarbourMelhoradaComponent implements OnInit {
     try {
       await this._compilacaoHarbourService.atualizarRepositorio(this.versoesCompilacao);
       this.compilaLibs();
-    } catch (error) {
+    } catch (error: any) {
       await this._notificationService.error(NotificationConst.TITLE_DEFAULT, error.message)
       console.error(error);
     }
@@ -318,13 +331,13 @@ export class CompilarVersaoHarbourMelhoradaComponent implements OnInit {
     try {
       await this._compilacaoHarbourService.compilarLibs(this.versoesCompilacao);
       this.compilaMarcados();
-    } catch (error) {
+    } catch (error: any) {
       await this._notificationService.error(NotificationConst.TITLE_DEFAULT, error.message)
       console.error(error);
     }
   }
 
-  private regerarCompilar() {
+  regerarCompilar() {
     if (!this.nenhumProjetoFoiMarcado()) {
       this.setaRebuild();
     }
@@ -339,15 +352,15 @@ export class CompilarVersaoHarbourMelhoradaComponent implements OnInit {
     this.atualizarRepositorio();
   }
 
-  private cmbFiltroLabel_labelFunction(item) {
+  private cmbFiltroLabel_labelFunction(item: any) {
     return item.texto;
   }
 
-  private cmbFiltroValor_labelFunction(item) {
+  private cmbFiltroValor_labelFunction(item: any) {
     return item.texto.toString().length > 17 ? item.texto.toString().substr(0, 17) : item.texto;
   }
 
-  private converterDataHora(item: Object, column) {
+  private converterDataHora(item: Object) {
     if (item) {
       let dataAtual = new Date();
       let data: string = (dataAtual.getDate() > 9 ? dataAtual.getDate() : '0' + dataAtual.getDate()) + '/' + ((dataAtual.getMonth() + 1) > 9 ? dataAtual.getMonth() + 1 : '0' + (dataAtual.getMonth() + 1)) + '/' + dataAtual.getFullYear();
@@ -366,19 +379,19 @@ export class CompilarVersaoHarbourMelhoradaComponent implements OnInit {
     return (command == "COMPILE" || command == "ZIP" || command == "UPDATE");
   }
 
-  private visualizarProblemaCompilacaoHarbour(id) {
+  visualizarProblemaCompilacaoHarbour(id: number) {
     this.modalVisualizarProblemasCompilacaoHarbour.obterStatus(id)
   }
 
-  private telaDeSwitch() {
-    this.modalCompilacaoHarbourRepositorio.telaDeSwitch((atualiza) => atualiza ? this.atualizarGrid() : null);
+  telaDeSwitch() {
+    this.modalCompilacaoHarbourRepositorio.telaDeSwitch((atualiza: any) => atualiza ? this.atualizarGrid() : null);
   }
 
-  private telaDeCheckout() {
-    this.modalCompilacaoHarbourRepositorio.telaDeCheckout((atualiza) => atualiza ? this.atualizarGrid() : null);
+  telaDeCheckout() {
+    this.modalCompilacaoHarbourRepositorio.telaDeCheckout((atualiza: any) => atualiza ? this.atualizarGrid() : null);
   }
 
-  private chkMarcar_change(row) {
+  chkMarcar_change(row: any) {
     this._gdCompilacao.forEach(linha => {
       if (linha.id == row.id) {
         if (linha.checkMarcar) {
@@ -390,7 +403,7 @@ export class CompilarVersaoHarbourMelhoradaComponent implements OnInit {
     });
   }
 
-  private chkRebuild_change(row) {
+  chkRebuild_change(row: any) {
     this._gdCompilacao.forEach(linha => {
       if (linha.id == row.id) {
         if (linha.checkRebuild) {
@@ -406,20 +419,20 @@ export class CompilarVersaoHarbourMelhoradaComponent implements OnInit {
     try {
       let res = await this._compilacaoHarbourService.listarFiltros();
       this.construirSerlectFiltro(res);
-    } catch (error) {
-      await this._notificationService.error(NotificationConst.TITLE_DEFAULT, error.message)
+    } catch (error: any) {
       console.error(error);
+      await this._notificationService.error(NotificationConst.TITLE_DEFAULT, error.message)
     }
   }
 
-  private construirSerlectFiltro(res) {
+  private construirSerlectFiltro(res: any) {
     let filtrosBanco = Object.assign(new Array(), res.data.body);
 
     let filtrosMultiSelect = filtrosBanco;
     if (filtrosMultiSelect.length > 0) {
       filtrosMultiSelect[0] = null;
     }
-    
+
     this.valorFiltro[0] = {texto: 0};
     this.valorFiltro[1] = filtrosBanco[1];
     this.valorFiltro[2] = filtrosBanco[2];
@@ -446,15 +459,15 @@ export class CompilarVersaoHarbourMelhoradaComponent implements OnInit {
 
     this.filtros.forEach(element => {
       if (element.values) {
-        element.values.forEach(valor => {
+        element.values.forEach((valor: any) => {
           valor['selected'] = false;
         });
       }
     });
   }
 
-  private close(){
-    this._router.navigate(['/home']);
+  closed(){
+    this.card.hide();
   }
 
 }

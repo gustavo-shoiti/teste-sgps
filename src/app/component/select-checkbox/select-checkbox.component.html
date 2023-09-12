@@ -1,0 +1,9 @@
+<div>
+  <input type="text" class="form-control form-control-sm condensed" (click)="abrirValores()" readOnly [value]="this.quantidade">
+  <ul *ngIf="selecionado" class="selectValues">
+    <li *ngFor="let filtro of _filtroValue">
+      <input type="checkbox" (click)="selecionarValor(filtro.texto, filtro.selected)" [(checked)]="filtro.selected" class="condensed-alinhado">
+      <label>{{filtro.texto}}</label>
+    </li>
+  </ul>
+</div>

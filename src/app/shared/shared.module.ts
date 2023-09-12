@@ -46,6 +46,10 @@ import { ListarProjetosComponent } from '../module/desenvolvimento/projeto/lista
 import { ApontamentoHorasComponent } from '../module/desenvolvimento/apontamento-horas/apontamento-horas/apontamento-horas.component';
 import { NovoProjetoComponent } from '../module/desenvolvimento/projeto/novo-projeto/novo-projeto.component';
 import { GerarPlanoProjetoComponent } from '../module/desenvolvimento/projeto/gerar-plano-projeto/gerar-plano-projeto.component';
+import { CompilarVersaoHarbourMelhoradaComponent } from '../module/desenvolvimento/projeto/compilar-versao-harbour-melhorada/compilar-versao-harbour-melhorada.component';
+import { SelectCheckboxComponent } from '../component/select-checkbox/select-checkbox.component';
+import { VisualizarProblemaCompilacaoHarbourComponent } from '../module/desenvolvimento/projeto/compilar-versao-harbour-melhorada/modal/visualizar-problema-compilacao-harbour/visualizar-problema-compilacao-harbour.component';
+import { CompilacaoHarbourRepositorioComponent } from '../module/desenvolvimento/projeto/compilar-versao-harbour-melhorada/modal/compilacao-harbour-repositorio/compilacao-harbour-repositorio.component';
 
 
 @NgModule({
@@ -87,7 +91,11 @@ import { GerarPlanoProjetoComponent } from '../module/desenvolvimento/projeto/ge
     ListarProjetosComponent,
     ApontamentoHorasComponent,
     NovoProjetoComponent,
-    GerarPlanoProjetoComponent
+    GerarPlanoProjetoComponent,
+    CompilarVersaoHarbourMelhoradaComponent,
+    SelectCheckboxComponent,
+    VisualizarProblemaCompilacaoHarbourComponent,
+    CompilacaoHarbourRepositorioComponent
   ],
   imports: [
     CommonModule,

@@ -286,6 +286,9 @@ export class MenuComponent {
         case 'gerar-plano-projeto':
           this.home.openGerarPlanoProjeto()
         break;
+        case 'compilar-versao-harbour-melhorada':
+          this.home.openCompilarVersaoHarbourMelhoradaComponent()
+        break;
         default:
           break;
       }

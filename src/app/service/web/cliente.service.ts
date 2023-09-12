@@ -14,7 +14,7 @@ import { TokenCookieService } from 'src/app/cookie/token-cookie.service';
 export class ClienteService extends AmfAbstractService<ResponseAmf> {
 
   constructor(_cookieService: CookieService) {
-    super(ClienteService.name, ServiceConst.CLIENTE,new TokenCookieService(_cookieService));
+    super(ClienteService.name, ServiceConst.CLIENTE, new TokenCookieService(_cookieService));
   }
 
   listar(filtro: Filtro[], quantidade?: number): Promise<ResponseAmf> {

@@ -2,6 +2,7 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { CompilacaoHarbourService } from 'src/app/service/web/compilacao-harbour.service';
 import { CompilacaoHarbour } from 'src/app/model/web/compilacao-harbour';
+import { ModalBasicComponent } from 'src/app/shared/modal-basic/modal-basic.component';
 
 
 @Component({
@@ -11,9 +12,9 @@ import { CompilacaoHarbour } from 'src/app/model/web/compilacao-harbour';
 })
 export class VisualizarProblemaCompilacaoHarbourComponent implements OnInit {
 
-  @ViewChild('modalVisualizarProblemasCompilacaoHarbour') modalVisualizarProblemasCompilacaoHarbour;
+  @ViewChild('modalVisualizarProblemasCompilacaoHarbour') modalVisualizarProblemasCompilacaoHarbour!: ModalBasicComponent;
 
-  titulo: string;
+  titulo: string = "";
 
   formulario: FormGroup;
 
@@ -43,7 +44,7 @@ export class VisualizarProblemaCompilacaoHarbourComponent implements OnInit {
   mostraProblema( compilacaoHarbour: CompilacaoHarbour ) {
     console.log(compilacaoHarbour);
     this.titulo = compilacaoHarbour.outputfile + " - " + compilacaoHarbour.timestamp + " - " + compilacaoHarbour.outputtype;
-    this.formulario.controls.log.setValue(compilacaoHarbour.output);
+    this.formulario.controls['log'].setValue(compilacaoHarbour.output);
     this.modalVisualizarProblemasCompilacaoHarbour.show();
 
   }

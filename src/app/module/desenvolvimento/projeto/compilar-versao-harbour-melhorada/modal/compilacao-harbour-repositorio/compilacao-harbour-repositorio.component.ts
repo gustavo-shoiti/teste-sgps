@@ -3,6 +3,7 @@ import { FiltroConst } from 'src/app/const/filtro-const';
 import { Filtro } from 'src/app/model/filtro/filtro';
 import { AlertService } from 'src/app/service/shared/alert.service';
 import { CompilacaoHarbourService } from 'src/app/service/web/compilacao-harbour.service';
+import { ModalBasicComponent } from 'src/app/shared/modal-basic/modal-basic.component';
 import { TableUtil } from 'src/app/util/table-util';
 
 @Component({
@@ -12,7 +13,7 @@ import { TableUtil } from 'src/app/util/table-util';
 })
 export class CompilacaoHarbourRepositorioComponent implements OnInit {
 
-  @ViewChild('modalCompilacaoHarbourRepositorio') modalCompilacaoHarbourRepositorio;
+  @ViewChild('modalCompilacaoHarbourRepositorio') modalCompilacaoHarbourRepositorio!: ModalBasicComponent;
 
   _gdCompilacao = new Array();
 
@@ -20,10 +21,10 @@ export class CompilacaoHarbourRepositorioComponent implements OnInit {
 
   marcarTodos = false;
 
-  titulo: String;
-  filtroCommand: String = "";
+  titulo: string = "";
+  filtroCommand: string = "";
 
-  callback: Function;
+  callback!: Function;
 
   carregando = false;
 
@@ -58,7 +59,7 @@ export class CompilacaoHarbourRepositorioComponent implements OnInit {
     this.modalCompilacaoHarbourRepositorio.hide();
   }
 
-  telaDeSwitch(callback) {
+  telaDeSwitch(callback: any) {
     this.callback = callback;
 
     this.filtroCommand = "SWITCH";
@@ -66,7 +67,7 @@ export class CompilacaoHarbourRepositorioComponent implements OnInit {
     this.atualizarGrid();
   }
 
-  telaDeCheckout(callback) {
+  telaDeCheckout(callback: any) {
     this.callback = callback;
 
     this.filtroCommand = "CHECKOUT";
@@ -91,7 +92,7 @@ export class CompilacaoHarbourRepositorioComponent implements OnInit {
       filtros.push(new Filtro(FiltroConst.COMPILACAO_COMMAND, this.filtroCommand.toString()));
       let res = await this._compilacaoHarbourService.verificarEstadoCompilacao(filtros);
 
-      let estados = res.data.body.map(row => Object.assign(new Array(), row));
+      let estados = res.data.body.map((row: any) => Object.assign(new Array(), row));
 
       this._gdCompilacao = estados;
       this.carregando = false;
@@ -171,7 +172,7 @@ export class CompilacaoHarbourRepositorioComponent implements OnInit {
 
   }
 
-  chkMarcar_change(row) {
+  chkMarcar_change(row: any) {
     this._gdCompilacao.forEach(linha => {
       if (linha.id == row.id) {
         if (linha.checkMarcar) {
