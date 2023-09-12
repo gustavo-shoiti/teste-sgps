@@ -189,19 +189,7 @@
                   <td>{{ row.horaInicio }}</td>
                   <td>{{ row.horaFim }}</td>
                   <td>{{ row.ticket }}</td>
-                  <td class="text-center">
-                    <!-- <button type="button" class="btnImages border-0" title="'Visualizar ordem de serviço'"
-                      (click)="visualizarOS(row.id, 'S')" style="color: green;">
-                      <i class="icofont icofont icofont-eye"></i>
-                    </button>
-                    <button type="button" class="btnImages border-0" title="'Alterar ordem de serviço'"
-                      (click)="visualizarOS(row.id, 'N')" style="color:  #0d6efd;">
-                      <i class="icofont icofont-ui-edit border-0"></i>
-                    </button>
-                    <button type="button" class="btnImages border-0" title="'Excluir'"
-                      (click)="imgExcluirClick(row, TICKET_SUBS)" style="color: red;">
-                      <i class="icofont icofont-ui-delete border-0"></i>
-                    </button> -->
+                  <td>
                     <button type="button" *ngIf="row.ticket" class="btnImages border-0"
                       title="Abrir Ticket do Apontamento" style="color: red" (click)="this.onOpenTicket(row.ticket)">
                       <i class="icofont icofont-paw border-0"></i>

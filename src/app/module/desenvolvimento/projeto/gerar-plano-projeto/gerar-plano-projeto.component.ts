@@ -1,5 +1,5 @@
 import { NotificationService } from 'src/app/service/shared/notification.service';
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { TableUtil } from 'src/app/util/table-util';
 import { EquipeService } from 'src/app/service/web/equipe.service';
 import { ProjetoService } from 'src/app/service/web/projeto.service';
@@ -11,10 +11,13 @@ import { ProjetoTreinamento } from 'src/app/model/web/projeto-treinamento';
 import { ProjetoAnaliseRisco } from 'src/app/model/web/projeto-risco';
 import { Projeto } from 'src/app/model/web/projeto';
 import { AgendamentoGeral } from 'src/app/model/web/agendamento-geral';
-import { inputDate, inputHour, inputSelect, inputString, SelectOption, SgGridBuilder } from 'src/app/component/sg-grid/sg-grid.component';
 import { Router } from '@angular/router';
 import { UtilitarioService } from 'src/app/service/web/utilitario.service';
 import { AlertService } from 'src/app/service/shared/alert.service';
+import { SelectOption } from '@kolkov/angular-editor';
+import { CardComponent } from 'src/app/shared/card/card.component';
+import { DateField } from 'src/app/util/date-field-util';
+import { AlertConst } from 'src/app/const/alert-const';
 
 export class ItemTreinamento {
   constructor(
@@ -47,36 +50,37 @@ export class ItemAnalise {
   styleUrls: ['./gerar-plano-projeto.component.scss']
 })
 export class GerarPlanoProjetoComponent implements OnInit {
-
-  @ViewChild('modalGerarPlanoProjeto') modalGerarPlanoProjeto;
+  @ViewChild('card') card!: CardComponent;
+  @ViewChild('paginaGerada') paginaGerada!: ElementRef;
+  @ViewChild('revisao') revisao!: ElementRef;
 
   OPCOES: SelectOption[] = [
-    { text: "Alta", value: "3" },
-    { text: "Média", value: "1" },
-    { text: "Baixa", value: "1" }
+    { label: "Alta", value: "3" },
+    { label: "Média", value: "2" },
+    { label: "Baixa", value: "1" }
   ];
 
-  columnsTreinamento = new SgGridBuilder()
-    .column("Data", "data", inputDate(), 3)
-    .column("Assunto", "assunto", inputString(10), 7)
-    .column("Local", "local", inputString(10), 6)
-    .column("Horário", "horario", inputHour(), 3)
-    .column("Carga Horária", "cargaHoraria", inputHour(), 3)
-    .column("Instrutor", "instrutor", inputString(10), 6)
-    .build();
+  // columnsTreinamento = new SgGridBuilder()
+  //   .column("Data", "data", inputDate(), 3)
+  //   .column("Assunto", "assunto", inputString(10), 7)
+  //   .column("Local", "local", inputString(10), 6)
+  //   .column("Horário", "horario", inputHour(), 3)
+  //   .column("Carga Horária", "cargaHoraria", inputHour(), 3)
+  //   .column("Instrutor", "instrutor", inputString(10), 6)
+  //   .build();
 
-  columnsAnalise = new SgGridBuilder()
-    .column("Data de identificação", "dataIdentificacao", inputDate(), 5)
-    .column("Risco", "risco", inputString(10), 6)
-    .column("Fonte", "fonte", inputString(10), 6)
-    .column("Probabilidade", "probabilidade", inputSelect(this.OPCOES), 5)
-    .column("Impacto", "impacto", inputSelect(this.OPCOES), 5)
-    .column("Exposição", "exposicao", inputString(10), 4)
-    .column("Ação", "acao", inputString(10), 5)
-    .build();
+  // columnsAnalise = new SgGridBuilder()
+  //   .column("Data de identificação", "dataIdentificacao", inputDate(), 5)
+  //   .column("Risco", "risco", inputString(10), 6)
+  //   .column("Fonte", "fonte", inputString(10), 6)
+  //   .column("Probabilidade", "probabilidade", inputSelect(this.OPCOES), 5)
+  //   .column("Impacto", "impacto", inputSelect(this.OPCOES), 5)
+  //   .column("Exposição", "exposicao", inputString(10), 4)
+  //   .column("Ação", "acao", inputString(10), 5)
+  //   .build();
 
-  refreshModel: () => void;
-  configureRefreshModel = this.setRefreshModel.bind(this);
+  // refreshModel: () => void;
+  // configureRefreshModel = this.setRefreshModel.bind(this);
 
   _rows_equipe = new Array();
   _gdEquipe = new Array();
@@ -93,14 +97,14 @@ export class GerarPlanoProjetoComponent implements OnInit {
   treinamentosItens = new Array();
   analiseItens = new Array();
 
-  tabSelecionada: string;
-  dataAtual: string;
+  tabSelecionada: string = "";
+  dataAtual: string = "";
 
   _tableConfig = TableUtil.getConfig();
 
-  formulario: FormGroup;
-  formularioRevisao: FormGroup;
-  formularioPaginaGerada: FormGroup;
+  formulario!: FormGroup;
+  formularioRevisao!: FormGroup;
+  formularioPaginaGerada!: FormGroup;
 
   treinamento: Boolean = true;
   possuiSWI: Boolean = false;
@@ -121,40 +125,42 @@ export class GerarPlanoProjetoComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.modalGerarPlanoProjeto.show();
+    // this.modalGerarPlanoProjeto.show();
     this.buscarDataServidor();
     this.listarEquipe();
   }
 
-  setRefreshModel(refreshModel: () => void) {
-    this.refreshModel = refreshModel;
+  open() {
+    this.card.show()
+    this.buscarDataServidor();
+    this.listarEquipe();
   }
+
+  // setRefreshModel(refreshModel: () => void) {
+  //   this.refreshModel = refreshModel;
+  // }
 
   confirmarEdit(row: number, item: ItemAnalise, field: string, value: any): boolean {
     return true;
   }
 
   addLinhaTreinamento() {
-    let fkIdProjeto = this.formulario.get('milestone').value;
+    let fkIdProjeto = this.formulario.controls['milestone'].value;
     this._gdTreinamentos.push(new ItemTreinamento(Number(fkIdProjeto), new Date(this.dataAtual), '', '', '', '', ''));
-    this.refresh();
+    // this.refresh();
   }
 
   addLinhaAnalise() {
-    let fkIdProjeto = this.formulario.get('milestone').value;
+    let fkIdProjeto = this.formulario.controls['milestone'].value;
     this._gdAnaliseRisco.push(new ItemAnalise(Number(fkIdProjeto), new Date(this.dataAtual), '', '', 1, 1, 0, ''));
-    this.refresh();
+    // this.refresh();
   }
 
-  private refresh() {
-    if (this.refreshModel)
-      this.refreshModel();
-  }
+  // private refresh() {
+  //   if (this.refreshModel)
+  //     this.refreshModel();
+  // }
 
-  habilitarBtnTreinamento() {
-    this.btnTreinamento = false;
-    this.btnAnalise = false;
-  }
   //---------
 
   carregarForm() {
@@ -174,7 +180,7 @@ export class GerarPlanoProjetoComponent implements OnInit {
   }
 
   hide() {
-    this.modalGerarPlanoProjeto.hide();
+    // this.modalGerarPlanoProjeto.hide();
   }
 
   onGetMessages(): any {
@@ -186,8 +192,9 @@ export class GerarPlanoProjetoComponent implements OnInit {
       let res = await this._utilitarioService.dataAtual("YYYY-MM-DD");
       let dataAtual = Object.assign(new Date, res.data.body);
       this.dataAtual = dataAtual.getFullYear() + '-' + ((dataAtual.getMonth() + 1) > 9 ? dataAtual.getMonth() + 1 : '0' + (dataAtual.getMonth() + 1)) + '-' + ((dataAtual.getDate()) > 9 ? dataAtual.getDate() : '0' + (dataAtual.getDate()));
-    } catch (error) {
-      console.log(error);
+    } catch (error: any) {
+      console.error(error);
+      this._notificationService.error(AlertConst.TITLE_DEFAULT, error.message)
     }
   }
 
@@ -196,11 +203,13 @@ export class GerarPlanoProjetoComponent implements OnInit {
       let res = await this._equipeService.listar(new Array());
       this._cmbEquipe = Object.assign(new Array, res.data.body);
       this._cmbEquipeOption = res.data.body.map(
-        equipe => new Option(equipe.descricao, equipe.id)
+        (equipe: any) => new Option(equipe.descricao, equipe.id)
       );
 
-    } catch (error) {
-      console.log(error);
+    } catch (error: any) {
+      console.error(error);
+      this._notificationService.error(AlertConst.TITLE_DEFAULT, error.message)
+
     }
   }
 
@@ -208,23 +217,25 @@ export class GerarPlanoProjetoComponent implements OnInit {
     let filtro = new Array<Filtro>();
 
     try {
-      filtro.push(new Filtro(FiltroConst.PROJETO_ID_EQUIPE, this.formulario.get('equipe').value));
+      filtro.push(new Filtro(FiltroConst.PROJETO_ID_EQUIPE, this.formulario.controls['equipe'].value));
       let res = await this._projetoService.listar(filtro);
       this._cmdMilestone = Object.assign(new Array(), res.data.body);
-      this._cmdMilestoneOption = res.data.body.map(milestone => new Option(milestone.milestoneAtivo, milestone.id))
-    } catch (error) {
-      console.log(error);
+      this._cmdMilestoneOption = res.data.body.map((milestone: any) => new Option(milestone.milestoneAtivo, milestone.id))
+    } catch (error: any) {
+      console.error(error);
+      this._notificationService.error(AlertConst.TITLE_DEFAULT, error.message)
 
     }
   }
 
   async salvarEGerarPlanoProjeto() {
-    let escopo = this.formularioRevisao.get('numeroRevisaoEscopo').value;
-    let esforco = this.formularioRevisao.get('numeroRevisaoEsforco').value;
+    let escopo = this.formularioRevisao.controls['numeroRevisaoEscopo'].value;
+    let esforco = this.formularioRevisao.controls['numeroRevisaoEsforco'].value;
 
     if (escopo == "" || esforco == "") {
       this.tabSelecionada = 'tabRevisao';
       this._notificationService.error("Atenção", "Insira o Número da revisão do escopo e esforço!");
+      this.revisao.nativeElement.click();
       return;
     }
 
@@ -244,15 +255,13 @@ export class GerarPlanoProjetoComponent implements OnInit {
 
         this._gdTreinamentos.forEach(itens => {
           let data = new Date(itens.data);
-          let horario = new Date(itens.horario);
-          let cargaHoraria = new Date(itens.cargaHoraria);
 
           itensTreinamento.fkIdProjeto = itens.fkIdProjeto;
           itensTreinamento.data = data.getFullYear() + '-' + ((data.getMonth() + 1) > 9 ? data.getMonth() + 1 : '0' + (data.getMonth() + 1)) + '-' + ((data.getDate()) > 9 ? data.getDate() : '0' + (data.getDate()));
           itensTreinamento.assunto = itens.assunto;
           itensTreinamento.local = itens.local;
-          itensTreinamento.horario = horario.getHours() + ':' + (horario.getSeconds() == 0 ? '0' + horario.getSeconds() : horario.getSeconds());
-          itensTreinamento.cargaHoraria = cargaHoraria.getHours() + ':' + (cargaHoraria.getSeconds() == 0 ? '0' + cargaHoraria.getSeconds() : cargaHoraria.getSeconds());
+          itensTreinamento.horario = itens.horario.replace(":",'');
+          itensTreinamento.cargaHoraria = itens.cargaHoraria.replace(":",'');
           itensTreinamento.instrutor = itens.instrutor;
 
           this.treinamentosItens.push(itensTreinamento);
@@ -261,8 +270,9 @@ export class GerarPlanoProjetoComponent implements OnInit {
         });
 
         await this._projetoService.salvarProjetoTreinamento(this.treinamentosItens);
-      } catch (error) {
-        console.log(error);
+      } catch (error: any) {
+        console.error(error);
+        this._notificationService.error(AlertConst.TITLE_DEFAULT, error.message)
       }
     }
   }
@@ -291,18 +301,19 @@ export class GerarPlanoProjetoComponent implements OnInit {
         });
 
         await this._projetoService.salvarProjetoAnaliseRisco(this.analiseItens);
-      } catch (error) {
-        console.log(error);
+      } catch (error: any) {
+        console.error(error);
+        this._notificationService.error(AlertConst.TITLE_DEFAULT, error.message)
       }
     }
   }
 
   async redirecionarLink(tipoRedirecionamento: String) {
 
-    let escopo = this.formularioRevisao.get('numeroRevisaoEscopo').value;
-    let esforco = this.formularioRevisao.get('numeroRevisaoEsforco').value;
-    let equipe = this.formulario.get('equipe').value;
-    let milestone = this.formulario.get('milestone').value;
+    let escopo = this.formularioRevisao.controls['numeroRevisaoEscopo'].value;
+    let esforco = this.formularioRevisao.controls['numeroRevisaoEsforco'].value;
+    let equipe = this.formulario.controls['equipe'].value;
+    let milestone = this.formulario.controls['milestone'].value;
 
     if (equipe == '' || milestone == '') {
       await this._notificationService.error("Atenção", "Selecione Equipe e Milestone!", 5)
@@ -315,12 +326,14 @@ export class GerarPlanoProjetoComponent implements OnInit {
     if (tipoRedirecionamento == "Escopo") {
       if (escopo == "") {
         await this._notificationService.error("Atenção", "Insira o Número da revisão do escopo!", 5)
+        this.revisao.nativeElement.click();
         return;
       }
       window.open(urlItens + "Escopo" + equipe.descricao + ".html?rev=" + escopo);
     } else {
       if (esforco == "") {
         await this._notificationService.error("Atenção", "Insira o Número da revisão do esforço!", 5)
+        this.revisao.nativeElement.click();
         return;
       }
       window.open(urlItens + "ApontamentoHoras" + equipe.descricao + ".pdf?rev=" + esforco);
@@ -335,34 +348,28 @@ export class GerarPlanoProjetoComponent implements OnInit {
     arrayGeral[1] = this.arrayPO[0];
     arrayGeral[2] = this.arrayGerente[0];
     arrayGeral[3] = this.arrayAuditor[0];
-    arrayGeral[4] = this.formulario.get('milestone').value.toString();
+    arrayGeral[4] = this.formulario.controls['milestone'].value.toString();
     arrayGeral[5] = this.treinamentosItens;
     arrayGeral[6] = this.analiseItens;
-    arrayGeral[7] = this.formularioRevisao.get('numeroRevisaoEscopo').value;
-    arrayGeral[8] = this.formularioRevisao.get('numeroRevisaoEsforco').value;
+    arrayGeral[7] = this.formularioRevisao.controls['numeroRevisaoEscopo'].value;
+    arrayGeral[8] = this.formularioRevisao.controls['numeroRevisaoEsforco'].value;
 
     try {
       let res = await this._projetoService.gerarPlanoProjeto(arrayGeral);
       this.onResultGerarProjeto(res);
-    } catch (error) {
-      console.log(error);
+    } catch (error: any) {
+      console.error(error);
+      this._notificationService.error(AlertConst.TITLE_DEFAULT, error.message)
+
     }
   }
 
-  async onResultGerarProjeto(res) {
-    let um: number = 1;
-    let dois: number = 2;
-    let tres: number = 3;
-    let quatro: number = 4;
-    let cinco: number = 5;
-    let seis: number = 6;
-    let sete: number = 7;
-
+  async onResultGerarProjeto(res: any) {
     if (typeof await res.data.body === 'string') {
       let string = res.data.body;
       if (string.substr(0, 18) as String == "possuiPlanoProjeto") {
 
-        let milestone = this._cmdMilestone.find(m => m.id == this.formulario.get('milestone').value);
+        let milestone = this._cmdMilestone.find(m => m.id == this.formulario.controls['milestone'].value);
 
         let finalLink: String = milestone.milestoneAtivo.toLowerCase();
         finalLink = finalLink.replace(" ", "-");
@@ -373,48 +380,59 @@ export class GerarPlanoProjetoComponent implements OnInit {
           "Caso queira alterar o existente, clique em <b><a href='" + link + "' target='_blank'>" + milestone.milestoneAtivo + "</a></b>";
 
         await this._alertService.withLink("Atenção", texto.toString(), "", '');
-        this.formularioPaginaGerada.controls.paginaGerada.setValue(string.substr(18) as String);
+        this.formularioPaginaGerada.controls['paginaGerada'].setValue(string.substr(18) as String);
       } else {
         await this._alertService.message("Informação", "Plano de projeto gerado com sucesso!");
-        this.formularioPaginaGerada.controls.paginaGerada.setValue(string as String);
+        this.formularioPaginaGerada.controls['paginaGerada'].setValue(string as String);
       }
+      this.paginaGerada.nativeElement.click();
     } else if (typeof await res.data.body === 'number') {
       let number = res.data.body;
 
-      if (number == um) {
-        await this._alertService.message("Atenção", "Antes de Gerar o Projeto é Necessário Abrir as Atas!");
-      } else if (number == dois) {
-        await this._alertService.message("Atenção", "Projeto sem Ata de Reunião Mensal! \nVerifique e tente Novamente!");
-      } else if (number == tres) {
-        await this._alertService.message("Atenção", "Equipe sem Ticket Básico! \nVerifique e tente Novamente!");
-      } else if (number == quatro) {
-        await this._alertService.message("Atenção", "Equipe sem Diretrizes de Desenvolvimento! \nVerifique e tente Novamente!");
-      } else if (number == cinco) {
-        await this._alertService.message("Atenção", "Equipe sem Medição e Análise! \nVerifique e tente Novamente!");
-      } else if (number == seis) {
-        await this._alertService.message("Atenção", "Equipe sem Plano Gerência de Configuração! \nVerifique e tente Novamente!");
-      } else if (number == sete) {
-        await this._alertService.message("Atenção", "Projeto sem Auditor GC! \nVerifique e tente Novamente!");
+      switch (number) {
+        case 1:
+          await this._alertService.message("Atenção", "Antes de Gerar o Projeto é Necessário Abrir as Atas!");
+          break;
+        case 2:
+          await this._alertService.message("Atenção", "Projeto sem Ata de Reunião Mensal! \nVerifique e tente Novamente!");
+          break;
+        case 3:
+          await this._alertService.message("Atenção", "Equipe sem Ticket Básico! \nVerifique e tente Novamente!");
+          break;
+        case 4:
+          await this._alertService.message("Atenção", "Equipe sem Diretrizes de Desenvolvimento! \nVerifique e tente Novamente!");
+          break;
+        case 5:
+          await this._alertService.message("Atenção", "Equipe sem Medição e Análise! \nVerifique e tente Novamente!");
+          break;
+        case 6:
+          await this._alertService.message("Atenção", "Equipe sem Plano Gerência de Configuração! \nVerifique e tente Novamente!");
+          break;
+        case 7:
+          await this._alertService.message("Atenção", "Projeto sem Auditor GC! \nVerifique e tente Novamente!");
+          break;
       }
     }
   }
 
   async listarGridEquipe() {
-    if (this.formulario.get('milestone').value != "") {
-      let filtros = new Array(new Filtro(FiltroConst.APONTAMENTO_ID_PROJETO, this.formulario.get('milestone').value), new Filtro(FiltroConst.USUARIO_EQUIPE_PADRAO, this.formulario.get('equipe').value));
+    if (this.formulario.controls['milestone'].value != "") {
+      let filtros = new Array(new Filtro(FiltroConst.APONTAMENTO_ID_PROJETO, this.formulario.controls['milestone'].value), new Filtro(FiltroConst.USUARIO_EQUIPE_PADRAO, this.formulario.controls['equipe'].value));
       try {
         this.carregando = true;
         let res = await this._agendamentoGeralDesenvolvimentoService.listarUsuarioProjeto(filtros);
         this.carregando = false;
 
         this.onResultListarGridEquipe(res);
-      } catch (error) {
-        console.log(error);
+      } catch (error: any) {
+        console.error(error);
+        this._notificationService.error(AlertConst.TITLE_DEFAULT, error.message)
+
       }
     }
   }
 
-  onResultListarGridEquipe(res) {
+  onResultListarGridEquipe(res: any) {
     if (res != null) {
       this._gdEquipe = new Array();
 
@@ -435,13 +453,13 @@ export class GerarPlanoProjetoComponent implements OnInit {
       this.arrayAuditor = new Array(resposta.auditor);
 
       // LINHA DE USUARIOS
-      this.arrayUsuario[0].forEach(apUsuario => {
+      this.arrayUsuario[0].forEach((apUsuario: any) => {
         if (apUsuario.nomeUsuario != "SWI Processos e Qualidade") {
-          apUsuario.horasSprint1 =  this.deletarAposPonto(apUsuario.horasSprint1);
-          apUsuario.horasSprint2 =  this.deletarAposPonto(apUsuario.horasSprint2);
-          apUsuario.horasSprint3 =  this.deletarAposPonto(apUsuario.horasSprint3);
-          apUsuario.horasSprint4 =  this.deletarAposPonto(apUsuario.horasSprint4);
-          apUsuario.horasTotal =  this.deletarAposPonto(apUsuario.horasTotal);
+          apUsuario.horasSprint1 = this.deletarAposPonto(apUsuario.horasSprint1);
+          apUsuario.horasSprint2 = this.deletarAposPonto(apUsuario.horasSprint2);
+          apUsuario.horasSprint3 = this.deletarAposPonto(apUsuario.horasSprint3);
+          apUsuario.horasSprint4 = this.deletarAposPonto(apUsuario.horasSprint4);
+          apUsuario.horasTotal = this.deletarAposPonto(apUsuario.horasTotal);
 
           this._gdEquipe.push(apUsuario);
 
@@ -467,12 +485,12 @@ export class GerarPlanoProjetoComponent implements OnInit {
 
       //LINHA DE P.O.
 
-      this.arrayPO[0].forEach(apPO => {
-        apPO.horasSprint1 =  this.deletarAposPonto(apPO.horasSprint1);
-        apPO.horasSprint2 =  this.deletarAposPonto(apPO.horasSprint2);
-        apPO.horasSprint3 =  this.deletarAposPonto(apPO.horasSprint3);
-        apPO.horasSprint4 =  this.deletarAposPonto(apPO.horasSprint4);
-        apPO.horasTotal =  this.deletarAposPonto(apPO.horasTotal);
+      this.arrayPO[0].forEach((apPO: any) => {
+        apPO.horasSprint1 = this.deletarAposPonto(apPO.horasSprint1);
+        apPO.horasSprint2 = this.deletarAposPonto(apPO.horasSprint2);
+        apPO.horasSprint3 = this.deletarAposPonto(apPO.horasSprint3);
+        apPO.horasSprint4 = this.deletarAposPonto(apPO.horasSprint4);
+        apPO.horasTotal = this.deletarAposPonto(apPO.horasTotal);
 
         this._gdEquipe.push(apPO);
 
@@ -484,12 +502,12 @@ export class GerarPlanoProjetoComponent implements OnInit {
       });
 
       //LINHA DE GERENTE
-      this.arrayGerente[0].forEach(apGerente => {
-        apGerente.horasSprint1 =  this.deletarAposPonto(apGerente.horasSprint1);
-        apGerente.horasSprint2 =  this.deletarAposPonto(apGerente.horasSprint2);
-        apGerente.horasSprint3 =  this.deletarAposPonto(apGerente.horasSprint3);
-        apGerente.horasSprint4 =  this.deletarAposPonto(apGerente.horasSprint4);
-        apGerente.horasTotal =  this.deletarAposPonto(apGerente.horasTotal);
+      this.arrayGerente[0].forEach((apGerente: any) => {
+        apGerente.horasSprint1 = this.deletarAposPonto(apGerente.horasSprint1);
+        apGerente.horasSprint2 = this.deletarAposPonto(apGerente.horasSprint2);
+        apGerente.horasSprint3 = this.deletarAposPonto(apGerente.horasSprint3);
+        apGerente.horasSprint4 = this.deletarAposPonto(apGerente.horasSprint4);
+        apGerente.horasTotal = this.deletarAposPonto(apGerente.horasTotal);
 
         this._gdEquipe.push(apGerente);
 
@@ -501,13 +519,13 @@ export class GerarPlanoProjetoComponent implements OnInit {
       });
 
       //LINHA DE SQA/PPQA
-      this.arrayUsuario[0].forEach(apUsuario => {
+      this.arrayUsuario[0].forEach((apUsuario: any) => {
         if (apUsuario.nomeUsuario == "SWI Processos e Qualidade") {
-          apUsuario.horasSprint1 =  this.deletarAposPonto(apUsuario.horasSprint1);
-          apUsuario.horasSprint2 =  this.deletarAposPonto(apUsuario.horasSprint2);
-          apUsuario.horasSprint3 =  this.deletarAposPonto(apUsuario.horasSprint3);
-          apUsuario.horasSprint4 =  this.deletarAposPonto(apUsuario.horasSprint4);
-          apUsuario.horasTotal =  this.deletarAposPonto(apUsuario.horasTotal);
+          apUsuario.horasSprint1 = this.deletarAposPonto(apUsuario.horasSprint1);
+          apUsuario.horasSprint2 = this.deletarAposPonto(apUsuario.horasSprint2);
+          apUsuario.horasSprint3 = this.deletarAposPonto(apUsuario.horasSprint3);
+          apUsuario.horasSprint4 = this.deletarAposPonto(apUsuario.horasSprint4);
+          apUsuario.horasTotal = this.deletarAposPonto(apUsuario.horasTotal);
 
           this._gdEquipe.push(apUsuario);
 
@@ -538,12 +556,12 @@ export class GerarPlanoProjetoComponent implements OnInit {
 
       //LINHA DE AUDITOR
 
-      this.arrayAuditor[0].forEach(apAuditor => {
-        apAuditor.horasSprint1 =  this.deletarAposPonto(apAuditor.horasSprint1);
-        apAuditor.horasSprint2 =  this.deletarAposPonto(apAuditor.horasSprint2);
-        apAuditor.horasSprint3 =  this.deletarAposPonto(apAuditor.horasSprint3);
-        apAuditor.horasSprint4 =  this.deletarAposPonto(apAuditor.horasSprint4);
-        apAuditor.horasTotal =  this.deletarAposPonto(apAuditor.horasTotal);
+      this.arrayAuditor[0].forEach((apAuditor: any) => {
+        apAuditor.horasSprint1 = this.deletarAposPonto(apAuditor.horasSprint1);
+        apAuditor.horasSprint2 = this.deletarAposPonto(apAuditor.horasSprint2);
+        apAuditor.horasSprint3 = this.deletarAposPonto(apAuditor.horasSprint3);
+        apAuditor.horasSprint4 = this.deletarAposPonto(apAuditor.horasSprint4);
+        apAuditor.horasTotal = this.deletarAposPonto(apAuditor.horasTotal);
 
         this._gdEquipe.push(apAuditor);
 
@@ -571,34 +589,99 @@ export class GerarPlanoProjetoComponent implements OnInit {
     }
   }
 
-  tratarLink(link){
+  tratarLink(link: string) {
     window.open(link);
   }
 
 
-  deletarAposPonto(item: number){
-    let stringFormatada = item.toString().slice(0,item.toString().indexOf('.'));
+  deletarAposPonto(item: number) {
+    let stringFormatada = item.toString().slice(0, item.toString().indexOf('.'));
     return Number(stringFormatada);
   }
 
   close() {
+    this.card.hide()
     this.carregarForm();
-    this._router.navigate(['/home']);
+    this._gdTreinamentos = [];
+    this._gdAnaliseRisco = [];
+    this._gdEquipe = [];
   }
 
   verificaAlterou() {
     this.alterou = true;
   }
 
-  direcionarCurriculo(row) {
+  direcionarCurriculo(row: any) {
     if (row.nomeUsuario != "Total Geral" && row.nomeUsuario != "SWI Processos e Qualidade" && row.nomeUsuario != "Total Equipe") {
       window.open(row.curriculoUsuario);
     }
   }
 
-  direcionarPapeis(row) {
+  direcionarPapeis(row: any) {
     if (row.nomeUsuario != "Total Geral" && row.nomeUsuario != "SWI Processos e Qualidade" && row.nomeUsuario != "Total Equipe") {
       window.open(row.linkFuncao);
+    }
+  }
+
+  selecionarAba(aba: string) {
+    this.btnTreinamento = true;
+    this.btnAnalise = true;
+    switch (aba) {
+      case 'treinamento':
+        this.btnTreinamento = false;
+        break;
+      case 'analise':
+        this.btnAnalise = false;
+        break;
+    }
+  }
+
+  salvarLinhaTreinamento(coluna: string, valor: any, linha: number) {
+    switch (coluna) {
+      case 'data':
+        this._gdTreinamentos[linha].data = new Date(valor + " 00:00:00");
+        break;
+      case 'assunto':
+        this._gdTreinamentos[linha].assunto = valor;
+        break;
+      case 'local':
+        this._gdTreinamentos[linha].local = valor;
+        break;
+      case 'horario':
+        this._gdTreinamentos[linha].horario = valor;
+        break;
+      case 'cargaHoraria':
+        this._gdTreinamentos[linha].cargaHoraria = valor;
+        break;
+      case 'instrutor':
+        this._gdTreinamentos[linha].instrutor = valor;
+        break;
+    }
+  }
+
+  salvarLinhaAnalise(coluna: string, valor: any, linha: number) {
+    switch (coluna) {
+      case 'dataIdentificacao':
+        this._gdAnaliseRisco[linha].dataIdentificacao = new Date(valor + " 00:00:00");
+        break;
+      case 'risco':
+        this._gdAnaliseRisco[linha].risco = valor;
+        break;
+      case 'fonte':
+        this._gdAnaliseRisco[linha].fonte = valor;
+        break;
+      case 'probabilidade':
+        this._gdAnaliseRisco[linha].probabilidade = valor;
+        break;
+      case 'impacto':
+        this._gdAnaliseRisco[linha].impacto = valor;
+        break;
+      case 'exposicao':
+        this._gdAnaliseRisco[linha].exposicao = valor;
+        break;
+      case 'acao':
+        this._gdAnaliseRisco[linha].acao = valor;
+        break;
     }
   }
 

@@ -57,9 +57,6 @@ export class SgListagemComponent {
     this.ordenacao = "ASC";
     this.data.sort((a, b) => (a[colunm] < b[colunm]) ? -1 : 1);
 
-
-
-
   }
 
 }

@@ -194,5 +194,4 @@ export class DateField {
 
         return (horas <= 9 ? '0' + horas : horas) + ":" + (minuto <= 9 ? '0' + minuto : minuto);
     }
-
 }

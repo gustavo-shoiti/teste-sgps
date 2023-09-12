@@ -45,6 +45,7 @@ import { SgListagemComponent } from '../component/sg-listagem/sg-listagem.compon
 import { ListarProjetosComponent } from '../module/desenvolvimento/projeto/listar-projetos/listar-projetos.component';
 import { ApontamentoHorasComponent } from '../module/desenvolvimento/apontamento-horas/apontamento-horas/apontamento-horas.component';
 import { NovoProjetoComponent } from '../module/desenvolvimento/projeto/novo-projeto/novo-projeto.component';
+import { GerarPlanoProjetoComponent } from '../module/desenvolvimento/projeto/gerar-plano-projeto/gerar-plano-projeto.component';
 
 
 @NgModule({
@@ -85,7 +86,8 @@ import { NovoProjetoComponent } from '../module/desenvolvimento/projeto/novo-pro
     SgListagemComponent,
     ListarProjetosComponent,
     ApontamentoHorasComponent,
-    NovoProjetoComponent
+    NovoProjetoComponent,
+    GerarPlanoProjetoComponent
   ],
   imports: [
     CommonModule,

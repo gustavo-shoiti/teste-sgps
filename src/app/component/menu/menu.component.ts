@@ -283,6 +283,9 @@ export class MenuComponent {
         case 'novo-projeto':
           this.home.openNovoProjeto()
         break;
+        case 'gerar-plano-projeto':
+          this.home.openGerarPlanoProjeto()
+        break;
         default:
           break;
       }

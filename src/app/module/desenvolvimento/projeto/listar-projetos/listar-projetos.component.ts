@@ -144,7 +144,7 @@ export class ListarProjetosComponent{
   }
 
   onClose(){
-    this._router.navigate(['/home']);
+    this.card.hide()
   }
 
 }

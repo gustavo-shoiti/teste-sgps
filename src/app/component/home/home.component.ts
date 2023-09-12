@@ -6,6 +6,7 @@ import { AtaRetrospectivaComponent } from 'src/app/module/desenvolvimento/ata-re
 import { AtaReviewComponent } from 'src/app/module/desenvolvimento/ata-reunioes/ata-review/ata-review.component';
 import { AtaSp1Sp2Component } from 'src/app/module/desenvolvimento/ata-reunioes/ata-sp1-sp2/ata-sp1-sp2.component';
 import { ListaParcipantesAtasComponent } from 'src/app/module/desenvolvimento/ata-reunioes/lista-parcipantes-atas/lista-parcipantes-atas.component';
+import { GerarPlanoProjetoComponent } from 'src/app/module/desenvolvimento/projeto/gerar-plano-projeto/gerar-plano-projeto.component';
 import { ListarProjetosComponent } from 'src/app/module/desenvolvimento/projeto/listar-projetos/listar-projetos.component';
 import { NovoProjetoComponent } from 'src/app/module/desenvolvimento/projeto/novo-projeto/novo-projeto.component';
 import { VersaoSistemaComponent } from 'src/app/module/geral/versao-sistema/versao-sistema.component';
@@ -28,7 +29,7 @@ export class HomeComponent {
   @ViewChild('listaProjetos', { static: true }) listaProjetos !: ListarProjetosComponent;
   @ViewChild('apontamentoHosras', { static: true }) apontamentoHosras !: ApontamentoHorasComponent;
   @ViewChild('novoProjeto', { static: true }) novoProjeto !: NovoProjetoComponent;
-
+  @ViewChild('gerarPlanoProjeto', {static: true}) gerarPlanoProjeto!: GerarPlanoProjetoComponent;
 
   @ViewChild('container', { read: ViewContainerRef }) container!: ViewContainerRef;
   ticketCount = 0;
@@ -79,6 +80,10 @@ export class HomeComponent {
 
   openNovoProjeto() {
     this.novoProjeto.open();
+  }
+
+  openGerarPlanoProjeto() {
+    this.gerarPlanoProjeto.open();
   }
 }
 
