@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostListener, Input, OnInit, Output } from '@angular/core';
+import { Component, ElementRef, EventEmitter, HostListener, Input, OnInit, Output } from '@angular/core';
 
 @Component({
   selector: 'app-select-checkbox',
@@ -16,8 +16,11 @@ export class SelectCheckboxComponent implements OnInit {
   constructor(private elementRef: ElementRef) { }
 
   ngOnInit() {
-    this.quantidade =  this._filtroValue.filter(f => f.selected).length;
+    this.quantidadeSelecionada();
+  }
 
+  quantidadeSelecionada(){
+    this.quantidade =  this._filtroValue.filter(f => f.selected).length;
   }
 
   abrirValores(){
@@ -25,13 +28,14 @@ export class SelectCheckboxComponent implements OnInit {
   }
 
   selecionarValor(texto: any, selected: any){
+
     this._filtroValue.forEach(valor => {
       if(valor.texto == texto){
         valor.selected = !selected;
       }
     })
 
-    this.quantidade =  this._filtroValue.filter(f => f.selected).length;
+    this.quantidadeSelecionada();
   }
 
   @HostListener('document:click', ['$event.target'])

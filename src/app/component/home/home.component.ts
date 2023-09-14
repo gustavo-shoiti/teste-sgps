@@ -10,6 +10,7 @@ import { CompilarVersaoHarbourMelhoradaComponent } from 'src/app/module/desenvol
 import { GerarPlanoProjetoComponent } from 'src/app/module/desenvolvimento/projeto/gerar-plano-projeto/gerar-plano-projeto.component';
 import { ListarProjetosComponent } from 'src/app/module/desenvolvimento/projeto/listar-projetos/listar-projetos.component';
 import { NovoProjetoComponent } from 'src/app/module/desenvolvimento/projeto/novo-projeto/novo-projeto.component';
+import { ReleaseNotesComponent } from 'src/app/module/desenvolvimento/projeto/release-notes/release-notes.component';
 import { VersaoSistemaComponent } from 'src/app/module/geral/versao-sistema/versao-sistema.component';
 import { OrdemServicoComponent } from 'src/app/module/ordem-servico/ordem-servico/ordem-servico.component';
 
@@ -32,6 +33,7 @@ export class HomeComponent {
   @ViewChild('novoProjeto', { static: true }) novoProjeto !: NovoProjetoComponent;
   @ViewChild('gerarPlanoProjeto', {static: true}) gerarPlanoProjeto!: GerarPlanoProjetoComponent;
   @ViewChild('compilarVersaoHarbourMelhoradaComponent', {static: true}) compilarVersaoHarbourMelhoradaComponent!: CompilarVersaoHarbourMelhoradaComponent;
+  @ViewChild('releaseNotesComponent', {static: true}) releaseNotesComponent!: ReleaseNotesComponent;
 
   @ViewChild('container', { read: ViewContainerRef }) container!: ViewContainerRef;
   ticketCount = 0;
@@ -90,7 +92,10 @@ export class HomeComponent {
 
   openCompilarVersaoHarbourMelhoradaComponent(){
     this.compilarVersaoHarbourMelhoradaComponent.open();
+  }
 
+  openReleaseNotes(){
+    this.releaseNotesComponent.open()
   }
 }
 

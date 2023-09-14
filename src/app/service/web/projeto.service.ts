@@ -14,7 +14,7 @@ import { Projeto } from 'src/app/model/web/projeto';
 export class ProjetoService extends AmfAbstractService<ResponseAmf>{
 
   constructor(_cookieService: CookieService) {
-    super(ProjetoService.name, ServiceConst.PROJETO,new TokenCookieService(_cookieService));
+    super(ProjetoService.name, ServiceConst.PROJETO, new TokenCookieService(_cookieService));
    }
 
    listar(filtro: Filtro[], qtde: number = 100): Promise<ResponseAmf> {

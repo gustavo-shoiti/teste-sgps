@@ -1,7 +1,7 @@
 <div class="cardContainer" [ngClass]="dialogClass" #cardDraggable style="margin-top: 10px;" [style.zIndex]="zIndex"
     [ngStyle]="{'display': visible ? 'block' : 'none'}">
     <div class="col ">
-        <div class="card">
+        <div class="card" style="box-shadow: 1px 1px 20px 5px #003865">
             <div class="card-header" #cardHeaderElement (dblclick)="doubleClick()">
                 <ng-content select=".app-card-header">
                 </ng-content>

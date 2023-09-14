@@ -3,7 +3,7 @@
   <ul *ngIf="selecionado" class="selectValues">
     <li *ngFor="let filtro of _filtroValue">
       <input type="checkbox" (click)="selecionarValor(filtro.texto, filtro.selected)" [(checked)]="filtro.selected" class="condensed-alinhado">
-      <label>{{filtro.texto}}</label>
+      <label (click)="selecionarValor(filtro.texto, filtro.selected)">{{filtro.texto}}</label>
     </li>
   </ul>
 </div>

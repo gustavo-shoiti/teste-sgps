@@ -50,6 +50,7 @@ import { CompilarVersaoHarbourMelhoradaComponent } from '../module/desenvolvimen
 import { SelectCheckboxComponent } from '../component/select-checkbox/select-checkbox.component';
 import { VisualizarProblemaCompilacaoHarbourComponent } from '../module/desenvolvimento/projeto/compilar-versao-harbour-melhorada/modal/visualizar-problema-compilacao-harbour/visualizar-problema-compilacao-harbour.component';
 import { CompilacaoHarbourRepositorioComponent } from '../module/desenvolvimento/projeto/compilar-versao-harbour-melhorada/modal/compilacao-harbour-repositorio/compilacao-harbour-repositorio.component';
+import { ReleaseNotesComponent } from '../module/desenvolvimento/projeto/release-notes/release-notes.component';
 
 
 @NgModule({
@@ -95,7 +96,8 @@ import { CompilacaoHarbourRepositorioComponent } from '../module/desenvolvimento
     CompilarVersaoHarbourMelhoradaComponent,
     SelectCheckboxComponent,
     VisualizarProblemaCompilacaoHarbourComponent,
-    CompilacaoHarbourRepositorioComponent
+    CompilacaoHarbourRepositorioComponent,
+    ReleaseNotesComponent
   ],
   imports: [
     CommonModule,

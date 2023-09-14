@@ -19,7 +19,7 @@ export class MenuComponent {
       state: "geral",
       name: "Geral",
       type: "sub",
-      icon: "",
+      icon: "icofont icofont-globe",
       children: [
         {
           state: "versao-sistema",
@@ -41,7 +41,7 @@ export class MenuComponent {
       state: "ordemServico",
       name: "Ordem de Serviço",
       type: "sub",
-      icon: "",
+      icon: "icofont icofont-file-exe",
       children: [
         {
           state: "ordem-servico",
@@ -63,7 +63,7 @@ export class MenuComponent {
       state: "desenvolvimento",
       name: "Desenvolvimento",
       type: "sub",
-      icon: "",
+      icon: "icofont icofont-chart-histogram",
       children: [
         {
           state: "ticket",
@@ -288,6 +288,9 @@ export class MenuComponent {
         break;
         case 'compilar-versao-harbour-melhorada':
           this.home.openCompilarVersaoHarbourMelhoradaComponent()
+        break;
+        case 'release-notes':
+          this.home.openReleaseNotes()
         break;
         default:
           break;

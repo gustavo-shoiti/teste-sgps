@@ -107,7 +107,6 @@ export class AlterarTicketComponent {
   editorConfig: AngularEditorConfig = {
     editable: true,
     height: '28em',
-
     width: 'auto',
     showToolbar: true,
     fonts: [

@@ -1,12 +1,14 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
-import { SelectionType } from 'src/app/component/ngx-datatable-filterable/src/public-api';
+import { SelectionType } from '@swimlane/ngx-datatable';
+import { HomeComponent } from 'src/app/component/home/home.component';
 import { ArquivoConst } from 'src/app/const/arquivo-const';
 import { FiltroConst } from 'src/app/const/filtro-const';
 import { NotificationConst } from 'src/app/const/notification-const';
 import { Filtro } from 'src/app/model/filtro/filtro';
 import { Option } from 'src/app/model/shared/option';
 import { Ticket } from 'src/app/model/trac/ticket';
+import { Usuario } from 'src/app/model/web/usuario';
 import { ProatpService } from 'src/app/service/sgps/proatp.service';
 import { AlertService } from 'src/app/service/shared/alert.service';
 import { NotificationService } from 'src/app/service/shared/notification.service';
@@ -14,6 +16,7 @@ import { EquipeService } from 'src/app/service/web/equipe.service';
 import { ReleaseNotesService } from 'src/app/service/web/release-notes-service.service';
 import { TracService } from 'src/app/service/web/trac.service';
 import { UsuarioService } from 'src/app/service/web/usuario.service';
+import { CardComponent } from 'src/app/shared/card/card.component';
 import { AmfUtil } from 'src/app/util/amf-util';
 import { DateField } from 'src/app/util/date-field-util';
 import { TableUtil } from 'src/app/util/table-util';
@@ -24,10 +27,12 @@ import { environment } from 'src/environments/environment';
   templateUrl: './release-notes.component.html',
   styleUrls: ['./release-notes.component.scss']
 })
-export class ReleaseNotesComponent implements OnInit {
-  @ViewChild('modal') modal;
-  @ViewChild('ngbTab') ngbTab;
-  @ViewChild('alterarTicket') alterarTicket;
+export class ReleaseNotesComponent {
+  // @ViewChild('modal') modal;
+  // @ViewChild('ngbTab') ngbTab;
+  // @ViewChild('alterarTicket') alterarTicket;
+  @ViewChild('card', { static: true }) card: CardComponent = new CardComponent();
+
 
   tableConfig = TableUtil.getConfig();
   selectionType = SelectionType;
@@ -43,7 +48,7 @@ export class ReleaseNotesComponent implements OnInit {
 
   isProjeto: boolean = false;
   isLoading: boolean = false;
-  
+
   valorFiltroEquipe: string = '';
   opcoesFiltroEquipe:any[] = [];
   cmbEquipe:any[] = [];
@@ -55,11 +60,9 @@ export class ReleaseNotesComponent implements OnInit {
     new Option("Projeto", FiltroConst.TIPO_PROJETO),
   ];
 
-  valorFiltroProjeto: string = '';
-  valorFiltroProduto: any[] = [];
-  opcoesFiltroProdutoProjeto:Option[] = [];
+  opcoesFiltroProdutoProjeto: any[] = [];
 
-  valorFiltroTipo: number = null;
+  valorFiltroTipo: number = 0;
   opcoesFiltroTipo:Option[] = [
     new Option("Alterações", "1"),
     new Option("Bugs", "2"),
@@ -69,6 +72,7 @@ export class ReleaseNotesComponent implements OnInit {
   valorFiltroVersaoAte: string = '';
   opcoesFiltroVersoes:any[] = [];
 
+  valorFiltro = new Array();
   listaParticipantesSelecionados: any[] = [];
   listaParticipantes: any[] = [];
   colunasParticipantes: any[] = [];
@@ -76,29 +80,28 @@ export class ReleaseNotesComponent implements OnInit {
   listaNotes: any[] = [];
   colunasNotes: any[] = [];
   ckMarcarTodos: boolean = true;
-  ckExibirHTML: boolean;
-  permiteExportar: boolean;
+  ckExibirHTML: boolean = false;
+  permiteExportar: boolean = false;
   taReleaseNotes: string = '';
 
-  constructor(
-    private _notificationService: NotificationService,
-    private _equipeService: EquipeService,
-    private _milestoneService: TracService,
-    private _produtoService: ProatpService,
-    private _usuarioService: UsuarioService,
-    private _releaseNotes: ReleaseNotesService,
-    private _alert: AlertService,
-    private _router: Router,
-  ) { }
+  constructor(private _notificationService: NotificationService,
+              private _equipeService: EquipeService,
+              private _milestoneService: TracService,
+              private _produtoService: ProatpService,
+              private _usuarioService: UsuarioService,
+              private _releaseNotes: ReleaseNotesService,
+              private _alert: AlertService,
+              private _router: Router,
+              private _homeComponent: HomeComponent) {}
 
-  ngOnInit() {
+  open(){
     this.listarEquipes();
     this.listarVersao();
     this.listarProdutos();
-    this.modal.show();
+    this.card.show();
   }
 
-  filtrarPor(resultadoFiltroOpcao):void{
+  filtrarPor(resultadoFiltroOpcao: string){
     if(resultadoFiltroOpcao == FiltroConst.TIPO_PRODUTO){
       this.isProjeto = false;
       this.listarProdutos();
@@ -109,68 +112,75 @@ export class ReleaseNotesComponent implements OnInit {
   }
 
   async listarProdutos():Promise<any>{
-    this.opcoesFiltroProdutoProjeto = [];
+    this.opcoesFiltroProdutoProjeto = []
     try{
       let res = await this._produtoService.listar([]);
       if(AmfUtil.validarResponse(res)){
         return res.data.body.map(
-          produto => {
-            this.opcoesFiltroProdutoProjeto.push(new Option(produto.descricao, produto.descricao));
+          (produto: any) => {
+            this.opcoesFiltroProdutoProjeto.push({'texto': produto.descricao, 'selected': false});
             this.opcoesFiltroProdutoProjeto = [... this.opcoesFiltroProdutoProjeto];
           }
         );
       }
-    }catch(e){
+    }catch(e: any){
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
       console.error('ReleaseNotes.listarProdutos', e);
     }
   }
-  
+
   async listarProjetos():Promise<any>{
-    this.opcoesFiltroProdutoProjeto = [];
+    this.opcoesFiltroProdutoProjeto = []
     try{
       let res = await this._milestoneService.listarMilestone([]);
       if(AmfUtil.validarResponse(res)){
         return res.data.body.map(
-          projeto => {
-            this.opcoesFiltroProdutoProjeto.push(new Option(projeto.name, projeto.name));
+          (projeto: any) => {
+            this.opcoesFiltroProdutoProjeto.push({'texto': projeto.name, 'selected': false});
             this.opcoesFiltroProdutoProjeto = [... this.opcoesFiltroProdutoProjeto];
           }
         );
       }
-    }catch(e){
+    }catch(e: any){
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
       console.error('ReleaseNotes.listarProjetos', e);
     }
   }
-  
+
   async listarVersao():Promise<any>{
     this.opcoesFiltroVersoes = [];
     try{
       let res = await this._milestoneService.listarVersionTrac();
       if(AmfUtil.validarResponse(res)){
         return res.data.body.map(
-          versao => {
+          (versao: any) => {
             this.opcoesFiltroVersoes.push(new Option(versao.name, versao.name));
             this.opcoesFiltroVersoes = [... this.opcoesFiltroVersoes];
           }
         );
       }
-    }catch(e){
+    }catch(e: any){
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
       console.error('ReleaseNotes.listarVersao', e);
     }
   }
-  
+
   async listar():Promise<any>{
     let filtros: Filtro[] = [];
     this.isLoading = true;
+    this.valorFiltro = new Array();
+
+    this.opcoesFiltroProdutoProjeto.forEach((opcoes: any) => {
+      if(opcoes.selected){
+        this.valorFiltro.push(opcoes.texto)
+      }
+    });
 
     if(this.valorFiltroOpcao == ""){
       this._notificationService.warning(NotificationConst.TITLE_ATENCAO, "É obrigatorio selecionar um filtro");
       return;
     }else{
-      if(this.valorFiltroProduto.length == 0 && this.valorFiltroProjeto == "" && this.valorFiltroVersaoDe == '' && this.valorFiltroVersaoAte == ''){
+      if(this.valorFiltro.length <= 0 && this.valorFiltroVersaoDe == '' && this.valorFiltroVersaoAte == ''){
         this._notificationService.warning(NotificationConst.TITLE_ATENCAO, "É obrigatorio ter pelo menos um filtro para listar");
         return;
       }
@@ -190,20 +200,18 @@ export class ReleaseNotesComponent implements OnInit {
     if(this.valorFiltroVersaoAte != ""){
       filtros.push(new Filtro(FiltroConst.RELEASE_NOTES_VERSAO_ATE, this.valorFiltroVersaoAte));
     }
-    if(this.valorFiltroProduto.length > 0){
-      let produtosString: string = "";
-      this.valorFiltroProduto.forEach(produto => {
-        if(produtosString == ''){
-          produtosString = produto;
+    if(this.valorFiltro.length > 0){
+      let valores: string = "";
+      this.valorFiltro.forEach(produto => {
+        if(valores == ''){
+          valores = produto;
         }else{
-          produtosString += "," + produto;
+          valores += "," + produto;
         }
       });
-      filtros.push(new Filtro(FiltroConst.RELEASE_NOTES_PRODUTO, produtosString));
+      this.valorFiltroOpcao == FiltroConst.TIPO_PRODUTO ? filtros.push(new Filtro(FiltroConst.RELEASE_NOTES_PRODUTO, valores)) : filtros.push(new Filtro(FiltroConst.RELEASE_NOTES_MILESTONE, valores));
     }
-    if(this.valorFiltroProjeto != ""){
-      filtros.push(new Filtro(FiltroConst.RELEASE_NOTES_MILESTONE, this.valorFiltroProjeto));
-    }
+
     if(this.ckExibirHTML){
       try{
         let res = await this._releaseNotes.listar(filtros);
@@ -211,7 +219,7 @@ export class ReleaseNotesComponent implements OnInit {
           this.onResultLista(res);
         }
         this.isLoading = false;
-      }catch(e){
+      }catch(e: any){
         this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
         console.error('ReleaseNotes.listar', e);
         this.isLoading = false;
@@ -223,7 +231,7 @@ export class ReleaseNotesComponent implements OnInit {
           if(AmfUtil.validarResponse(res)){
             this.onResultListarGrid(res);
           }
-        }catch(e){
+        }catch(e: any){
           this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
           console.error('ReleaseNotes.listar', e);
           this.isLoading = false;
@@ -234,7 +242,7 @@ export class ReleaseNotesComponent implements OnInit {
           if(AmfUtil.validarResponse(res)){
             this.onResultListarGrid(res);
           }
-        }catch(e){
+        }catch(e: any){
           this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
           console.error('ReleaseNotes.listar', e);
           this.isLoading = false;
@@ -243,15 +251,15 @@ export class ReleaseNotesComponent implements OnInit {
     }
   }
 
-  onResultListarGrid(resposta):void{
+  onResultListarGrid(resposta: any){
     let resultado: any[] = [];
     let totalTickets: any[] = [];
     let produtosTicket: any[] = [];
     let proximoTicket: Ticket = new Ticket();
     let versoes: any[] = [];
     let index: number = 1;
-    
-    this.ngbTab.select('notes');
+
+    // this.ngbTab.select('notes');
     this.listaNotes = [];
     this.listaNotesSelecionados = [];
     this.permiteExportar = false;
@@ -294,15 +302,15 @@ export class ReleaseNotesComponent implements OnInit {
       this.isLoading = false;
   }
 
-  onResultLista(resposta):void{
-    this.ngbTab.select('notes');
+  onResultLista(resposta: any):void{
+    // this.ngbTab.select('notes');
     this.taReleaseNotes = resposta.data.body;
     this.isLoading = false;
   }
 
   adicionarPequenasCorrecoesEmelhorias(produtosTicket: any[], versoes: any[]){
     let resultado: any[] = [];
-    let produtosSelecionados: string[] = this.valorFiltroProduto;
+    let produtosSelecionados: string[] = this.valorFiltro;
     let versaoSelecionada: any[] = [];
 
     let versaoDe = DateField.dateFormat("YYYY-MM-DD",this.valorFiltroVersaoDe).replace(/-/g,"");
@@ -346,15 +354,15 @@ export class ReleaseNotesComponent implements OnInit {
       let res = await this._equipeService.listar([]);
       if (AmfUtil.validarResponse(res)) {
         this.cmbEquipe = res.data.body.map(
-          equipe => {
+          (equipe: any) => {
             new Object({descricao:equipe.descricao, valor:equipe.id});
           }
         );
         this.opcoesFiltroEquipe = res.data.body.map(
-          equipe => new Option(equipe.descricao, equipe.id)
+          (equipe: any) => new Option(equipe.descricao, equipe.id)
         );
       }
-    } catch (e) {
+    } catch (e: any) {
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
       console.error('ReleaseNotes.listarEquipes', e);
     }
@@ -382,20 +390,20 @@ export class ReleaseNotesComponent implements OnInit {
       let res = await this._usuarioService.listar(filtros);
       if(AmfUtil.validarResponse(res)){
         this.listaUsuarios = res.data.body.map(
-          usuario => {
+          (usuario: Usuario) => {
             this.listaParticipantes.push(new Object({id: usuario.id, nome: usuario.nome, email: usuario.email, marcado: true, equipe: usuario.fkIdEquipePadrao}));
           }
         );
         this.listaParticipantes = [... this.listaParticipantes];
         this.listaParticipantesSelecionados = this.listaParticipantes;
       }
-    }catch(e){
+    }catch(e: any){
       console.error('ReleaseNotes.listarParticipantes', e);
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
     }
   }
 
-  onMarcarTodosChange(evento: MouseEvent):void{
+  onMarcarTodosChange():void{
     this.listaParticipantesSelecionados = [];
     this.listaParticipantes.forEach(participante => {
       participante.marcado = this.ckMarcarTodos;
@@ -420,18 +428,18 @@ export class ReleaseNotesComponent implements OnInit {
       }
     }
   }
-  
-  abreTicket(dados):void{
-    this.alterarTicket.abrirTicket(dados);
+
+  abreTicket(dados: any){
+    this._homeComponent.openTicket(dados)
     this.showAlterarTicket = true;
     this.showReleaseNotes = false;
   }
-  
-  buscarAnexos(row: Ticket):void{
+
+  buscarAnexos(row: Ticket){
     let link: string = environment.urlAnexo + ArquivoConst.DIRETORIO_RELEASE_NOTES_OS_ANEXO + "" + row.id + "/" + row.anexo[0].nome + row.anexo[0].tipo;
     window.open(link, "_blank");
   }
-  
+
   async exportarReleaseNotes():Promise<any>{
     if(this.permiteExportar){
       this._alert.questionYesNo(NotificationConst.TITLE_ATENCAO,"Deseja realmente exportar Release para site?", async ()=>{
@@ -445,14 +453,14 @@ export class ReleaseNotesComponent implements OnInit {
               this.enviarEmailGrupo();
             }
           }
-        }catch(e){
+        }catch(e: any){
           console.error('ReleaseNotes.exportarReleaseNotes', e);
           this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
         }
       });
     }
   }
-  
+
   async enviarEmailGrupo():Promise<any>{
       this._alert.questionYesNo(NotificationConst.TITLE_ATENCAO, `Deseja enviar e-mail para ${this.EMAIL_GRUPO}?`,async ()=>{
       let versaoProduto: any[] = [];
@@ -474,7 +482,7 @@ export class ReleaseNotesComponent implements OnInit {
         try{
           let res = await this._releaseNotes.enviarEmailGrupo(this.EMAIL_GRUPO, versaoProduto, produtoNome, tipoEmail);
           this.onResultEnviarEmailSite(res);
-        }catch(e){
+        }catch(e: any){
           console.error('ReleaseNotes.enviarEmailGrupo', e);
           this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
         }
@@ -484,7 +492,7 @@ export class ReleaseNotesComponent implements OnInit {
     });
   }
 
-  onResultEnviarEmailSite(res){
+  onResultEnviarEmailSite(res: any){
     if(AmfUtil.validarResponse(res)){
       if(res.data.body != ''){
         this._notificationService.success(NotificationConst.TITLE_SUCCESS, res.data.body);
@@ -513,13 +521,13 @@ export class ReleaseNotesComponent implements OnInit {
         }
       });
 
-      if(versoes.length > 0 && this.valorFiltroProduto.length > 0){
+      if(versoes.length > 0 && this.valorFiltro.length > 0){
         if(destinatarios.length > 0){
           if(this.listaNotesSelecionados.length > 0){
             try{
-              let res = await this._releaseNotes.enviarEmail(destinatarios, this.valorFiltroProduto, tipoEmail);
+              let res = await this._releaseNotes.enviarEmail(destinatarios, this.valorFiltro, tipoEmail);
               this.onResultEnviarEmail(res);
-            }catch(e){
+            }catch(e: any){
               console.error("ReleaseNotes.enviarEmail", e);
               this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
             }
@@ -535,7 +543,7 @@ export class ReleaseNotesComponent implements OnInit {
     })
   }
 
-  onResultEnviarEmail(res){
+  onResultEnviarEmail(res: any){
     if(res.data.body != ''){
       this._notificationService.success(NotificationConst.TITLE_SUCCESS, res.data.body);
     }
@@ -586,7 +594,7 @@ export class ReleaseNotesComponent implements OnInit {
 
             this._alert.questionDinamic("Exemplo de e-mail (não será exportado para site)", resposta,  "Enviar", "Voltar", ()=>this.enviarEmailGrupo());
           }
-        }catch(e){
+        }catch(e: any){
           console.error("ReleaseNotes.enviarEmailGrupoPrevisualizar", e);
           this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
         }
@@ -598,7 +606,7 @@ export class ReleaseNotesComponent implements OnInit {
     }
   }
 
-  async enviarEmailPrevisualizar(tipoEmail){
+  async enviarEmailPrevisualizar(tipoEmail: string){
     let destinatarios: string[] = [];
     let produtoNome: string[] = [];
 
@@ -621,7 +629,7 @@ export class ReleaseNotesComponent implements OnInit {
           let resposta: string = res.data.body;
           this._alert.questionDinamic("Exemplo de e-mail (não será exportado para site)", resposta,  "Enviar", "Voltar", ()=>this.enviarEmail());
         }
-      }catch(e){
+      }catch(e: any){
         console.error("ReleaseNotes.enviarEmailPrevisualizar", e);
         this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
       }
@@ -642,6 +650,6 @@ export class ReleaseNotesComponent implements OnInit {
   }
 
   close(){
-    this._router.navigate(['/home']);
+    this.card.hide();
   }
 }
