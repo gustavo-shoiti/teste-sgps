@@ -46,7 +46,7 @@
 
       <div class="col">
         <label for="" class="condensed col">Motivo:</label>
-        <textarea class="condensed" style="width: 100%; height: 100px;" formControlName="txtMotivo"
+        <textarea class="condensed" style="width: 100%; height: 100px; resize: none" formControlName="txtMotivo"
           [ngClass]="!this.formulario.controls['txtMotivo'].valid && this.formulario.controls['txtMotivo'].touched ? 'is-invalid':
         this.formulario.controls['txtMotivo'].touched && this.formulario.controls['txtMotivo'].valid ? 'is-valid' : null"></textarea>
       </div>

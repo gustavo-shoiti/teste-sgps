@@ -288,7 +288,7 @@ export class TelaOrdemServicoInformacoesTracComponent implements OnInit {
     let usuario: Usuario = this._usuarioStorage.get();
     usuario.filtros = res.data.body;
     this._usuarioStorage.set(usuario);
-
+    this.modal.hide();
     this.ordemServicoComponent.salvar(false, this.imprimirEmSeguida, this.eventoF3);
   }
 

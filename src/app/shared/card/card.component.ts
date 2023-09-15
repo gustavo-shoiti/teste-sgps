@@ -6,13 +6,14 @@ import { Component, ElementRef, Input, ViewChild} from '@angular/core';
   styleUrls: ['./card.component.scss']
 })
 
-export class CardComponent {
+export class CardComponent{
   @ViewChild('cardDraggable', { static: true }) cardDraggable!: ElementRef;
   @ViewChild('cardHeaderElement', { static: true }) cardHeaderElement!: ElementRef;
   @ViewChild('cardFooterElement', { static: true }) cardFooterElement!: ElementRef;
 
   @Input() footer = true;
   @Input() dialogClass = "w-75";
+
   public visible = false;
 
   dragging = false;
@@ -29,20 +30,15 @@ export class CardComponent {
   setElementDraggable() {
     const draggableElement = this.cardDraggable.nativeElement;
     const cardHeaderElement = this.cardHeaderElement.nativeElement;
-    const cardFooterElement = this.cardFooterElement.nativeElement;
 
-    cardHeaderElement.addEventListener('mousedown', (event: MouseEvent) => {
-      this.dragging = true;
-      this.initialX = event.clientX - draggableElement.offsetLeft;
-      this.initialY = event.clientY - draggableElement.offsetTop;
-      this.zIndex = CardComponent.zIndexCounter++
-    });
+    cardHeaderElement.addEventListener('mousedown', (event: any) => {
+      if(event.target.localName == "div"){
+        this.dragging = true;
+        this.initialX = event.clientX - draggableElement.offsetLeft;
+        this.initialY = event.clientY - draggableElement.offsetTop;
+        this.zIndex = CardComponent.zIndexCounter++
+      }
 
-    cardFooterElement.addEventListener('mousedown', (event: MouseEvent) => {
-      this.dragging = true;
-      this.initialX = event.clientX - draggableElement.offsetLeft;
-      this.initialY = event.clientY - draggableElement.offsetTop;
-      this.zIndex = CardComponent.zIndexCounter++
     });
 
     document.addEventListener('mousemove', (event: MouseEvent) => {
@@ -70,17 +66,18 @@ export class CardComponent {
     this.visible = true;
   }
 
-  doubleClick(){
-    switch (this.dialogClass) {
-      case 'w-100':
-        this.dialogClass = 'w-75'
-        break;
-      case 'w-75':
-        this.dialogClass = 'w-50'
-        break;
-      default:
-        this.dialogClass = 'w-100'
-        break;
+  doubleClick(event: any){
+    if(event.target.localName == "div")
+      switch (this.dialogClass) {
+        case 'w-100':
+          this.dialogClass = 'w-75'
+          break;
+        case 'w-75':
+          this.dialogClass = 'w-50'
+          break;
+        default:
+          this.dialogClass = 'w-100'
+          break;
+      }
     }
-  }
 }

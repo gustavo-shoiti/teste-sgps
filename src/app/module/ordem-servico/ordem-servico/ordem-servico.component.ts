@@ -88,9 +88,8 @@ export class TipoDeAtendimento {
 })
 
 export class OrdemServicoComponent {
+  @ViewChild('card', { static: true }) card!: CardComponent;
 
-  @ViewChild('ordemServicoComponet', { static: true }) ordemServicoComponet!: OrdemServicoComponent;
-  @ViewChild('card', { static: true }) card: CardComponent = new CardComponent();
   @ViewChild('modalDetalheAtendimento') modalDetalheAtendimento!: TelaCadastroDetalheAtendimentoComponent;
   @ViewChild('modalCadastroListagemOrdemServicoPrevisao') modalCadastroListagemOrdemServicoPrevisao!: TelaCadastroListagemOrdemServicoPrevisaoComponent;
   @ViewChild('modalCadastroListagemOrdemServicoTestado') modalCadastroListagemOrdemServicoTestado!: TelaCadastroListagemOrdemServicoTestadoComponent;
@@ -118,6 +117,9 @@ export class OrdemServicoComponent {
   @ViewChild("txtContatoHTML", { static: false }) txtContatoHTML!: ElementRef;
   @ViewChild("tituloAtendimentoAbertoInnerHTML") tituloAtendimentoAbertoInnerHTML!: ElementRef;
 
+  @ViewChild("tabDescricao") tabDescricao!: ElementRef;
+  @ViewChild("cvCadastroCliente") cvCadastroCliente!: ElementRef;
+
   @Output() close = new EventEmitter();
   @Input() abrirModal = "S";
 
@@ -134,7 +136,7 @@ export class OrdemServicoComponent {
   reabrirOS: boolean = false;
   apenasVisualizar: boolean = false;
   alterarOS: boolean = false;
-  visualizarHBoxEditar: boolean = true;
+  visualizarHBoxEditar: boolean = false;
   ticketExisteTrac: boolean = false;
   situacaoGeraOutroProcedimento: boolean = false;
   mostrarPrazoOS: boolean = false;
@@ -251,8 +253,8 @@ export class OrdemServicoComponent {
   dtTreinamentosDataAte: string = "";
 
   //------ngModel----abaMovimentação---
-  cmbDepartamento!: Option;
-  cmbUsuario!: Option;
+  cmbDepartamento: string = "";
+  cmbUsuario: string = "";
 
   //------ngModel----abaTrac---
   txtProdutoTrac: string = "";
@@ -380,6 +382,7 @@ export class OrdemServicoComponent {
     showToolbar: false,
     height: '150px',
     maxHeight: '150px',
+    minHeight: '150px',
     width: '100%',
     editable: true
   };
@@ -388,6 +391,7 @@ export class OrdemServicoComponent {
     showToolbar: false,
     height: '150px',
     maxHeight: '150px',
+    minHeight: '150px',
     width: '100%',
     editable: false
   };
@@ -427,14 +431,12 @@ export class OrdemServicoComponent {
     this.limparTela();
     this.card.hide();
     this.habilitaSalvar(false);
-
   }
 
   open() {
     this.carregarFormulario();
     this.loadPermissao();
     this.abrirOrdemServico()
-
   }
 
   abrirOrdemServico() {
@@ -939,9 +941,6 @@ export class OrdemServicoComponent {
     this.txtDetalhesDoAtendimento = "";
     this.txtSolucao = "";
     this.txtDetalhesDoCliente = "";
-    this.ordemServico = new OrdemServico();
-    this._gdComentariosTrac = new Array();
-    this.objetoAnexos = new Array<Anexo>();
     this.txtReabrirOSHTML.nativeElement.innerHTML = "";
     this.tituloInnerHTML.nativeElement.innerHTML = "";
     this.tituloAtendimentoAbertoInnerHTML.nativeElement.innerHTML = "";
@@ -949,9 +948,16 @@ export class OrdemServicoComponent {
     this.tituloButtonRetornoDaInnerHTML.nativeElement.innerHTML = "";
     this.tituloButtonContDaInnerHTML.nativeElement.innerHTML = "";
     this.tituloButtonContNaInnerHTML.nativeElement.innerHTML = "";
-
+    this.ordemServico = new OrdemServico();
+    this._gdComentariosTrac = new Array();
+    this.objetoAnexos = new Array<Anexo>();
+    this._gdOrdemServicoNotificacao = new Array();
+    this.cmbUsuario = "";
+    this.cmbDepartamento = "";
+    this.txtObservacao = "";
+    this.btnVincularOS = "C 0 D 0";
+    this.tabDescricao.nativeElement.click();
     this.carregarFormulario();
-
   }
 
   private desabilitarComboBox() {
@@ -1121,7 +1127,7 @@ export class OrdemServicoComponent {
     if (this.ordemServico.ultimoHistorico.tipoAtendimento == TipoAtendimento.VALOR_RETORNO) {
       if (this.ordemServico.ultimoHistorico.solicitaLigacao) {
         // Traz aberto já na aba de dados do cliente, para agilizar a ligação
-        // tbAbas.selectedChild = cvCadastroCliente;
+        this.cvCadastroCliente.nativeElement.click();
         this.listarClienteAgregado();
       }
     }
@@ -1313,24 +1319,24 @@ export class OrdemServicoComponent {
     this.tituloInnerHTML.nativeElement.innerHTML = `<label style="height: 0px;">${titulo}<label>`;
 
     this.tituloButtonContDaInnerHTML.nativeElement.addEventListener("click", () => {
-      this.buscarOrdemServico(this.txtReabrirOS);
       this.txtReabrirOS = codOrdContinuaDa;
+      this.buscarOrdemServico(this.txtReabrirOS);
     });
 
     this.tituloButtonContNaInnerHTML.nativeElement.addEventListener("click", () => {
-      this.buscarOrdemServico(this.txtReabrirOS);
       this.txtReabrirOS = codOrdContinuaNa;
+      this.buscarOrdemServico(this.txtReabrirOS);
     });
 
 
     this.tituloButtonRetornoDaInnerHTML.nativeElement.addEventListener("click", () => {
-      this.buscarOrdemServico(this.txtReabrirOS);
       this.txtReabrirOS = codOrdRetornoDa;
+      this.buscarOrdemServico(this.txtReabrirOS);
     });
 
     this.tituloButtonOrigenRetornoInnerHTML.nativeElement.addEventListener("click", () => {
-      this.buscarOrdemServico(this.txtReabrirOS);
       this.txtReabrirOS = codOrdOrigemRetorno;
+      this.buscarOrdemServico(this.txtReabrirOS);
     });
 
     this.tituloAtendimentoAbertoInnerHTML.nativeElement.addEventListener("click", () => {
@@ -3259,24 +3265,22 @@ export class OrdemServicoComponent {
 
   private abrirTelaTestado(isCliqueOpcaoRodape: boolean, automatico: boolean, fecharTelaOrdemServico: boolean): boolean {
 
-    // if (this.ordemServicoTestadoValido(isCliqueOpcaoRodape, automatico)) {
-    //   return true;
-    // }
+    if (this.ordemServicoTestadoValido(isCliqueOpcaoRodape, automatico)) {
+      return true;
+    }
 
-    // // this.telaCadastroListagemOrdemServicoTestado = new TelaCadastroListagemOrdemServicoTestadoComponent;
-    // this.telaCadastroListagemOrdemServicoTestado.ticketPossuiRevisao = this.ticketPossuiRevisao;
-    // this.telaCadastroListagemOrdemServicoTestado.fecharTelaOrdemServico = fecharTelaOrdemServico;
-    // this.telaCadastroListagemOrdemServicoTestado.ticketFoiTestado = this.ordemServicoTestada;
-    // this.telaCadastroListagemOrdemServicoTestado.idOrdemServico = this.ordemServico.id.toString();
-    // this.telaCadastroListagemOrdemServicoTestado.telaAnterior = this;
+    this.modalCadastroListagemOrdemServicoTestado.ticketPossuiRevisao = this.ticketPossuiRevisao;
+    this.modalCadastroListagemOrdemServicoTestado.fecharTelaOrdemServico = fecharTelaOrdemServico;
+    this.modalCadastroListagemOrdemServicoTestado.ticketFoiTestado = this.ordemServicoTestada;
+    this.modalCadastroListagemOrdemServicoTestado.idOrdemServico = this.ordemServico.id.toString();
+    this.modalCadastroListagemOrdemServicoTestado.telaAnterior = this;
 
-    // if (this.ordemServico.suptec.codsit != 0) {
-    //   this.telaCadastroListagemOrdemServicoTestado.apenasVisualizar = true;
-    // }
+    if (this.ordemServico.suptec.codsit != 0) {
+      this.modalCadastroListagemOrdemServicoTestado.apenasVisualizar = true;
+    }
 
-    // // this.telaCadastroListagemOrdemServicoTestado.telaAnterior = this.apenasVisualizar;
-    // this.telaCadastroListagemOrdemServicoTestado.open(testado => this.tratarResultadoTeste(testado));
-    // this.telaCadastroListagemOrdemServicoTestado.listarTicketTestado();
+    this.modalCadastroListagemOrdemServicoTestado.open((testado: any) => this.tratarResultadoTeste(testado));
+    this.modalCadastroListagemOrdemServicoTestado.listarTicketTestado();
 
 
     this.habilitaSalvar(true);
@@ -3445,7 +3449,7 @@ export class OrdemServicoComponent {
     this._cmbUsuario = new Array<any>();
     this._cmbUsuarioOption = new Array<any>();
 
-    this.cmbDepartamento = new Option('', '');
+    this.cmbDepartamento = "";
 
   }
 
@@ -3454,7 +3458,7 @@ export class OrdemServicoComponent {
     filtros.push(new Filtro(FiltroConst.USUARIO_BLOQUEADO, "n"));
 
     if (this.cmbDepartamento) {
-      filtros.push(new Filtro(FiltroConst.USUARIO_ID_DEPARTAMENTO, this.cmbDepartamento.value));
+      filtros.push(new Filtro(FiltroConst.USUARIO_ID_DEPARTAMENTO, this.cmbDepartamento));
     }
 
     try {
@@ -3529,14 +3533,14 @@ export class OrdemServicoComponent {
     let usuario: Usuario = new Usuario();
 
     await this._cmbUsuario.forEach(element => {
-      if (element.id == this.cmbUsuario.value) {
+      if (element.id == this.cmbUsuario) {
         usuario = element;
       }
     });
 
     let ordemServicoNotificacao: OrdemServicoNotificacao = new OrdemServicoNotificacao();
 
-    ordemServicoNotificacao.fkIdUsuario = Number(this.cmbUsuario.value);
+    ordemServicoNotificacao.fkIdUsuario = Number(this.cmbUsuario);
     ordemServicoNotificacao.fkIdOrdemServico = this.ordemServico.id;
     ordemServicoNotificacao.usuario = usuario as Usuario;
 
@@ -3928,5 +3932,4 @@ export class OrdemServicoComponent {
       this.gbComentariosTrac_itemClick(event.row.comentario);
     }
   }
-
 }
