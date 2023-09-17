@@ -1,6 +1,5 @@
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { Component, Input, OnInit, ViewChild } from '@angular/core';
-import { Router } from '@angular/router';
+import { Component, ViewChild } from '@angular/core';
 import { TableUtil } from 'src/app/util/table-util';
 import { TracService } from 'src/app/service/web/trac.service';
 import { Projeto } from 'src/app/model/web/projeto';
@@ -20,6 +19,7 @@ import { ProjetoService } from 'src/app/service/web/projeto.service';
 import { FiltroConst } from 'src/app/const/filtro-const';
 import { ModatpService } from 'src/app/service/sgps/modatp.service';
 import { CardComponent } from 'src/app/shared/card/card.component';
+import { AmfUtil } from 'src/app/util/amf-util';
 
 @Component({
   selector: 'app-novo-projeto',
@@ -29,11 +29,7 @@ import { CardComponent } from 'src/app/shared/card/card.component';
 export class NovoProjetoComponent{
   @ViewChild('card', { static: true }) card: CardComponent = new CardComponent();
 
-  rowsVersao = new Array<any>();
-  _tableConfig = TableUtil.getConfig();
   formulario!: FormGroup;
-
-  // @ViewChild('modalNovoProjeto') modalNovoProjeto;
 
   title: string = "";
 
@@ -58,8 +54,6 @@ export class NovoProjetoComponent{
   _auditorGCOptions = new Array<any>;
   _auditorDD = new Array<any>;
   _auditorDDOptions = new Array<any>;
-  _rowSelected = new Array<any>;
-
 
   codModulo: number = 0;
   codSla: number = 0;
@@ -78,15 +72,7 @@ export class NovoProjetoComponent{
 
   _diasDaSemana: Array<any> = [{ data: "Dom", label: "Domingo" }, { data: "Seg", label: "Segunda-Feira" }, { data: "Ter", label: "Terça-Feira" }, { data: "Qua", label: "Quarta-Feira" }, { data: "Qui", label: "Quinta-Feira" }, { data: "Sex", label: "Sexta-Feira" }, { data: "Sab", label: "Sábado" }];
 
-  _flexGrowRows = [
-    0.1, // checkbox
-    0.9, // parceiro
-  ];
-
-  @Input() abrirModal = "S";
-
-  constructor(private _router: Router,
-    private _tracService: TracService,
+  constructor(private _tracService: TracService,
     private _usuarioService: UsuarioService,
     private _proatpService: ProatpService,
     private _listarSGPSService: ListarSGPSService,
@@ -128,15 +114,14 @@ export class NovoProjetoComponent{
     this.listarVersoesAtivas();
     this.dtInicioProjSemAlteracao = new Date;
     this.dtFimProjSemAlteracao = new Date;
-    // this.modalNovoProjeto.show();
+    // this.card.show();
   }
 
   onClosed() {
-    this.card.hide()
-  }
+    this.carregarFormulario();
+    this.apenasVisualizar = false;
 
-  onGetMessages(): any {
-    return TableUtil.getMessagesDefault();
+    this.card.hide()
   }
 
   async listarVersoesAtivas() {
@@ -145,12 +130,11 @@ export class NovoProjetoComponent{
       let res = await this._tracService.listarVersionTrac();
       this._versoes = Object.assign(new Array(), res.data.body);
 
-      this._rowSelected = new Array();
       if (this.projeto.versoesAtivas != null) {
         for (let i = 0; i < this.projeto.versoesAtivas.length; i++) {
           for (let obj of this._versoes) {
             if (obj.name == this.projeto.versoesAtivas[i].nameVersionTrac) {
-              this._rowSelected.push(obj);
+              obj['check'] = true;
               break;
             }
           }
@@ -285,7 +269,6 @@ export class NovoProjetoComponent{
   }
 
   popularCampos() {
-    this._rowSelected = new Array();
     if (this.copiarProjeto) {
       this.projeto.id = 0;
     }
@@ -369,7 +352,7 @@ export class NovoProjetoComponent{
         for (let i = 0; i < this.projeto.versoesAtivas.length; i++) {
           for (let obj of this._versoes) {
             if (obj.name == this.projeto.versoesAtivas[i].nameVersionTrac) {
-              this._rowSelected.push(obj);
+              obj['check'] = true;
               break;
             }
           }
@@ -588,11 +571,13 @@ export class NovoProjetoComponent{
     this._versoesAtivas = new Array<any>();
     let formulario = this.formulario.value;
 
-    this._rowSelected.forEach(versoesSelect => {
-      this.versaoAtiva = new VersaoAtiva();
-      this.versaoAtiva.nameVersionTrac = versoesSelect.name;
-      this._versoesAtivas.push(this.versaoAtiva);
-    });
+    this._versoes.forEach(versao => {
+      if(versao.check){
+        this.versaoAtiva = new VersaoAtiva();
+        this.versaoAtiva.nameVersionTrac = versao.name;
+        this._versoesAtivas.push(this.versaoAtiva);
+      }
+    })
 
     this.projeto.versoesAtivas = this._versoesAtivas;
     this.projeto.milestoneAtivo = formulario.milestone;
@@ -804,6 +789,7 @@ export class NovoProjetoComponent{
   }
 
   async alterarRegistro(id: number) {
+    this.carregarFormulario();
     this.idProjeto = id;
 
     this.listarVersoesAtivas();
@@ -817,7 +803,7 @@ export class NovoProjetoComponent{
       this.btnSalvarEditar = true;
       this.editar();
     }
-    // this.modalNovoProjeto.show();
+    // this.card.show();
 
   }
 
@@ -839,7 +825,7 @@ export class NovoProjetoComponent{
         let milestoneExiste: Boolean = false;
         this.projeto = Object.assign(new Projeto(), res.data.body);
         for (let i = 0; i < this._milestone.length; i++) {
-          if (this._milestone[i].name = this.projeto.milestoneAtivo) {
+          if (this._milestone[i] == this.projeto.milestoneAtivo) {
             milestoneExiste = true;
             break;
           }
@@ -867,16 +853,20 @@ export class NovoProjetoComponent{
       filtro = new Filtro(FiltroConst.MILESTONE_NAME, this.projeto.milestoneAtivo);
       filtros.push(filtro);
       let res = await this._projetoService.localizarMilestone(filtros);
-
-      if (res != null) {
-        let milestone = Object.assign(new String(), res.data.body);
-        this._milestone.push(milestone[0]);
-        this.formulario.controls['milestone'].setValue(milestone.projeto);
+      if (AmfUtil.validarResponse(res)) {
+        let milestone = res.data.body;     
+        this._milestone.push(milestone);
+        this.formulario.controls['milestone'].setValue(milestone.name);
       }
     } catch (e: any) {
       console.error(e);
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
 
     }
+  }
+
+  chkMarcar_change(row: any){
+    let index = this._versoes.indexOf(row);
+    this._versoes[index].check ? this._versoes[index].check = false : this._versoes[index].check = true;
   }
 }

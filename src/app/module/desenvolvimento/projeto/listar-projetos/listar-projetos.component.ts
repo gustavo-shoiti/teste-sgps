@@ -8,11 +8,10 @@ import { EquipeService } from 'src/app/service/web/equipe.service';
 import { Component, ViewChild } from '@angular/core';
 import { AmfUtil } from 'src/app/util/amf-util';
 import { NotificationConst } from 'src/app/const/notification-const';
-import { TableUtil } from 'src/app/util/table-util';
 import { PermissionUtil } from 'src/app/util/permission-util';
-import { Router } from '@angular/router';
 import { CardComponent } from 'src/app/shared/card/card.component';
 import { Equipe } from 'src/app/model/web/equipe';
+import { HomeComponent } from 'src/app/component/home/home.component';
 
 @Component({
   selector: 'app-listar-projetos',
@@ -20,10 +19,8 @@ import { Equipe } from 'src/app/model/web/equipe';
   styleUrls: ['./listar-projetos.component.scss']
 })
 export class ListarProjetosComponent{
-  // @ViewChild('novoProjeto') novoProjeto: NovoProjetoComponent;
   @ViewChild('card') card!: CardComponent;
 
-  _tableConfig = TableUtil.getConfig();
   rows: any[] = [];
   filtro: any[] = [];
   colunas = [
@@ -50,7 +47,8 @@ export class ListarProjetosComponent{
               private notificationService: NotificationService,
               private alertService: AlertService,
               private usuarioStorageService: UsuarioStorageService,
-              private _router: Router) { }
+              private _homeComponent: HomeComponent) { 
+              }
 
   open(){
     this.loadEquipes();
@@ -62,10 +60,6 @@ export class ListarProjetosComponent{
     this.permissaoInserir = PermissionUtil.hasPermission(this.usuarioStorageService.get().permissoes, 'Projeto', 'inserir');
     this.permissaoAlterar = PermissionUtil.hasPermission(this.usuarioStorageService.get().permissoes, 'Projeto', 'alterar');
     this.permissaoExcluir = PermissionUtil.hasPermission(this.usuarioStorageService.get().permissoes, 'Projeto', 'excluir');
-  }
-
-  onGetMessages(): any {
-    return TableUtil.getMessagesDefault();
   }
 
   mostrarColunas() {
@@ -105,29 +99,31 @@ export class ListarProjetosComponent{
   }
 
   abrirNovoProjeto(){
-    // this.novoProjeto.apenasVisualizar = false;
-    // this.novoProjeto.copiarProjeto = false;
-    // this.novoProjeto.novoProjeto();
+    this._homeComponent.novoProjeto.open();
+    this._homeComponent.novoProjeto.apenasVisualizar = true;
+    this._homeComponent.novoProjeto.copiarProjeto = false;
+    this._homeComponent.novoProjeto.novoProjeto();
   }
 
   visualizar(row: any) {
-    // this.novoProjeto.apenasVisualizar = true;
-    // this.novoProjeto.copiarProjeto = false;
-    // this.novoProjeto.alterarRegistro(row.id);
+    this._homeComponent.novoProjeto.open();
+    this._homeComponent.novoProjeto.apenasVisualizar = true;
+    this._homeComponent.novoProjeto.copiarProjeto = false;
+    this._homeComponent.novoProjeto.alterarRegistro(row.id);
   }
 
   alterar(row: any) {
-    // this.novoProjeto.apenasVisualizar = false;
-    // this.novoProjeto.copiarProjeto = false;
-    // this.novoProjeto.alterarRegistro(row.id);
+    this._homeComponent.novoProjeto.open();
+    this._homeComponent.novoProjeto.apenasVisualizar = false;
+    this._homeComponent.novoProjeto.copiarProjeto = false;
+    this._homeComponent.novoProjeto.alterarRegistro(row.id);
   }
 
   copiar(row: any) {
-    // this.novoProjeto.apenasVisualizar = false;
-    // this.novoProjeto.localizar(row.id, true);
-    // this.novoProjeto.title = "Novo Projeto";
-    // this.novoProjeto.modalNovoProjeto.show();
-
+    this._homeComponent.novoProjeto.apenasVisualizar = false;
+    this._homeComponent.novoProjeto.localizar(row.id)
+    this._homeComponent.novoProjeto.title = "Novo Projeto";
+    this._homeComponent.novoProjeto.open();
   }
 
   async excluir(row: any){
