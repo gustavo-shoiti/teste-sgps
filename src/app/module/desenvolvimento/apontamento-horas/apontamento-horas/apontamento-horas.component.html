@@ -115,7 +115,7 @@
 
       <div class="row col">
         <div class="row col-md-3">
-          <div *ngIf="!this.selectTicket" class="col-3">
+          <div *ngIf="!this.selectTicket" class="col-10">
             <label class="condensed">Ticket:</label>
             <input type="number" class="form-control form-control-sm condensed" formControlName="txtTicket" [ngClass]="!this.formulario.controls['txtTicket'].valid &&
               this.formulario.controls['txtTicket'].touched
@@ -135,7 +135,7 @@
           <div *ngIf="this.selectTicket" class="col-10">
             <label class="condensed">Lista de ticket(s) em seu nome:</label>
             <ng-select [items]="ticketSelectOptions" formControlName="txtTicket" placeholder="Digite para pesquisar"
-              bindLabel="label" bindValue="value" type="search" class="form-control-sm condensed"
+              bindLabel="label" bindValue="value" type="search" class="form-control-sm condensed-select"
               (ngModelChange)="this.listTicket(false)">
             </ng-select>
           </div>
