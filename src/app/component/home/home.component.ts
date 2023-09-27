@@ -29,7 +29,7 @@ export class HomeComponent {
   @ViewChild('ataSP1SP', { static: true }) ataSP1SP!: AtaSp1Sp2Component;
   @ViewChild('listaParticipantesAta', { static: true }) listaParticipantesAta !: ListaParcipantesAtasComponent;
   @ViewChild('listaProjetos', { static: true }) listaProjetos !: ListarProjetosComponent;
-  @ViewChild('apontamentoHosras', { static: true }) apontamentoHosras !: ApontamentoHorasComponent;
+  @ViewChild('apontamentoHosras', { static: true }) apontamentoHoras !: ApontamentoHorasComponent;
   @ViewChild('novoProjeto', { static: true }) novoProjeto !: NovoProjetoComponent;
   @ViewChild('gerarPlanoProjeto', {static: true}) gerarPlanoProjeto!: GerarPlanoProjetoComponent;
   @ViewChild('compilarVersaoHarbourMelhoradaComponent', {static: true}) compilarVersaoHarbourMelhoradaComponent!: CompilarVersaoHarbourMelhoradaComponent;
@@ -41,61 +41,14 @@ export class HomeComponent {
   async openTicket(idCodOrd: number = 0) {
     await this.ticket.abrirTicket(idCodOrd)
     await this.ticket.localizarPelaListagem(idCodOrd);
+  }
 
-  }
-  openVersao() {
-    this.versao.show()
-  }
   openOrdemServico(idCodOrd: number = 0, alterarOS = true, apenasVisualizar = true, atualizaCamposTela = true, situacaoGeraOutroProcedimento = false) {
     this.ordemServico.buscarOrdemServico(idCodOrd.toString());
     this.ordemServico.apenasVisualizar = apenasVisualizar;
     this.ordemServico.alterarOS = alterarOS;
     this.ordemServico.atualizaCamposTela = atualizaCamposTela;
     this.ordemServico.situacaoGeraOutroProcedimento = situacaoGeraOutroProcedimento;
-  }
-
-  openAtaAlteracaoTicket() {
-    this.ataAlterarTicket.open();
-  }
-
-  openAtaRetrospectiva() {
-    this.ataRetrospectiva.open();
-  }
-
-  openAtaReview() {
-    this.ataReview.open();
-  }
-
-  openAtaSp1Sp2() {
-    this.ataSP1SP.open()
-  }
-
-  openListaParticipantesAta() {
-    this.listaParticipantesAta.open();
-  }
-
-  openListaProjetos() {
-    this.listaProjetos.open();
-  }
-
-  openApontamentoHoras() {
-    this.apontamentoHosras.open();
-  }
-
-  openNovoProjeto() {
-    this.novoProjeto.open();
-  }
-
-  openGerarPlanoProjeto() {
-    this.gerarPlanoProjeto.open();
-  }
-
-  openCompilarVersaoHarbourMelhoradaComponent(){
-    this.compilarVersaoHarbourMelhoradaComponent.open();
-  }
-
-  openReleaseNotes(){
-    this.releaseNotesComponent.open()
   }
 }
 

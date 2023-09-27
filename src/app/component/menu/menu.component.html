@@ -6,11 +6,11 @@
         <li class="menu-item dropdown" *ngFor="let item of MENUITEMS">
           <a class="dropdown-toggle"> <i class="{{item.icon}}" style="margin-right: 5px;"></i> {{item.name}}</a>
           <ul class="submenu">
-            <li class="submenu-item" *ngFor="let itenSub of item.children">
-              <a (click)="open(itenSub, itenSub.type == 'link', item)">{{itenSub.name}}</a>
+            <li class="submenu-item" *ngFor="let itenSub of item.children" >
+              <a (click)="open(itenSub, itenSub.type == 'link', item)" *ngIf="itenSub.children.length > 0 || itenSub.type == 'link'">{{itenSub.name}}</a>
               <ul class="submenu-subitem" >
                 <li *ngFor="let itenSub2 of itenSub.children " (click)="open(itenSub2, itenSub2.type == 'link', item)">
-                  <a>{{itenSub2.name}}</a>
+                  <a >{{itenSub2.name}}</a>
                 </li>
               </ul>
             </li>

@@ -3,7 +3,9 @@ import { CookieService } from 'ngx-cookie-service';
 import { HomeComponent } from 'src/app/component/home/home.component';
 import { TokenCookieService } from 'src/app/cookie/token-cookie.service';
 import { Usuario } from 'src/app/model/web/usuario';
+import { UsuarioPermissao } from 'src/app/model/web/usuario-permissao';
 import { AuthService } from 'src/app/service/auth/auth.service';
+import { UtilitarioService } from 'src/app/service/web/utilitario.service';
 import { UsuarioStorageService } from 'src/app/storage/web/usuario-storage.service';
 
 @Component({
@@ -87,7 +89,6 @@ export class MenuComponent {
         },
         {
           state: "projeto",
-          short_label: "P",
           name: "Projeto",
           type: "sub",
           children: [
@@ -230,6 +231,7 @@ export class MenuComponent {
   _tokenCookie: TokenCookieService;
   usuario: Usuario = new Usuario;
   childrens =  new Array();
+  permissoes = new Array<UsuarioPermissao>();
 
   constructor(private home: HomeComponent,
               private authService: AuthService,
@@ -237,6 +239,8 @@ export class MenuComponent {
               private _cookieService: CookieService){
     this._tokenCookie = new TokenCookieService(this._cookieService);
     this.usuario = usuarioStorageService.get();
+    this.permissoes = this.usuarioStorageService.get().permissoes;
+    this.getPermissao();
   }
 
   getMenu(): any[]{
@@ -251,7 +255,7 @@ export class MenuComponent {
     if (link){
       switch (tab.state) {
         case 'versao-sistema':
-          this.home.openVersao()
+          this.home.versao.show()
           break;
         case 'alterar-ticket':
           this.home.openTicket()
@@ -260,37 +264,37 @@ export class MenuComponent {
           this.home.openOrdemServico()
           break;
         case 'ata-alteracao-ticket':
-          this.home.openAtaAlteracaoTicket()
+          this.home.ataAlterarTicket.open()
           break;
         case 'ata-retrospectiva':
-          this.home.openAtaRetrospectiva()
+          this.home.ataRetrospectiva.open()
           break;
         case 'ata-review':
-          this.home.openAtaReview()
+          this.home.ataReview.open()
           break;
         case 'ata-sp1-sp2':
-          this.home.openAtaSp1Sp2()
+          this.home.ataSP1SP.open()
           break;
         case 'lista-participantes-ata':
-          this.home.openListaParticipantesAta()
+          this.home.listaParticipantesAta.open()
         break;
         case 'listar-projetos':
-          this.home.openListaProjetos()
+          this.home.listaProjetos.open()
         break;
         case 'novo-apontamento':
-          this.home.openApontamentoHoras()
+          this.home.apontamentoHoras.open()
         break;
         case 'novo-projeto':
-          this.home.openNovoProjeto()
+          this.home.novoProjeto.open()
         break;
         case 'gerar-plano-projeto':
-          this.home.openGerarPlanoProjeto()
+          this.home.gerarPlanoProjeto.open()
         break;
         case 'compilar-versao-harbour-melhorada':
-          this.home.openCompilarVersaoHarbourMelhoradaComponent()
+          this.home.compilarVersaoHarbourMelhoradaComponent.open()
         break;
         case 'release-notes':
-          this.home.openReleaseNotes()
+          this.home.releaseNotesComponent.open()
         break;
         default:
           break;
@@ -298,8 +302,48 @@ export class MenuComponent {
     }
   }
 
-  permissoes(){
-    let permissao = this.usuarioStorageService.get().permissoes;
+  async getPermissao() {
+    const MENUITEMSPermissao: any[] = JSON.parse(JSON.stringify(this.MENUITEMS));
+    MENUITEMSPermissao.forEach((menu, i) => {
+      if (menu.children) {
+        menu.children.forEach((submenu: any, j: number) => {
+          if (submenu.children) {
+            submenu.children = submenu.children.filter((subsubmenu: any) => {
+              return this.validaMenu(subsubmenu.permission.rotina, subsubmenu.permission.item);
+            });
+          }
+        });
+      }
+
+      if (!this.validaMenu(menu.permission.rotina, menu.permission.item)) {
+        MENUITEMSPermissao.splice(i, 1);
+      }
+
+      if(MENUITEMSPermissao[i].children.lenght == 0){
+        MENUITEMSPermissao[i].children.splice(i, 1);
+
+      }
+    });
+    this.MENUITEMS =  MENUITEMSPermissao
+  }
+
+  validaMenu(rotina: string, item: string) {
+    let permissao;
+    if (rotina === "") {
+      return true;
+    }
+    permissao = this.permissoes.find(p => p.permissao.rotina === rotina);
+
+    switch (item) {
+      case 'inserir':
+        return permissao?.inserir == "S";
+      case 'alterar':
+        return permissao?.alterar != "S";
+      case 'listar':
+        return permissao?.listar != "S";
+      default:
+        return false;
+    }
   }
 
   logOff(){
