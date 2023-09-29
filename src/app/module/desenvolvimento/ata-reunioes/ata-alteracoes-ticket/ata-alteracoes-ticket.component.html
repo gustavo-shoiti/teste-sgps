@@ -1,4 +1,4 @@
-<app-card #card [dialogClass]="'w-100'" [footer]="canvasAta">
+<app-card *ngIf="visible" [dialogClass]="'w-100'" [footer]="canvasAta">
   <div class="app-card-header col row">
     <div class="col">
       <label class="col">{{tituloJanela}}</label>

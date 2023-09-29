@@ -19,8 +19,6 @@ import { HomeComponent } from 'src/app/component/home/home.component';
   styleUrls: ['./listar-projetos.component.scss']
 })
 export class ListarProjetosComponent{
-  @ViewChild('card') card!: CardComponent;
-
   rows: any[] = [];
   filtro: any[] = [];
   colunas = [
@@ -41,19 +39,20 @@ export class ListarProjetosComponent{
   permissaoInserir: Boolean = false;
   permissaoAlterar: Boolean = false;
   permissaoExcluir: Boolean = false;
+  visible: boolean = false
 
   constructor(private equipeService: EquipeService,
               private projetoService: ProjetoService,
               private notificationService: NotificationService,
               private alertService: AlertService,
               private usuarioStorageService: UsuarioStorageService,
-              private _homeComponent: HomeComponent) { 
+              private _homeComponent: HomeComponent) {
               }
 
   open(){
     this.loadEquipes();
     this.loadPermissao();
-    this.card.show()
+    this.visible = true;
   }
 
   async loadPermissao() {
@@ -140,7 +139,7 @@ export class ListarProjetosComponent{
   }
 
   onClose(){
-    this.card.hide()
+    this.visible = false;
   }
 
 }

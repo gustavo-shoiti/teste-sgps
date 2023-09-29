@@ -1,4 +1,4 @@
-import { Component, ElementRef, Input, ViewChild} from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, OnInit, ViewChild} from '@angular/core';
 
 @Component({
   selector: 'app-card',
@@ -6,7 +6,7 @@ import { Component, ElementRef, Input, ViewChild} from '@angular/core';
   styleUrls: ['./card.component.scss']
 })
 
-export class CardComponent{
+export class CardComponent implements OnInit{
   @ViewChild('cardDraggable', { static: true }) cardDraggable!: ElementRef;
   @ViewChild('cardHeaderElement', { static: true }) cardHeaderElement!: ElementRef;
   @ViewChild('cardFooterElement', { static: true }) cardFooterElement!: ElementRef;
@@ -25,6 +25,11 @@ export class CardComponent{
 
   constructor(){
     this.zIndex = CardComponent.zIndexCounter ++;
+  }
+
+  ngOnInit(): void {
+    this.zIndex = CardComponent.zIndexCounter ++;
+    this.setElementDraggable();
   }
 
   setElementDraggable() {
@@ -55,16 +60,6 @@ export class CardComponent{
     });
   }
 
-  public hide(){
-    this.visible = false;
-  }
-
-  public show(){
-    this.zIndex = CardComponent.zIndexCounter ++;
-    this.setElementDraggable();
-
-    this.visible = true;
-  }
 
   doubleClick(event: any){
     if(event.target.localName == "div")

@@ -27,8 +27,6 @@ import { AmfUtil } from 'src/app/util/amf-util';
   styleUrls: ['./novo-projeto.component.scss']
 })
 export class NovoProjetoComponent{
-  @ViewChild('card', { static: true }) card: CardComponent = new CardComponent();
-
   formulario!: FormGroup;
 
   title: string = "";
@@ -63,6 +61,7 @@ export class NovoProjetoComponent{
   btnSalvarEditar: boolean = true;
   apenasVisualizar = false;
   checkVersao: boolean = false;
+  visible: boolean = false;
 
   dtInicioProjSemAlteracao: Date = new Date();
   dtFimProjSemAlteracao: Date = new Date();
@@ -87,8 +86,7 @@ export class NovoProjetoComponent{
   }
 
   open(){
-    this.card.show();
-
+    this.visible = true;
     this.title = "Novo Projeto";
     this.listarMilestones();
     this.listarUsuario();
@@ -121,7 +119,7 @@ export class NovoProjetoComponent{
     this.carregarFormulario();
     this.apenasVisualizar = false;
 
-    this.card.hide()
+    this.visible = false;
   }
 
   async listarVersoesAtivas() {
@@ -589,7 +587,7 @@ export class NovoProjetoComponent{
 
     this.projeto.codCategoriaPadrao = formulario.categoria;
     //Sla
-    let sla = this._sla.find(sla => sla.id == formulario.sla);   
+    let sla = this._sla.find(sla => sla.id == formulario.sla);
     this.projeto.prioridade = sla.id;
     this.projeto.descricaoPrioridade = sla.tipo;
     this.projeto.codModuloPadrao = formulario.modulo;
@@ -854,7 +852,7 @@ export class NovoProjetoComponent{
       filtros.push(filtro);
       let res = await this._projetoService.localizarMilestone(filtros);
       if (AmfUtil.validarResponse(res)) {
-        let milestone = res.data.body;     
+        let milestone = res.data.body;
         this._milestone.push(milestone);
         this.formulario.controls['milestone'].setValue(milestone.name);
       }

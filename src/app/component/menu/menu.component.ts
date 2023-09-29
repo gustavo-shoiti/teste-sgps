@@ -258,7 +258,7 @@ export class MenuComponent {
           this.home.versao.show()
           break;
         case 'alterar-ticket':
-          this.home.openTicket()
+          this.home.openTicket();
           break;
         case 'ordem-servico':
           this.home.openOrdemServico()
@@ -338,9 +338,9 @@ export class MenuComponent {
       case 'inserir':
         return permissao?.inserir == "S";
       case 'alterar':
-        return permissao?.alterar != "S";
+        return permissao?.alterar == "S";
       case 'listar':
-        return permissao?.listar != "S";
+        return permissao?.listar == "S";
       default:
         return false;
     }

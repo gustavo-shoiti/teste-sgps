@@ -33,9 +33,6 @@ import { OrdemServicoService } from 'src/app/service/web/ordem-servico.service';
   styleUrls: ['./ata-sp1-sp2.component.scss']
 })
 export class AtaSp1Sp2Component {
-
-  @ViewChild('card') card!: CardComponent;
-
   formulario!: FormGroup;
 
   //------informações------
@@ -107,6 +104,7 @@ export class AtaSp1Sp2Component {
   btnNovoAmbiente: boolean = false;
   bntNovaMelhoria: boolean = false;
   bntNovoTreinamento: boolean = false;
+  visible: boolean = false;
 
   _tableConfig = TableUtil.getConfig();
 
@@ -134,7 +132,7 @@ export class AtaSp1Sp2Component {
     this.vbAbas = true;
     this._cmbLocal = "Sala de desenvolvimento";
     this.loadFormulario();
-    this.card.show();
+    this.visible = true;
   }
 
   loadFormulario() {
@@ -769,6 +767,6 @@ export class AtaSp1Sp2Component {
   }
 
   onClose() {
-    this.card.hide();
+    this.visible = false;
   }
 }

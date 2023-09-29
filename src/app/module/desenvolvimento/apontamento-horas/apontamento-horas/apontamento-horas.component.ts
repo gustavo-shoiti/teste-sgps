@@ -29,7 +29,6 @@ import { TicketService } from 'src/app/service/web/ticket.service';
 import { AtividadeGeralService } from 'src/app/service/web/atividade-geral.service';
 import { ObjetoUtil } from 'src/app/service/util/objeto-util';
 import { Projeto } from 'src/app/model/web/projeto';
-import { CardComponent } from 'src/app/shared/card/card.component';
 import { HomeComponent } from 'src/app/component/home/home.component';
 
 @Component({
@@ -38,8 +37,6 @@ import { HomeComponent } from 'src/app/component/home/home.component';
   styleUrls: ['./apontamento-horas.component.scss']
 })
 export class ApontamentoHorasComponent {
-  @ViewChild('card', { static: true }) card: CardComponent = new CardComponent();
-
   styleProgress!: { color: string, backgroundColor: string, width: string };
 
   formulario!: FormGroup;
@@ -51,6 +48,7 @@ export class ApontamentoHorasComponent {
   equipeSemProjeto: boolean = false
   algumaEquipeSemProjeto: boolean = false;
   selectTicket: boolean = false;
+  visible: boolean = false;
 
   _cmbUsuarios = new Array();
   tecnicos = new Array();
@@ -96,7 +94,6 @@ export class ApontamentoHorasComponent {
     private _feriadoService: FeriadoService,
     private _ticketService: TicketService,
     private _notificationService: NotificationService,
-    private _router: Router,
     private _usuarioAcaoStorageService: UsuarioAcaoStorageService,
     private _homeComponent: HomeComponent) {
     this.carregarFormulario();
@@ -109,7 +106,7 @@ export class ApontamentoHorasComponent {
   }
 
   async open() {
-    this.card.show();
+    this.visible = true;
     this._usuario = this._usuarioStorage.get();
     this._usuarioAcao = Object.assign(new Array(), this._usuarioAcaoStorageService.get());
 
@@ -174,7 +171,7 @@ export class ApontamentoHorasComponent {
     this.apenasVisualizar = false;
     this.visualizarIcones = true;
 
-    this.card.show();
+    this.visible = false;
   }
 
   listTicket(select: boolean) {
@@ -1057,7 +1054,7 @@ export class ApontamentoHorasComponent {
   }
 
   closed() {
-    this.card.hide();
+    this.visible = false;
   }
 
   private async carregartickets() {

@@ -1,4 +1,4 @@
-<app-card #alterarTicket #card [dialogClass]="'w-100'">
+<app-card #alterarTicket #card *ngIf="visible" [dialogClass]="'w-100'">
   <div class="app-card-header col row">
     <div class="col">
       <label class="col">{{titulo}}</label>

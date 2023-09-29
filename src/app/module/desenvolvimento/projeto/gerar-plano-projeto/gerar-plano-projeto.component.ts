@@ -50,7 +50,6 @@ export class ItemAnalise {
   styleUrls: ['./gerar-plano-projeto.component.scss']
 })
 export class GerarPlanoProjetoComponent implements OnInit {
-  @ViewChild('card') card!: CardComponent;
   @ViewChild('paginaGerada') paginaGerada!: ElementRef;
   @ViewChild('revisao') revisao!: ElementRef;
 
@@ -59,28 +58,6 @@ export class GerarPlanoProjetoComponent implements OnInit {
     { label: "Média", value: "2" },
     { label: "Baixa", value: "1" }
   ];
-
-  // columnsTreinamento = new SgGridBuilder()
-  //   .column("Data", "data", inputDate(), 3)
-  //   .column("Assunto", "assunto", inputString(10), 7)
-  //   .column("Local", "local", inputString(10), 6)
-  //   .column("Horário", "horario", inputHour(), 3)
-  //   .column("Carga Horária", "cargaHoraria", inputHour(), 3)
-  //   .column("Instrutor", "instrutor", inputString(10), 6)
-  //   .build();
-
-  // columnsAnalise = new SgGridBuilder()
-  //   .column("Data de identificação", "dataIdentificacao", inputDate(), 5)
-  //   .column("Risco", "risco", inputString(10), 6)
-  //   .column("Fonte", "fonte", inputString(10), 6)
-  //   .column("Probabilidade", "probabilidade", inputSelect(this.OPCOES), 5)
-  //   .column("Impacto", "impacto", inputSelect(this.OPCOES), 5)
-  //   .column("Exposição", "exposicao", inputString(10), 4)
-  //   .column("Ação", "acao", inputString(10), 5)
-  //   .build();
-
-  // refreshModel: () => void;
-  // configureRefreshModel = this.setRefreshModel.bind(this);
 
   _rows_equipe = new Array();
   _gdEquipe = new Array();
@@ -113,6 +90,7 @@ export class GerarPlanoProjetoComponent implements OnInit {
   btnAnalise: Boolean = true;
   carregando: Boolean = false;
   disabledTab: boolean = true;
+  visible: boolean = false;
 
   constructor(private _utilitarioService: UtilitarioService,
     private _equipeService: EquipeService,
@@ -131,7 +109,7 @@ export class GerarPlanoProjetoComponent implements OnInit {
   }
 
   open() {
-    this.card.show()
+    this.visible = true;
     this.buscarDataServidor();
     this.listarEquipe();
   }
@@ -600,7 +578,7 @@ export class GerarPlanoProjetoComponent implements OnInit {
   }
 
   close() {
-    this.card.hide()
+    this.visible = false;
     this.carregarForm();
     this._gdTreinamentos = [];
     this._gdAnaliseRisco = [];

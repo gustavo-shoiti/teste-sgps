@@ -19,7 +19,6 @@ import { CompilacaoHarbourRepositorioComponent } from './modal/compilacao-harbou
 })
 
 export class CompilarVersaoHarbourMelhoradaComponent {
-  @ViewChild('card', { static: true }) card: CardComponent = new CardComponent();
   @ViewChild('modalVisualizarProblemasCompilacaoHarbour') modalVisualizarProblemasCompilacaoHarbour!: VisualizarProblemaCompilacaoHarbourComponent;
   @ViewChild('modalCompilacaoHarbourRepositorio') modalCompilacaoHarbourRepositorio!: CompilacaoHarbourRepositorioComponent;
 
@@ -52,6 +51,8 @@ export class CompilarVersaoHarbourMelhoradaComponent {
   filtroValido = false;
   filtroSelecionados = new Array()
 
+  visible = false;
+
   constructor(private _compilacaoHarbourService: CompilacaoHarbourService,
               private _alertService: AlertService,
               private  _notificationService: NotificationService) {}
@@ -59,7 +60,7 @@ export class CompilarVersaoHarbourMelhoradaComponent {
   open(){
     this.carregarFiltros();
     this.atualizarGrid();
-    this.card.show();
+    this.visible = true
   }
 
   adicionarLinha(){
@@ -467,7 +468,7 @@ export class CompilarVersaoHarbourMelhoradaComponent {
   }
 
   closed(){
-    this.card.hide();
+    this.visible = false;
   }
 
 }

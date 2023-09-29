@@ -26,7 +26,6 @@ import { SelectionType } from '@swimlane/ngx-datatable';
 import { AtaAcaoCorretivaService } from 'src/app/service/web/ata-acao-corretiva.service';
 import { AtaAnaliseRiscoService } from 'src/app/service/web/ata-analise-riscoservice';
 import { EquipeService } from 'src/app/service/web/equipe.service';
-import { CardComponent } from 'src/app/shared/card/card.component';
 
 @Component({
   selector: 'app-ata-retrospectiva',
@@ -34,8 +33,6 @@ import { CardComponent } from 'src/app/shared/card/card.component';
   styleUrls: ['./ata-retrospectiva.component.scss']
 })
 export class AtaRetrospectivaComponent {
-  @ViewChild('card', { static: true }) card: CardComponent = new CardComponent();
-
   formulario!: FormGroup;
 
   _milestoneSelectOptions = new Array();
@@ -62,6 +59,7 @@ export class AtaRetrospectivaComponent {
   bntNovoAnalise: boolean = false;
   marcarTodos: boolean = false;
   bntNovaAcao: boolean = false;
+  visible: boolean = false;
 
   SelectionType = SelectionType;
   ataPreenchida: TicketChange = new TicketChange();
@@ -140,7 +138,7 @@ export class AtaRetrospectivaComponent {
     this.telaPreview = false;
     this.chkEnviarLink = true;
     this.loadEquipes();
-    this.card.show();
+    this.visible = true;
   }
 
   loadFormulario() {
@@ -985,6 +983,6 @@ export class AtaRetrospectivaComponent {
   }
 
   onClose(){
-    this.card.hide();
+    this.visible = false;
   }
 }

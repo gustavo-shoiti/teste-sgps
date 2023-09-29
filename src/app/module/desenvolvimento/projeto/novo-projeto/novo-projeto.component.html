@@ -1,4 +1,4 @@
-<app-card #card [dialogClass]="'w-75'">
+<app-card *ngIf="visible" [dialogClass]="'w-75'">
   <div class="app-card-header col row">
     <div class="col">
       <label class="col">{{this.title}}</label>
@@ -408,7 +408,7 @@
       <button *ngIf="!this.btnSalvarEditar" class="btn btn-primary condensed-alinhado col" type="button" value="Editar"
         (click)="editar()"><i class="icofont icofont-ui-edit"></i> Editar</button>
       <button class="btn btn-danger condensed-alinhado col" type="button" value="cancelar"
-      (click)="cancelar()"><i class="icofont icofont-close-circled"></i> Cancelar</button> 
+      (click)="cancelar()"><i class="icofont icofont-close-circled"></i> Cancelar</button>
     </div>
   </div>
 

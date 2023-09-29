@@ -18,16 +18,13 @@ import { Equipe } from 'src/app/model/web/equipe';
 import { AmfUtil } from 'src/app/util/amf-util';
 import { UtilitarioService } from 'src/app/service/web/utilitario.service';
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { Router } from '@angular/router';
 import { DateField } from 'src/app/util/date-field-util';
-import { ModalBasicComponent } from 'src/app/shared/modal-basic/modal-basic.component';
 import { Milestone } from 'src/app/model/trac/milestone';
 import { OrdemServicoComponent } from 'src/app/module/ordem-servico/ordem-servico/ordem-servico.component';
 import { SelectionType } from '@swimlane/ngx-datatable';
 import { UsuarioStorageService } from 'src/app/storage/web/usuario-storage.service';
 import { OrdemServicoService } from 'src/app/service/web/ordem-servico.service';
 import { TicketChangeService } from 'src/app/service/web/ticket-change.service';
-import { CardComponent } from 'src/app/shared/card/card.component';
 
 @Component({
   selector: 'app-ata-alteracoes-ticket',
@@ -35,7 +32,6 @@ import { CardComponent } from 'src/app/shared/card/card.component';
   styleUrls: ['./ata-alteracoes-ticket.component.scss']
 })
 export class AtaAlteracoesTicketComponent {
-  @ViewChild('card', { static: true }) card: CardComponent = new CardComponent();
   @ViewChild('ordemServico', { static: true }) ordemServico!: OrdemServicoComponent;
 
   formulario!: FormGroup;
@@ -91,6 +87,7 @@ export class AtaAlteracoesTicketComponent {
   canvasPreview: boolean = false;
   chkEnviarLink: boolean = true;
   marcarTodos: boolean = false;
+  visible: boolean = false
 
   lblQtdeTicketRemovidos: number = 0;
   lblQtdeTicketSubstituidos: number = 0;
@@ -118,7 +115,7 @@ export class AtaAlteracoesTicketComponent {
     this.tituloJanela = this.tituloBase;
     this.loadDataAtualServidor();
     this.loadEquipes();
-    this.card.show();
+    this.visible = true;
   }
 
   loadEquipes() {
@@ -744,7 +741,7 @@ export class AtaAlteracoesTicketComponent {
 
   onCloseModal(){
     this.cancelar();
-    this.card.hide();
+    this.visible = false;
   }
 
   cancelar(){

@@ -1,4 +1,4 @@
-import { Component, ElementRef, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { HomeComponent } from 'src/app/component/home/home.component';
 import { CardComponent } from 'src/app/shared/card/card.component';
 import { AngularEditorConfig } from '@kolkov/angular-editor';
@@ -58,8 +58,7 @@ import { ModalMotivoPontoAlteradoComponent } from './modal-motivo-ponto-alterado
   templateUrl: './alterar-ticket.component.html',
   styleUrls: ['./alterar-ticket.component.scss']
 })
-export class AlterarTicketComponent {
-  @ViewChild('card', { static: true }) card: CardComponent = new CardComponent();
+export class AlterarTicketComponent{
 
   @ViewChild('modalListagemApontamento') modalListagemApontamento!: ModalListagemApontamentoComponent;
   @ViewChild('modalMotivoPontoAlterado') modalMotivoPontoAlterado!: ModalMotivoPontoAlteradoComponent;
@@ -103,6 +102,7 @@ export class AlterarTicketComponent {
   loading: boolean = false;
   abaSituacao: boolean = false;
   salvando: boolean = false;
+  visible: boolean = false;
 
   editorConfig: AngularEditorConfig = {
     editable: true,
@@ -236,6 +236,7 @@ export class AlterarTicketComponent {
     );
   }
 
+
   abrirTicket(id: number) {
     this.abrirTelaTicket();
     if(id == 0)
@@ -245,7 +246,7 @@ export class AlterarTicketComponent {
 
   async abrirTelaTicket() {
     this.objetoAnexos = [];
-    this.card.show()
+    this.visible = true;
     await this.dadosUsuario();
     this.dadosParametro();
     this.listarTipoRetrabalho();
@@ -352,8 +353,8 @@ export class AlterarTicketComponent {
   }
 
   onClose() {
+    this.visible = false;
     this.limparTodosCampos();
-    this.card.hide();
   }
 
   //router
@@ -2022,10 +2023,6 @@ export class AlterarTicketComponent {
 
     this.homeComponent.openOrdemServico(this.codOrd, true, true);
 
-  }
-
-  hide(){
-    this.card.hide()
   }
 
   desfazer(){

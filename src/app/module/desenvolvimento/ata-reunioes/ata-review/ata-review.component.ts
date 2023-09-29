@@ -19,7 +19,6 @@ import { ProjetoService } from 'src/app/service/web/projeto.service';
 import { TicketChangeService } from 'src/app/service/web/ticket-change.service';
 import { TicketService } from 'src/app/service/web/ticket.service';
 import { UsuarioService } from 'src/app/service/web/usuario.service';
-import { CardComponent } from 'src/app/shared/card/card.component';
 import { UsuarioStorageService } from 'src/app/storage/web/usuario-storage.service';
 import { AmfUtil } from 'src/app/util/amf-util';
 import { DateField } from 'src/app/util/date-field-util';
@@ -31,7 +30,6 @@ import { TableUtil } from 'src/app/util/table-util';
   styleUrls: ['./ata-review.component.scss']
 })
 export class AtaReviewComponent {
-  @ViewChild('card') card!: CardComponent
   formulario!: FormGroup;
 
   title = "Ata de Review";
@@ -48,6 +46,7 @@ export class AtaReviewComponent {
   chkEnviarLink: boolean = false;
   btnExportar: boolean = false;
   salvarSemExportar: boolean = false;
+  visible: boolean = false;
 
   _equipesSelectOptions = new Array();
   _equipes = new Array<Equipe>();
@@ -131,7 +130,7 @@ export class AtaReviewComponent {
     this.tituloBase = "Ata de Review";
     this.tituloJanela = this.tituloBase;
     this.loadEquipes();
-    this.card.show();
+    this.visible = true;
   }
 
   onGetMessages(): any {
@@ -143,7 +142,7 @@ export class AtaReviewComponent {
   }
 
   onCloseModal(){
-    this.card.hide();
+    this.visible = false;
   }
 
   validarEmails(): boolean {

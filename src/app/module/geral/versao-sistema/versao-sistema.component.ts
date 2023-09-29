@@ -1,5 +1,4 @@
-import { Component, Input, OnInit, ViewChild } from '@angular/core';
-import { Subscription } from 'rxjs';
+import { Component, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { HomeComponent } from 'src/app/component/home/home.component';
 import { CardComponent } from 'src/app/shared/card/card.component';
 import { SharedService } from 'src/app/shared/shared.service';
@@ -9,27 +8,19 @@ import { SharedService } from 'src/app/shared/shared.service';
   templateUrl: './versao-sistema.component.html',
   styleUrls: ['./versao-sistema.component.scss']
 })
-export class VersaoSistemaComponent implements OnInit {
+export class VersaoSistemaComponent {
   visivel = false;
   @Input() index: number = 0;
   openCard =false;
+  idTela = 0;
 
-  @ViewChild('versao', { static: true }) versao!: CardComponent;
 
+  @ViewChild('versao', { static: false }) versao!: CardComponent;
 
   mensagem: string = "";
   mensagemRecebida: string = "";
-  private subscription: Subscription;
 
   constructor(private sharedService: SharedService, private home: HomeComponent) {
-    this.subscription = this.sharedService.mensagem$.subscribe(mensagem => {
-      this.mensagemRecebida = mensagem;
-    });
-
-  }
-
-  ngOnInit() {
-  //  this.show();
   }
 
   enviar() {
@@ -37,16 +28,12 @@ export class VersaoSistemaComponent implements OnInit {
     this.sharedService.enviarMensagem(this.mensagem);
   }
 
-  ngOnDestroy() {
-    this.subscription.unsubscribe();
-  }
-
   hide(){
-    this.versao.hide()
+    this.visivel = false;
   }
 
   show(){
-    this.versao.show()
+    this.visivel= true
   }
 
   open(){

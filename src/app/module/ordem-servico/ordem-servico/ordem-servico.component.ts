@@ -51,7 +51,6 @@ import { TicketService } from 'src/app/service/web/ticket.service';
 import { TipoPrazoPrevisaoService } from 'src/app/service/web/tipo-prazo-previsao.service';
 import { TreinamentoService } from 'src/app/service/web/treinamento.service';
 import { UsuarioService } from 'src/app/service/web/usuario.service';
-import { CardComponent } from 'src/app/shared/card/card.component';
 import { ParametroStorageService } from 'src/app/storage/web/parametro-storage.service';
 import { UsuarioAcaoStorageService } from 'src/app/storage/web/usuario-acao-storage.service';
 import { UsuarioStorageService } from 'src/app/storage/web/usuario-storage.service';
@@ -88,8 +87,6 @@ export class TipoDeAtendimento {
 })
 
 export class OrdemServicoComponent {
-  @ViewChild('card', { static: true }) card!: CardComponent;
-
   @ViewChild('modalDetalheAtendimento') modalDetalheAtendimento!: TelaCadastroDetalheAtendimentoComponent;
   @ViewChild('modalCadastroListagemOrdemServicoPrevisao') modalCadastroListagemOrdemServicoPrevisao!: TelaCadastroListagemOrdemServicoPrevisaoComponent;
   @ViewChild('modalCadastroListagemOrdemServicoTestado') modalCadastroListagemOrdemServicoTestado!: TelaCadastroListagemOrdemServicoTestadoComponent;
@@ -157,6 +154,7 @@ export class OrdemServicoComponent {
   ticketPossuiRevisao: boolean = false;
   cvBotoes: boolean = true;
   carregouDadosClienteServidorLocal: boolean = true;
+  visible: boolean = false;
 
   tituloAtendimentoAberto: boolean = false;
   tituloButtonOrigenRetorno: boolean = false;
@@ -429,7 +427,7 @@ export class OrdemServicoComponent {
 
   onClose() {
     this.limparTela();
-    this.card.hide();
+    this.visible = true;
     this.habilitaSalvar(false);
   }
 
@@ -841,7 +839,7 @@ export class OrdemServicoComponent {
     if (!regex.test(idCodOrd))
       return;
 
-    this.card.show()
+    this.visible = true;
     this.abrirOrdemServico()
 
     if (idCodOrd == '0')

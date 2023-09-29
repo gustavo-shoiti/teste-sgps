@@ -1,4 +1,4 @@
-import { Component, ViewChild, ViewContainerRef } from '@angular/core';
+import { Component, QueryList, ViewChild, ViewChildren, ViewContainerRef } from '@angular/core';
 import { AlterarTicketComponent } from 'src/app/module/desenvolvimento/alterar-ticket/alterar-ticket.component';
 import { ApontamentoHorasComponent } from 'src/app/module/desenvolvimento/apontamento-horas/apontamento-horas/apontamento-horas.component';
 import { AtaAlteracoesTicketComponent } from 'src/app/module/desenvolvimento/ata-reunioes/ata-alteracoes-ticket/ata-alteracoes-ticket.component';
@@ -21,7 +21,7 @@ import { OrdemServicoComponent } from 'src/app/module/ordem-servico/ordem-servic
 })
 export class HomeComponent {
   @ViewChild('ticket', { static: true }) ticket!: AlterarTicketComponent;
-  @ViewChild('versao', { static: true }) versao!: VersaoSistemaComponent;
+  @ViewChild('versao', { static: false }) versao!: VersaoSistemaComponent;
   @ViewChild('ordemServico', { static: true }) ordemServico!: OrdemServicoComponent;
   @ViewChild('ataAlterarTicket', { static: true }) ataAlterarTicket!: AtaAlteracoesTicketComponent;
   @ViewChild('ataRetrospectiva', { static: true }) ataRetrospectiva!: AtaRetrospectivaComponent;
@@ -34,9 +34,6 @@ export class HomeComponent {
   @ViewChild('gerarPlanoProjeto', {static: true}) gerarPlanoProjeto!: GerarPlanoProjetoComponent;
   @ViewChild('compilarVersaoHarbourMelhoradaComponent', {static: true}) compilarVersaoHarbourMelhoradaComponent!: CompilarVersaoHarbourMelhoradaComponent;
   @ViewChild('releaseNotesComponent', {static: true}) releaseNotesComponent!: ReleaseNotesComponent;
-
-  @ViewChild('container', { read: ViewContainerRef }) container!: ViewContainerRef;
-  ticketCount = 0;
 
   async openTicket(idCodOrd: number = 0) {
     await this.ticket.abrirTicket(idCodOrd)

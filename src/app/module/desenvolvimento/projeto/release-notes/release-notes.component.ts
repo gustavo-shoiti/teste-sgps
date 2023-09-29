@@ -28,12 +28,6 @@ import { environment } from 'src/environments/environment';
   styleUrls: ['./release-notes.component.scss']
 })
 export class ReleaseNotesComponent {
-  // @ViewChild('modal') modal;
-  // @ViewChild('ngbTab') ngbTab;
-  // @ViewChild('alterarTicket') alterarTicket;
-  @ViewChild('card', { static: true }) card: CardComponent = new CardComponent();
-
-
   tableConfig = TableUtil.getConfig();
   selectionType = SelectionType;
   selected: any[] = [];
@@ -48,6 +42,7 @@ export class ReleaseNotesComponent {
 
   isProjeto: boolean = false;
   isLoading: boolean = false;
+  visible: boolean = false;
 
   valorFiltroEquipe: string = '';
   opcoesFiltroEquipe:any[] = [];
@@ -98,7 +93,7 @@ export class ReleaseNotesComponent {
     this.listarEquipes();
     this.listarVersao();
     this.listarProdutos();
-    this.card.show();
+    this.visible = true;
   }
 
   filtrarPor(resultadoFiltroOpcao: string){
@@ -650,6 +645,6 @@ export class ReleaseNotesComponent {
   }
 
   close(){
-    this.card.hide();
+    this.visible = false;
   }
 }

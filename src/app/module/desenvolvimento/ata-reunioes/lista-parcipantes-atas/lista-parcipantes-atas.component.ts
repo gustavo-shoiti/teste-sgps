@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component } from '@angular/core';
 import { Option } from 'src/app/model/shared/option';
 import { FiltroConst } from 'src/app/const/filtro-const';
 import { NotificationConst } from 'src/app/const/notification-const';
@@ -11,8 +11,6 @@ import { UsuarioService } from 'src/app/service/web/usuario.service';
 import { UsuarioStorageService } from 'src/app/storage/web/usuario-storage.service';
 import { AmfUtil } from 'src/app/util/amf-util';
 import { TableUtil } from 'src/app/util/table-util';
-import { Router } from '@angular/router';
-import { CardComponent } from 'src/app/shared/card/card.component';
 
 export class UsuarioAta {
   nome: string;
@@ -32,8 +30,6 @@ export class UsuarioAta {
 })
 
 export class ListaParcipantesAtasComponent {
-  @ViewChild('card') card!: CardComponent;
-
   rows = new Array();
   participante = new Array();
   participantesAta = new Array<UsuarioAta>();
@@ -49,6 +45,7 @@ export class ListaParcipantesAtasComponent {
   ticketAta: number = 0;
 
   loading: boolean = false;
+  visible: boolean = false;
 
   tableConfig = TableUtil.getConfig();
 
@@ -71,7 +68,7 @@ export class ListaParcipantesAtasComponent {
   }
 
   open(){
-    this.card.show();
+    this.visible = true;
     this.listarMilestones();
     this.listarParticipantes();
   }
@@ -83,7 +80,7 @@ export class ListaParcipantesAtasComponent {
   }
 
   onClosed() {
-    this.card.hide();
+    this.visible = false;
   }
 
   onGetMessages() {

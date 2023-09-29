@@ -1,4 +1,4 @@
-<app-card #ordemServicoComponet #card [dialogClass]="'w-75'">
+<app-card #ordemServicoComponet *ngIf="visible" [dialogClass]="'w-75'">
   <div class="app-card-header col row">
     <div class="col">
       <div class="text-center col " *ngIf="this.carregando" style="width: 100%;">

@@ -1,5 +1,5 @@
 
-<app-card #card [dialogClass]="'w-75'">
+<app-card *ngIf="visible" [dialogClass]="'w-75'">
   <div class="app-card-header col row">
     <div class="col">
       <button class="btnImages" style="background-color: transparent; border: none; color: green; margin-right: 10px;" (click)="abrirNovoProjeto()"><i class="icofont icofont-ui-add"></i></button>
