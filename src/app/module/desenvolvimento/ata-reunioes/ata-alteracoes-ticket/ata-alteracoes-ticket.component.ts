@@ -180,7 +180,7 @@ export class AtaAlteracoesTicketComponent {
     let filtros = new Array<Filtro>();
     let equipeSelecionada = this.formulario.controls["equipe"].value;
     this._equipes.forEach(element => {
-      if (equipeSelecionada.value == element.id) {
+      if (equipeSelecionada == element.id) {
         return equipe = element;
       }
     });
@@ -193,7 +193,7 @@ export class AtaAlteracoesTicketComponent {
     try {
       let res = await this._usuarioService.listar(filtros);
       if (AmfUtil.validarResponse(res)) {
-        this.participantes = res.data.body;
+        this.participantes = res.data.body;        
         this.loadMilestone(equipe.descricao);
       }
     } catch (e: any) {

@@ -227,6 +227,32 @@
               <input class="form-control form-control-sm condensed-alinhado col" type="text" [(ngModel)]="txtDescricao">
               <button class="btnImages col-auto condensed-alinhado" style="background-color: transparent; border: none; color: green;" (click)="inserirErroMelhoria()"><i class="icofont icofont-ui-add"></i></button>
             </div>
+            <div class="col mt-3 table-responsive" style="height: 40vh;">
+              <table class="table table-hover table-ligh table-sgpsweb">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th> Descrição</th>
+                    <th> Opções</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let row of _gdErrosMelhorias">
+                    <td>{{row.id}}</td>
+                    <td>{{row.description}}</td>
+                    <td class="text-center">
+                      <button type="button" class="btnImages border-0 btn-primary"  title="'Editar'" (click)="alterarErrosMellhorias(row)" style="color:  #0d6efd;">
+                        <i class="icofont icofont-ui-edit"></i>
+                      </button>
+                      <button type="button" class="btnImages border-0"  title="'Deletar'" (click)="excluirErrosMellhorias(row)" style="color: red;">
+                        <i class="icofont icofont-ui-delete"></i>
+                      </button>
+                    </td>
+                  </tr>
+                  <label *ngIf="_gdErrosMelhorias.length <= 0">Nenhum Registro Encontrado</label>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </nav>

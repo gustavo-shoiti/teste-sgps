@@ -47,7 +47,7 @@ export class MenuComponent {
       children: [
         {
           state: "ordem-servico",
-          name: "OrdemServico",
+          name: "Ordem de Serviço",
           type: "link",
           children: [],
           permission: {

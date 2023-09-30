@@ -983,6 +983,15 @@ export class AtaRetrospectivaComponent {
   }
 
   onClose(){
+    this._milestoneSelectOptions = new Array();
+    this._equipesSelectOptions = new Array();
+    this._indicadoresProjeto = new Array();
+    this._equipes = new Array<Equipe>();
+    this._milestone = new Array();
+    this._participantes = new Array();
+    this._acaoCorretiva = new Array();
+    this._analiseRisco = new Array();
+    this.loadFormulario();
     this.visible = false;
   }
 }

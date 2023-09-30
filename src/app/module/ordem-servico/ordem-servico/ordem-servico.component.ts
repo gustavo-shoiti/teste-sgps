@@ -427,7 +427,7 @@ export class OrdemServicoComponent {
 
   onClose() {
     this.limparTela();
-    this.visible = true;
+    this.visible = false;
     this.habilitaSalvar(false);
   }
 

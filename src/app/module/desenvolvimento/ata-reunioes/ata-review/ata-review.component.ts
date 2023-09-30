@@ -119,7 +119,7 @@ export class AtaReviewComponent {
               private _ticketService: TicketService,
               private _ordemServicoService: OrdemServicoService,
               private _alertService: AlertService,
-              private _usuarioStorageService: UsuarioStorageService,
+              _usuarioStorageService: UsuarioStorageService,
               private _ticketChangeService: TicketChangeService)
   {
     this.usuario = _usuarioStorageService.get();
