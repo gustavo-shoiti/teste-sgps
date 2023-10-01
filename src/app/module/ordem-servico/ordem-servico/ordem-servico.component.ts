@@ -73,6 +73,8 @@ import { TelaMotivoOsNaoAceitaComponent } from './tela-motivo-os-nao-aceita/tela
 import { TelaOrdemServicoInformacoesTracComponent } from './tela-ordem-servico-informacoes-trac/tela-ordem-servico-informacoes-trac.component';
 import { TelaSenhaSuporteComponent } from './tela-senha-suporte/tela-senha-suporte.component';
 import { TelaSLAComponent } from './tela-sla/tela-sla.component';
+import { timeout } from 'rxjs';
+import { CardComponent } from 'src/app/shared/card/card.component';
 
 
 export class TipoDeAtendimento {
@@ -87,6 +89,8 @@ export class TipoDeAtendimento {
 })
 
 export class OrdemServicoComponent {
+  @ViewChild('card') card!: CardComponent;
+
   @ViewChild('modalDetalheAtendimento') modalDetalheAtendimento!: TelaCadastroDetalheAtendimentoComponent;
   @ViewChild('modalCadastroListagemOrdemServicoPrevisao') modalCadastroListagemOrdemServicoPrevisao!: TelaCadastroListagemOrdemServicoPrevisaoComponent;
   @ViewChild('modalCadastroListagemOrdemServicoTestado') modalCadastroListagemOrdemServicoTestado!: TelaCadastroListagemOrdemServicoTestadoComponent;
@@ -834,12 +838,15 @@ export class OrdemServicoComponent {
   }
 
   async buscarOrdemServico(idCodOrd: string) {
+
+
     const regex = new RegExp('^[0-9]+$');
 
     if (!regex.test(idCodOrd))
       return;
 
     this.visible = true;
+    this.card.aFrente();
     this.abrirOrdemServico()
 
     if (idCodOrd == '0')

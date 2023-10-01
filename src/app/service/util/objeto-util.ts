@@ -14,7 +14,7 @@ export class ObjetoUtil{
         return novo;
     }
 
-    static dateCompare(a:Date, b:Date):Number
+    static dateCompare(a:Date, b:Date):number
     {
         if (a == null && b == null)
             return 0;

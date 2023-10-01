@@ -1,4 +1,5 @@
 import { Component, QueryList, ViewChild, ViewChildren, ViewContainerRef } from '@angular/core';
+import { MonitorOperacaoAgendamento } from 'src/app/model/web/monitor-operacao-agendamento';
 import { AlterarTicketComponent } from 'src/app/module/desenvolvimento/alterar-ticket/alterar-ticket.component';
 import { ApontamentoHorasComponent } from 'src/app/module/desenvolvimento/apontamento-horas/apontamento-horas/apontamento-horas.component';
 import { AtaAlteracoesTicketComponent } from 'src/app/module/desenvolvimento/ata-reunioes/ata-alteracoes-ticket/ata-alteracoes-ticket.component';
@@ -13,6 +14,7 @@ import { NovoProjetoComponent } from 'src/app/module/desenvolvimento/projeto/nov
 import { ReleaseNotesComponent } from 'src/app/module/desenvolvimento/projeto/release-notes/release-notes.component';
 import { VersaoSistemaComponent } from 'src/app/module/geral/versao-sistema/versao-sistema.component';
 import { OrdemServicoComponent } from 'src/app/module/ordem-servico/ordem-servico/ordem-servico.component';
+import { MonitorOperacoesComponent } from 'src/app/module/suporte/monitor-operacoes/monitor-operacoes.component';
 
 @Component({
   selector: 'app-home',
@@ -20,32 +22,35 @@ import { OrdemServicoComponent } from 'src/app/module/ordem-servico/ordem-servic
   styleUrls: ['./home.component.scss']
 })
 export class HomeComponent {
-  @ViewChild('ticket', { static: true }) ticket!: AlterarTicketComponent;
+  @ViewChild('ticket', { static: false }) ticket!: AlterarTicketComponent;
   @ViewChild('versao', { static: false }) versao!: VersaoSistemaComponent;
-  @ViewChild('ordemServico', { static: true }) ordemServico!: OrdemServicoComponent;
-  @ViewChild('ataAlterarTicket', { static: true }) ataAlterarTicket!: AtaAlteracoesTicketComponent;
-  @ViewChild('ataRetrospectiva', { static: true }) ataRetrospectiva!: AtaRetrospectivaComponent;
-  @ViewChild('ataReview', { static: true }) ataReview!: AtaReviewComponent;
-  @ViewChild('ataSP1SP', { static: true }) ataSP1SP!: AtaSp1Sp2Component;
-  @ViewChild('listaParticipantesAta', { static: true }) listaParticipantesAta !: ListaParcipantesAtasComponent;
-  @ViewChild('listaProjetos', { static: true }) listaProjetos !: ListarProjetosComponent;
-  @ViewChild('apontamentoHosras', { static: true }) apontamentoHoras !: ApontamentoHorasComponent;
-  @ViewChild('novoProjeto', { static: true }) novoProjeto !: NovoProjetoComponent;
-  @ViewChild('gerarPlanoProjeto', {static: true}) gerarPlanoProjeto!: GerarPlanoProjetoComponent;
-  @ViewChild('compilarVersaoHarbourMelhoradaComponent', {static: true}) compilarVersaoHarbourMelhoradaComponent!: CompilarVersaoHarbourMelhoradaComponent;
-  @ViewChild('releaseNotesComponent', {static: true}) releaseNotesComponent!: ReleaseNotesComponent;
+  @ViewChild('ordemServico', { static: false }) ordemServico!: OrdemServicoComponent;
+  @ViewChild('ataAlterarTicket', { static: false }) ataAlterarTicket!: AtaAlteracoesTicketComponent;
+  @ViewChild('ataRetrospectiva', { static: false }) ataRetrospectiva!: AtaRetrospectivaComponent;
+  @ViewChild('ataReview', { static: false }) ataReview!: AtaReviewComponent;
+  @ViewChild('ataSP1SP', { static: false }) ataSP1SP!: AtaSp1Sp2Component;
+  @ViewChild('listaParticipantesAta', { static: false }) listaParticipantesAta !: ListaParcipantesAtasComponent;
+  @ViewChild('listaProjetos', { static: false }) listaProjetos !: ListarProjetosComponent;
+  @ViewChild('apontamentoHosras', { static: false }) apontamentoHoras !: ApontamentoHorasComponent;
+  @ViewChild('novoProjeto', { static: false }) novoProjeto !: NovoProjetoComponent;
+  @ViewChild('gerarPlanoProjeto', {static: false}) gerarPlanoProjeto!: GerarPlanoProjetoComponent;
+  @ViewChild('compilarVersaoHarbourMelhoradaComponent', {static: false}) compilarVersaoHarbourMelhoradaComponent!: CompilarVersaoHarbourMelhoradaComponent;
+  @ViewChild('releaseNotesComponent', {static: false}) releaseNotesComponent!: ReleaseNotesComponent;
+  @ViewChild('monitorOperacoes', {static: false}) monitorOperacoes!: MonitorOperacoesComponent;
 
   async openTicket(idCodOrd: number = 0) {
     await this.ticket.abrirTicket(idCodOrd)
     await this.ticket.localizarPelaListagem(idCodOrd);
   }
 
-  openOrdemServico(idCodOrd: number = 0, alterarOS = true, apenasVisualizar = true, atualizaCamposTela = true, situacaoGeraOutroProcedimento = false) {
-    this.ordemServico.buscarOrdemServico(idCodOrd.toString());
+  async openOrdemServico(idCodOrd: number = 0, alterarOS = true, apenasVisualizar = true, atualizaCamposTela = true, situacaoGeraOutroProcedimento = false) {
+    this.ordemServico.buscarOrdemServico(idCodOrd.toString())
     this.ordemServico.apenasVisualizar = apenasVisualizar;
     this.ordemServico.alterarOS = alterarOS;
     this.ordemServico.atualizaCamposTela = atualizaCamposTela;
     this.ordemServico.situacaoGeraOutroProcedimento = situacaoGeraOutroProcedimento;
+
+  
   }
 }
 

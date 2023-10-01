@@ -1,0 +1,115 @@
+<app-card #monitorOperacoes *ngIf="visible" [dialogClass]="'w-100'" [footer]="false">
+  <div class="app-card-header col row">
+    <div class="col">
+      <label class="col">Monitor de Operações</label>
+    </div>
+    <div class="col-auto align-content-end">
+      <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;"
+        (click)="closed()">
+        <span >&Chi;</span>
+      </button>
+    </div>
+  </div>
+  <div class="app-card-body col">
+    <div class="col row">
+      <div class="col-md-3">
+        <ng-select id="cmbDepartamento" class="form-control-sm condensed" [(ngModel)]="cmbDepartamentos"
+          (ngModelChange)="cmbDepartamento_change()" [items]="_cmbDepartamentos" bindLabel="label" bindValue="value">
+        </ng-select>
+      </div>
+      <div class="col-md-1" style="text-align: center;">
+        <img height="20px" width="20px" src="{{atualizarMonitor}}"alt="" (click)="listaAgendamentoTecnico()">
+      </div>
+    </div>
+
+    <div class="col mt-4" class="tabela">
+      <table class="col">
+        <thead class="col" style="height: 50px">
+          <tr>
+            <th>Técnico</th>
+            <th>O.S Ab.</th>
+            <th>O.S Dia</th>
+            <th>Ramal</th>
+            <th>S.R.</th>
+            <th>ST</th>
+            <th style="width: 75%;">Situação</th>
+          </tr>
+        </thead>
+        <tbody class="col">
+          <tr *ngFor="let el of _gdAtendimentos; index as i">
+            <td style="font-weight: bold;">
+              {{formatCod(el.idTecnico)}} - <label>{{formatarLabel(el.nomeTecnico)}}</label>
+            </td>
+            <td>{{el.qtdeOSAb}}</td>
+            <td>{{el.qtdeOSDia}}</td>
+            <td>{{el.ramal}}</td>
+            <td>{{el.estacao}}</td>
+            <td>
+              <div *ngIf="el.departamentoTecnico == 'Offline'">
+                <img src="{{pesoDesativado}}" alt="">
+              </div>
+              <div *ngIf="el.peso == 0 && el.departamentoTecnico != 'Offline'">
+                <img src="{{pesoUm}}" alt="">
+              </div>
+              <div *ngIf="el.peso >= 1 && el.peso < 2 && el.departamentoTecnico != 'Offline'">
+                <img src="{{pesoDois}}" alt="">
+              </div>
+              <div *ngIf="el.peso >= 2 && el.departamentoTecnico != 'Offline'">
+                <img src="{{pesoTres}}" alt="">
+              </div>
+              <div>
+              </div>
+            </td>
+            <td >
+              <div class="left" *ngFor="let agendamento of el.agendamentosTecnico">
+                <button class="colorBlue" *ngIf="agendamento['tipoAgendamento']=='A'"
+                  (click)="onClickAgendamento(agendamento)">
+                  <label class="formatLabel" for=""
+                    title="{{agendamento['descricaoTipoAgendamento']}} {{agendamento.horaInicio}} às {{agendamento.horaFim}}">
+                    {{agendamento['descricaoTipoAgendamento']}} {{agendamento.horaInicio}} às {{agendamento.horaFim}}
+                  </label>
+                </button>
+                <button class="colorYellow" *ngIf="agendamento['tipoAgendamento'] =='I'"
+                  (click)="onClickAgendamento(agendamento)">
+                  <label class="formatLabel" for=""
+                    title="{{agendamento['descricaoTipoAgendamento']}} {{agendamento.horaInicio}} às {{agendamento.horaFim}}">
+                    {{agendamento['descricaoTipoAgendamento']}} {{agendamento.horaInicio}} às {{agendamento.horaFim}}
+                  </label>
+                </button>
+                <button class="colorRed" *ngIf="agendamento['tipoAgendamento']=='E'"
+                  (click)="onClickAgendamento(agendamento)">
+                  <label class="formatLabel" for=""
+                    title="{{agendamento['descricaoTipoAgendamento']}} {{agendamento.horaInicio}} às {{agendamento.horaFim}}">
+                    {{agendamento['descricaoTipoAgendamento']}} {{agendamento.horaInicio}} às {{agendamento.horaFim}}
+                  </label>
+                </button>
+              </div>
+              <div class="left" *ngFor="let atendimento of el.ticketsHistorico">
+                <button class="row " [ngStyle]="el.departamentoTecnico == 'Offline' ? {'opacity': '0.2'} : {'opacity': '1'}" [ngClass]="atendimento['tipoAtendimento'] == 'retornoProgramado' && dateCompare(atendimento['dataRetornoProgramado']) > 0 ? 
+                              atendimento.contatoParceiro != 'S' ? 'colorYellow' : 
+                                atendimento.contatoParceiro == 'S' ? 'colorBlue' :  'colorLightGrey' : 
+                                  atendimento['tipoAtendimento'] == 'retorno' && atendimento['solicitaLigacao'] ? 'colorLightBlue' : 'colorLightGrey'"
+                  style="text-align: left;" (click)="alterarAtendimento(atendimento.fkIdCodord, el.idTecnico, atendimento['tipoAtendimento'])">
+                  <img *ngIf="atendimento['tipoAtendimento'] == 'retornoProgramado'" style="width: 40px;" src="{{retornoProgramadoImg}}" alt="">
+                  <img *ngIf="atendimento['tipoAtendimento'] == 'suporteRemoto'" style="width: 40px;" src="{{suporteRemotoImg}}" alt="">
+                  <img *ngIf="atendimento['tipoAtendimento'] == 'telefone'" style="width: 40px;" src="{{telefoneImg}}" alt="">
+                  <img *ngIf="atendimento['tipoAtendimento'] == 'webChat'" style="width: 40px;" src="{{webChatImg}}" alt="">
+                  <img *ngIf="atendimento['tipoAtendimento'] == 'whatsapp'" style="width: 40px;" src="{{whatsappImg}}" alt="">
+                  <img *ngIf="atendimento['tipoAtendimento'] == 'retorno'" style="width: 40px;" src="{{retornoImg}}" alt="">
+                  <label class="formatLabel" for=""
+                    title="( {{atendimento.fkIdCodord}} ) {{formatarLabel(atendimento['nomeFantasia'])}} - {{calculaQtdeDiasInverso(atendimento)}} - {{calculaQtdeDias(atendimento)}} 
+                    {{atendimento.descricaoOS}}">
+                    ( {{atendimento.fkIdCodord}} ) {{formatarLabel(atendimento['nomeFantasia'])}} -
+                    {{calculaQtdeDiasInverso(atendimento)}} - {{calculaQtdeDias(atendimento)}}
+                  </label>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</app-card>
+<app-modal-atendimento-ordem-servico #modalAtendimentoOS></app-modal-atendimento-ordem-servico>
+<!-- <app-ordem-servico #ordemServico [abrirModal]="N" (window:keyup.esc)="keyEscPressed($event)"></app-ordem-servico> -->

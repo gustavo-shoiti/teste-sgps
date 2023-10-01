@@ -1,0 +1,124 @@
+<app-modal-basic #modalAtendimentoOS [dialogClass]="'modal-lg'">
+  <div class="app-modal-header col row">
+    <div class="col">
+      <label class="col">Atendimento da Ordem Serviço</label>
+    </div>
+    <div class="col-auto align-content-end">
+      <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;"
+        (click)="this.modalAtendimentoOS.hide()">
+        <span >&Chi;</span>
+      </button>
+    </div>
+  </div>
+  <div class="app-modal-body row" >
+    <form [formGroup]="formularioAtendimento" class="col row">
+      <div class="col-md-6" style="border-right: solid 1px;">
+        <div class="col row">
+          <label class="col-2">O.S:</label>
+          <input class="col form-control form-control-sm" formControlName="txtOS" type="number" [disabled]="true">
+        </div>
+        <div class="col">
+          <label class="col-md-2">Tipo:</label>
+          <div class="atendimento">
+            <input #eventTelefone class="col-md-2" type="radio" name="rdGroupTiposAtendimento" (change)="changeAtendimento(eventTelefone.value)"
+              value="telefone" formControlName="rdGroupTiposAtendimento">
+            <label style="text-align: start;" class="col-md-8">Telefone</label>
+          </div>
+          <div class="atendimento">
+            <input #eventWebChat class="col-md-2" type="radio" name="rdGroupTiposAtendimento" (change)="changeAtendimento(eventWebChat.value)"
+              value="webChat"  formControlName="rdGroupTiposAtendimento">
+            <label style="text-align: start;" class="col-md-8">WebChat</label>
+          </div>
+          <div class="atendimento">
+            <input #eventWhatsapp class="col-md-2" type="radio" name="rdGroupTiposAtendimento" (change)="changeAtendimento(eventWhatsapp.value)"
+              value="whatsapp" formControlName="rdGroupTiposAtendimento">
+            <label style="text-align: start;" class="col-md-8">Whatsapp</label>
+          </div>
+          <div class="atendimento">
+            <input #eventSuporteRemoto class="col-md-2" type="radio" name="rdGroupTiposAtendimento" (change)="changeAtendimento(eventSuporteRemoto.value)"
+              value="suporteRemoto" formControlName="rdGroupTiposAtendimento">
+            <label style="text-align: start;" class="col-md-8">Suporte Remoto</label>
+          </div>
+          <div class="atendimento">
+            <input #eventRetorno class="col-md-2" type="radio" name="rdGroupTiposAtendimento" (change)="changeAtendimento(eventRetorno.value)"
+              value="retorno" formControlName="rdGroupTiposAtendimento">
+            <label style="text-align: start;" class="col-md-8">Retornos</label>
+          </div>
+          <div class="atendimento">
+            <input #eventRetornoProgramado class="col-md-2" type="radio" (change)="changeAtendimento(eventRetornoProgramado.value)"
+              value="retornoProgramado" name="rdGroupTiposAtendimento" formControlName="rdGroupTiposAtendimento">
+            <label style="text-align: start;" class="col-md-8">Retorno Programado</label>
+          </div>
+          <div class="row" *ngIf="retornoProgramado">
+            <div class="col-sm-3 col-md-6 offset-md-3">
+              <input class="col form-control form-control-sm" type="date" name="" id="" formControlName="dtDataRetorno">
+            </div>
+            <div class="col-sm-3 offset-sm-9 col-md-3 offset-md-0">
+              <input class="col form-control form-control-sm" type="time" name="" id="" formControlName="txtHorarioRetorno">
+            </div>
+            <div class="col-md-9 offset-md-3">
+              <input class="col form-control form-control-sm" type="text" name="" id="" formControlName="txtObservacao">
+            </div>
+          </div>
+          <div class="atendimento">
+            <input #event class="col-md-2" type="radio" name="rdGroupTiposAtendimento" (change)="changeAtendimento(event.value)"
+              value="finalizado" formControlName="rdGroupTiposAtendimento">
+            <label style="text-align: start;" class="col-md-8">Finalizar Atendimento</label>
+          </div>
+          <div class="row">
+            <label class="col-auto condensed-alinhado">Técnico:</label>
+            <ng-select id="cmbTecnico" class="col form-control-sm condensed-alinhado" [(ngModel)]="cmbTecnicos"
+              [items]="_cmbTecnico" bindLabel="label" bindValue="value" formControlName="cmbTecnico">
+            </ng-select>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="col" style="font-weight: bold;">
+          <label class="row justify-content-center">Informações do Cliente</label>
+        </div>
+        <div class="col mt-3">
+          <label class="col-md-4 formatLabel">Nome:</label>
+          <label class="col-md-8 formatLabelValue">{{this.cliente.cadcli.nomefan10}}</label>
+        </div>
+        <div class="col">
+          <label class="col-md-4 formatLabel">Razão Social:</label>
+          <label class="col-md-8 formatLabelValue" >{{this.cliente.cadcli.razsoc10}}</label>
+        </div>
+        <div class="col">
+          <label class="col-md-4 formatLabel">Endereço:</label>
+          <label class="col-md-8 formatLabelValue">{{this.cliente.cadcli.endcli10}}</label>
+        </div>
+        <div class="col">
+          <label class="col-md-4 formatLabel">Cidade:</label>
+          <label class="col-md-8 formatLabelValue">{{this.cliente.cidade}}</label>
+        </div>
+        <div class="col">
+          <label class="col-md-4 formatLabel">Telefone:</label>
+          <label class="col-md-8 formatLabelValue">{{this.cliente.cadcli.fonecli10}}</label>
+        </div>
+        <div class="col">
+          <label class="col-md-4 formatLabel">Email:</label>
+          <label class="col-md-8 formatLabelValue">{{this.cliente.cadcli.emailcli10}}</label>
+        </div>
+        <div class="col">
+          <label class="col-md-4 formatLabel">Responsável:</label>
+          <label class="col-md-8 formatLabelValue">{{this.cliente.nomeResponsavel}}</label>
+        </div>
+        <div class="col">
+          <label class="col-md-4 formatLabel">Contato:</label>
+          <label class="col-md-8 formatLabelValue">{{txtContato}}</label>
+        </div>
+      </div>
+    </form>
+  </div>
+  <div class="app-modal-footer" style="margin-left: auto;margin-right: auto; width: 100%;">
+    <div class="col">
+      <button id="btnSalvar" class="col-md-12 btn btn-primary btn-block condensed" (click)="salvar()" [disabled]="this.loadSave">
+        <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true" *ngIf="this.loadSave" style="margin-right: 10px;"></span>
+        <i class="icofont icofont-check-circled" *ngIf="!this.loadSave" width="15" height="15"></i><span *ngIf="!this.loadSave"> Salvar</span>
+      </button>
+    </div>
+  </div>
+</app-modal-basic>

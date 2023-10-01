@@ -12,7 +12,7 @@ import { TokenCookieService } from 'src/app/cookie/token-cookie.service';
 export class EquipeService extends AmfAbstractService<ResponseAmf>{
 
   constructor(_cookieService: CookieService) {
-    super(EquipeService.name, ServiceConst.EQUIPE,new TokenCookieService(_cookieService));
+    super(EquipeService.name, ServiceConst.EQUIPE, new TokenCookieService(_cookieService));
 
    }
 

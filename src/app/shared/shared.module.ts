@@ -51,6 +51,8 @@ import { SelectCheckboxComponent } from '../component/select-checkbox/select-che
 import { VisualizarProblemaCompilacaoHarbourComponent } from '../module/desenvolvimento/projeto/compilar-versao-harbour-melhorada/modal/visualizar-problema-compilacao-harbour/visualizar-problema-compilacao-harbour.component';
 import { CompilacaoHarbourRepositorioComponent } from '../module/desenvolvimento/projeto/compilar-versao-harbour-melhorada/modal/compilacao-harbour-repositorio/compilacao-harbour-repositorio.component';
 import { ReleaseNotesComponent } from '../module/desenvolvimento/projeto/release-notes/release-notes.component';
+import { ModalAtendimentoOrdemServicoComponent } from '../module/suporte/monitor-operacoes/modal-atendimento-ordem-servico/modal-atendimento-ordem-servico.component';
+import { MonitorOperacoesComponent } from '../module/suporte/monitor-operacoes/monitor-operacoes.component';
 
 
 @NgModule({
@@ -97,7 +99,9 @@ import { ReleaseNotesComponent } from '../module/desenvolvimento/projeto/release
     SelectCheckboxComponent,
     VisualizarProblemaCompilacaoHarbourComponent,
     CompilacaoHarbourRepositorioComponent,
-    ReleaseNotesComponent
+    ReleaseNotesComponent,
+    ModalAtendimentoOrdemServicoComponent,
+    MonitorOperacoesComponent
   ],
   imports: [
     CommonModule,

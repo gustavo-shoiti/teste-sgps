@@ -60,6 +60,10 @@ export class CardComponent implements OnInit{
     });
   }
 
+  aFrente(){
+    this.zIndex = CardComponent.zIndexCounter ++;
+  }
+
 
   doubleClick(event: any){
     if(event.target.localName == "div")

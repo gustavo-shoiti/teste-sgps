@@ -62,6 +62,28 @@ export class MenuComponent {
       },
     },
     {
+      state: "suporte",
+      name: "Suporte",
+      type: "sub",
+      icon: "icofont icofont-chart-histogram",
+      children: [
+        {
+          state: "monitor-operacoes",
+          name: "Monitor de operações",
+          type: "link",
+          children: [],
+          permission: {
+            rotina: "MonitorDeOperacoes",
+            item: "listar",
+          },
+        }
+      ],
+      permission: {
+        rotina: "",
+        item: "",
+      },
+    },
+    {
       state: "desenvolvimento",
       name: "Desenvolvimento",
       type: "sub",
@@ -295,6 +317,9 @@ export class MenuComponent {
         break;
         case 'release-notes':
           this.home.releaseNotesComponent.open()
+        break;
+        case 'monitor-operacoes':
+          this.home.monitorOperacoes.open()
         break;
         default:
           break;
