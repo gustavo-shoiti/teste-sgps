@@ -1,0 +1,123 @@
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { FiltroConst } from 'src/app/const/filtro-const';
+import { NotificationConst } from 'src/app/const/notification-const';
+import { Filtro } from 'src/app/model/filtro/filtro';
+import { Equipe } from 'src/app/model/web/equipe';
+import { Usuario } from 'src/app/model/web/usuario';
+import { UsuarioEquipe } from 'src/app/model/web/usuario-equipe';
+import { NotificationService } from 'src/app/service/shared/notification.service';
+import { EquipeService } from 'src/app/service/web/equipe.service';
+import { ProjetoService } from 'src/app/service/web/projeto.service';
+import { ModalBasicComponent } from 'src/app/shared/modal-basic/modal-basic.component';
+import { UsuarioStorageService } from 'src/app/storage/web/usuario-storage.service';
+import { AmfUtil } from 'src/app/util/amf-util';
+import { environment } from 'src/environments/environment';
+
+@Component({
+  selector: 'app-relatorio-ticket-ponto-alterado',
+  templateUrl: './relatorio-ticket-ponto-alterado.component.html',
+  styleUrls: ['./relatorio-ticket-ponto-alterado.component.scss']
+})
+export class RelatorioTicketPontoAlteradoComponent implements OnInit {
+  @ViewChild('modal') modal!: ModalBasicComponent
+
+  filtroEquipe = new Array();
+  filtroProjeto = new Array();
+  filtroSprint = new Array();
+
+  equipeSelecionada: string = "";
+  projetoSelecionado: string = "";
+  sprintSelecionada: string = "";
+
+  equipeObjeto: Equipe[] = new Array();
+  projetoObjeto = new Array();
+  usuario = new Usuario;
+
+  constructor(private _notificationService: NotificationService,
+              private _projetoService: ProjetoService,
+              private _equipeService: EquipeService,
+              private _usuarioStorageService: UsuarioStorageService) { }
+
+  ngOnInit() {
+  }
+
+  async open() {
+    this.usuario = await this._usuarioStorageService.get();
+    await this.listarEquipes();
+    this.modal.show();
+  }
+
+  closed() {
+    this.modal.hide();
+  }
+
+  async listarEquipes() {
+    try {
+      let filtro: Filtro[] = [];
+      let res = await this._equipeService.listar(filtro);
+
+      if (AmfUtil.validarResponse(res)) {
+        this.equipeObjeto = res.data.body;
+        this.filtroEquipe = res.data.body.map(
+          (item: any) => new Option(`${item.descricao}`, item.id)
+        );
+
+        if(this.usuario.fkIdEquipePadrao){
+          this.equipeSelecionada = this.usuario.fkIdEquipePadrao.toString();
+        }
+        this.listarProjetos();
+        this.listarSprint();
+      }
+    } catch (e: any) {
+      console.error(e);
+      this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
+    }
+  }
+
+  limparCampos(){
+    this.projetoObjeto = [];
+    this.filtroProjeto = [];
+    this.filtroSprint = [];
+    this.projetoSelecionado = "";
+    this.sprintSelecionada = "";
+  }
+
+  async listarProjetos() {
+    try {
+      this.limparCampos();
+      let filtro = [];
+      filtro.push(new Filtro(FiltroConst.PROJETO_ID_EQUIPE, this.equipeSelecionada));
+      let res = await this._projetoService.listar(filtro, 500);
+      if (AmfUtil.validarResponse(res) && res.data.body.length > 0) {
+        console.log("entro", res.data.body)
+        this.projetoObjeto = res.data.body;
+        this.filtroProjeto = res.data.body.map(
+          (item: any) => new Option(`${item.milestoneAtivo}`, item.milestoneAtivo)
+        );
+
+        if(this.usuario.equipes.length > 0){
+          let projeto = this.usuario.equipes.find(e => e.equipe.id == this.usuario.fkIdEquipePadrao) || new UsuarioEquipe;
+          this.projetoSelecionado = projeto.equipe.projetoAtivo.milestoneAtivo.toString();
+        }
+      }
+    } catch (e: any) {
+      console.error(e);
+      this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
+    }
+  }
+
+  listarSprint() {
+    this.filtroSprint = [
+      { label: "1", value: 1 },
+      { label: "2", value: 2 },
+      { label: "3", value: 3 },
+      { label: "4", value: 4 }
+    ];
+  }
+
+  gerarRelatorio() {
+    let link: String = `/relatorio/RelatorioTicketPontoAlterado.php?projeto=${this.projetoSelecionado}&sprint=${this.sprintSelecionada}`;
+    let relatorioS = environment.urlHost + link;
+    window.open(relatorioS, "_blank", "width=800,height=500");
+  }
+}

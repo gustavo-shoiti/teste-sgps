@@ -1,0 +1,45 @@
+<app-modal-basic #modal [dialogClass]="'modal-md'">
+  <div class="app-modal-header col row">
+    <div class="col">
+      <label class="col">Relatório de Indicador de Erro</label>
+    </div>
+    <div class="col-auto align-content-end">
+      <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;"
+        (click)="this.closed()">
+        <span>&Chi;</span>
+      </button>
+    </div>
+  </div>
+  <div class="app-modal-body">
+    <div class="row col">
+      <label class="col-md-2">Equipe:</label>
+      <ng-select [(ngModel)]="this.equipeSelecionada" [items]="this.filtroEquipe" placeholder="Digite para filtrar" 
+      (ngModelChange)="this.listarProjetos();this.listarSprint()" bindLabel="label" bindValue="value"
+      [ngClass]="this.filtroEquipe && !this.equipeSelecionada ? 'is-invalid' : this.filtroEquipe && this.equipeSelecionada ? 'is-valid' : null"
+      class="form-control-sm condensed-select col-md-10">
+      </ng-select>
+    </div>
+    <div class="row col" >
+      <label class="col-md-2">Projeto:</label>
+      <ng-select [(ngModel)]="this.projetoSelecionado" [items]="this.filtroProjeto" placeholder="Digite para filtrar" 
+      class="form-control-sm condensed-select col-md-10" bindLabel="label" bindValue="value"
+      [ngClass]="this.filtroProjeto && !this.projetoSelecionado ? 'is-invalid' : this.filtroProjeto && this.projetoSelecionado ? 'is-valid' : null">
+      </ng-select>
+    </div>
+    <div class="row col">
+      <label class="col-md-2">Sprint:</label>
+      <ng-select [(ngModel)]="this.sprintSelecionada" [items]="this.filtroSprint" placeholder="Digite para filtrar" 
+      class="form-control-sm condensed-select col-md-10" bindLabel="label" bindValue="value">
+      </ng-select>
+    </div>
+  </div>
+  <div class="app-modal-footer col">
+    <button class="btn btn-primary btn-sm condensed col" type="button" (click)="this.gerarRelatorio()"
+    [disabled]="(this.projetoSelecionado == '' || this.equipeSelecionada == '')">
+      <span>
+        <i class="icofont icofont-file-pdf"></i>
+        <span class="text-center" style="margin-left: 5px;">Gerar Relatório</span>
+      </span>
+    </button>
+  </div>
+</app-modal-basic>

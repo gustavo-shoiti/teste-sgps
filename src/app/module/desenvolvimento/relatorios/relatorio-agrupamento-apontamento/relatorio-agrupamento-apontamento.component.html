@@ -1,0 +1,75 @@
+<app-modal-basic #modal [dialogClass]="'modal-md'">
+  <div class="app-modal-header col row">
+    <div class="col">
+      <label class="col"> Relatório de Agrupamento por Apontamento</label>
+    </div>
+    <div class="col-auto align-content-end">
+      <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;"
+        (click)="this.closed()">
+        <span>&Chi;</span>
+      </button>
+    </div>
+  </div>
+  <div class="app-modal-body">
+    <div class="row col">
+      <label class="col-auto condensed-alinhado" style="text-align: end;">De:</label>
+      <select [(ngModel)]="this.anoInicioSelecionado"
+      class="form-control form-control-sm col condensed-select" 
+      [ngClass]="this._anos && !this.anoInicioSelecionado ? 'is-invalid' : this._anos && this.anoInicioSelecionado ? 'is-valid' : null">
+        <option *ngFor="let ano of _anos" [value]="ano">
+          {{ano}}
+        </option>
+      </select>
+      <label class="col-auto condensed-alinhado" style="text-align: end;">Até:</label>
+      <select [(ngModel)]="this.anoFimSelecionado"
+      class="form-control form-control-sm col condensed-select">
+        <option *ngFor="let ano of _anos" [value]="ano">
+          {{ano}}
+        </option>
+      </select>
+    </div>
+    <div class="row col">
+      <label class="col-auto condensed-alinhado">Equipe:</label>
+      <ng-select [(ngModel)]="this.equipeSelecionada" [items]="this.filtroEquipe" bindLabel="label" bindValue="value" placeholder="Digite para filtrar" 
+      (ngModelChange)="this.marcarDesmarcarEquipe()"
+      class="form-control-sm condensed-select col">
+      </ng-select>
+    </div>
+    <div class="col mt-3">
+        <div class="row col-12">
+          <input type="checkbox" [checked]="marcarTodasEquipes" (change)="marcarCheckTodasEquipes()" class="col-auto condensed-alinhado">
+          <label class="col-auto condensed-alinhado" style="margin-top: auto; margin-bottom: auto; float: left;"> Marcar todos</label>
+        </div>
+        <div class="col mt-3 table-responsive" style="height: 35vh;">
+          <table class=" table table-hover table-light table-sgpsweb">
+            <thead>
+              <tr>
+                <th></th>
+                <th>Decrição</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let row of equipeObjeto; let i = index ">
+                <td> <input type="checkbox" [checked]="row.check" (change)="chkMarcar_changeEquipes(row)"></td>
+                <td>{{row.descricao}}</td>
+                <label *ngIf="equipeObjeto.length <= 0">Nenhum Registro Encontrado</label>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+    </div>
+  </div>
+  <div class="app-modal-footer col">
+    <div class="col row">
+      <button class="btn btn-primary btn-sm condensed-alinhado col" type="button" (click)="this.limpar()">
+        <i class="icofont icofont-mop"></i> limpar
+      </button>
+      <button class="btn btn-primary btn-sm condensed-alinhado col" type="button" (click)="this.gerarRelatorio()">
+        <i class="icofont icofont-file-pdf"></i> Gerar Relatório
+      </button>
+    </div>
+    <div class="col-md-6">
+
+    </div>
+  </div>
+</app-modal-basic>

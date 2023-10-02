@@ -1,0 +1,51 @@
+<app-modal-basic #modal [dialogClass]="'modal-md'">
+  <div class="app-modal-header col row">
+    <div class="col">
+      <label class="col">Relatório para cálculo de pontos PR por equipe</label>
+    </div>
+    <div class="col-auto align-content-end">
+      <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;"
+        (click)="this.closed()">
+        <span>&Chi;</span>
+      </button>
+    </div>
+  </div>
+  <div class="app-modal-body">
+    <div class="row col">
+      <label class="col-md-2 condensed-alinhado">Equipe:</label>
+      <ng-select [(ngModel)]="this.equipeSelecionada" [items]="this.filtroEquipe" bindLabel="label" bindValue="value" placeholder="Digite para filtrar" 
+      [ngClass]="this.filtroEquipe && !this.equipeSelecionada ? 'is-invalid' : this.filtroEquipe && this.equipeSelecionada ? 'is-valid' : null"
+      class="form-control-sm col condensed-select">
+      </ng-select>
+    </div>
+    <div class="row col">
+      <label class="col-md-2 condensed-alinhado">Ano:</label>
+      <select [(ngModel)]="this.anoSelecionado"
+      class="form-control form-control-sm condensed-select col" 
+      [ngClass]="this._anos && !this.anoSelecionado ? 'is-invalid' : this._anos && this.anoSelecionado ? 'is-valid' : null">
+        <option *ngFor="let ano of _anos" [value]="ano">
+          {{ano}}
+        </option>
+      </select>
+    </div>
+    <div class="row col">
+      <label class="col-md-2 condensed-alinhado">Semestre:</label>
+      <select [(ngModel)]="this.semestreSelecionado"
+      class="form-control form-control-sm condensed-select col" 
+      [ngClass]="this._cmbPeriodo && !this.semestreSelecionado ? 'is-invalid' : this._cmbPeriodo && this.semestreSelecionado ? 'is-valid' : null">>
+        <option *ngFor="let semestre of _cmbPeriodo" [value]="semestre.value">
+          {{semestre.label}}
+        </option>
+      </select>
+    </div>
+  </div>
+  <div class="app-modal-footer col">
+    <button class="btn btn-primary btn-sm condensed col" type="button" (click)="this.gerarRelatorio()"
+    [disabled]="(this.equipeSelecionada == '' || this.anoSelecionado == '' || this.semestreSelecionado == '')">
+      <span>
+        <i class="icofont icofont-file-pdf"></i>
+        <span class="text-center" style="margin-left: 5px;">Gerar Relatório</span>
+      </span>
+    </button>
+  </div>
+</app-modal-basic>

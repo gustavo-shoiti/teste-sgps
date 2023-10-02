@@ -53,6 +53,21 @@ import { CompilacaoHarbourRepositorioComponent } from '../module/desenvolvimento
 import { ReleaseNotesComponent } from '../module/desenvolvimento/projeto/release-notes/release-notes.component';
 import { ModalAtendimentoOrdemServicoComponent } from '../module/suporte/monitor-operacoes/modal-atendimento-ordem-servico/modal-atendimento-ordem-servico.component';
 import { MonitorOperacoesComponent } from '../module/suporte/monitor-operacoes/monitor-operacoes.component';
+import { RelatoriosDesenvolvimentoComponent } from '../module/desenvolvimento/relatorios/relatorios-desenvolvimento.component';
+import { RelatorioAgrupamentoApontamentoComponent } from '../module/desenvolvimento/relatorios/relatorio-agrupamento-apontamento/relatorio-agrupamento-apontamento.component';
+import { RelatorioApontamentoAuditoriaDdComponent } from '../module/desenvolvimento/relatorios/relatorio-apontamento-auditoria-dd/relatorio-apontamento-auditoria-dd.component';
+import { RelatorioApontamentoCleanCodeComponent } from '../module/desenvolvimento/relatorios/relatorio-apontamento-clean-code/relatorio-apontamento-clean-code.component';
+import { RelatorioApontamentoHorasEquipeComponent } from '../module/desenvolvimento/relatorios/relatorio-apontamento-horas-equipe/relatorio-apontamento-horas-equipe.component';
+import { RelatorioCalculoPontosPrEquipeComponent } from '../module/desenvolvimento/relatorios/relatorio-calculo-pontos-pr-equipe/relatorio-calculo-pontos-pr-equipe.component';
+import { RelatorioIndicadorProdutividadeTicketComponent } from '../module/desenvolvimento/relatorios/relatorio-indicador-produtividade-ticket/relatorio-indicador-produtividade-ticket.component';
+import { RelatorioIndicadoresDesenvolvimentoComponent } from '../module/desenvolvimento/relatorios/relatorio-indicadores-desenvolvimento/relatorio-indicadores-desenvolvimento.component';
+import { RelatorioIndicadoresErroProdutoModuloComponent } from '../module/desenvolvimento/relatorios/relatorio-indicadores-erro-produto-modulo/relatorio-indicadores-erro-produto-modulo.component';
+import { RelatorioIndicardorErroComponent } from '../module/desenvolvimento/relatorios/relatorio-indicardor-erro/relatorio-indicardor-erro.component';
+import { RelatorioOsAbertaTicketFechadoComponent } from '../module/desenvolvimento/relatorios/relatorio-os-aberta-ticket-fechado/relatorio-os-aberta-ticket-fechado.component';
+import { RelatorioRetrabalhoDesenvolvimentoComponent } from '../module/desenvolvimento/relatorios/relatorio-retrabalho-desenvolvimento/relatorio-retrabalho-desenvolvimento.component';
+import { RelatorioProdutividadeIndividualComponent } from '../module/desenvolvimento/relatorios/relatorio-produtividade-individual/relatorio-produtividade-individual.component';
+import { RelatorioTicketPlanejadoProjetoComponent } from '../module/desenvolvimento/relatorios/relatorio-ticket-planejado-projeto/relatorio-ticket-planejado-projeto.component';
+import { RelatorioTicketPontoAlteradoComponent } from '../module/desenvolvimento/relatorios/relatorio-ticket-ponto-alterado/relatorio-ticket-ponto-alterado.component';
 
 
 @NgModule({
@@ -101,7 +116,22 @@ import { MonitorOperacoesComponent } from '../module/suporte/monitor-operacoes/m
     CompilacaoHarbourRepositorioComponent,
     ReleaseNotesComponent,
     ModalAtendimentoOrdemServicoComponent,
-    MonitorOperacoesComponent
+    MonitorOperacoesComponent,
+    RelatoriosDesenvolvimentoComponent,
+    RelatorioAgrupamentoApontamentoComponent,
+    RelatorioApontamentoAuditoriaDdComponent,
+    RelatorioApontamentoCleanCodeComponent,
+    RelatorioApontamentoHorasEquipeComponent,
+    RelatorioCalculoPontosPrEquipeComponent,
+    RelatorioIndicadorProdutividadeTicketComponent,
+    RelatorioIndicadoresDesenvolvimentoComponent,
+    RelatorioIndicadoresErroProdutoModuloComponent,
+    RelatorioIndicardorErroComponent,
+    RelatorioOsAbertaTicketFechadoComponent,
+    RelatorioProdutividadeIndividualComponent,
+    RelatorioRetrabalhoDesenvolvimentoComponent,
+    RelatorioTicketPlanejadoProjetoComponent,
+    RelatorioTicketPontoAlteradoComponent
   ],
   imports: [
     CommonModule,

@@ -1,0 +1,41 @@
+<app-card [dialogClass]="'w-75'" *ngIf="visible">
+  <div class="app-card-header col row">
+    <div class="col">
+      <label class="col">Relatórios Desenvolvimento</label>
+    </div>
+    <div class="col-auto align-content-end">
+      <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;"
+        (click)="this.onCloseModal()">
+        <span >&Chi;</span>
+      </button>
+    </div>
+  </div>
+  <div class="app-card-body">  
+    <div class="col">
+      <div class="col-md-12 row">
+        <Label class="col-auto condensed-alinhado">Filtro:</Label>
+        <input type="text" class="form-control form-control-sm condensed-alinhado col" [(ngModel)]="filtro" (ngModelChange)="filtrar()">
+      </div>
+      <div class="col-12 row">
+        <div class="col-md-6" *ngFor="let relatorio of _relatoriosFiltro">
+          <button class="btn btn-primary condensed col-12" (click)="abrirRelatorio(relatorio.rotina)">{{relatorio.label}}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</app-card>
+<app-relatorio-apontamento-clean-code #filtroRelatorioApontamentoCleanCode ></app-relatorio-apontamento-clean-code>
+<app-relatorio-indicador-produtividade-ticket #filtroRelatorioIndicadoresProdutividadeTicket ></app-relatorio-indicador-produtividade-ticket>
+<app-relatorio-calculo-pontos-pr-equipe #filtroRelatorioCalculoPontosPREquipe></app-relatorio-calculo-pontos-pr-equipe>
+<app-relatorio-produtividade-individual #filtroRelatorioProdutividadeIndividual></app-relatorio-produtividade-individual>
+<app-relatorio-ticket-planejado-projeto #filtroRelatorioTicketPlanejadoProjeto></app-relatorio-ticket-planejado-projeto>
+<app-relatorio-retrabalho-desenvolvimento #filtroRelatorioRetrabalhoDesenvolvimento></app-relatorio-retrabalho-desenvolvimento>
+<app-relatorio-agrupamento-apontamento #filtroRelatorioAgrupamentoPorApontamento></app-relatorio-agrupamento-apontamento>
+<app-relatorio-apontamento-horas-equipe #filtroRelatorioApontamentoHoraEquipe></app-relatorio-apontamento-horas-equipe>
+<app-relatorio-indicardor-erro #filtroRelatorioIndicadorErro></app-relatorio-indicardor-erro>
+<app-relatorio-indicadores-erro-produto-modulo #filtroRelatorioIndicadoresErroProdutoModulo></app-relatorio-indicadores-erro-produto-modulo>
+<app-relatorio-ticket-ponto-alterado #filtroRelatorioTicketPontoAlterado></app-relatorio-ticket-ponto-alterado>
+<app-relatorio-indicadores-desenvolvimento #filtroRelatorioIndicadoresDesenvolvimento></app-relatorio-indicadores-desenvolvimento>
+<app-relatorio-os-aberta-ticket-fechado #filtroRelatorioOsAbertaTicketFechado></app-relatorio-os-aberta-ticket-fechado>
+<app-relatorio-apontamento-auditoria-dd #filtroRelatorioApontamentoAuditoriaDD></app-relatorio-apontamento-auditoria-dd>
+

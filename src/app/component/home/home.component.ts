@@ -12,6 +12,7 @@ import { GerarPlanoProjetoComponent } from 'src/app/module/desenvolvimento/proje
 import { ListarProjetosComponent } from 'src/app/module/desenvolvimento/projeto/listar-projetos/listar-projetos.component';
 import { NovoProjetoComponent } from 'src/app/module/desenvolvimento/projeto/novo-projeto/novo-projeto.component';
 import { ReleaseNotesComponent } from 'src/app/module/desenvolvimento/projeto/release-notes/release-notes.component';
+import { RelatoriosDesenvolvimentoComponent } from 'src/app/module/desenvolvimento/relatorios/relatorios-desenvolvimento.component';
 import { VersaoSistemaComponent } from 'src/app/module/geral/versao-sistema/versao-sistema.component';
 import { OrdemServicoComponent } from 'src/app/module/ordem-servico/ordem-servico/ordem-servico.component';
 import { MonitorOperacoesComponent } from 'src/app/module/suporte/monitor-operacoes/monitor-operacoes.component';
@@ -37,6 +38,7 @@ export class HomeComponent {
   @ViewChild('compilarVersaoHarbourMelhoradaComponent', {static: false}) compilarVersaoHarbourMelhoradaComponent!: CompilarVersaoHarbourMelhoradaComponent;
   @ViewChild('releaseNotesComponent', {static: false}) releaseNotesComponent!: ReleaseNotesComponent;
   @ViewChild('monitorOperacoes', {static: false}) monitorOperacoes!: MonitorOperacoesComponent;
+  @ViewChild('relatorioDesenvolvimento', {static: false}) relatorioDesenvolvimento!: RelatoriosDesenvolvimentoComponent;
 
   async openTicket(idCodOrd: number = 0) {
     await this.ticket.abrirTicket(idCodOrd)

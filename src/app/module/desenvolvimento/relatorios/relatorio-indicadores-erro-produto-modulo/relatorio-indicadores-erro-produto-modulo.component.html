@@ -1,0 +1,65 @@
+<app-modal-basic #modal [dialogClass]="'modal-md'">
+  <div class="app-modal-header col row">
+    <div class="col">
+      <label class="col">Relatório de Indicadores de Erro por Produto e Módulo</label>
+    </div>
+    <div class="col-auto align-content-end">
+      <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;"
+        (click)="this.closed()">
+        <span>&Chi;</span>
+      </button>
+    </div>
+  </div>
+  <div class="app-modal-body">
+    <div class="row col">
+      <label class="col-auto condensed-alinhado">De:</label>
+      <input type="date" class="form-control form-control-sm condensed-select col" [(ngModel)]="this.dataInicioSelecionado"
+      [ngClass]="dataInicioSelecionado == '' ? 'is-invalid' : null">
+      <label class="col-auto condensed-alinhado">Até:</label>
+      <input type="date" class="form-control form-control-sm condensed-select col" [(ngModel)]="this.dataFimSelecionado"
+      [ngClass]="dataFimSelecionado == '' ? 'is-invalid' : null">
+    </div>
+    <div class="row col">
+      <label class="col-auto condensed-alinhado">Produto:</label>
+      <ng-select [(ngModel)]="this.produtoSelecionada" [items]="this.filtroProduto" placeholder="Digite para filtrar" 
+      (ngModelChange)="this.marcarDesmarcarProduto()" bindLabel="label" bindValue="value"
+      class="form-control-sm condensed-select col">
+      </ng-select>
+    </div>
+    <div class="col">
+        <div class="row col-12">
+          <input class="condensed-alinhado col-auto" type="checkbox" [checked]="marcarTodosProdutos" (change)="marcarCheckTodosProdutos()">
+          <label class="condensed-alinhado col"> Marcar todos</label>
+        </div>
+        <div class="col mt-3 table-responsive" style="height: 35vh;">
+          <table class=" table table-hover table-light table-sgpsweb">
+            <thead>
+              <tr>
+                <th></th>
+                <th>Decrição</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let row of produtoObjeto; let i = index ">
+                <td> <input type="checkbox" [checked]="row.check" (change)="chkMarcar_changeProdutos(row)"></td>
+                <td>{{row.descricao}}</td>
+                <label *ngIf="produtoObjeto.length <= 0">Nenhum Registro Encontrado</label>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+    </div>
+  </div>
+  <div class="app-modal-footer col">
+    <div class="col row">
+      <button class="btn btn-primary btn-sm condensed-alinhado col" type="button" (click)="this.limpar()">
+        <i class="icofont icofont-mop"></i> limpar
+      </button>
+      <button class="btn btn-primary btn-sm condensed-alinhado col" type="button" (click)="this.gerarRelatorio()"
+      [disabled]="dataInicioSelecionado == ''">
+        <span><i class="icofont icofont-file-pdf"></i> Gerar Relatório
+        </span>
+      </button>
+    </div>
+  </div>
+</app-modal-basic>

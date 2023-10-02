@@ -1,0 +1,62 @@
+<app-modal-basic #modal [dialogClass]="'modal-md'">
+  <div class="app-modal-header col row">
+      <div class="col">
+        <label class="col">Relatório de Apontamento de Auditoria de Diretrizes</label>
+      </div>
+      <div class="col-auto align-content-end">
+        <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;"
+          (click)="this.closed()">
+          <span>&Chi;</span>
+        </button>
+      </div>
+  </div>
+  <div class="app-modal-body">
+    <div class="row col">
+      <label class="col-md-2">Equipe:</label>
+      <ng-select [(ngModel)]="this.equipeSelecionada" [items]="this.filtroEquipe" bindLabel="label" bindValue="value" placeholder="Digite para filtrar" 
+      (ngModelChange)="loadCampos();verificaEquipeSemProjeto()"
+      [ngClass]="this.filtroEquipe && !this.equipeSelecionada ? 'is-invalid' : this.filtroEquipe && this.equipeSelecionada ? 'is-valid' : null"
+      class="form-control-sm condensed-select col-md-10">
+      </ng-select>
+    </div>
+    <div class="row col">
+      <label class="col-md-2">Usuário:</label>
+      <ng-select [(ngModel)]="this.usuarioSelecionado" [items]="this.filtroUsuario" bindLabel="label" bindValue="value" placeholder="Digite para filtrar" 
+      class="form-control-sm condensed-select col-md-10">
+      </ng-select>
+    </div>
+    <div class="row col" *ngIf="!semProjeto" >
+      <label class="col-md-2">Projeto:</label>
+      <ng-select [(ngModel)]="this.projetoSelecionado" [items]="this.filtroProjeto" bindLabel="label" bindValue="value" placeholder="Digite para filtrar" 
+      class="form-control-sm condensed-select col-md-10" 
+      [ngClass]="this.filtroProjeto && !this.projetoSelecionado ? 'is-invalid' : this.filtroProjeto && this.projetoSelecionado ? 'is-valid' : null">
+      </ng-select>
+    </div>
+    <div class="row col" *ngIf="!semProjeto">
+      <label class="col-md-2">Sprint:</label>
+      <ng-select [(ngModel)]="this.sprintSelecionada" [items]="this.filtroSprint" bindLabel="label" bindValue="value" placeholder="Digite para filtrar" 
+      class="form-control-sm condensed-select col-md-10">
+      </ng-select>
+    </div>
+    <div class="row col" *ngIf="semProjeto">
+      <label class="col-md-2">Període:</label>
+      <label class="col-md-1" style="text-align: end;">De:</label>
+      <input type="date" class="form-control form-control-sm condensed col-md-3" [(ngModel)]="campoDe"
+      [ngClass]="this.campoDe == '' || undefined ? 'is-invalid icon-disabled' : this.campoDe ? 'is-valid icon-disabled' : null">
+
+      <label class="col-md-3" style="text-align: end;">Até:</label>
+      <input type="date" class="form-control form-control-sm condensed col-md-3" [(ngModel)]="campoAte"
+      [ngClass]="this.campoAte == '' || undefined ? 'is-invalid icon-disabled' : this.campoAte ? 'is-valid icon-disabled' : null">
+    </div>
+  </div>
+  <div class="app-modal-footer col">
+    <button class="btn btn-primary btn-sm condensed col" type="button" (click)="this.gerarRelatorio()"
+    [disabled]="((this.projetoSelecionado == '' || this.equipeSelecionada == '') &&
+    (this.campoDe == ( '' || undefined ) || this.campoAte == ( '' || undefined )))">
+      <span>
+        <i class="icofont icofont-file-pdf"></i>
+        <span class="text-center" style="margin-left: 5px;">Gerar Relatório</span>
+      </span>
+    </button>
+  </div>
+</app-modal-basic>

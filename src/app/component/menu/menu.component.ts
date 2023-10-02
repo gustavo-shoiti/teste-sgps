@@ -222,6 +222,16 @@ export class MenuComponent {
           },
         },
         {
+          state:"relatorios",
+          name: "Relatórios",
+          type: "link",
+          children: [],
+          permission: {
+            rotina: "",
+            item: "",
+          },
+        },
+        {
           state: "apontamento-horas",
           short_label: "A",
           name: "Apontamento Desenvolv.",
@@ -320,6 +330,9 @@ export class MenuComponent {
         break;
         case 'monitor-operacoes':
           this.home.monitorOperacoes.open()
+        break;
+        case 'relatorios':
+          this.home.relatorioDesenvolvimento.open()
         break;
         default:
           break;
