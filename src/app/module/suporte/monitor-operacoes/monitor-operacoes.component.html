@@ -13,7 +13,7 @@
   <div class="app-card-body col">
     <div class="col row">
       <div class="col-md-3">
-        <ng-select id="cmbDepartamento" class="form-control-sm condensed" [(ngModel)]="cmbDepartamentos"
+        <ng-select id="cmbDepartamento" class="form-control-sm condensed-select" [(ngModel)]="cmbDepartamentos"
           (ngModelChange)="cmbDepartamento_change()" [items]="_cmbDepartamentos" bindLabel="label" bindValue="value">
         </ng-select>
       </div>
@@ -22,7 +22,7 @@
       </div>
     </div>
 
-    <div class="col mt-4" class="tabela">
+    <div class="tabela col mt-3">
       <table class="col">
         <thead class="col" style="height: 50px">
           <tr>
