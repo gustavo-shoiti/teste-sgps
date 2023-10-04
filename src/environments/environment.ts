@@ -1,9 +1,9 @@
 export const environment = {
   production: false,
   version: '1.0.0',
-  urlAnexo: 'http://localhost/SGPSWeb/',
+  urlAnexo: 'http://192.168.1.250/SGPSWeb/',
   urlHost: 'http://sgps.sgsistemas.com.br/SGPSWeb',
-  urlAmf: 'http://localhost/SGPSWeb/libs/amfphp/gateway.php',
+  urlAmf: 'http://192.168.1.250/SGPSWeb/libs/amfphp/gateway.php',
   urlTrack: 'http://projetos.sgsistemas.com.br/sgsistemas',
   pathImg: 'assets/images/sg/',
   title: 'SGPS Web'

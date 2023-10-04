@@ -159,6 +159,7 @@ export class OrdemServicoComponent {
   cvBotoes: boolean = true;
   carregouDadosClienteServidorLocal: boolean = true;
   visible: boolean = false;
+  alterado: boolean = false;
 
   tituloAtendimentoAberto: boolean = false;
   tituloButtonOrigenRetorno: boolean = false;
@@ -170,6 +171,7 @@ export class OrdemServicoComponent {
   historicoTecnico: number = 0;
   prazoSLA: number = 0;
   idTipoPrazoPrevisao: number = 0;
+  @Input() idOrdemServico = 0;
 
   formularioCliente!: FormGroup;
   formularioProduto!: FormGroup;
@@ -238,6 +240,9 @@ export class OrdemServicoComponent {
   _situacaoAtual = new Array<any>();
   _produtos = new Array<any>();
   _usuarioAcao: UsuarioAcao[] = [];
+
+  abaSelecionada = "";
+  abaSelecionadaCliente = "";
 
   //------ngModel----abaDescricao---
   txtDescricaoServico: string = "";
@@ -435,10 +440,31 @@ export class OrdemServicoComponent {
     this.habilitaSalvar(false);
   }
 
-  open() {
-    this.carregarFormulario();
-    this.loadPermissao();
+  getIdOrdemServico(){
+    return this.idOrdemServico;
+  }
+
+  async buscarOrdemServico(idCodOrd: string) {
+
+    console.log('visible', this.visible);
+
+    const regex = new RegExp('^[0-9]+$');
+
+    if (!regex.test(idCodOrd))
+      return;
+
+    this.visible = true;
+    // this.card.aFrente();
     this.abrirOrdemServico()
+
+    if (idCodOrd == '0')
+      return;
+
+    this.txtReabrirOS = idCodOrd;
+    this.apenasVisualizar = false;
+    // this.limparTela();
+    this.habilitaSalvar(true);
+    this.alterarRegistro(idCodOrd);
   }
 
   abrirOrdemServico() {
@@ -448,7 +474,6 @@ export class OrdemServicoComponent {
     this._usuario = Object.assign(new Usuario(), this._usuarioStorage.get());
     this._usuarioAcao = Object.assign(new Array(), this._usuarioAcaoStorageService.get());
     this.parametro = this._parametroStorageService.get();
-    this.disableTabSet(true);
 
     if (this.reabrirOS) {
       this.habilitarComboBox();
@@ -456,7 +481,8 @@ export class OrdemServicoComponent {
     }
 
     this.localizarSLACategoria();
-    this.tabSelecionada = "cvDescricao";
+    this.abaSelecionada = "cvDescricao"+this.idOrdemServico;
+    // this.tabDescricao.nativeElement.click();
 
     if (this.alterarOS && this.ordemServico != null) {
       this.habilitarComboBox();
@@ -832,33 +858,10 @@ export class OrdemServicoComponent {
     this.habilitarBotoes();
 
     if (this.alterarOS) {
-      this.disableTabSet(true);
       // this.txtDetalhesDoAtendimentoDisabled = false;
     }
   }
 
-  async buscarOrdemServico(idCodOrd: string) {
-
-
-    const regex = new RegExp('^[0-9]+$');
-
-    if (!regex.test(idCodOrd))
-      return;
-
-    this.visible = true;
-    this.card.aFrente();
-    this.abrirOrdemServico()
-
-    if (idCodOrd == '0')
-      return;
-
-    this.txtReabrirOS = idCodOrd;
-    this.apenasVisualizar = false;
-    this.tabSelecionada = "cvDescricao";
-    this.limparTela();
-    this.habilitaSalvar(true);
-    this.alterarRegistro(idCodOrd);
-  }
 
   async alterarRegistro(codord: string) {
     try {
@@ -866,9 +869,6 @@ export class OrdemServicoComponent {
 
       let res = await this._ordemservicoService.localizar(Number(codord));
       if (AmfUtil.validarResponse(res)) {
-        if (this.alterarOS) {
-          this.disableTabSet(false);
-        }
         this.ordemServico = Object.assign(new OrdemServico(), res.data.body);
 
         if (this.ordemServico.suptec.codsit == 1)
@@ -923,7 +923,6 @@ export class OrdemServicoComponent {
         }
         await this._alertService.message(NotificationConst.TITLE_ATENCAO, "Ordem de servico não cadastrada!");
         this.carregando = false;
-        this.disableTabSet(true);
         this.desabilitarComboBox();
         this.desabilitarCampos();
         this.desabilitarBotoes();
@@ -935,10 +934,6 @@ export class OrdemServicoComponent {
       console.error(error);
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, error.message);
     }
-  }
-
-  disableTabSet(ativar = false) {
-    this.cvDescricao = ativar;
   }
 
   limparTela() {
@@ -1322,26 +1317,20 @@ export class OrdemServicoComponent {
     this.tituloAtendimentoAbertoInnerHTML.nativeElement.innerHTML = linkAtendimentoAberto;
 
     this.tituloInnerHTML.nativeElement.innerHTML = `<label style="height: 0px;">${titulo}<label>`;
-
     this.tituloButtonContDaInnerHTML.nativeElement.addEventListener("click", () => {
-      this.txtReabrirOS = codOrdContinuaDa;
-      this.buscarOrdemServico(this.txtReabrirOS);
+      this._homeComponent.openOrdemServico(Number(codOrdContinuaDa), true, false)
     });
 
     this.tituloButtonContNaInnerHTML.nativeElement.addEventListener("click", () => {
-      this.txtReabrirOS = codOrdContinuaNa;
-      this.buscarOrdemServico(this.txtReabrirOS);
+      this._homeComponent.openOrdemServico(Number(codOrdContinuaNa), true, false)
     });
 
-
     this.tituloButtonRetornoDaInnerHTML.nativeElement.addEventListener("click", () => {
-      this.txtReabrirOS = codOrdRetornoDa;
-      this.buscarOrdemServico(this.txtReabrirOS);
+     this._homeComponent.openOrdemServico(Number(codOrdRetornoDa), true, false)
     });
 
     this.tituloButtonOrigenRetornoInnerHTML.nativeElement.addEventListener("click", () => {
-      this.txtReabrirOS = codOrdOrigemRetorno;
-      this.buscarOrdemServico(this.txtReabrirOS);
+      this._homeComponent.openOrdemServico(Number(codOrdOrigemRetorno), true, false)
     });
 
     this.tituloAtendimentoAbertoInnerHTML.nativeElement.addEventListener("click", () => {
@@ -1520,14 +1509,27 @@ export class OrdemServicoComponent {
 
   mudaAbaSelecionada(aba: string) {
     switch (aba) {
-      case "cvTreinamentos": this.listarTreinamentos(20); break;
-      case "cvAtualizacoes": this.listarAtualizacao(20); break;
-      case "cvTrac": this.listarTrac(); break;
-      case "cvMovimentacao": this.listarMovimentacoes(); this.listarDepartamento(); this.listarUsuario(); break;
-      case "cvCadastroCliente": this.listarClienteAgregado(); break;
-      case "cvAnexoOrdemServico": this.listarAnexos(); break;
+      case "cvDescricao": this.abaSelecionada = "cvDescricao" + this.idOrdemServico;  break;
+      case "cvTreinamentos": this.listarTreinamentos(20); this.abaSelecionada = "cvTreinamentos" + this.idOrdemServico;  break;
+      case "cvAtualizacoes": this.listarAtualizacao(20); this.abaSelecionada = "cvAtualizacoes" + this.idOrdemServico; break;
+      case "cvTrac": this.listarTrac(); this.abaSelecionada = "cvTrac" + this.idOrdemServico; break;
+      case "cvMovimentacao": this.listarMovimentacoes(); this.listarDepartamento(); this.listarUsuario(); this.abaSelecionada = "cvMovimentacao" + this.idOrdemServico; break;
+      case "cvCadastroCliente": this.listarClienteAgregado(); this.abaSelecionada = "cvCadastroCliente" + this.idOrdemServico; this.abaSelecionadaCliente = "cvDadosCliente" + this.idOrdemServico; break;
+      case "cvAnexoOrdemServico": this.listarAnexos(); this.abaSelecionada = "cvAnexoOrdemServico" + this.idOrdemServico; break;
+      case "cvOrdemServico": this.abaSelecionada = "cvOrdemServico" + this.idOrdemServico; break;
 
       default: break;
+    }
+  }
+
+  mudaAbaSelecionadaCliente(aba: string) {
+    switch (aba) {
+      case "cvDadosCliente": this.abaSelecionadaCliente = "cvDadosCliente" + this.idOrdemServico;  break;
+      case "cvDadosServidor": this.abaSelecionadaCliente = "cvDadosServidor" + this.idOrdemServico;  break;
+      case "cvDadosDistribuidor": this.abaSelecionadaCliente = "cvDadosDistribuidor" + this.idOrdemServico; break;
+      case "cvDadosAdicionais":this.abaSelecionadaCliente = "cvDadosAdicionais" + this.idOrdemServico; break;
+      case "cvProdutos": this.abaSelecionadaCliente = "cvProdutos" + this.idOrdemServico; break;
+    default: break;
     }
   }
 

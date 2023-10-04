@@ -114,9 +114,9 @@ export class MonitorOperacoesComponent {
       let res = await this._departamentoService.listar(new Array());
       if (AmfUtil.validarResponse(res)) {
        let departamentos = new Array();
-       departamentos.push({ 
+       departamentos.push({
           id: 0,
-          nome: "Todos" 
+          nome: "Todos"
         });
 
         res.data.body.forEach((departamento: Departamento) => {
@@ -181,7 +181,7 @@ export class MonitorOperacoesComponent {
     if(Number(intervaloAtualizaMonitor) < 30){
       intervaloAtualizaMonitor = "30";
     }
-    
+
     if(this.usuario.atualizarMonitor == "N"){
       // ckAtualizaMonitor.selected = false;
       // atualizaMonitor.visible = true;
@@ -285,7 +285,7 @@ export class MonitorOperacoesComponent {
         for( let j = 0; j < this._gdAgendamentos.length; j++ ) {
           if (this._gdAtendimentos[i].idTecnico == this._gdAgendamentos[j].idTecnico) {
             this._gdAtendimentos[i].agendamentosTecnico = this._gdAgendamentos[j].agendamentosTecnico;
-          }						
+          }
         }
       }
 
@@ -395,7 +395,7 @@ export class MonitorOperacoesComponent {
         this.editarOrdemServico(codord);
       }
     }
-  } 
+  }
 
   cmbDepartamento_change(){
     this.listaAgendamentoTecnico();

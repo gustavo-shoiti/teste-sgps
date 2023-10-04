@@ -1,5 +1,4 @@
-import { Component, QueryList, ViewChild, ViewChildren, ViewContainerRef } from '@angular/core';
-import { MonitorOperacaoAgendamento } from 'src/app/model/web/monitor-operacao-agendamento';
+import { Component, ViewChild, ViewContainerRef } from '@angular/core';
 import { AlterarTicketComponent } from 'src/app/module/desenvolvimento/alterar-ticket/alterar-ticket.component';
 import { ApontamentoHorasComponent } from 'src/app/module/desenvolvimento/apontamento-horas/apontamento-horas/apontamento-horas.component';
 import { AtaAlteracoesTicketComponent } from 'src/app/module/desenvolvimento/ata-reunioes/ata-alteracoes-ticket/ata-alteracoes-ticket.component';
@@ -22,10 +21,11 @@ import { MonitorOperacoesComponent } from 'src/app/module/suporte/monitor-operac
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss']
 })
+
 export class HomeComponent {
   @ViewChild('ticket', { static: false }) ticket!: AlterarTicketComponent;
   @ViewChild('versao', { static: false }) versao!: VersaoSistemaComponent;
-  @ViewChild('ordemServico', { static: false }) ordemServico!: OrdemServicoComponent;
+  @ViewChild('ordemServico', { read: ViewContainerRef, static: false }) ordemServico!: ViewContainerRef;
   @ViewChild('ataAlterarTicket', { static: false }) ataAlterarTicket!: AtaAlteracoesTicketComponent;
   @ViewChild('ataRetrospectiva', { static: false }) ataRetrospectiva!: AtaRetrospectivaComponent;
   @ViewChild('ataReview', { static: false }) ataReview!: AtaReviewComponent;
@@ -40,20 +40,26 @@ export class HomeComponent {
   @ViewChild('monitorOperacoes', {static: false}) monitorOperacoes!: MonitorOperacoesComponent;
   @ViewChild('relatorioDesenvolvimento', {static: false}) relatorioDesenvolvimento!: RelatoriosDesenvolvimentoComponent;
 
+  idCodOrdAtual = -1;
+  constructor() {}
+
   async openTicket(idCodOrd: number = 0) {
     await this.ticket.abrirTicket(idCodOrd)
     await this.ticket.localizarPelaListagem(idCodOrd);
   }
 
   async openOrdemServico(idCodOrd: number = 0, alterarOS = true, apenasVisualizar = true, atualizaCamposTela = true, situacaoGeraOutroProcedimento = false) {
-    this.ordemServico.buscarOrdemServico(idCodOrd.toString())
-    this.ordemServico.apenasVisualizar = apenasVisualizar;
-    this.ordemServico.alterarOS = alterarOS;
-    this.ordemServico.atualizaCamposTela = atualizaCamposTela;
-    this.ordemServico.situacaoGeraOutroProcedimento = situacaoGeraOutroProcedimento;
+      console.log('1 -- ', idCodOrd);
+      if(this.idCodOrdAtual == idCodOrd) {
+        return
+      }
+      this.idCodOrdAtual = idCodOrd
+      const ordemServicoRef = this.ordemServico.createComponent(OrdemServicoComponent);
+      ordemServicoRef.instance.buscarOrdemServico(idCodOrd.toString())
+      ordemServicoRef.instance.apenasVisualizar = apenasVisualizar;
+      ordemServicoRef.instance.alterarOS = alterarOS;
+      ordemServicoRef.instance.atualizaCamposTela = atualizaCamposTela;
+      ordemServicoRef.instance.situacaoGeraOutroProcedimento = situacaoGeraOutroProcedimento;
 
-  
   }
 }
-
-

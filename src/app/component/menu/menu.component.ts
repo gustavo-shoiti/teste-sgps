@@ -293,7 +293,7 @@ export class MenuComponent {
           this.home.openTicket();
           break;
         case 'ordem-servico':
-          this.home.openOrdemServico()
+          this.home.openOrdemServico();
           break;
         case 'ata-alteracao-ticket':
           this.home.ataAlterarTicket.open()
