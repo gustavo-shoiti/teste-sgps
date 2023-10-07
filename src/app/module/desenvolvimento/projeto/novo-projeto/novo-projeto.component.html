@@ -44,7 +44,7 @@
               <div class="row">
                 <label class="col-auto condensed-alinhado">Categoria:</label>
                 <ng-select [items]="_categoriaOption" formControlName="categoria" bindLabel="label" bindValue="value"
-                  class="form-control-sm col condensed-select">
+                  class="form-control-sm col condensed-select" (change)="listarSla()">
                 </ng-select>
               </div>
               <div class="row">

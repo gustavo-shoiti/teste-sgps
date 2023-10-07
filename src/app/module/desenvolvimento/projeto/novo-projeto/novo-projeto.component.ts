@@ -93,7 +93,6 @@ export class NovoProjetoComponent{
     this.listarProdutos();
     this.listarCategorias();
     this.listarEquipes();
-    this.listarSla();
     this.listarVersoesAtivas();
     this.dtInicioProjSemAlteracao = new Date;
     this.dtFimProjSemAlteracao = new Date;
@@ -108,11 +107,9 @@ export class NovoProjetoComponent{
     this.listarProdutos();
     this.listarCategorias();
     this.listarEquipes();
-    this.listarSla();
     this.listarVersoesAtivas();
     this.dtInicioProjSemAlteracao = new Date;
     this.dtFimProjSemAlteracao = new Date;
-    // this.card.show();
   }
 
   onClosed() {
@@ -668,7 +665,7 @@ export class NovoProjetoComponent{
     let filtros: Array<any> = new Array();
     try {
       if (formulario.categoria != "") {
-        filtro = new Filtro(FiltroConst.PRIORIZACAO_CATEGORIA, formulario.categoria.codigo);
+        filtro = new Filtro(FiltroConst.PRIORIZACAO_CATEGORIA, formulario.categoria);
         filtros.push(filtro);
         let res = await this._priorizacaoService.listar(filtros);
         this.onResultListarSla(res);

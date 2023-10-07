@@ -2560,8 +2560,8 @@ export class OrdemServicoComponent {
 
       let cmbTipoAtendimento = this._tipoDeAtendimento.find(atendimento => atendimento.value == this.formularioOs.controls['cmbTipoAtendimento'].value) || new TipoDeAtendimento;
 
-      if (cmbTipoAtendimento.label != TipoAtendimento.LABEL_NENHUM && this._usuario.departamento.id == idDepartamentoSuporte) {
-        if (this.historicoTecnico != this.formularioOs.controls['cmbTipoAtendimento'].value) {
+      if (cmbTipoAtendimento.label != TipoAtendimento.LABEL_NENHUM && this._usuario.departamento.id == idDepartamentoSuporte) {        
+        if (this.historicoTecnico != this.formularioProduto.controls['cmbTecnicos'].value) {
           if (this.historioAtendimento != cmbTipoAtendimento.label) {
             if (cmbTipoAtendimento.label != TipoAtendimento.LABEL_RETORNO
               && cmbTipoAtendimento.label != TipoAtendimento.LABEL_RETORNOPROGRAMADO
@@ -2592,8 +2592,8 @@ export class OrdemServicoComponent {
                 || this.historioAtendimento == TipoAtendimento.LABEL_RETORNOPROGRAMADO
                 || this.historioAtendimento == TipoAtendimento.LABEL_FINALIZADO) {
                 this.agendarTecnico(this.ordemServico.id, tecnico.codigo);
-              } else {
-                this.editarAgendamento();
+              } else {                
+                await this.editarAgendamento();
               }
             }
           }
@@ -2859,16 +2859,12 @@ export class OrdemServicoComponent {
 
   private async editarAgendamento() {
     let cmbTipoAtendimento = this._tipoDeAtendimento.find(atendimento => atendimento.value == this.formularioOs.controls['cmbTipoAtendimento'].value) || new TipoDeAtendimento;
-
-    let res = await this._agendamentoGeralSuporteService.editarAgendamento(this.formularioProduto.controls['cmbTecnicos'].value, this.ordemServico.id, cmbTipoAtendimento.label);
-
-    if (AmfUtil.validarResponse(res)) {
-      await this._notificationService.success(NotificationConst.TITLE_SUCCESS, "Atendimento alterado para O.S " + this.ordemServico.id)
-    }
+    await this._agendamentoGeralSuporteService.editarAgendamento(this.formularioProduto.controls['cmbTecnicos'].value, this.ordemServico.id, cmbTipoAtendimento.label);
+    this._notificationService.success(NotificationConst.TITLE_SUCCESS, "Atendimento alterado para O.S " + this.ordemServico.id); 
   }
 
   private async salvarNotificacao() {
-    var filtros = new Array();
+    let filtros = new Array();
     filtros.push(new Filtro(FiltroConst.ORDEM_SERVICO_NOTIFICACAO_ID_ORDEM_SERVICO, this.ordemServico.suptec.codord.toString()));
     try {
       let res = await this._ordemServicoNotificacaoService.salvar(this._gdOrdemServicoNotificacao, filtros);
