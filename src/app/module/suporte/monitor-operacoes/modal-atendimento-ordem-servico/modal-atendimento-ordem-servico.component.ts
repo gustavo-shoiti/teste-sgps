@@ -198,7 +198,6 @@ export class ModalAtendimentoOrdemServicoComponent {
 
   async salvar() {
     this.loadSave = true
-    let dataRetorno: String;
     let dataAtual: String;
     dataAtual = DateField.dateToString2(new Date(), "YYYYMMDD");
     if (this.formularioAtendimento.controls['rdGroupTiposAtendimento'].value == TipoAtendimento.VALOR_RETORNOPROGRAMADO) {
@@ -317,7 +316,10 @@ export class ModalAtendimentoOrdemServicoComponent {
         await this._ticketHistoricoService.salvar(this.ticketHistorico, "S");
         this.loadSave = false;
         this.modalAtendimentoOS.hide();
-        this.callback(true);
+        
+        if(this.callback)
+          this.callback(true);
+
       } catch (error: any) {
         console.error(error);
         this._notificacaoService.error(NotificationConst.TITLE_DEFAULT, error.message);
@@ -333,7 +335,10 @@ export class ModalAtendimentoOrdemServicoComponent {
       try {
         await this._protecService.salvar(protec)
         this.modalAtendimentoOS.hide();
-        this.callback(true);
+
+         if(this.callback)
+          this.callback(true);
+      
       } catch (error: any) {
         console.error(error);
         this._notificacaoService.error(NotificationConst.TITLE_DEFAULT, error.message);

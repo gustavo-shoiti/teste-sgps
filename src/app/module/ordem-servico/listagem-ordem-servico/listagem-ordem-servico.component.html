@@ -1,0 +1,166 @@
+<app-card [dialogClass]="'w-100'" *ngIf="visible" [footer]="false">
+  <div class="app-card-header col row">
+    <div class="col">
+      <label class="col">Listagem Ordem de Serviço </label>
+    </div>
+    <div class="col-auto align-content-end">
+      <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;"
+        (click)="this.closed()">
+        <span>&Chi;</span>
+      </button>
+    </div>
+  </div>
+  <div class="app-card-body">
+    <div class="row">
+      <div class="col-md-3 row">
+        <label class="col-auto condensed-alinhado">Filtrar por:</label>
+        <ng-select id="cmbFiltrarPor1" class="form-control-sm condensed-select col" [items]="_cmbFiltrarPorOption"
+          [(ngModel)]="cmbFiltrarPor1" bindLabel="label" bindValue="value" (ngModelChange)="filtroPorFiltroChange(1)">
+        </ng-select>
+      </div>
+      <div class="col-md-2 row">
+        <ng-select *ngIf="campoValor1 == 1" id="selectValueFiltro1" class="form-control-sm condensed-select col-md-12"
+          [items]="selectCampoFiltro1" [(ngModel)]="selectValueFiltro1" bindLabel="label" bindValue="value">
+        </ng-select>
+        <input *ngIf="campoValor1 == 2" type="text" id="inputTextValueFiltro1" [(ngModel)]="inputTextValueFiltro1"
+          class="form-control-sm condensed col-md-12">
+        <input *ngIf="campoValor1 == 3" type="number" id="inputNumberValueFiltro1" [(ngModel)]="inputNumberValueFiltro1"
+          class="form-control-sm condensed col-md-12">
+        <app-select-checkbox *ngIf="campoValor1 == 4" class="col-md-12"
+          [_filtroValue]="this.selectCampoFiltro1"></app-select-checkbox>
+      </div>
+      <div class="col-md-2 row">
+        <ng-select id="cmbStatus" class="form-control-sm condensed-select col" [items]="_cmbStatusOption"
+          [(ngModel)]="status" placeholder="{{this.status}}" bindLabel="label" bindValue="value">
+        </ng-select>
+      </div>
+      <div class="col-md-2 row">
+        <label class="col-auto">De:</label>
+        <input type="date" class="form-control form-control-sm condensed col" [(ngModel)]="dtDataDe">
+      </div>
+      <div class="col-md-2 row">
+        <input type="checkbox" class="form-control-sm col-auto condensed-alinhado" [(ngModel)]="ckbConsideraDataFinal">
+        <label class="col condensed-alinhado">Consi. Data Final</label>
+      </div>
+      <div class="col row">
+
+        <button class="btnImages col" style="background-color: transparent; border: none; color: green;"
+          (click)="exportarListagemParaXLS()"><i class="icofont icofont-file-excel"></i></button>
+        <button type="button" class="btnImages col" style="background-color: transparent; border: none;"
+          title="Imprimir Varias Ordens de Serviço" (click)="this.imprimeOrdensServicoSelecionadas()">
+          <i class="icofont icofont-print"></i>
+        </button>
+        <button class="btnImages col" style="background-color: transparent; border: none;"
+          (click)="imgConfiguracao_click()"><i class="icofont icofont-gears"></i></button>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-3 row">
+        <label class="col-auto condensed-alinhado">Filtrar por:</label>
+        <ng-select id="cmbFiltrarPor2" class="form-control-sm condensed-select col" [items]="_cmbFiltrarPorOption"
+          [(ngModel)]="cmbFiltrarPor2" (ngModelChange)="filtroPorFiltroChange(2)" bindLabel="label" bindValue="value">
+        </ng-select>
+      </div>
+      <div class="col-md-2 row">
+        <ng-select *ngIf="campoValor2 == 1" id="selectValueFiltro2" class="form-control-sm condensed-select col-md-12"
+          [items]="selectCampoFiltro2" [(ngModel)]="selectValueFiltro2" bindLabel="label" bindValue="value">
+        </ng-select>
+        <input *ngIf="campoValor2 == 2" type="text" id="inputTextValueFiltro2" [(ngModel)]="inputTextValueFiltro2"
+          class="form-control form-control-sm condensed col-md-12">
+        <input *ngIf="campoValor2 == 3" type="number" id="inputNumberValueFiltro2" [(ngModel)]="inputNumberValueFiltro2"
+          class="form-control form-control-sm condensed col-md-12">
+        <app-select-checkbox *ngIf="campoValor2 == 4" class="col-md-12"
+          [_filtroValue]="this.selectCampoFiltro2"></app-select-checkbox>
+      </div>
+      <div class="col-md-2 row">
+        <label class="col-auto condensed-alinhado">Qtde OS:</label>
+        <input class="form-control form-control-sm condensed col" type="number" [(ngModel)]="nsQuantidadeListagem"
+          min='0'
+          [ngClass]="this.nsQuantidadeListagem <= 0 || this.nsQuantidadeListagem > 99999 || this.nsQuantidadeListagem == null ? 'is-invalid' : 'is-valid'">
+      </div>
+      <div class="col-md-2 row">
+        <label class="col-auto condensed-alinhado">Até:</label>
+        <input type="date" class="form-control form-control-sm condensed col" [(ngModel)]="dtDataAte">
+      </div>
+      <div class="col-md-2 row">
+        <button id="btnSalvar" class="btn btn-primary condensed-alinhado col-md-12" type="button" value="Salvar"
+          (click)="listar()">
+          <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true" *ngIf="this.carregando"
+            style="margin-right: 10px;"></span>
+          <i class="icofont icofont-search" *ngIf="!this.carregando"></i> Procurar</button>
+      </div>
+    </div>
+
+    <div class="row col-12 mt-3" *ngIf="expandirConfigColuna" style="border: solid 1px ;">
+      <div *ngFor="let coluna of colunas" class="col-auto text-left mt-1">
+        <input type="checkbox" [checked]="coluna.visivel" (change)="setVisivel(coluna.id)" />
+        <label>&nbsp;{{ coluna.header }}</label>
+      </div>
+    </div>
+
+    <div class="col-3 mt-3 row">
+      <input type="checkbox" [checked]="marcarTodos" (change)="marcarTodosCheck()"
+        class="form-control-sm col-auto condensed-alinhado">
+      <label class="col-auto condensed-alinhado"> Marcar todos</label>
+      <input type="number" #eventMarcar class="form-control form-control-sm condensed-alinhado col"
+        (keyup.enter)="buscarOSSelecionado(eventMarcar.value)">
+    </div>
+
+    <div class="col-md-12 mt-3 table-responsive" style="overflow: auto; width: 100%; height: 65vh;">
+      <table class="table table-hover table-light table-sgpsweb">
+        <thead>
+          <tr>
+            <td></td>
+            <ng-container *ngFor="let coluna of colunas">
+              <td *ngIf="coluna.visivel" style="font-weight: bold;">{{coluna.header}}</td>
+            </ng-container>
+            <td style="font-weight: bold;">Opções</td>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of _gdOrdemServico; let i = index">
+            <td><input type="checkbox" [checked]="row.check" (change)="chkMarcar_change(row)"></td>
+            <ng-container *ngFor="let coluna of colunas">
+              <td *ngIf="coluna.visivel && coluna.data && !coluna.dataHora">{{ getValue(row, coluna.field)}}</td>
+              <td *ngIf="coluna.visivel && !coluna.data && coluna.dataHora">{{ getValue(row, coluna.field) | date:
+                'dd/MM/yyyy HH:mm:ss'}}</td>
+              <td *ngIf="coluna.visivel && !coluna.data && !coluna.dataHora"
+                style="max-width: 500px; text-overflow: ellipsis; white-space: nowrap; overflow: hidden;">{{
+                getValue(row, coluna.field)}}</td>
+            </ng-container>
+            <td>
+              <button type="button" *ngIf="row.suptec.codticket != null && this.ticketAlterar"
+                class="btnImages border-0" title="Abrir Ticket" (click)="this.abreTicket(row)">
+                <i class="icofont icofont-paw border-0"></i>
+              </button>
+              <button class="btnImages border-0" style="color: green;" (click)="novaPesquisaSatisfacaoCliente(row)"
+                title="Nova pesquisa satisfação do cliente">
+                <i class="icofont icofont-ui-add border-0"></i></button>
+              <button type="button" class="btnImages border-0" title="Imprimir Ordem de Serviço"
+                (click)="this.imprimirRegistro(row)">
+                <i class="icofont icofont-print"></i>
+              </button>
+              <button class="btnImages border-0" title="Visualizar Ordem de Serviço"
+                (click)="visualizaRegistro(row, 'S')">
+                <i class="icofont icofont-eye border-0"></i>
+              </button>
+              <button class="btnImages border-0"
+                *ngIf="(this.usuario.fkIdVendedor == row.protec.tecnico && this.monitorOperacaoAlterar) || (this.usuario.fkIdVendedor != row.protec.tecnico && this.monitorOperacaoAlterarOutros)"
+                title="Alterar Tipo de Atendimento" (click)="alterarTipoAtendimento(row)">
+                <i class="icofont icofont-refresh border-0"></i>
+              </button>
+              <button class="btnImages border-0" title="Visualizar Ordem de Serviço"
+                (click)="visualizaRegistro(row, 'N')">
+                <i class="icofont icofont-ui-edit border-0"></i>
+              </button>
+            </td>
+          </tr>
+          <label *ngIf="_gdOrdemServico.length <= 0">Nenhum Registro Encontrado</label>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</app-card>
+<app-tela-formato-arquivo-ordem-servico #modalFormatoArquivoOrdemServico></app-tela-formato-arquivo-ordem-servico>
+<app-modal-atendimento-ordem-servico #modalAtendimentoOrdemServico></app-modal-atendimento-ordem-servico>

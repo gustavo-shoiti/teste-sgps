@@ -1317,29 +1317,30 @@ export class OrdemServicoComponent {
     this.tituloAtendimentoAbertoInnerHTML.nativeElement.innerHTML = linkAtendimentoAberto;
 
     this.tituloInnerHTML.nativeElement.innerHTML = `<label style="height: 0px;">${titulo}<label>`;
-    this.tituloButtonContDaInnerHTML.nativeElement.addEventListener("click", () => {
-      this._homeComponent.openOrdemServico(Number(codOrdContinuaDa), true, false)
-    });
-
-    this.tituloButtonContNaInnerHTML.nativeElement.addEventListener("click", () => {
-      this._homeComponent.openOrdemServico(Number(codOrdContinuaNa), true, false)
-    });
-
-    this.tituloButtonRetornoDaInnerHTML.nativeElement.addEventListener("click", () => {
-     this._homeComponent.openOrdemServico(Number(codOrdRetornoDa), true, false)
-    });
-
-    this.tituloButtonOrigenRetornoInnerHTML.nativeElement.addEventListener("click", () => {
-      this._homeComponent.openOrdemServico(Number(codOrdOrigemRetorno), true, false)
-    });
-
-    this.tituloAtendimentoAbertoInnerHTML.nativeElement.addEventListener("click", () => {
-      this.abrirAtendimentos();
-    });
 
     this.titulo = titulo;
     this.verificarPrazo(this.ordemServico.suptec.codord.toString());
 
+  }
+
+  clickHeader(btn: number){
+    switch (btn) {
+      case 1:
+        this._homeComponent.openOrdemServico(Number(this.ordemServico.suptec.codordcont ? this.ordemServico.suptec.codordcont.toString() : ""), true, false)
+        break;
+     case 2:
+      this._homeComponent.openOrdemServico(Number(this.ordemServico.continuacao), true, false)
+      break;
+     case 3:
+      this._homeComponent.openOrdemServico(Number(this.ordemServico.suptec.codordorig ? this.ordemServico.suptec.codordorig.toString() : ""), true, false)
+      break;
+    case 4:
+      this._homeComponent.openOrdemServico(Number(this.ordemServico.retorno), true, false)
+      break;
+    case 5:
+      this.abrirAtendimentos();
+      break;
+    }
   }
 
   private abrirAtendimentos() {

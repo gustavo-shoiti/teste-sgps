@@ -68,6 +68,7 @@ import { RelatorioRetrabalhoDesenvolvimentoComponent } from '../module/desenvolv
 import { RelatorioProdutividadeIndividualComponent } from '../module/desenvolvimento/relatorios/relatorio-produtividade-individual/relatorio-produtividade-individual.component';
 import { RelatorioTicketPlanejadoProjetoComponent } from '../module/desenvolvimento/relatorios/relatorio-ticket-planejado-projeto/relatorio-ticket-planejado-projeto.component';
 import { RelatorioTicketPontoAlteradoComponent } from '../module/desenvolvimento/relatorios/relatorio-ticket-ponto-alterado/relatorio-ticket-ponto-alterado.component';
+import { ListagemOrdemServicoComponent } from '../module/ordem-servico/listagem-ordem-servico/listagem-ordem-servico.component';
 
 
 @NgModule({
@@ -131,7 +132,8 @@ import { RelatorioTicketPontoAlteradoComponent } from '../module/desenvolvimento
     RelatorioProdutividadeIndividualComponent,
     RelatorioRetrabalhoDesenvolvimentoComponent,
     RelatorioTicketPlanejadoProjetoComponent,
-    RelatorioTicketPontoAlteradoComponent
+    RelatorioTicketPontoAlteradoComponent,
+    ListagemOrdemServicoComponent
   ],
   imports: [
     CommonModule,

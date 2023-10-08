@@ -13,6 +13,7 @@ import { NovoProjetoComponent } from 'src/app/module/desenvolvimento/projeto/nov
 import { ReleaseNotesComponent } from 'src/app/module/desenvolvimento/projeto/release-notes/release-notes.component';
 import { RelatoriosDesenvolvimentoComponent } from 'src/app/module/desenvolvimento/relatorios/relatorios-desenvolvimento.component';
 import { VersaoSistemaComponent } from 'src/app/module/geral/versao-sistema/versao-sistema.component';
+import { ListagemOrdemServicoComponent } from 'src/app/module/ordem-servico/listagem-ordem-servico/listagem-ordem-servico.component';
 import { OrdemServicoComponent } from 'src/app/module/ordem-servico/ordem-servico/ordem-servico.component';
 import { MonitorOperacoesComponent } from 'src/app/module/suporte/monitor-operacoes/monitor-operacoes.component';
 
@@ -39,8 +40,8 @@ export class HomeComponent {
   @ViewChild('releaseNotesComponent', {static: false}) releaseNotesComponent!: ReleaseNotesComponent;
   @ViewChild('monitorOperacoes', {static: false}) monitorOperacoes!: MonitorOperacoesComponent;
   @ViewChild('relatorioDesenvolvimento', {static: false}) relatorioDesenvolvimento!: RelatoriosDesenvolvimentoComponent;
+  @ViewChild('listagemOrdemServico', {static: false}) listagemOrdemServico!: ListagemOrdemServicoComponent;
 
-  idCodOrdAtual = -1;
   constructor() {}
 
   async openTicket(idCodOrd: number = 0) {
@@ -49,11 +50,6 @@ export class HomeComponent {
   }
 
   async openOrdemServico(idCodOrd: number = 0, alterarOS = true, apenasVisualizar = true, atualizaCamposTela = true, situacaoGeraOutroProcedimento = false) {
-      console.log('1 -- ', idCodOrd);
-      if(this.idCodOrdAtual == idCodOrd) {
-        return
-      }
-      this.idCodOrdAtual = idCodOrd
       const ordemServicoRef = this.ordemServico.createComponent(OrdemServicoComponent);
       ordemServicoRef.instance.buscarOrdemServico(idCodOrd.toString())
       ordemServicoRef.instance.apenasVisualizar = apenasVisualizar;

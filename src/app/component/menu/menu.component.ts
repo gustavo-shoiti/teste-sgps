@@ -55,6 +55,17 @@ export class MenuComponent {
             item: "",
           },
         },
+        {
+          state: "listagem-ordem-servico",
+          short_label: "L",
+          name: "List. ordem de serviço",
+          type: "link",
+          children: [],
+          permission: {
+            rotina: "OrdemDeServico",
+            item: "listar",
+          },
+        },
       ],
       permission: {
         rotina: "",
@@ -333,6 +344,9 @@ export class MenuComponent {
         break;
         case 'relatorios':
           this.home.relatorioDesenvolvimento.open()
+        break;
+        case 'listagem-ordem-servico':
+          this.home.listagemOrdemServico.open()
         break;
         default:
           break;

@@ -15,17 +15,17 @@
           style="font-weight:bold; margin-top: auto;margin-bottom: auto;"
           [ngStyle]="{'color': msgFinalizado ? 'red': ''}"></label>
         <button #tituloAtendimentoAbertoInnerHTML style="border: none; background-color: transparent; font-weight:bold;"
-          [hidden]="!tituloAtendimentoAberto" class="col-auto"></button>
-        <button #tituloButtonOrigenRetornoInnerHTML [ngStyle]="{'color': msgFinalizado ? 'red': ''}"
+          [hidden]="!tituloAtendimentoAberto" (click)="clickHeader(5)" class="col-auto"></button>
+        <button #tituloButtonOrigenRetornoInnerHTML (click)="clickHeader(4)" [ngStyle]="{'color': msgFinalizado ? 'red': ''}"
           style="border: none; background-color: transparent; font-weight:bold;" [hidden]="!tituloButtonOrigenRetorno"
           class="col-auto"></button>
-        <button #tituloButtonRetornoDaInnerHTML [ngStyle]="{'color': msgFinalizado ? 'red': ''}"
+        <button #tituloButtonRetornoDaInnerHTML (click)="clickHeader(3)" [ngStyle]="{'color': msgFinalizado ? 'red': ''}"
           style="border: none; background-color: transparent; font-weight:bold;" [hidden]="!tituloButtonRetorno"
           class="col-auto"></button>
-        <button #tituloButtonContDaInnerHTML [ngStyle]="{'color': msgFinalizado ? 'red': ''}"
+        <button #tituloButtonContDaInnerHTML (click)="clickHeader(1)" [ngStyle]="{'color': msgFinalizado ? 'red': ''}"
           style="border: none; background-color: transparent; font-weight:bold;" [hidden]="!tituloButtonContDa"
           class="col-auto"></button>
-        <button #tituloButtonContNaInnerHTML [ngStyle]="{'color': msgFinalizado ? 'red': ''}"
+        <button #tituloButtonContNaInnerHTML (click)="clickHeader(2)" [ngStyle]="{'color': msgFinalizado ? 'red': ''}"
           style="border: none; background-color: transparent; font-weight:bold;" [hidden]="!tituloButtonContNa"
           class="col-auto"></button>
       </div>
