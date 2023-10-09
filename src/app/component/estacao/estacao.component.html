@@ -1,0 +1,14 @@
+<div class="col row">
+  <div class="col-md-12 " *ngIf="!this.identificacao && !this.identificado">
+    <button class="btn btn-primary btn-success condensed ml-2" (click)="onClickIdentificar()">Estação: Identifique-se</button>
+  </div>
+  <div class="col-md-12 row"  *ngIf="this.identificacao && !this.identificado">
+      <input class="form-control form-control-sm condensed-alinhado col" type="number" [(ngModel)]="txtEstacao">
+      <i class="icofont icofont-check-circled col-auto condensed-alinhado"  style="font-size: 20px; color: green;" (click)="[onClickEstacao(), salvarEstacao()]"></i>
+      <i class="icofont icofont-close-circled col-auto condensed-alinhado" style="font-size: 20px; color: red;" (click)="onClickIdentificar()"></i>
+  </div>
+
+  <div class="col-md-12" *ngIf="this.identificado">
+    <i class="icofont icofont-computer ml-2" style="font-size: 30px; color: blue; border: solid 1px; border-radius: 15px; background-color: white; border-color: transparent;" (click)="onClickEstacao()"></i>
+  </div>
+</div>

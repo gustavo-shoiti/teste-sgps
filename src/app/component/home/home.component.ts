@@ -1,4 +1,7 @@
 import { Component, ViewChild, ViewContainerRef } from '@angular/core';
+import { ParametroConst } from 'src/app/const/parametro-const';
+import { Parametro } from 'src/app/model/web/parametro';
+import { Usuario } from 'src/app/model/web/usuario';
 import { AlterarTicketComponent } from 'src/app/module/desenvolvimento/alterar-ticket/alterar-ticket.component';
 import { ApontamentoHorasComponent } from 'src/app/module/desenvolvimento/apontamento-horas/apontamento-horas/apontamento-horas.component';
 import { AtaAlteracoesTicketComponent } from 'src/app/module/desenvolvimento/ata-reunioes/ata-alteracoes-ticket/ata-alteracoes-ticket.component';
@@ -16,6 +19,8 @@ import { VersaoSistemaComponent } from 'src/app/module/geral/versao-sistema/vers
 import { ListagemOrdemServicoComponent } from 'src/app/module/ordem-servico/listagem-ordem-servico/listagem-ordem-servico.component';
 import { OrdemServicoComponent } from 'src/app/module/ordem-servico/ordem-servico/ordem-servico.component';
 import { MonitorOperacoesComponent } from 'src/app/module/suporte/monitor-operacoes/monitor-operacoes.component';
+import { ParametroStorageService } from 'src/app/storage/web/parametro-storage.service';
+import { UsuarioStorageService } from 'src/app/storage/web/usuario-storage.service';
 
 @Component({
   selector: 'app-home',
@@ -42,7 +47,14 @@ export class HomeComponent {
   @ViewChild('relatorioDesenvolvimento', {static: false}) relatorioDesenvolvimento!: RelatoriosDesenvolvimentoComponent;
   @ViewChild('listagemOrdemServico', {static: false}) listagemOrdemServico!: ListagemOrdemServicoComponent;
 
-  constructor() {}
+  public consideraMonitorOperacoes: boolean = false;
+  usuario = new Usuario;
+  parametro: Parametro[] = [];
+
+  constructor(private _usuarioStorage: UsuarioStorageService,
+              private _parametroStorage: ParametroStorageService) {
+    this.loadUsuario();
+  }
 
   async openTicket(idCodOrd: number = 0) {
     await this.ticket.abrirTicket(idCodOrd)
@@ -57,5 +69,25 @@ export class HomeComponent {
       ordemServicoRef.instance.atualizaCamposTela = atualizaCamposTela;
       ordemServicoRef.instance.situacaoGeraOutroProcedimento = situacaoGeraOutroProcedimento;
 
+  }
+
+  loadUsuario() {
+    this.usuario = Object.assign(new Usuario(), this._usuarioStorage.get());
+    this.parametro = this._parametroStorage.get()
+    if (this.usuario.consideraMonitorOperacoes == "S" && (this.usuario.fkIdRamal == 0 || this.usuario.fkIdRamal == null)){
+      this.consideraMonitorOperacoes = true;
+      this.usuario.fkIdEstacao = 0;
+      this._usuarioStorage.set(this.usuario);
+    }
+
+    let parametroIdDepartamentoDesenvolvimento = this.parametro.find((parametro: any) => parametro.nomeParametro == ParametroConst.PARAMETRO_DEPARTAMENTO_DESENVOLVIMENTO) || new Parametro;
+    let idDepartamentoQualidadeInovacao = this.parametro.find((parametro) => parametro.nomeParametro == ParametroConst.PARAMETRO_DEPARTAMENTO_QUALIDADE_INOVACAO) || new Parametro;
+
+    if(this.usuario.departamento.id == Number(parametroIdDepartamentoDesenvolvimento.valorParametro) || this.usuario.departamento.id == Number(idDepartamentoQualidadeInovacao.valorParametro)){
+      this.consideraMonitorOperacoes = false;
+    }else{
+      this.consideraMonitorOperacoes = true;
+    }
+  
   }
 }
