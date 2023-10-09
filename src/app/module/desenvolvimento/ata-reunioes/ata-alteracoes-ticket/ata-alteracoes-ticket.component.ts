@@ -17,7 +17,7 @@ import { Filtro } from 'src/app/model/filtro/filtro';
 import { Equipe } from 'src/app/model/web/equipe';
 import { AmfUtil } from 'src/app/util/amf-util';
 import { UtilitarioService } from 'src/app/service/web/utilitario.service';
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { DateField } from 'src/app/util/date-field-util';
 import { Milestone } from 'src/app/model/trac/milestone';
 import { OrdemServicoComponent } from 'src/app/module/ordem-servico/ordem-servico/ordem-servico.component';
@@ -120,11 +120,12 @@ export class AtaAlteracoesTicketComponent {
 
   loadEquipes() {
     if (this._usuarioStorage.get().equipes != null) {
+      this._equipes = new Array();
       for (let index = 0; index < this._usuarioStorage.get().equipes.length; index++) {
         let equipe: Equipe = this._usuarioStorage.get().equipes[index].equipe;
         this._equipes.push(equipe);
-        this._equipesSelectOptions = this._equipes.map(equipe => new Option(`${equipe.descricao}`, equipe.id.toString()));
       }
+      this._equipesSelectOptions = this._equipes.map(equipe => new Option(`${equipe.descricao}`, equipe.id.toString()));
     }
   }
 
@@ -178,15 +179,14 @@ export class AtaAlteracoesTicketComponent {
   async loadParticipantes() {
     let equipe: Equipe = new Equipe();
     let filtros = new Array<Filtro>();
-    let equipeSelecionada = this.formulario.controls["equipe"].value;
+    let equipeSelecionada = this.formulario.controls["equipe"].value;    
     this._equipes.forEach(element => {
       if (equipeSelecionada == element.id) {
         return equipe = element;
       }
     });
-
     if (equipeSelecionada) {
-      filtros.push(new Filtro(FiltroConst.USUARIO_EQUIPE, equipeSelecionada.value));
+      filtros.push(new Filtro(FiltroConst.USUARIO_EQUIPE, equipeSelecionada));
       filtros.push(new Filtro(FiltroConst.USUARIO_BLOQUEADO, "N"));
     }
 

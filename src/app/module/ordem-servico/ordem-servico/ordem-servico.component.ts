@@ -1009,7 +1009,9 @@ export class OrdemServicoComponent {
 
         /*ultimoTicketHistorico*/
         let resultadoUltimoTicketHistorico: TicketHistorico = resultado[0] as TicketHistorico;
-        await this.onResultBuscarTicketHistorico(resultadoUltimoTicketHistorico);
+
+        this.onResultBuscarTicketHistorico(resultadoUltimoTicketHistorico);
+
         this.resultadoTemAtendimento = resultado[5];
 
         /*vincularOS*/
