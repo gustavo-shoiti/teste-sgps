@@ -194,7 +194,7 @@ export class ApontamentoHorasComponent {
     apontamento.fkIdTecnico = 0;
     apontamento.fkIdWebUsuario = this._usuario.id;
 
-    let equipe = this._usuario.equipeSelecionada.equipe ? this._usuario.equipeSelecionada.equipe : this._usuario.equipes[0].equipe;
+    let equipe = this._usuario.equipeSelecionada.id != 0 ? this._usuario.equipeSelecionada.equipe : this._usuario.equipes[0].equipe;
 
     if (equipe.semProjeto) {
       apontamento.fkIdWebProjeto = 0;
@@ -344,8 +344,8 @@ export class ApontamentoHorasComponent {
     apontamento.dataInicio = await DateField.dateToString2(new Date(this.formulario.controls['dtData'].value + " 00:00:00"), "YYYY-MM-DD") + " " + this.formulario.controls['txtHorarioInicio'].value + ":01";
     apontamento.dataFim = await DateField.dateToString2(new Date(this.formulario.controls['dtData'].value + " 00:00:00"), "YYYY-MM-DD") + " " + this.formulario.controls['txtHorarioFim'].value;
 
-    let consideraIndicadores = this._usuario.equipeSelecionada.consideraIndicadores ? this._usuario.equipeSelecionada.consideraIndicadores : this._usuario.equipes[0].consideraIndicadores;
-    let equipeId = this._usuario.equipeSelecionada.equipe ? this._usuario.equipeSelecionada.equipe : this._usuario.equipes[0].equipe;
+    let consideraIndicadores = this._usuario.equipeSelecionada.id != 0 ? this._usuario.equipeSelecionada.consideraIndicadores : this._usuario.equipes[0].consideraIndicadores;
+    let equipeId = this._usuario.equipeSelecionada.id != 0 ? this._usuario.equipeSelecionada.equipe : this._usuario.equipes[0].equipe;
 
     apontamento.consideraIndicadores = consideraIndicadores;
 
@@ -738,7 +738,7 @@ export class ApontamentoHorasComponent {
           this.formulario.controls['cmbProjeto'].setValue(this.apontamentoDesenvolvimento.fkIdWebProjeto)
           return;
         }
-        let equipeSelecionada = this._usuario.equipeSelecionada.equipe ? this._usuario.equipeSelecionada.equipe : this._usuario.equipes[0].equipe;
+        let equipeSelecionada = this._usuario.equipeSelecionada.id != 0 ? this._usuario.equipeSelecionada.equipe : this._usuario.equipes[0].equipe;
         let outraequipe = this.cmbProjeto.find(projeto => projeto.id == equipeSelecionada.fkIdWebProjeto);
 
         if (this.usuarioSelecionado && equipeSelecionada && outraequipe) {

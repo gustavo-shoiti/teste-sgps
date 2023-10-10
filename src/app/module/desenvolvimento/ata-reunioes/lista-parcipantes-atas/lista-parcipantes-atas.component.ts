@@ -106,7 +106,7 @@ export class ListaParcipantesAtasComponent {
     let filtros = new Array<Filtro>();
     filtros.push(new Filtro(FiltroConst.MILESTONE_COMPLETED, "0"));
     filtros.push(new Filtro(FiltroConst.MILESTONE_DUE, "0"));
-    filtros.push(new Filtro(FiltroConst.PROJETO_ID_EQUIPE, (this.usuario.equipeSelecionada.equipe.id != 0 ? this.usuario.equipeSelecionada.equipe.id : this.usuario.equipes[0].equipe.id).toString()));
+    filtros.push(new Filtro(FiltroConst.PROJETO_ID_EQUIPE, (this.usuario.equipeSelecionada.id!= 0 ? this.usuario.equipeSelecionada.equipe.id : this.usuario.equipes[0].equipe.id).toString()));
 
     try {
       let res = await this._projetoService.listlistarMilestonear(filtros);

@@ -20,6 +20,6 @@ export class TokenCookieService {
   }
 
   delete() {
-    this._cookieService.delete(this._KEY);
+    this._cookieService.deleteAll(this._KEY);
   }
 }

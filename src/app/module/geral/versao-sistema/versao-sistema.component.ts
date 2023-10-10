@@ -23,21 +23,12 @@ export class VersaoSistemaComponent {
   constructor(private sharedService: SharedService, private home: HomeComponent) {
   }
 
-  enviar() {
-    this.mensagem = "versao"
-    this.sharedService.enviarMensagem(this.mensagem);
-  }
-
   hide(){
     this.visivel = false;
   }
 
   show(){
     this.visivel= true
-  }
-
-  open(){
-    // this.home.openTicket()
   }
 
 }

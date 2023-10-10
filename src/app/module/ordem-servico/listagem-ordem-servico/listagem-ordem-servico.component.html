@@ -123,9 +123,8 @@
             <td><input type="checkbox" [checked]="row.check" (change)="chkMarcar_change(row)"></td>
             <ng-container *ngFor="let coluna of colunas">
               <td *ngIf="coluna.visivel && coluna.data && !coluna.dataHora">{{ getValue(row, coluna.field)}}</td>
-              <td *ngIf="coluna.visivel && !coluna.data && coluna.dataHora">{{ getValue(row, coluna.field) | date:
-                'dd/MM/yyyy HH:mm:ss'}}</td>
-              <td *ngIf="coluna.visivel && !coluna.data && !coluna.dataHora"
+              <td *ngIf="coluna.visivel && !coluna.data && coluna.dataHora">{{ getValue(row, coluna.field) | date: 'dd/MM/yyyy HH:mm:ss'}}</td>
+              <td *ngIf="coluna.visivel && !coluna.data && !coluna.dataHora" (dblclick)="visualizaRegistro(row,'N')"
                 style="max-width: 500px; text-overflow: ellipsis; white-space: nowrap; overflow: hidden;">{{
                 getValue(row, coluna.field)}}</td>
             </ng-container>

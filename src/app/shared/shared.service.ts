@@ -17,12 +17,4 @@ export class SharedService {
     this.mensagemSubject.next(mensagem);
   }
 
-  showTicket(){
-    // this.ticket.show()
-  }
-
-  showVersao(){
-    // this.versao.show()
-  }
-
 }

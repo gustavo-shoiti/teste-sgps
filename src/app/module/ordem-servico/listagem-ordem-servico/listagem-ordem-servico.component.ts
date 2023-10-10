@@ -353,12 +353,6 @@ export class ListagemOrdemServicoComponent {
     this.marcarTodos = true;
   }
 
-  private async detalhes(event: any) {
-    if (event.type == "dblclick") {
-      this.visualizaRegistro(event.row, "N")
-    }
-  }
-
   imprimeOrdensServicoSelecionadas() {
     this.modalFormatoArquivoOrdemServico.listaOSImpressao = new Array();
     if (this._gdOrdemServico == null) {

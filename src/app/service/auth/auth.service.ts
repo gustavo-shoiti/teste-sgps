@@ -71,7 +71,6 @@ export class AuthService {
     this._usuarioStorageService.set(usuario);
     this._tokenCookie.set(usuario.token);
     await this._router.navigate(['/home']);
-    this.getPermissionsMenu()
   }
 
   private async loadAcoes() {
@@ -98,9 +97,6 @@ export class AuthService {
       console.error('LoginComponent.loadParam',e)
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message)
     }
-  }
-
-  getPermissionsMenu(){
   }
 
   logOff(){

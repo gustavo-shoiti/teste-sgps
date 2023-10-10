@@ -1312,10 +1312,10 @@ export class OrdemServicoComponent {
 
     }
 
-    this.tituloButtonContDaInnerHTML.nativeElement.innerHTML = tituloContinuaDa + linkButtonTextContinuaDa;
-    this.tituloButtonContNaInnerHTML.nativeElement.innerHTML = tituloContinuaNa + linkButtonTextContinuaNa;
-    this.tituloButtonRetornoDaInnerHTML.nativeElement.innerHTML = tituloRetornoDa + linkButtonTextRetornoDa;
-    this.tituloButtonOrigenRetornoInnerHTML.nativeElement.innerHTML = tituloOrigemretorno + linkButtonTextOrigemRetorno;
+    this.tituloButtonContDaInnerHTML.nativeElement.innerHTML = tituloContinuaDa + " " + linkButtonTextContinuaDa;
+    this.tituloButtonContNaInnerHTML.nativeElement.innerHTML = tituloContinuaNa + " " + linkButtonTextContinuaNa;
+    this.tituloButtonRetornoDaInnerHTML.nativeElement.innerHTML = tituloRetornoDa + " " + linkButtonTextRetornoDa;
+    this.tituloButtonOrigenRetornoInnerHTML.nativeElement.innerHTML = tituloOrigemretorno + " " + linkButtonTextOrigemRetorno;
     this.tituloAtendimentoAbertoInnerHTML.nativeElement.innerHTML = linkAtendimentoAberto;
 
     this.tituloInnerHTML.nativeElement.innerHTML = `<label style="height: 0px;">${titulo}<label>`;

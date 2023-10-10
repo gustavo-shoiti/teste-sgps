@@ -11,23 +11,23 @@
           style="border-radius: 8px; border: solid 1px; outline: #0d6efd;" type="number"
           (keyup.enter)="buscarOrdemServico(txtReabrirOS)" [(ngModel)]="txtReabrirOS" [disabled]="txtReabrirOSDisabled"
           [ngStyle]="{'color': msgFinalizado ? 'red': ''}" />
-        <label #tituloInnerHTML class="modal-title col-auto"
+        <label #tituloInnerHTML class="col-auto condensed-left"
           style="font-weight:bold; margin-top: auto;margin-bottom: auto;"
           [ngStyle]="{'color': msgFinalizado ? 'red': ''}"></label>
         <button #tituloAtendimentoAbertoInnerHTML style="border: none; background-color: transparent; font-weight:bold;"
-          [hidden]="!tituloAtendimentoAberto" (click)="clickHeader(5)" class="col-auto"></button>
+          [hidden]="!tituloAtendimentoAberto" (click)="clickHeader(5)" class="col-auto condensed-left"></button>
         <button #tituloButtonOrigenRetornoInnerHTML (click)="clickHeader(4)" [ngStyle]="{'color': msgFinalizado ? 'red': ''}"
           style="border: none; background-color: transparent; font-weight:bold;" [hidden]="!tituloButtonOrigenRetorno"
-          class="col-auto"></button>
+          class="col-auto condensed-left"></button>
         <button #tituloButtonRetornoDaInnerHTML (click)="clickHeader(3)" [ngStyle]="{'color': msgFinalizado ? 'red': ''}"
           style="border: none; background-color: transparent; font-weight:bold;" [hidden]="!tituloButtonRetorno"
-          class="col-auto"></button>
+          class="col-auto condensed-left"></button>
         <button #tituloButtonContDaInnerHTML (click)="clickHeader(1)" [ngStyle]="{'color': msgFinalizado ? 'red': ''}"
           style="border: none; background-color: transparent; font-weight:bold;" [hidden]="!tituloButtonContDa"
-          class="col-auto"></button>
+          class="col-auto condensed-left"></button>
         <button #tituloButtonContNaInnerHTML (click)="clickHeader(2)" [ngStyle]="{'color': msgFinalizado ? 'red': ''}"
           style="border: none; background-color: transparent; font-weight:bold;" [hidden]="!tituloButtonContNa"
-          class="col-auto"></button>
+          class="col-auto condensed-left"></button>
       </div>
     </div>
     <div class="col-auto align-content-end">
