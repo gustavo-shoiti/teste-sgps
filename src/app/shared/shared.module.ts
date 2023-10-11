@@ -70,6 +70,7 @@ import { RelatorioTicketPlanejadoProjetoComponent } from '../module/desenvolvime
 import { RelatorioTicketPontoAlteradoComponent } from '../module/desenvolvimento/relatorios/relatorio-ticket-ponto-alterado/relatorio-ticket-ponto-alterado.component';
 import { ListagemOrdemServicoComponent } from '../module/ordem-servico/listagem-ordem-servico/listagem-ordem-servico.component';
 import { EstacaoComponent } from '../component/estacao/estacao.component';
+import { ListarTicketComponent } from '../module/desenvolvimento/listar-ticket/listar-ticket.component';
 
 
 @NgModule({
@@ -135,7 +136,9 @@ import { EstacaoComponent } from '../component/estacao/estacao.component';
     RelatorioTicketPlanejadoProjetoComponent,
     RelatorioTicketPontoAlteradoComponent,
     ListagemOrdemServicoComponent,
-    EstacaoComponent
+    EstacaoComponent,
+    ListarTicketComponent
+
   ],
   imports: [
     CommonModule,

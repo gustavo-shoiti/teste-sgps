@@ -920,7 +920,6 @@ export class ListagemOrdemServicoComponent {
   exportarListagemParaXLS() {
     let colunaSelecionada: Array<any> = Array();
     let arrayDados: Array<any> = new Array();
-    let i = 0;
 
     this.colunas.forEach(coluna => {
       if (coluna.visivel) {

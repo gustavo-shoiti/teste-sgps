@@ -9,6 +9,7 @@ import { AtaRetrospectivaComponent } from 'src/app/module/desenvolvimento/ata-re
 import { AtaReviewComponent } from 'src/app/module/desenvolvimento/ata-reunioes/ata-review/ata-review.component';
 import { AtaSp1Sp2Component } from 'src/app/module/desenvolvimento/ata-reunioes/ata-sp1-sp2/ata-sp1-sp2.component';
 import { ListaParcipantesAtasComponent } from 'src/app/module/desenvolvimento/ata-reunioes/lista-parcipantes-atas/lista-parcipantes-atas.component';
+import { ListarTicketComponent } from 'src/app/module/desenvolvimento/listar-ticket/listar-ticket.component';
 import { CompilarVersaoHarbourMelhoradaComponent } from 'src/app/module/desenvolvimento/projeto/compilar-versao-harbour-melhorada/compilar-versao-harbour-melhorada.component';
 import { GerarPlanoProjetoComponent } from 'src/app/module/desenvolvimento/projeto/gerar-plano-projeto/gerar-plano-projeto.component';
 import { ListarProjetosComponent } from 'src/app/module/desenvolvimento/projeto/listar-projetos/listar-projetos.component';
@@ -46,6 +47,7 @@ export class HomeComponent {
   @ViewChild('monitorOperacoes', {static: false}) monitorOperacoes!: MonitorOperacoesComponent;
   @ViewChild('relatorioDesenvolvimento', {static: false}) relatorioDesenvolvimento!: RelatoriosDesenvolvimentoComponent;
   @ViewChild('listagemOrdemServico', {static: false}) listagemOrdemServico!: ListagemOrdemServicoComponent;
+  @ViewChild('listarTicket', {static: false}) listarTicket!: ListarTicketComponent;
 
   public consideraMonitorOperacoes: boolean = false;
   usuario = new Usuario;

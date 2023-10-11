@@ -1,0 +1,120 @@
+<app-card *ngIf="visible" [dialogClass]="'w-100'">
+  <div class="app-card-header col row">
+    <div class="col">
+      <label class="col">Tickets</label>
+    </div>
+    <div class="col-auto align-content-end">
+      <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;"
+        (click)="closed()">
+        <span >&Chi;</span>
+      </button>
+    </div>
+  </div>
+  <div class="app-card-body">    
+    <div class="row">
+      <div class="col-md-1">
+        <label>Equipe: </label>
+      </div>
+      <div class="col-md-2">
+        <ng-select id="filtroEquipe" [(ngModel)]="valorFiltroEquipe" [items]="opcoesFiltroEquipe"
+          class="form-control-sm condensed-select col" bindLabel="label" bindValue="value"></ng-select>
+      </div>
+      <div class="col-md-1">
+        <label>Milestone: </label>
+      </div>
+      <div class="col-md-2">
+        <ng-select id="filtroMilestone" [(ngModel)]="valorFiltroMilestone" bindLabel="label" bindValue="value"
+          [items]="opcoesFiltroMilestone" class="form-control-sm
+        condensed-select"></ng-select>
+      </div>
+      <div class="col-md-1">
+        <label>Sprint: </label>
+      </div>
+      <div class="col-md-1">
+        <ng-select id="filtroSpring" [(ngModel)]="valorFiltroSprint" [items]="opcoesFiltroSprint" bindLabel="label" bindValue="value"
+          class="form-control-sm
+        condensed-select"></ng-select>
+      </div>
+      <div class="col-md-2">
+        <button class="btn btn-primary condensed-alinhado col-12" type="button" (click)="loadTickets()">
+          <span class="spinner-border spinner-border-sm" *ngIf="this.loading"></span>
+          <span class="icofont icofont-search" *ngIf="!this.loading"></span> Procurar
+        </button>
+      </div>
+      <div class="col-md-2 row justify-content-end">
+        <button *ngIf="!this.loading" (click)="customizeColumns()" class="btnImages col-auto"
+          style="background-color: transparent; border: none; font-size: 20px;" type="button">
+          <i class="icofont icofont-settings-alt"></i>
+        </button>
+        <button *ngIf="!this.loading" (click)="exportToXLS()" class="btnImages col-auto"
+          style="background-color: transparent; border: none; font-size: 20px;" type="button">
+          <i class="icofont icofont-file-excel" style="color: green;"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-1">
+        <label>Fitrar por: </label>
+      </div>
+      <div class="col-md-2">
+        <ng-select id="filtroPor" [(ngModel)]="valorFiltroPor" [items]="opcoesFiltroPor" bindLabel="label" bindValue="value"
+          class="form-control-sm condensed-select col" (ngModelChange)="loadFiltroOpcao()"></ng-select>
+      </div>
+      <div class="col-md-3">
+        <ng-select id="filtroOpcao" [(ngModel)]="valorFiltroOpcao" [items]="opcoesFiltroOpcao"
+          class="form-control-sm condensed-select" bindLabel="label" bindValue="value"></ng-select>
+      </div>
+      <div class="col-md-1">
+        <label>Status: </label>
+      </div>
+      <div class="col-md-1">
+        <ng-select id="filtroStatus" [(ngModel)]="valorFiltroStatus" [items]="opcoesFiltroStatus"
+          class="form-control-sm condensed-select col" bindLabel="label" bindValue="value"></ng-select>
+      </div>
+      <div class="col-md-2 row justify-content-center">
+        <label class="col-auto">Tickets: {{rows.length}}</label>
+        <label class="col-auto">Pontos: {{pontos}}</label>
+      </div>
+    </div>
+
+      <div class="row col-12 mt-3" *ngIf="customize" style="border: solid 1px ;">
+        <div *ngFor="let coluna of colunas" class="col-auto text-left mt-1">
+          <input type="checkbox" [checked]="coluna.visible" (change)="setVisibleColumns(coluna.id)" />
+          <label (change)="setVisibleColumns(coluna.id)">&nbsp;{{ coluna.header }}</label>
+        </div>
+      </div>
+
+      <div class="col-md-12 mt-3 table-responsive" style="overflow: auto; width: 100%; height: 65vh;">
+        <table class="table table-hover table-sgpsweb">
+          <thead>
+            <tr>
+              <ng-container *ngFor="let coluna of colunas">
+                <td *ngIf="coluna.visible" style="font-weight: bold;">{{coluna.header}}</td>
+              </ng-container>
+              <td style="font-weight: bold;">Opções</td>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of rows; let i = index">
+              <ng-container *ngFor="let coluna of colunas">
+                <td style="max-width: 500px; text-overflow: ellipsis; white-space: nowrap; overflow: hidden;" [hidden]="!coluna.visible">{{row[coluna.field]}}</td>
+              </ng-container>
+              <td>
+                <button type="button" *ngIf="permissaoAlterarTicket" class="btnImages border-0"
+                title="Editar ticket" (click)="editarTicket(row)">
+                <i class="icofont icofont-ui-edit"></i>
+              </button>
+              <button type="button" *ngIf="permissaoEditarOs" style="color: #0d6efd" class="btnImages border-0"
+                title="Alterar Ordem de serviço" (click)="alterarOrdemServico(row)">
+                <i class="icofont icofont-list"></i>
+              </button>
+
+              </td>
+            </tr>
+            <label *ngIf="rows.length <= 0">Nenhum Registro Encontrado</label>
+          </tbody>
+        </table>
+      </div>
+  </div>
+</app-card >

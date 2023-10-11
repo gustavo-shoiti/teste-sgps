@@ -114,6 +114,15 @@ export class MenuComponent {
                 item: "alterar",
               },
             },
+            {
+              state: "listar-ticket",
+              name: "Listar ticket",
+              type: "link",
+              permission: {
+                rotina: 'Ticket',
+                item: 'listar'
+              }
+            },
           ],
           permission: {
             rotina: "",
@@ -347,6 +356,9 @@ export class MenuComponent {
         break;
         case 'listagem-ordem-servico':
           this.home.listagemOrdemServico.open()
+        break;
+        case 'listar-ticket':
+          this.home.listarTicket.open()
         break;
         default:
           break;
