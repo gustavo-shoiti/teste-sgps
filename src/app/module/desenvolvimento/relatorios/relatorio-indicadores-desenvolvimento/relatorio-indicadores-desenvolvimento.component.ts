@@ -117,7 +117,7 @@ export class RelatorioIndicadoresDesenvolvimentoComponent implements OnInit {
   gerarRelatorio() {    
     let link: String = `/relatorio/RelatorioIndicadoresDesenvolvimento.php?equipe=${this.equipeSelecionada.toString()}&projeto=${ this.projetoSelecionado }&sprint=${ this.sprintSelecionada }&departamento=${this.usuario.departamento.id}`;
     let relatorioS = environment.urlHost + link;
-    window.open(relatorioS, "_blank", "width=800,height=500");
+    window.open(relatorioS, "_blank");
   }
 
 }

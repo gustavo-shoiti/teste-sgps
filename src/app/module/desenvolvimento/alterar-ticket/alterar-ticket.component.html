@@ -6,7 +6,7 @@
     <div class="col-auto align-content-end">
       <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;"
         (click)="onClose()">
-        <span >&Chi;</span>
+        <span>&Chi;</span>
       </button>
     </div>
   </div>
@@ -14,11 +14,11 @@
     <div class="row col">
       <div class="col-12 row">
         <label for="" class="form-label col-auto">Últimos alterados:</label>
-        <button class="btnImages col-auto" *ngFor="let ticket of ticketsAlterados"
-          style="background-color: transparent; border: none; font-weight: bold; margin-bottom: 5px ;"
-          (click)="buscarTicket(ticket.id)">
-          #{{ticket.id}}
-        </button>
+          <button class="btnImages col-auto" *ngFor="let ticket of ticketsAlterados"
+            style="background-color: transparent; border: none; font-weight: bold; margin-bottom: 5px;"
+            (click)="buscarTicket(ticket.id)">
+            #{{ticket.id}}
+          </button>
       </div>
       <div class="col-md-4">
         <form [formGroup]="formularioDados">
@@ -32,11 +32,11 @@
               </div>
             </div>
             <div class="col row">
-              <button (click)="abreTicket()" type="button" title="Trac" class="col condensed-alinhado"
+              <button (click)="abreTicket()" type="button" title="Trac" class="col condensed"
                 style="background-color: transparent; border: none; color: red; font-size: 15px;"><i
                   class="icofont icofont-paw"></i></button>
-              <button (click)="abreOrdemServico()" type="button" title="Ordem de Serviço"
-                class="col condensed-alinhado" style="background-color: transparent; border: none; font-size: 15px;"><i
+              <button (click)="abreOrdemServico()" type="button" title="Ordem de Serviço" class="col condensed"
+                style="background-color: transparent; border: none; font-size: 15px;"><i
                   class="icofont icofont-edit"></i></button>
             </div>
             <div class="col-md-3">
@@ -124,7 +124,7 @@
               (click)="ativarAba('tarefas')" aria-controls="tarefas" aria-selected="false">Tarefas</button>
             <button class="nav-link col" data-bs-toggle="tab" data-bs-target="#situacao" type="button" role="tab"
               (click)="ativarAba('situacao')" aria-controls="situacao" aria-selected="false">Situação</button>
-            <button class="nav-link col" data-bs-toggle="tab" data-bs-target="#detalhes" type="button" role="tab"
+            <button class="nav-link col ellipsisText" data-bs-toggle="tab" data-bs-target="#detalhes" type="button" role="tab"
               (click)="ativarAba('detalhes')" aria-controls="detalhes" aria-selected="false">Detalhes do Ticket</button>
             <button class="nav-link col" data-bs-toggle="tab" data-bs-target="#anexos" type="button" role="tab"
               (click)="ativarAba('anexos')" aria-controls="anexos"
@@ -220,8 +220,8 @@
                     </div>
                     <div class="row col mt-4">
                       <div class="col-auto">
-                        <input #rbTransferirTeste type="radio" class="form-check-input" id="rbTransferirTeste"
-                          name="rbgAcao" id="rbTransferirTeste" value="rbTransferirTeste" formControlName="rbgAcao"
+                        <input #rbTransferirTeste type="radio" class="form-check-input" id="transferirTeste"
+                          name="rbgAcao" id="transferirTeste" value="transferirTeste" formControlName="rbgAcao"
                           [readonly]="hbTransferirTeste" (click)="rgbAcao_itemClick(rbTransferirTeste.value)">
                       </div>
                       <div class="col-auto">
@@ -281,7 +281,7 @@
                           como (Transferir para teste)</h6>
                       </div>
                       <div class="col" *ngIf="resolverComoTeste">
-                        <ng-select id="resolverComoTeste" class="form-control-sm col-auto"
+                        <ng-select id="resolverComoTeste" class="form-control-sm col-auto condensed-select"
                           formControlName="resolverComoTeste" [items]="_enum" bindLabel="label" bindValue="value">
                         </ng-select>
                       </div>
@@ -300,7 +300,7 @@
                           como (Não transferir para teste)</h6>
                       </div>
                       <div class="col">
-                        <ng-select id="resolverComoNaoTeste" class="form-control-sm col-auto"
+                        <ng-select id="resolverComoNaoTeste" class="form-control-sm col-auto condensed-select"
                           *ngIf="resolverComoNaoTeste" formControlName="resolverComoNaoTeste" [items]="_enum"
                           bindLabel="label" bindValue="value">
                         </ng-select>
@@ -489,7 +489,8 @@
                   <div class="row col" *ngIf="chkTeste">
                     <label class="col-md-3">TESTE de O.S:</label>
                     <div class="col-auto">
-                      <input class="condensed" type="checkbox" formControlName="chkTeste" (click)="chkTeste_clickHandler()">
+                      <input class="condensed" type="checkbox" formControlName="chkTeste"
+                        (click)="chkTeste_clickHandler()">
                     </div>
                   </div>
                   <div class="row col" *ngIf="chkVisto">

@@ -29,10 +29,10 @@ export class RelatorioApontamentoCleanCodeComponent implements OnInit {
 
   semProjeto: boolean = false;
 
-  filtroSprint = new Array<any>;
-  filtroEquipe = new Array<any>;
-  filtroProjeto = new Array<any>;
-  filtroUsuario = new Array<any>;
+  filtroSprint = new Array();
+  filtroEquipe = new Array();
+  filtroProjeto = new Array();
+  filtroUsuario = new Array();
 
   equipeSelecionada: string = "";
   usuarioSelecionado: string = "";
@@ -175,11 +175,11 @@ export class RelatorioApontamentoCleanCodeComponent implements OnInit {
     if (equipe.semProjeto == true) {
       let link: String = `/relatorio/RelatorioApontamentoCleanCode.php?idTipoCleanCode=${idTipoCleanCode.toString()}&idUsuario=${this.usuarioSelecionado == null ? "" : this.usuarioSelecionado.toString()}&idEquipe=${this.equipeSelecionada.toString()}&dDataDe=${dataDe.toString()}&dDataAte=${dataAte.toString()}&cExisteProjeto=N`;
       let relatorioN = environment.urlHost + link;
-      window.open(relatorioN, "_blank", "width=800,height=600");
+      window.open(relatorioN, "_blank");
     } else {
       let link: String = `/relatorio/RelatorioApontamentoCleanCode.php?idTipoCleanCode=${idTipoCleanCode.toString()}&idUsuario=${this.usuarioSelecionado == null ? "" : this.usuarioSelecionado.toString()}&idEquipe=${this.equipeSelecionada.toString()}&idProjeto=${this.projetoSelecionado}&cSprint=${this.sprintSelecionada == null || "" ? "" : this.sprintSelecionada}&dDataDe=&dDataAte=&cExisteProjeto=S`;
       let relatorioS = environment.urlHost + link;
-      window.open(relatorioS, "_blank", "width=800,height=600");
+      window.open(relatorioS, "_blank");
     }
   }
 

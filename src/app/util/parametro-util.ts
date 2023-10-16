@@ -73,6 +73,7 @@ export class ParametroUtil {
       params.push(new Parametro(0, ParametroConst.GRUPO_EMPRESA_PARCEIRA, ParametroConst.PARAMETRO_AUTOMATICO_SITUACAO_OS_TREINAMENTO, '', ''));
       params.push(new Parametro(0, ParametroConst.GRUPO_CONTRATO, ParametroConst.PARAMETRO_VALORPDV, '', '0'));
       params.push(new Parametro(0, ParametroConst.GRUPO_CONTRATO, ParametroConst.PARAMETRO_SALARIOMINIMO, '', '0'));
+      params.push(new Parametro(0, ParametroConst.GRUPO_MONITOR_OPERACAO, ParametroConst.PARAMETRO_INTERVALO_ATUALIZACAO_MONITOR_OPERACAO_TV, '', '15'));
       return params;
     }
 

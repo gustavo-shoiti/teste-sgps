@@ -445,16 +445,11 @@ export class OrdemServicoComponent {
   }
 
   async buscarOrdemServico(idCodOrd: string) {
-
-    console.log('visible', this.visible);
-
     const regex = new RegExp('^[0-9]+$');
-
     if (!regex.test(idCodOrd))
       return;
 
     this.visible = true;
-    // this.card.aFrente();
     this.abrirOrdemServico()
 
     if (idCodOrd == '0')
@@ -462,7 +457,6 @@ export class OrdemServicoComponent {
 
     this.txtReabrirOS = idCodOrd;
     this.apenasVisualizar = false;
-    // this.limparTela();
     this.habilitaSalvar(true);
     this.alterarRegistro(idCodOrd);
   }

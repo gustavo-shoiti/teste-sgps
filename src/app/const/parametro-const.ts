@@ -10,6 +10,7 @@ export class ParametroConst {
   public static PARAMETRO_INTERVALO_GRAVACAO_AUTOMATICA_ORDEM_SERVICO: string = 'intervaloGravaOrdemServico';
   public static PARAMETRO_ESTACAO_USUARIO_MONITOR_TV: string = 'estacaoUsuarioMonitorTV';
   public static PARAMETRO_TEMPO_MAXIMO_AGENDAMENTO_CAFE: string = 'tempoMaximoAgendamentoCafe';
+  public static PARAMETRO_INTERVALO_ATUALIZACAO_MONITOR_OPERACAO_TV: string = 'intervaloAtualizaMonitorTV';
 
   public static GRUPO_ATRIBUICOES: string = 'Atribuicoes';
 

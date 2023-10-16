@@ -169,7 +169,7 @@ export class RelatorioAgrupamentoApontamentoComponent implements OnInit {
 
     let link: String = `/relatorio/RelatorioAgrupamentoPorApontamento.php?departamento=D&equipes=${equipeTmp.toString()}&anoDe=${this.anoInicioSelecionado.toString()}&anoAte=${this.anoFimSelecionado.toString()}`;
     let relatorioS = environment.urlHost + link;
-    window.open(relatorioS, "_blank", "width=800,height=500");
+    window.open(relatorioS, "_blank");
   }
 
 }

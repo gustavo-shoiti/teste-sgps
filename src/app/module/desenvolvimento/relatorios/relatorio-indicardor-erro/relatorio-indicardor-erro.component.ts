@@ -121,7 +121,7 @@ export class RelatorioIndicardorErroComponent implements OnInit {
 
     let link: String = `/relatorio/RelatorioIndicadorErro.php?equipe=${equipe.descricao}&milestone=${this.projetoSelecionado}&sprint=${this.sprintSelecionada}`;
     let relatorioS = environment.urlHost + link;
-    window.open(relatorioS, "_blank", "width=800,height=500");
+    window.open(relatorioS, "_blank");
   }
 
 }

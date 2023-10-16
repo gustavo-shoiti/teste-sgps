@@ -121,7 +121,7 @@ export class RelatorioRetrabalhoDesenvolvimentoComponent implements OnInit {
 
     let link: String = `/relatorio/RelatorioRetrabalhoDesenvolvimento.php?equipe=${equipe.descricao}&projeto=${this.projetoSelecionado}&sprint=${this.sprintSelecionada}`;
     let relatorioS = environment.urlHost + link;
-    window.open(relatorioS, "_blank", "width=800,height=500");
+    window.open(relatorioS, "_blank");
   }
 
 }

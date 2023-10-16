@@ -1,6 +1,5 @@
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { HomeComponent } from 'src/app/component/home/home.component';
-import { CardComponent } from 'src/app/shared/card/card.component';
 import { AngularEditorConfig } from '@kolkov/angular-editor';
 import { Usuario } from 'src/app/model/web/usuario';
 import { Option } from 'src/app/model/shared/option';
@@ -236,7 +235,6 @@ export class AlterarTicketComponent{
     );
   }
 
-
   abrirTicket(id: number) {
     this.abrirTelaTicket();
     if(id == 0)
@@ -315,7 +313,7 @@ export class AlterarTicketComponent{
       this.editorConfig.enableToolbar = false;
       this.formularioDados.controls['cmbVerao'].disable();
       this.formularioAbaSituacao.controls['txtComentario'].disable();
-      this.formularioAbaSituacao.controls['rbgAcao'].value('rbTransferirTeste').disable();
+      this.formularioAbaSituacao.controls['rbgAcao'].value('transferirTeste').disable();
       this.btnSalvar = false;
       this.chkTeste = false;
     } else {
@@ -659,34 +657,29 @@ export class AlterarTicketComponent{
     this.ticket.tecnico = 0;
 
     let ticketSituacaoForm = this.formularioAbaSituacao.value;
-
+    
     if (event == "manterNovo") {
       this.ticket.status = TicketConst.STATUS_NEW;
-    } else if (event == "resolverComoNaoTeste" || event == "resolverComoTeste") {
+    } else if (event == "resolverComoNaoTeste" || this.resolverComoTeste) {
       this.ticket.status = TicketConst.STATUS_CLOSED;
 
-      if (event == "resolverComoTeste") {
+      if (this.resolverComoTeste) {
         this.ticket.sitant = 60;
         this.ticket.teste = "S";
         this.listarVinculoTecnicoProduto();
         this.ticket.resolution = ticketSituacaoForm.resolverComoTeste;
         this.ticket.tecnico = this.vinculoTecnicoProduto.codTecnicoPreteste;
-      }
-      if (this.isNc) {
-        let comentario = ticketSituacaoForm.txtComentario + (ticketSituacaoForm.txtComentario == "" ? "" : "\n") + TicketConst.SOLUCAO;
-
-        ticketSituacaoForm.txtComentario = comentario;
-
-
-      }
-      if (ticketSituacaoForm.rbgAcao == "resolverComoTeste") {
-        this.listarVinculoTecnicoProduto();
-        this.ticket.resolution = ticketSituacaoForm.resolverComoTeste;
-        this.ticket.tecnico = this.vinculoTecnicoProduto.codTecnicoPreteste;
+        this.formularioAbaSituacao.controls['resolverComoTeste'].setValue('fixed');
       } else {
         this.ticket.resolution = ticketSituacaoForm.resolverComoNaoTeste;
+        this.formularioAbaSituacao.controls['resolverComoNaoTeste'].setValue('fixed');
       }
 
+      if (this.isNc) {
+        let comentario = ticketSituacaoForm.txtComentario + (ticketSituacaoForm.txtComentario == "" ? "" : "\n") + TicketConst.SOLUCAO;
+        ticketSituacaoForm.txtComentario = comentario;
+      }
+     
     } else if (this.atribuirPara) {
       this.ticket.status = TicketConst.STATUS_NEW;
 
@@ -761,15 +754,6 @@ export class AlterarTicketComponent{
 
     this.txtTarefa = FunctionsUtil.converterXhtmlParaRtf(this.ticket.tarefa) == null ? "" : FunctionsUtil.converterXhtmlParaRtf(this.ticket.tarefa);
 
-    // this.formularioAbaSituacao = new FormGroup({
-    //   atribuirPara: new FormControl(this.usuario.login, Validators.required),
-    //   reabrirPara: new FormControl(this.usuario.login, Validators.required),
-    //   rbgAcao: new FormControl('', Validators.required),
-    //   resolverComoTeste: new FormControl('fixed', Validators.required),
-    //   resolverComoNaoTeste: new FormControl('fixed', Validators.required),
-    //   txtComentario: new FormControl('', Validators.required),
-    //   novoTecnico: new FormControl('', Validators.required),
-    // });
 
     this.ticket.tipoRetrabalho == null ? this.isTipoRetrabalhoNull = true : this.isTipoRetrabalhoNull = false;
     this.ticket.revisaoOrigemRetorno != null ? this.isRev = true : this.isRev = false;
@@ -786,7 +770,7 @@ export class AlterarTicketComponent{
       observacaoRetrabalho: new FormControl(this.ticket.observacaoRetrabalho, Validators.required),
       pesoPlanejadoTeste: new FormControl(this.ticket.pesoPlanejadoTeste, Validators.required),
       releaseNotes: new FormControl(this.ticket.releaseNotes, Validators.required),
-      revisao: new FormControl('sim', Validators.required),
+      revisao: new FormControl('nao', Validators.required),
       localErro: new FormControl(this.ticket.localErro, Validators.required),
       chkTeste: new FormControl(false),
       txtMotivoPontoAlterado: new FormControl('')
@@ -1484,14 +1468,13 @@ export class AlterarTicketComponent{
           }
 
           this.ticketFechado = true;
-          let tickeSituacaoForm = this.formularioAbaSituacao.value;
           // tickeSituacaoForm.rbgAcao = "manterFechada";
           // this.formularioAbaSituacao.controls['rbgAcao'].setValue('manterFechada');
 
           // this.formularioAbaSituacao.patchValue({
           //   rbgAcao: "manterFechada"
           // })
-          this.formularioAbaSituacao.controls['rbgAcao'].setValue('manterFechada')
+          this.formularioAbaSituacao.controls['rbgAcao'].setValue('manterFechada');
 
           this.listarVinculoTecnicoProduto();
           if (this.ticket.tecnico != this.vinculoTecnicoProduto.codTecnicoPreteste && this.ticket.sitant != 60) {

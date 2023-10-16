@@ -1,4 +1,4 @@
-<app-card #card [hidden]="!visible" [dialogClass]="'w-75'">
+<app-card #card [hidden]="!visible" [dialogClass]="'w-75'" >
   <div class="app-card-header col row">
     <div class="col">
       <div class="text-center col " *ngIf="this.carregando" style="width: 100%;">
@@ -180,10 +180,10 @@
           <button (click)="mudaAbaSelecionada('cvAnexoOrdemServico')" class="nav-link col" data-bs-toggle="tab"
             type="button" role="tab" [disabled]="!this.txtReabrirOS"
             aria-selected="false">Anexos</button>
-          <button (click)="mudaAbaSelecionada('cvCadastroCliente')" class="nav-link col" data-bs-toggle="tab"
+          <button (click)="mudaAbaSelecionada('cvCadastroCliente')" class="nav-link col ellipsisText" data-bs-toggle="tab"
             type="button" role="tab" [disabled]="!this.txtReabrirOS"
             aria-selected="false">Cadastro cliente</button>
-          <button (click)="mudaAbaSelecionada('cvOrdemServico')" class="nav-link col" data-bs-toggle="tab"
+          <button (click)="mudaAbaSelecionada('cvOrdemServico')" class="nav-link col ellipsisText" data-bs-toggle="tab"
             type="button" role="tab" [disabled]="!this.txtReabrirOS"
             aria-selected="false">Ordens de Serviço</button>
           <button (click)="mudaAbaSelecionada('cvAtualizacoes')" class="nav-link col" data-bs-toggle="tab"
@@ -347,15 +347,15 @@
           <div [hidden]="!(this.abaSelecionada === ('cvCadastroCliente' + this.idOrdemServico))">
             <nav class="mt-3">
               <div class="nav nav-tabs" id="nav-tab" role="tablist">
-                <button class="nav-link col active" data-bs-toggle="tab" data-bs-target="#cvDadosCliente" type="button"
+                <button class="nav-link col active ellipsisText" data-bs-toggle="tab" data-bs-target="#cvDadosCliente" type="button"
                   role="tab" aria-controls="cvDadosCliente" aria-selected="false" (click)="mudaAbaSelecionadaCliente('cvDadosCliente')" >Dados do cliente</button>
-                <button class="nav-link col" data-bs-toggle="tab" data-bs-target="#cvDadosServidor" type="button"
+                <button class="nav-link col ellipsisText" data-bs-toggle="tab" data-bs-target="#cvDadosServidor" type="button"
                   role="tab" aria-controls="cvDadosServidor" aria-selected="false" (click)="mudaAbaSelecionadaCliente('cvDadosServidor')">Dados do servidor</button>
-                <button class="nav-link col" data-bs-toggle="tab" data-bs-target="#cvDadosDistribuidor" type="button"
+                <button class="nav-link col ellipsisText" data-bs-toggle="tab" data-bs-target="#cvDadosDistribuidor" type="button"
                   role="tab" aria-controls="cvDadosDistribuidor" aria-selected="false" (click)="mudaAbaSelecionadaCliente('cvDadosDistribuidor')">Dados do distribuidor</button>
-                <button class="nav-link col" data-bs-toggle="tab" data-bs-target="#cvDadosAdicionais" type="button"
+                <button class="nav-link col ellipsisText" data-bs-toggle="tab" data-bs-target="#cvDadosAdicionais" type="button"
                   role="tab" aria-controls="cvDadosAdicionais" aria-selected="false" (click)="mudaAbaSelecionadaCliente('cvDadosAdicionais')">Dados Adicionais</button>
-                <button class="nav-link col" data-bs-toggle="tab" data-bs-target="#cvProdutos" type="button" role="tab"
+                <button class="nav-link col ellipsisText" data-bs-toggle="tab" data-bs-target="#cvProdutos" type="button" role="tab"
                   aria-controls="cvProdutos" aria-selected="false" (click)="mudaAbaSelecionadaCliente('cvProdutos')">Produtos</button>
               </div>
               <div class="tab-content" id="nav-tabContent">
@@ -1001,38 +1001,38 @@
     <div class="col text-end" *ngIf="cvBotoes">
       <div class="col-md-12"></div>
       <img *ngIf="hBoxMotivoResultadoAlteracaoOS"
-        (click)="abrirTelaMotivoResultadoAlteracaoOS(apenasVisualizar,false,false,false)" style="margin: 10px;"
+        (click)="abrirTelaMotivoResultadoAlteracaoOS(apenasVisualizar,false,false,false)"
         class="btnImages" width="20" height="20" src="{{this.hBoxMotivoResultadoAlteracaoOSImagem}}"
         title="Motivo Alteração">
-      <img *ngIf="hBoxContinuarOS" (click)="continuarOS()" style="margin: 10px;" class="btnImages" width="20"
+      <img *ngIf="hBoxContinuarOS" (click)="continuarOS()" class="btnImages" width="20"
         height="20" src="./assets/images/icons/continuar_os.png" title="Abrir O.S de continuação">
-      <img *ngIf="ordemServicoPrevisaoListar && hBoxAlterarPrevisao" (click)="alterarPrevisao()" style="margin: 10px;"
+      <img *ngIf="ordemServicoPrevisaoListar && hBoxAlterarPrevisao" (click)="alterarPrevisao()"
         class="btnImages" width="20" height="20" src="./assets/images/icons/alterar_previsao_os.png"
         title="Alterar Previsão">
-      <img *ngIf="hBoxTestado" (click)="abrirTelaTestadoRecriandoObjeto()" style="margin: 10px;" class="btnImages"
+      <img *ngIf="hBoxTestado" (click)="abrirTelaTestadoRecriandoObjeto()" class="btnImages"
         width="20" height="20" src="{{this.hBoxTestadoImagem}}" title="{{this.hBoxTestadoTitle}}">
-      <img *ngIf="btnHBoxReleaseNotes" (click)="abrirReleaseNotes()" style="margin: 10px;" class="btnImages" width="20"
+      <img *ngIf="btnHBoxReleaseNotes" (click)="abrirReleaseNotes()" class="btnImages" width="20"
         height="20" src="./assets/images/icons/text.png" title="Release Notes">
-      <img *ngIf="!hBoxGerarSenha" (click)="gerarSenha()" style="margin: 10px;" class="btnImages" width="20" height="20"
+      <img *ngIf="!hBoxGerarSenha" (click)="gerarSenha()" class="btnImages" width="20" height="20"
         src="./assets/images/icons/key1_add.png" title="Gerar senha de suporte">
-      <img *ngIf="!apenasVisualizar && !hBoxDesfazer" (click)="desfazer()" style="margin: 10px;" class="btnImages"
+      <img *ngIf="!apenasVisualizar && !hBoxDesfazer" (click)="desfazer()" class="btnImages"
         width="20" height="20" src="./assets/images/icons/desfazer.png" title="Desfazer">
-      <img *ngIf="!apenasVisualizar && !hBoxRefazer" (click)="refazer()" style="margin: 10px;" class="btnImages"
+      <img *ngIf="!apenasVisualizar && !hBoxRefazer" (click)="refazer()" class="btnImages"
         width="20" height="20" src="./assets/images/icons/refazer.png" title="Refazer">
-      <img *ngIf="btnHBoxTicket" (click)="abreTicket()" style="margin: 10px;" class="btnImages" width="20" height="20"
+      <img *ngIf="btnHBoxTicket" (click)="abreTicket()" class="btnImages" width="20" height="20"
         src="./assets/images/icons/trac2.png" title="Abrir Ticket">
-      <img *ngIf="(!apenasVisualizar || !reabrirOS) && hBoxRetorno" (click)="abrirOSRetorno()" style="margin: 10px;"
+      <img *ngIf="(!apenasVisualizar || !reabrirOS) && hBoxRetorno" (click)="abrirOSRetorno()"
         class="btnImages" width="20" height="20" src="./assets/images/icons/osretorno.png"
         title="Abrir O.S. de Retorno">
-      <img *ngIf="!hBoxImprimir" (click)="imgImprimir_click()" style="margin: 10px;" class="btnImages" width="20"
+      <img *ngIf="!hBoxImprimir" (click)="imgImprimir_click()" class="btnImages" width="20"
         height="20" src="./assets/images/icons/impressao24.png" title="Imprimir O.S. (CTRL + P)">
-      <img *ngIf="hBoxSalvar" (click)="salvar(false)" style="margin: 10px;" class="btnImages" width="20" height="20"
+      <img *ngIf="hBoxSalvar" (click)="salvar(false)" class="btnImages" width="20" height="20"
         src="./assets/images/icons/save24.png" title="Salvar O.S. (CTRL + S ou F3)">
-      <img *ngIf="hBoxFinalizar" (click)="finalizar()" style="margin: 10px;" class="btnImages" width="20" height="20"
+      <img *ngIf="hBoxFinalizar" (click)="finalizar()" class="btnImages" width="20" height="20"
         src="./assets/images/icons/accept24.png" title="Finalizar O.S.">
-      <img *ngIf="visualizarHBoxEditar" (click)="editar2()" style="margin: 10px;" class="btnImages" width="20"
+      <img *ngIf="visualizarHBoxEditar" (click)="editar2()" class="btnImages" width="20"
         height="20" src="./assets/images/icons/edit.png" title="Editar O.S.">
-      <img (click)="onClose()" style="margin: 10px;" class="btnImages" width="20" height="20"
+      <img (click)="onClose()" class="btnImages" width="20" height="20"
         src="./assets/images/icons/cancelar24.png" title="Cancelar Alterações">
     </div>
   </div>

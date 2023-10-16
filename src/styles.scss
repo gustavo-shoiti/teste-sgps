@@ -127,6 +127,18 @@ body {
   transform: scale(2);
 }
 
+.card-body{
+  max-height: calc(100vh - 140px) !important; 
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.ellipsisText{
+  text-overflow: ellipsis;
+  white-space: nowrap; 
+  overflow: hidden;
+}
+
 
 
 

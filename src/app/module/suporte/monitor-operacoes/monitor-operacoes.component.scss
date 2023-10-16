@@ -86,7 +86,6 @@ td:first-child {
     transform: translateY(-2px);
   }
 
-  ;
 }
 
 .colorRed {
@@ -104,14 +103,11 @@ td:first-child {
     transform: translateY(-2px);
   }
 
-  ;
-
   &:active {
     box-shadow: 2px 2px rgba(0, 0, 0, 0.2);
     transform: translateY(-2px);
   }
 
-  ;
 }
 
 .colorBlue {
@@ -129,14 +125,11 @@ td:first-child {
     transform: translateY(-2px);
   }
 
-  ;
-
   &:active {
     box-shadow: 2px 2px rgba(0, 0, 0, 0.2);
     transform: translateY(-2px);
   }
 
-  ;
 }
 
 .left {
@@ -159,14 +152,11 @@ td:first-child {
     transform: translateY(-2px);
   }
 
-  ;
-
   &:active {
     box-shadow: 2px 2px rgba(0, 0, 0, 0.2);
     transform: translateY(-2px);
   }
 
-  ;
 }
 
 .colorLightGrey {
@@ -182,14 +172,10 @@ td:first-child {
     transform: translateY(-2px);
   }
 
-  ;
-
   &:active {
     box-shadow: 2px 2px rgba(0, 0, 0, 0.2);
     transform: translateY(-2px);
   }
-
-  ;
 }
 
 .colorLightOrange {
@@ -204,14 +190,10 @@ td:first-child {
     transform: translateY(-3px);
   }
 
-  ;
-
   &:active {
     box-shadow: 2px 2px rgba(0, 0, 0, 0.2);
     transform: translateY(-2px);
   }
-
-  ;
 }
 
 .col--text-center {
@@ -224,9 +206,4 @@ td:first-child {
   text-overflow: ellipsis;
   overflow: hidden;
   white-space: nowrap;
-}
-
-.tabela {
-  overflow: auto;
-  max-height: 65vmin;
 }
