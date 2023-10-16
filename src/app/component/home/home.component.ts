@@ -4,6 +4,7 @@ import { Parametro } from 'src/app/model/web/parametro';
 import { Usuario } from 'src/app/model/web/usuario';
 import { AlterarTicketComponent } from 'src/app/module/desenvolvimento/alterar-ticket/alterar-ticket.component';
 import { ApontamentoHorasComponent } from 'src/app/module/desenvolvimento/apontamento-horas/apontamento-horas/apontamento-horas.component';
+import { ListagemApontamentoFaltaComponent } from 'src/app/module/desenvolvimento/apontamento-horas/listagem-apontamento-falta/listagem-apontamento-falta.component';
 import { AtaAlteracoesTicketComponent } from 'src/app/module/desenvolvimento/ata-reunioes/ata-alteracoes-ticket/ata-alteracoes-ticket.component';
 import { AtaRetrospectivaComponent } from 'src/app/module/desenvolvimento/ata-reunioes/ata-retrospectiva/ata-retrospectiva.component';
 import { AtaReviewComponent } from 'src/app/module/desenvolvimento/ata-reunioes/ata-review/ata-review.component';
@@ -48,6 +49,7 @@ export class HomeComponent {
   @ViewChild('relatorioDesenvolvimento', {static: false}) relatorioDesenvolvimento!: RelatoriosDesenvolvimentoComponent;
   @ViewChild('listagemOrdemServico', {static: false}) listagemOrdemServico!: ListagemOrdemServicoComponent;
   @ViewChild('listarTicket', {static: false}) listarTicket!: ListarTicketComponent;
+  @ViewChild('listarApontamentoFalta', {static: false}) listarApontamentoFalta!: ListagemApontamentoFaltaComponent;
 
   public consideraMonitorOperacoes: boolean = false;
   usuario = new Usuario;

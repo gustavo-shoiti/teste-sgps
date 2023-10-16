@@ -171,7 +171,7 @@ export class ApontamentoHorasComponent {
     this.apenasVisualizar = false;
     this.visualizarIcones = true;
 
-    this.visible = false;
+    this.visible = true;
   }
 
   listTicket(select: boolean) {

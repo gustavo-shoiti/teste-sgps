@@ -86,7 +86,7 @@
           <div class="tab-pane mt-3 fade show active table-responsive" style="height: 40vh;" id="part" role="tabpanel" aria-labelledby="part">
             <input type="checkbox" (change)="onMarcarTodosChange()" [(ngModel)]="ckMarcarTodos" />
             <label for="">Marcar todos</label>
-            <table class="table table-hover table-ligh table-sgpsweb">
+            <table class="table table-hover table-ligh  ">
               <thead>
                 <tr>
                   <th></th>
@@ -109,7 +109,7 @@
               <span class="spinner-border text-primary" role="status" style="width: 15px; height: 15px;"></span>
             </div>
             <div class="table-responsive" style="height: 40vh;" *ngIf="!isLoading">
-              <table class="table table-hover table-ligh table-sgpsweb" *ngIf="!ckExibirHTML; else exibirHTML">
+              <table class="table table-hover table-ligh  " *ngIf="!ckExibirHTML; else exibirHTML">
                 <thead>
                   <tr>
                     <th> Check</th>

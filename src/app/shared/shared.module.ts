@@ -71,6 +71,7 @@ import { RelatorioTicketPontoAlteradoComponent } from '../module/desenvolvimento
 import { ListagemOrdemServicoComponent } from '../module/ordem-servico/listagem-ordem-servico/listagem-ordem-servico.component';
 import { EstacaoComponent } from '../component/estacao/estacao.component';
 import { ListarTicketComponent } from '../module/desenvolvimento/listar-ticket/listar-ticket.component';
+import { ListagemApontamentoFaltaComponent } from '../module/desenvolvimento/apontamento-horas/listagem-apontamento-falta/listagem-apontamento-falta.component';
 
 
 @NgModule({
@@ -137,7 +138,8 @@ import { ListarTicketComponent } from '../module/desenvolvimento/listar-ticket/l
     RelatorioTicketPontoAlteradoComponent,
     ListagemOrdemServicoComponent,
     EstacaoComponent,
-    ListarTicketComponent
+    ListarTicketComponent,
+    ListagemApontamentoFaltaComponent
 
   ],
   imports: [

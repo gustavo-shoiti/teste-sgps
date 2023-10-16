@@ -265,7 +265,16 @@ export class MenuComponent {
                 rotina: "ApontamentoDesenvolvimento",
                 item: "inserir",
               },
-            }
+            },
+            {
+              state: "listagem-apontamento-falta",
+              name: "Apontamentos em Falta",
+              type: "link",
+              permission: {
+                rotina: "ApontamentoDesenvolvimento",
+                item: "inserir",
+              },
+            },
           ],
           permission: {
             rotina: "",
@@ -359,6 +368,9 @@ export class MenuComponent {
         break;
         case 'listar-ticket':
           this.home.listarTicket.open()
+        break;
+        case 'listagem-apontamento-falta':
+          this.home.listarApontamentoFalta.open()
         break;
         default:
           break;

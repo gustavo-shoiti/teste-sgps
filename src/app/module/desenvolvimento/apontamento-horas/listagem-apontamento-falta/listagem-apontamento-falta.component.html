@@ -1,0 +1,87 @@
+<app-card *ngIf="visible" [dialogClass]="'w-75'" [footer]="false">
+  <div class="app-card-header col row">
+    <div class="col">
+      <label class="col">AApontamentos em Falta</label>
+    </div>
+    <div class="col-auto align-content-end">
+      <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;"
+        (click)="onClose()">
+        <span>&Chi;</span>
+      </button>
+    </div>
+  </div>
+  <div class="app-card-body">
+    <div class="col row">
+      <div class="col-md-5 row">
+        <label class="col-auto condensed-alinhado" >Equipes: </label>
+        <div class="col ">
+          <ng-select [items]="_cmbEquipe" [(ngModel)]="equipe" class="form-control-sm condensed-select" bindLabel="label" bindValue="value"
+            [ngClass]="this.equipe == null ? 'is-invalid': null" (ngModelChange)="carregarUsuariosEquipe()">
+          </ng-select>
+        </div>
+      </div>
+      <div class="col-md-6 row">
+        <label class="col-auto condensed-alinhado" >Técnico: </label>
+        <div class="col ">
+          <ng-select [items]="_cmbUsuario" [(ngModel)]="tecnico" class="form-control-sm condensed-select" bindLabel="label" bindValue="value">
+          </ng-select>
+        </div>
+      </div>
+      <div class="col row justify-content-end" >
+        <button (click)="exportarListagemParaXLS()" class="btnImages col-auto"
+          style="background-color: transparent; border: none; font-size: 20px;" type="button">
+          <i class="icofont icofont-file-excel" style="color: green;"></i>
+        </button>
+      </div>
+    </div>
+    <div class="col row">
+      <div class="col-md-5 row">
+        <label class="col-auto condensed-alinhado" >De:</label>
+        <input type="date" [(ngModel)]="dataDe" (change)="dtDataDe_change('de')"
+          class="col form-control form-control-sm condensed"
+          [ngClass]="this.dataDe == null || this.dataDe == '' ? 'is-invalid': null">
+        <label class="col-auto condensed-alinhado" >Até:</label>
+        <input type="date" width="100%" [(ngModel)]="dataAte" (change)="dtDataDe_change('ate')"
+          class="col form-control form-control-sm condensed">
+      </div>
+      <div class="col-md-4 row">
+        <label class="col-auto condensed-alinhado" >Qtde registro: </label>
+        <input type="number" width="100%" min="0" max="999" [(ngModel)]="quantidade"
+          class="col form-control form-control-sm condensed-alinhado"
+          [ngClass]="this.quantidade == 0 || this.quantidade > 999 ? 'is-invalid': null">
+        <button class="btn btn-primary condensed-alinhado col-md-3" type="button" (click)="listar()">
+          <i class="icofont icofont-search" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+    <div class="col mt-3">
+      <label for="">Qtde. apontamentos em falta listados: {{quantidadeRegistro}}</label>
+    </div>
+    <div class="col-md-12 mt-3 table-responsive" style="overflow: auto; width: 100%">
+      <table class="table table-hover table-ligh  ">
+        <thead>
+          <tr>
+            <ng-container *ngFor="let coluna of colunas">
+              <td *ngIf="coluna.visible" style="font-weight: bold;">{{coluna.header}}</td>
+            </ng-container>
+            <td style="font-weight: bold;">Opções</td>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of _gdApontamentos; let i = index">
+            <ng-container *ngFor="let coluna of colunas">
+              <td style="max-width: 500px; text-overflow: ellipsis; white-space: nowrap; overflow: hidden;" [hidden]="!coluna.visible">{{row[coluna.field]}}</td>
+            </ng-container>
+            <td>
+              <button type="button" class="btnImages border-0"
+                title="Alterar" (click)="criarApontamentoEmFalta(row)">
+                <i class="icofont icofont-ui-edit"></i>
+              </button>
+            </td>
+          </tr>
+          <label *ngIf="_gdApontamentos.length <= 0">Nenhum Registro Encontrado</label>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  </app-card>
