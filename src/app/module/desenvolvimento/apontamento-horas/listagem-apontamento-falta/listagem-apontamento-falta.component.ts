@@ -186,7 +186,14 @@ export class ListagemApontamentoFaltaComponent{
   }
 
   onClose(){
+    this._gdApontamentos = new Array();
+    this.equipe = "";
+    this.tecnico = "";
+    this.dataDe = "";
+    this.dataAte = "";
+    this.quantidade = 100;
     this.visible = false;
+    this.quantidadeRegistro = 0;
   }
 
 }

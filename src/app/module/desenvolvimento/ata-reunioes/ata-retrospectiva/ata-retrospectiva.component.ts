@@ -13,7 +13,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { TicketService } from 'src/app/service/web/ticket.service';
 import { TicketChange } from 'src/app/model/trac/ticket-change';
 import { OrdemServico } from 'src/app/model/web/ordem-servico';
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component } from '@angular/core';
 import { FiltroConst } from 'src/app/const/filtro-const';
 import { DateField } from 'src/app/util/date-field-util';
 import { Filtro } from 'src/app/model/filtro/filtro';
@@ -22,7 +22,6 @@ import { Usuario } from 'src/app/model/web/usuario';
 import { TableUtil } from 'src/app/util/table-util';
 import { Equipe } from 'src/app/model/web/equipe';
 import { AmfUtil } from 'src/app/util/amf-util';
-import { SelectionType } from '@swimlane/ngx-datatable';
 import { AtaAcaoCorretivaService } from 'src/app/service/web/ata-acao-corretiva.service';
 import { AtaAnaliseRiscoService } from 'src/app/service/web/ata-analise-riscoservice';
 import { EquipeService } from 'src/app/service/web/equipe.service';
@@ -61,7 +60,6 @@ export class AtaRetrospectivaComponent {
   bntNovaAcao: boolean = false;
   visible: boolean = false;
 
-  SelectionType = SelectionType;
   ataPreenchida: TicketChange = new TicketChange();
   usuario: Usuario = new Usuario();
 

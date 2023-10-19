@@ -1,0 +1,86 @@
+<app-card *ngIf="visible" [dialogClass]="'w-100'">
+  <div class="app-card-header col row">
+    <div class="col row">
+      <button class="btnImages col-auto" style="background-color: transparent; border: none; color: green;"
+        (click)="imgPdf_Click()"><i class="icofont icofont-file-pdf"></i></button>
+      <label class="col">Apontamento de Horas</label>
+    </div>
+    <div class="col-auto">
+      <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;"
+        (click)="closed()">
+        <span>&Chi;</span>
+      </button>
+    </div>
+  </div>
+  <div class="app-card-body">
+    <div class="col-md-6 row">
+      <label class="col-auto condensed-alinhado">Horas Diárias: </label>
+      <input type="text" [(ngModel)]="horasDiarias" class="form-control col-auto condensed-alinhado">
+      <button type="button" class="btn btn-primary condensed-alinhado col"
+        (click)="this.aplicarHorasDesenvolvimento()">Calcular
+        Horas Desenvolvimento</button>
+      <button type="button" class="btn btn-primary condensed-alinhado col"
+        (click)="this.onClickCopiarProjetoAnterior()">Copiar
+        Projeto Anterior</button>
+    </div>
+    <div class="mt-3 tabela">
+      <table class="tab">
+        <thead>
+          <tr>
+            <th class="colunmFixed1">Atividade</th>
+            <th class="colunmFixed2">Area CMMI</th>
+            <th class="colunmFixed3">HP TOTAL</th>
+            <th class="colunmFixed4">HR TOTAL</th>
+            <th class="hp">HP1</th>
+            <th class="hp">HP2</th>
+            <th class="hp">HP3</th>
+            <th class="hp">HP4</th>
+            <th class="hr">HR1</th>
+            <th class="hr">HR2</th>
+            <th class="hr">HR3</th>
+            <th class="hr">HR4</th>
+            <th *ngFor="let dia of this.campos; index as i"> {{this.retornarDataComBarrasMostrarTela(dia)}} </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let el of this._gdDados; index as i">
+            <td class="colunmFixed1"> {{el.atividade.nome}} </td>
+            <td class="colunmFixed2"> {{el.atividade.areaCmmi.sigla}} </td>
+            <td class="colunmFixed3"> {{el.hpTotal}} </td>
+            <td class="colunmFixed4"> {{el.hrTotal}} </td>
+            <td> <input appHoraMask class="inputTd hp" [(ngModel)]="el.hp1" onClick="this.select()"
+                (change)="this.onEditItem(el,'hp1')" (keydown.Tab)="this.onEditItem(el,'hp1')"></td>
+            <td> <input appHoraMask class="inputTd hp" [(ngModel)]="el.hp2" onClick="this.select()"
+                (change)="this.onEditItem(el,'hp2')" (keydown.Tab)="this.onEditItem(el,'hp2')"> </td>
+            <td> <input appHoraMask class="inputTd hp" [(ngModel)]="el.hp3" onClick="this.select()"
+                (change)="this.onEditItem(el,'hp3')" (keydown.Tab)="this.onEditItem(el,'hp3')"> </td>
+            <td> <input appHoraMask class="inputTd hp" [(ngModel)]="el.hp4" onClick="this.select()"
+                (change)="this.onEditItem(el,'hp4')" (keydown.Tab)="this.onEditItem(el,'hp4')"> </td>
+            <td class="hr"> {{el.hr1}} </td>
+            <td class="hr"> {{el.hr2}} </td>
+            <td class="hr"> {{el.hr3}} </td>
+            <td class="hr"> {{el.hr4}} </td>
+            <td *ngFor="let dia of this.campos; index as i" [className]="this.verificarDiaParaStyle(dia)"> {{el[dia]}}
+            </td>
+          </tr>
+          <tr *ngFor="let to of this._gdTotal; index as i">
+            <td class="colunmFixed1"> {{to.atividade.nome}} </td>
+            <td class="colunmFixed2"> {{to.atividade.areaCmmi.sigla}} </td>
+            <td class="colunmFixed3"> {{to.hpTotal}} </td>
+            <td class="colunmFixed4"> {{to.hrTotal}} </td>
+            <td> {{to.hp1}} </td>
+            <td> {{to.hp2}} </td>
+            <td> {{to.hp3}} </td>
+            <td> {{to.hp4}} </td>
+            <td> {{to.hr1}} </td>
+            <td> {{to.hr2}} </td>
+            <td> {{to.hr3}} </td>
+            <td> {{to.hr4}} </td>
+            <td *ngFor="let dia of this.campos; index as i" [className]="this.verificarDiaParaStyle(dia)"> {{to[dia]}}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</app-card>

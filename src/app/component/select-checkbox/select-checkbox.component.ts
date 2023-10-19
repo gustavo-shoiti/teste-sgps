@@ -1,22 +1,33 @@
-import { Component, ElementRef, EventEmitter, HostListener, Input, OnInit, Output } from '@angular/core';
+import { AfterViewChecked, AfterViewInit, Component, ElementRef, HostListener, Input, OnInit, ViewChild } from '@angular/core';
 
 @Component({
   selector: 'app-select-checkbox',
   templateUrl: './select-checkbox.component.html',
   styleUrls: ['./select-checkbox.component.scss']
 })
-export class SelectCheckboxComponent implements OnInit {
+export class SelectCheckboxComponent implements OnInit, AfterViewChecked {
 
   @Input() _filtroValue = new Array();
   @Input() _filtroSelecionado = 0;
 
+  @ViewChild('myInput') myInput!: ElementRef;
+
+
   selecionado = false;
   quantidade = 0;
+  inputWidth: number = 0;
 
   constructor(private elementRef: ElementRef) { }
 
+
+  ngAfterViewChecked(): void {
+    this.inputWidth = this.myInput.nativeElement.offsetWidth;
+  }
+
   ngOnInit() {
-    this.quantidadeSelecionada();
+    this.quantidadeSelecionada(); 
+    
+
   }
 
   quantidadeSelecionada(){
@@ -27,15 +38,15 @@ export class SelectCheckboxComponent implements OnInit {
     this.selecionado ? this.selecionado = false: this.selecionado = true;
   }
 
-  selecionarValor(texto: any, selected: any){
+  async selecionarValor(texto: any, selected: any){
 
-    this._filtroValue.forEach(valor => {
+    this._filtroValue.forEach(async valor => {
       if(valor.texto == texto){
         valor.selected = !selected;
+        await this.quantidadeSelecionada();
       }
     })
 
-    this.quantidadeSelecionada();
   }
 
   @HostListener('document:click', ['$event.target'])

@@ -81,6 +81,9 @@ export class ApontamentoHorasComponent {
   _tableConfig = TableUtil.getConfig();
 
   apontamentoDesenvolvimentoAlterarOutros: boolean = false;
+  apontamentoDesenvolvimentoExcluirOutros: boolean = false;
+  alterarOutrosusuarios =  false;
+  excluirOutrosusuarios = false;
 
   constructor(
     private _activatedRoute: ActivatedRoute,
@@ -105,18 +108,29 @@ export class ApontamentoHorasComponent {
     });
   }
 
-  async open() {
-    this.visible = true;
-    this._usuario = this._usuarioStorage.get();
-    this._usuarioAcao = Object.assign(new Array(), this._usuarioAcaoStorageService.get());
-
+  private permissoesOutros(){
     this._usuario.permissoes.forEach(usuarioPermissao => {
       if (usuarioPermissao.permissao.rotina == "ApontamentoDesenvolvimento") {
         if (usuarioPermissao.alterarOutros == "S") {
           this.apontamentoDesenvolvimentoAlterarOutros = true;
         }
+        if(usuarioPermissao.excluirOutros == "S"){
+          this.apontamentoDesenvolvimentoExcluirOutros = true;
+        }
       }
     });
+
+    this.alterarOutrosusuarios = this.apontamentoDesenvolvimentoAlterarOutros || this._usuario.id == this.formulario.controls['cmbUsuario'].value;
+    this.excluirOutrosusuarios = this.apontamentoDesenvolvimentoExcluirOutros || this._usuario.id == this.formulario.controls['cmbUsuario'].value;
+
+  }
+
+  async open() {
+    this.visible = true;
+    this._usuario = this._usuarioStorage.get();
+    this._usuarioAcao = Object.assign(new Array(), this._usuarioAcaoStorageService.get());
+
+    await this.permissoesOutros();
 
     if (this.idUsuario == "") {
       this.idUsuario = this._usuario.id.toString();
@@ -150,13 +164,7 @@ export class ApontamentoHorasComponent {
     this._usuario = this._usuarioStorage.get();
     this._usuarioAcao = Object.assign(new Array(), this._usuarioAcaoStorageService.get());
 
-    this._usuario.permissoes.forEach(usuarioPermissao => {
-      if (usuarioPermissao.permissao.rotina == "ApontamentoDesenvolvimento") {
-        if (usuarioPermissao.alterarOutros == "S") {
-          this.apontamentoDesenvolvimentoAlterarOutros = true;
-        }
-      }
-    });
+    await this.permissoesOutros();
 
     this.idUsuario = row.id;
     this.formulario.controls['dtData'].setValue(DateField.dateFormat("yyyy-mm-dd", row.dataInicio));
@@ -234,8 +242,13 @@ export class ApontamentoHorasComponent {
   }
 
   salvar() {
-    if (!this.apontamentoDesenvolvimentoAlterarOutros && (this._usuario.id != this.formulario.controls['cmbUsuario'].value)) {
+    if (!this.apontamentoDesenvolvimentoAlterarOutros && !(this._usuario.id == this.formulario.controls['cmbUsuario'].value)) {
       this._notificationService.warning(NotificationConst.TITLE_ATENCAO, "Sem permissão para Alterar Outros.");
+      return;
+    }
+
+    if (!this.apontamentoDesenvolvimentoExcluirOutros && !(this._usuario.id == this.formulario.controls['cmbUsuario'].value)) {
+      this._notificationService.warning(NotificationConst.TITLE_ATENCAO, "Sem permissão para Excluir Outros.");
       return;
     }
 
@@ -592,7 +605,7 @@ export class ApontamentoHorasComponent {
   private habilitarEdicao() {
     let dtData = new Date(this.formulario.controls['dtData'].value + " 00:00:00");
 
-    if (!this.apontamentoDesenvolvimentoAlterarOutros && (!this.formulario.controls['cmbUsuario'].value || this._usuario.id != this.formulario.controls['cmbUsuario'].value)) {
+    if (!this.apontamentoDesenvolvimentoAlterarOutros && this._usuario.id != this.formulario.controls['cmbUsuario'].value) {
       this.apenasVisualizar = true;
     } else if (this.formulario.controls['dtData'].value && this.doisDiasAtras && dtData.getTime() < this.doisDiasAtras.getTime() && !FunctionsUtil.verificarAcaoUsuario(UsuarioAcaoConst.APONTAMENTO_PASSADO, this._usuarioAcao, this._usuario.id)) {
       this.apenasVisualizar = true;
@@ -812,6 +825,9 @@ export class ApontamentoHorasComponent {
       this.arrayApontamentosHoje = new Array();
       return;
     }
+    
+    await this.permissoesOutros();
+    
     let diaSelecionadoString = this.formulario.controls['dtData'].value;
 
     let filtroTecnico: Filtro = new Filtro(FiltroConst.APONTAMENTO_ID_USUARIO, this.formulario.controls['cmbUsuario'].value);

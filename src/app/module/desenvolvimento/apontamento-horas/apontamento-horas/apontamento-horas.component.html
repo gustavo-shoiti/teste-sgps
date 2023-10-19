@@ -170,7 +170,7 @@
           <div class="text-center">
             <b>Apontamentos do dia</b>
           </div>
-          <div class="col mt-3 table-responsive" style="height: 40vh;">
+          <div class="col mt-3" style="height: calc(100vh - 410px); overflow: auto;">
             <table class="table table-hover table-ligh">
               <thead>
                 <tr>
@@ -198,11 +198,11 @@
                       style="color: #0d6efd" (click)="this.alterarOrdemServico(row.ticket)">
                       <i class="icofont icofont-listine-dots border-0"></i>
                     </button>
-                    <button type="button" *ngIf="visualizarIcones" class="btnImages border-0" title="Editar Apontamento"
+                    <button type="button" *ngIf="alterarOutrosusuarios" class="btnImages border-0" title="Editar Apontamento"
                       style="color: #0d6efd" (click)="this.editarAgendamento(row)">
                       <i class="icofont icofont-ui-edit border-0"></i>
                     </button>
-                    <button type="button" *ngIf="visualizarIcones" style="color: red" class="btnImages border-0"
+                    <button type="button" *ngIf="excluirOutrosusuarios" style="color: red" class="btnImages border-0"
                       title="Excluir Apontamento" (click)="this.excluir(row)">
                       <i class="icofont icofont-trash border-0"></i>
                     </button>

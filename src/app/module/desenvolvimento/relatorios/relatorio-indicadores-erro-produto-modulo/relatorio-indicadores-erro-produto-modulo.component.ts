@@ -1,5 +1,4 @@
 import { Component, OnInit, ViewChild, ViewChildren } from '@angular/core';
-import { DatatableComponent } from '@swimlane/ngx-datatable';
 import { NotificationConst } from 'src/app/const/notification-const';
 import { ListarSGPSService } from 'src/app/service/sgps/listar-sgps.service';
 import { NotificationService } from 'src/app/service/shared/notification.service';
@@ -16,8 +15,7 @@ import { environment } from 'src/environments/environment';
 })
 export class RelatorioIndicadoresErroProdutoModuloComponent{
   @ViewChild('modal') modal!: ModalBasicComponent
-  @ViewChild('ngxDatatable') ngxDatatable!: DatatableComponent;
-
+  
   filtroProduto = new Array();
   produtoObjeto = new Array();
   _anos = new Array();

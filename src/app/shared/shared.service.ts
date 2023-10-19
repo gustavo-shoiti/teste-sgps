@@ -1,6 +1,6 @@
 import { Injectable, ViewChild } from '@angular/core';
 import { Observable, Subject } from 'rxjs';
-import { AlterarTicketComponent } from '../module/desenvolvimento/alterar-ticket/alterar-ticket.component';
+import { AlterarTicketComponent } from '../module/desenvolvimento/ticket/alterar-ticket/alterar-ticket.component';
 import { VersaoSistemaComponent } from '../module/geral/versao-sistema/versao-sistema.component';
 
 @Injectable({

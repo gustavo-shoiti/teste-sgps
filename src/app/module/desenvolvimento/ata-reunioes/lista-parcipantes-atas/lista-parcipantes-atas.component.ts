@@ -80,6 +80,10 @@ export class ListaParcipantesAtasComponent {
   }
 
   onClosed() {
+    this.atas = "";
+    this.projetos = "";
+    this.sprint = "";
+    this.participantesAta = new Array();
     this.visible = false;
   }
 

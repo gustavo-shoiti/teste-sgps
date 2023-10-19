@@ -2,7 +2,7 @@ import { Component, ViewChild, ViewContainerRef } from '@angular/core';
 import { ParametroConst } from 'src/app/const/parametro-const';
 import { Parametro } from 'src/app/model/web/parametro';
 import { Usuario } from 'src/app/model/web/usuario';
-import { AlterarTicketComponent } from 'src/app/module/desenvolvimento/alterar-ticket/alterar-ticket.component';
+import { AlterarTicketComponent } from 'src/app/module/desenvolvimento/ticket/alterar-ticket/alterar-ticket.component';
 import { ApontamentoHorasComponent } from 'src/app/module/desenvolvimento/apontamento-horas/apontamento-horas/apontamento-horas.component';
 import { ListagemApontamentoFaltaComponent } from 'src/app/module/desenvolvimento/apontamento-horas/listagem-apontamento-falta/listagem-apontamento-falta.component';
 import { AtaAlteracoesTicketComponent } from 'src/app/module/desenvolvimento/ata-reunioes/ata-alteracoes-ticket/ata-alteracoes-ticket.component';
@@ -10,7 +10,6 @@ import { AtaRetrospectivaComponent } from 'src/app/module/desenvolvimento/ata-re
 import { AtaReviewComponent } from 'src/app/module/desenvolvimento/ata-reunioes/ata-review/ata-review.component';
 import { AtaSp1Sp2Component } from 'src/app/module/desenvolvimento/ata-reunioes/ata-sp1-sp2/ata-sp1-sp2.component';
 import { ListaParcipantesAtasComponent } from 'src/app/module/desenvolvimento/ata-reunioes/lista-parcipantes-atas/lista-parcipantes-atas.component';
-import { ListarTicketComponent } from 'src/app/module/desenvolvimento/listar-ticket/listar-ticket.component';
 import { CompilarVersaoHarbourMelhoradaComponent } from 'src/app/module/desenvolvimento/projeto/compilar-versao-harbour-melhorada/compilar-versao-harbour-melhorada.component';
 import { GerarPlanoProjetoComponent } from 'src/app/module/desenvolvimento/projeto/gerar-plano-projeto/gerar-plano-projeto.component';
 import { ListarProjetosComponent } from 'src/app/module/desenvolvimento/projeto/listar-projetos/listar-projetos.component';
@@ -23,6 +22,12 @@ import { OrdemServicoComponent } from 'src/app/module/ordem-servico/ordem-servic
 import { MonitorOperacoesComponent } from 'src/app/module/suporte/monitor-operacoes/monitor-operacoes.component';
 import { ParametroStorageService } from 'src/app/storage/web/parametro-storage.service';
 import { UsuarioStorageService } from 'src/app/storage/web/usuario-storage.service';
+import { ListarTicketComponent } from 'src/app/module/desenvolvimento/ticket/listar-ticket/listar-ticket.component';
+import { VersaoSgpswebComponent } from 'src/app/module/sistema/versao-sgpsweb/versao-sgpsweb.component';
+import { AcaoComponent } from 'src/app/module/geral/usuarios/acao/acao.component';
+import { TelaFiltroApontamentoProjetoComponent } from 'src/app/module/desenvolvimento/apontamento-horas/tela-filtro-apontamento-projeto/tela-filtro-apontamento-projeto.component';
+import { ApontamentoProjetoComponent } from 'src/app/module/desenvolvimento/apontamento-horas/tela-filtro-apontamento-projeto/apontamento-projeto/apontamento-projeto.component';
+import { CadastroParametroComponent } from 'src/app/module/sistema/cadastro-parametro/cadastro-parametro.component';
 
 @Component({
   selector: 'app-home',
@@ -50,6 +55,11 @@ export class HomeComponent {
   @ViewChild('listagemOrdemServico', {static: false}) listagemOrdemServico!: ListagemOrdemServicoComponent;
   @ViewChild('listarTicket', {static: false}) listarTicket!: ListarTicketComponent;
   @ViewChild('listarApontamentoFalta', {static: false}) listarApontamentoFalta!: ListagemApontamentoFaltaComponent;
+  @ViewChild('versaoSGPSWeb', {static: false}) versaoSGPSWeb!: VersaoSgpswebComponent;
+  @ViewChild('acao', {static: false}) acao!: AcaoComponent;
+  @ViewChild('filtroApontamentoProjeto', {static: false}) filtroApontamentoProjeto!: TelaFiltroApontamentoProjetoComponent;
+  @ViewChild('apontamentoProjeto', {static: false}) apontamentoProjeto!: ApontamentoProjetoComponent;
+  @ViewChild('cadastroParametro', {static: false}) cadastroParametro!: CadastroParametroComponent
 
   public consideraMonitorOperacoes: boolean = false;
   usuario = new Usuario;

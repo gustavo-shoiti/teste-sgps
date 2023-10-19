@@ -1,0 +1,38 @@
+<app-card *ngIf="visible" [dialogClass]="'w-50'">
+  <div class="app-card-header col row">
+    <div class="col">
+      <label class="col">{{this.titulo}}</label>
+    </div>
+    <div class="col-auto">
+      <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;"
+        (click)="closed()">
+        <span>&Chi;</span>
+      </button>
+    </div>
+  </div>
+  <div class="app-card-body">
+    <div class="col row">
+      <label class="col-md-2">Equipe: </label>
+      <select class="form-control form-control-sm condensed-select col" [(ngModel)]="selectedEquipe"
+        (change)="this.onChangeEquipe()">
+        <option *ngFor="let option of selectEquipes" [ngValue]="option">{{option.equipe.descricao}}</option>
+      </select>
+    </div>
+    <div *ngIf="this.selectedEquipe && this.selectedEquipe.id > 0" class="col row">
+      <label class="col-md-2">Projeto:</label>
+      <select class="form-control form-control-sm condensed-select col" [(ngModel)]="this.selectedProjeto">
+        <option *ngFor="let option of projetos" [ngValue]="option">{{option.milestoneAtivo}}</option>
+      </select>
+    </div>
+    <div *ngIf="this.selectedEquipe && this.selectedEquipe.id == 0" class="col row">
+      <label class="col-md-2">Ano e Mes:</label>
+      <input #eventAnoMes type="month" class="form-control form-control-sm condensed col">
+    </div>
+  </div>
+  <div class="app-card-footer col row">
+    <button type="button" class="btn btn-primary condensed-alinhado col" (click)="onClickApontamento()">
+      <i class="icofont icofont-calendar"></i> Abrir Apontamento</button>
+    <button type="button" class="btn btn-primary condensed-alinhado col" (click)="onClickRelatorio()">
+      <i class="icofont icofont-file-pdf"></i> Abrir Relatório</button>
+  </div>
+</app-card>

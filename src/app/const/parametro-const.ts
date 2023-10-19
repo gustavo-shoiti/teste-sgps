@@ -24,6 +24,7 @@ export class ParametroConst {
   public static PARAMETRO_DEPARTAMENTO_COMERCIAL: string = 'idDepartamentoComercial';
   public static PARAMETRO_DEPARTAMENTO_SUPORTE_ANALISE: string = 'idDepartamentoSuporteAnalise';
   public static PARAMETRO_DEPARTAMENTO_QUALIDADE_INOVACAO: string = 'idDepartamentoQualidadeInovacao';
+  public static PARAMETRO_INTERVALO_ATUALIZAR_SENHA: string = 'tempoIntervaloAtualizarSenha';
 
   public static PARAMETRO_AGENDAMENTO_PLANTAO: string = 'idAgendamentoPlantao';
   public static PARAMETRO_AGENDAMENTO_CAFE: string = 'idAgendamentoCafe';

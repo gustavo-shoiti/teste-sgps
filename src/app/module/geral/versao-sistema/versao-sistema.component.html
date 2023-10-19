@@ -1,15 +1,19 @@
-<app-card #versao *ngIf="visivel">
-  <div class="app-card-header" >
-    Versão do sistema
-    <button type="" aria-hidden="true" class="close basic-close" style="padding: 0px; text-align: end; background-color: transparent; border: none; float: right;"  (click)="hide()">&Chi;</button>
+<app-modal-basic #modal [dialogClass]="'modal-sm'">
+  <div class="app-modal-header  col row">
+    <div class="col">
+      <label class="col">Versão do sistema</label>
+    </div>
+    <div class="col-auto align-content-end">
+      <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;"
+        (click)="closed()">
+        <span >&Chi;</span>
+      </button>
+    </div>
   </div>
-  <div class="app-card-body">
-    {{mensagemRecebida}}
-    <button type="button" (click)="show()">Abrir Ticket</button>
-    <input type="text">
+  <div class="app-modal-body">
+    <div class="col" *ngFor="let ver of versao">
+      <label class="col-md-4" style="font-weight: bold;">{{ver.nomeVersao}}</label>
+      <label class="col-md-8" for="">{{ver.descricaoVersao}}</label>
+    </div>
   </div>
-  <div class="app-card-footer">
-    footer
-  </div>
-</app-card>
-
+</app-modal-basic>

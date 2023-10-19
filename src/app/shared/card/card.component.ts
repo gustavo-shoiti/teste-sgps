@@ -12,7 +12,7 @@ export class CardComponent implements OnInit{
   @ViewChild('cardFooterElement', { static: true }) cardFooterElement!: ElementRef;
 
   @Input() footer = true;
-  @Input() dialogClass = "w-75";
+  @Input() dialogClass = "";
 
   public visible = false;
 

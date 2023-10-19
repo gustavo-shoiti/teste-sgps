@@ -3,8 +3,7 @@ import { CommonModule } from '@angular/common';
 import { HomeComponent } from 'src/app/component/home/home.component';
 import { LoginComponent } from 'src/app/component/login/login.component';
 import { MenuComponent } from '../component/menu/menu.component';
-import { VersaoSistemaComponent } from '../module/geral/versao-sistema/versao-sistema.component';
-import { AlterarTicketComponent } from '../module/desenvolvimento/alterar-ticket/alterar-ticket.component';
+import { AlterarTicketComponent } from '../module/desenvolvimento/ticket/alterar-ticket/alterar-ticket.component';
 import { CardComponent } from './card/card.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ToastrModule } from 'ngx-toastr';
@@ -13,13 +12,12 @@ import { AngularEditorModule } from '@kolkov/angular-editor';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { ModalBasicComponent } from './modal-basic/modal-basic.component';
 import { HttpClientModule } from '@angular/common/http';
-import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { SganexoComponent } from '../component/sganexo/sganexo/sganexo.component';
 import { VisualizarImagemComponent } from '../component/sganexo/sganexo/modal/visualizar-imagem/visualizar-imagem.component';
 import { RenomearAnexoComponent } from '../component/sganexo/sganexo/modal/renomear-anexo/renomear-anexo.component';
 import { BrowserModule } from '@angular/platform-browser';
-import { ModalMotivoPontoAlteradoComponent } from '../module/desenvolvimento/alterar-ticket/modal-motivo-ponto-alterado/modal-motivo-ponto-alterado.component';
-import { ModalListagemApontamentoComponent } from '../module/desenvolvimento/alterar-ticket/modal-listagem-apontamento/modal-listagem-apontamento.component';
+import { ModalMotivoPontoAlteradoComponent } from '../module/desenvolvimento/ticket/alterar-ticket/modal-motivo-ponto-alterado/modal-motivo-ponto-alterado.component';
+import { ModalListagemApontamentoComponent } from '../module/desenvolvimento/ticket/alterar-ticket/modal-listagem-apontamento/modal-listagem-apontamento.component';
 import { OrdemServicoComponent } from '../module/ordem-servico/ordem-servico/ordem-servico.component';
 import { TelaCadastroDetalheAtendimentoComponent } from '../module/ordem-servico/ordem-servico/tela-cadastro-detalhe-atendimento/tela-cadastro-detalhe-atendimento.component';
 import { TelaCadastroListagemOrdemServicoPrevisaoComponent } from '../module/ordem-servico/ordem-servico/tela-cadastro-listagem-ordem-servico-previsao/tela-cadastro-listagem-ordem-servico-previsao.component';
@@ -70,8 +68,16 @@ import { RelatorioTicketPlanejadoProjetoComponent } from '../module/desenvolvime
 import { RelatorioTicketPontoAlteradoComponent } from '../module/desenvolvimento/relatorios/relatorio-ticket-ponto-alterado/relatorio-ticket-ponto-alterado.component';
 import { ListagemOrdemServicoComponent } from '../module/ordem-servico/listagem-ordem-servico/listagem-ordem-servico.component';
 import { EstacaoComponent } from '../component/estacao/estacao.component';
-import { ListarTicketComponent } from '../module/desenvolvimento/listar-ticket/listar-ticket.component';
 import { ListagemApontamentoFaltaComponent } from '../module/desenvolvimento/apontamento-horas/listagem-apontamento-falta/listagem-apontamento-falta.component';
+import { ListarTicketComponent } from '../module/desenvolvimento/ticket/listar-ticket/listar-ticket.component';
+import { VersaoSistemaComponent } from '../module/geral/versao-sistema/versao-sistema.component';
+import { VersaoSgpswebComponent } from '../module/sistema/versao-sgpsweb/versao-sgpsweb.component';
+import { AcaoComponent } from '../module/geral/usuarios/acao/acao.component';
+import { TelaFiltroApontamentoProjetoComponent } from '../module/desenvolvimento/apontamento-horas/tela-filtro-apontamento-projeto/tela-filtro-apontamento-projeto.component';
+import { ApontamentoProjetoComponent } from '../module/desenvolvimento/apontamento-horas/tela-filtro-apontamento-projeto/apontamento-projeto/apontamento-projeto.component';
+import { HoraMaskDirective } from './diretiva/hora-mask-directive';
+import { CadastroParametroComponent } from '../module/sistema/cadastro-parametro/cadastro-parametro.component';
+import { DepartamentoParametroComnent } from '../module/sistema/cadastro-parametro/departamentoParametro.component';
 
 
 @NgModule({
@@ -139,8 +145,14 @@ import { ListagemApontamentoFaltaComponent } from '../module/desenvolvimento/apo
     ListagemOrdemServicoComponent,
     EstacaoComponent,
     ListarTicketComponent,
-    ListagemApontamentoFaltaComponent
-
+    ListagemApontamentoFaltaComponent,
+    VersaoSgpswebComponent,
+    AcaoComponent,
+    TelaFiltroApontamentoProjetoComponent,
+    ApontamentoProjetoComponent,
+    HoraMaskDirective,
+    CadastroParametroComponent,
+    DepartamentoParametroComnent
   ],
   imports: [
     CommonModule,
@@ -153,8 +165,7 @@ import { ListagemApontamentoFaltaComponent } from '../module/desenvolvimento/apo
     AngularEditorModule,
     NgSelectModule,
     FormsModule,
-    HttpClientModule,
-    NgxDatatableModule
+    HttpClientModule
   ],
   exports:[
     LoginComponent,

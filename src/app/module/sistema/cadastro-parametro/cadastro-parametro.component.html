@@ -1,0 +1,392 @@
+<app-card *ngIf="visible" [dialogClass]="'w-75'">
+  <div class="app-card-header col row">
+    <div class="col">
+      <label class="col">Cadastro de parâmetro</label>
+    </div>
+    <div class="col-auto align-content-end">
+      <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;"
+        (click)="closed()">
+        <span>&Chi;</span>
+      </button>
+    </div>
+  </div>
+  <div class="app-card-body">
+    <div class="row" style="max-height: calc(100vh - 180px); overflow: auto;">
+      <div class="col-md-12">
+        <nav>
+          <div class="nav nav-tabs" id="nav-tab" role="tablist">
+            <button class="nav-link col-auto active" data-bs-toggle="tab" data-bs-target="#monitor" type="button"
+              role="tab" aria-controls="monitor" aria-selected="false">Monitor de Operações</button>
+            <button class="nav-link col-auto" data-bs-toggle="tab" data-bs-target="#atribuicoes" type="button"
+              role="tab" aria-controls="atribuicoes" aria-selected="false">Atribuições</button>
+          </div>
+          <div class="tab-content" id="nav-tabContent">
+            <div class="tab-pane fade show active" id="monitor" role="tabpanel" aria-labelledby="monitor">
+              <form [formGroup]="this.formularioMonitor">
+                <div class="col mt-3">
+                  <div class="col row">
+                    <label class="col-md-4 condensed-alinhado">Tempo Máximo Atendimento Telefone:</label>
+                    <input type="number" class="col condensed-alinhado form-control form-control-sm"
+                      formControlName="nsTempoAtendimentoTel"
+                      [ngClass]="this.formularioMonitor.controls['nsTempoAtendimentoTel'].valid ? 'is-valid': 'is-invalid'">
+                    <label class="col-md-2 condensed-alinhado">minutos(s)</label>
+                  </div>
+                  <div class="col row">
+                    <label class="col-md-4 condensed-alinhado">Tempo Máximo Atendimento WebChat</label>
+                    <input type="number" class="col condensed-alinhado form-control form-control-sm"
+                      formControlName="nsTempoAtendimentoChat"
+                      [ngClass]="this.formularioMonitor.controls['nsTempoAtendimentoChat'].valid ? 'is-valid': 'is-invalid'">
+                    <label class="col-md-2 condensed-alinhado">minuto(s)</label>
+                  </div>
+                  <div class="col row">
+                    <label class="col-md-4 condensed-alinhado">Tempo Máximo Atendimento Suporte Remoto:</label>
+                    <input type="number" class="col condensed-alinhado form-control form-control-sm"
+                      formControlName="nsTempoAtendimentoSupRemoto"
+                      [ngClass]="this.formularioMonitor.controls['nsTempoAtendimentoSupRemoto'].valid ? 'is-valid': 'is-invalid'">
+                    <label class="col-md-2 condensed-alinhado">minuto(s)</label>
+                  </div>
+                  <div class="col row">
+                    <label class="col-md-4 condensed-alinhado">Tempo Máximo Atendimento Retorno:</label>
+                    <input type="number" class="col condensed-alinhado form-control form-control-sm"
+                      formControlName="nsTempoATendimentoRetorno"
+                      [ngClass]="this.formularioMonitor.controls['nsTempoATendimentoRetorno'].valid ? 'is-valid': 'is-invalid'">
+                    <label class="col-md-2 condensed-alinhado">minuto(s)</label>
+                  </div>
+                  <div class="col row">
+                    <label class="col-md-4 condensed-alinhado">Intervalo de atualização do Monitor de Operações:</label>
+                    <input type="number" class="col condensed-alinhado form-control form-control-sm"
+                      formControlName="nsIntervaloAtualizaMonitor"
+                      [ngClass]="this.formularioMonitor.controls['nsIntervaloAtualizaMonitor'].valid ? 'is-valid': 'is-invalid'">
+                    <label class="col-md-2 condensed-alinhado">segundo(s)</label>
+                  </div>
+                  <div class="col row">
+                    <label class="col-md-4 condensed-alinhado">Intervalo de atualização do Monitor de Operações
+                      TV:</label>
+                    <input type="number" class="col condensed-alinhado form-control form-control-sm"
+                      formControlName="nsIntervaloAtualizaMonitorTV"
+                      [ngClass]="this.formularioMonitor.controls['nsIntervaloAtualizaMonitorTV'].valid ? 'is-valid': 'is-invalid'">
+                    <label class="col-md-2 condensed-alinhado">segundo(s)</label>
+                  </div>
+                  <div class="col row">
+                    <label class="col-md-4 condensed-alinhado">Intervalo de Gravação Automática da Ordem de
+                      Serviço:</label>
+                    <input type="number" class="col condensed-alinhado form-control form-control-sm"
+                      formControlName="nsIntervaloGravaOrdemServico"
+                      [ngClass]="this.formularioMonitor.controls['nsIntervaloGravaOrdemServico'].valid ? 'is-valid': 'is-invalid'">
+                    <label class="col-md-2 condensed-alinhado">segundo(s)</label>
+                  </div>
+                  <div class="col row">
+                    <label class="col-md-4 condensed-alinhado">Estação para o usuário do Monitor TV:</label>
+                    <input type="number" class="col condensed-alinhado form-control form-control-sm"
+                      formControlName="nsEstacaoTV"
+                      [ngClass]="this.formularioMonitor.controls['nsEstacaoTV'].valid ? 'is-valid': 'is-invalid'">
+                  </div>
+                  <div class="col row">
+                    <label class="col-md-4 condensed-alinhado">Tempo Máximo Agendamento Café:</label>
+                    <input type="number" class="col condensed-alinhado form-control form-control-sm"
+                      formControlName="nsTempoMaximoAgendamentoCafe"
+                      [ngClass]="this.formularioMonitor.controls['nsTempoMaximoAgendamentoCafe'].valid ? 'is-valid': 'is-invalid'">
+                    <label class="col-md-2 condensed-alinhado">minuto(s)</label>
+                  </div>
+                </div>
+              </form>
+            </div>
+            <div class="tab-pane fade" id="atribuicoes" role="tabpanel" aria-labelledby="atribuicoes">
+              <nav class="mt-1">
+                <div class="nav nav-tabs" id="nav-tab" role="tablist">
+                  <button class="nav-link col-auto active" data-bs-toggle="tab" data-bs-target="#geral" type="button"
+                    role="tab" aria-controls="geral" aria-selected="false">Geral</button>
+                  <button class="nav-link col-auto" data-bs-toggle="tab" data-bs-target="#departamento" type="button"
+                    role="tab" aria-controls="departamento" aria-selected="false">Departamento</button>
+                  <button class="nav-link col-auto" data-bs-toggle="tab" data-bs-target="#empresa" type="button"
+                    role="tab" aria-controls="empresa" aria-selected="false">Empresas Parceiras</button>
+                  <button class="nav-link col-auto" data-bs-toggle="tab" data-bs-target="#treinamento" type="button"
+                    role="tab" aria-controls="treinamento" aria-selected="false">Abertura de O.S Treinamento</button>
+                </div>
+                <div class="tab-content" id="nav-tabContent">
+                  <div class="tab-pane fade show active" id="geral" role="tabpanel" aria-labelledby="geral">
+                    <form [formGroup]="this.formularioGeral">
+                      <div class="col mt-3">
+                        <div class="col row">
+                          <label class="col-md-4 condensed-alinhado">Tempo para alerta de agendamento:</label>
+                          <input type="number" class="col condensed-select form-control form-control-sm"
+                            formControlName="nsTempoAlertaAgendamento"
+                            [ngClass]="this.formularioGeral.controls['nsTempoAlertaAgendamento'].valid ? 'is-valid': 'is-invalid'">
+                          <label class="col-md-2">minutos(s)</label>
+                        </div>
+                        <div class="col row">
+                          <label class="col-md-4 condensed-alinhado">Intervalo da atualização das notificações:</label>
+                          <input type="number" class="col condensed-select form-control form-control-sm"
+                            formControlName="nsIntervaloAtualizacaoNotificacoes"
+                            [ngClass]="this.formularioGeral.controls['nsIntervaloAtualizacaoNotificacoes'].valid ? 'is-valid': 'is-invalid'">
+                          <label class="col-md-2">segundo(s)</label>
+                        </div>
+                        <div class="col row">
+                          <label class="col-md-4 condensed-alinhado">Categoria da O.S para destacar as
+                            notificações:</label>
+                          <app-select-checkbox class="col-md-3 condensed-select"
+                            [_filtroValue]="_categoriaSelectCheckValor"></app-select-checkbox>
+                        </div>
+                        <div class="col row">
+                          <label class="col-md-4 condensed-alinhado">Situação da O.S para subir versão:</label>
+                          <ng-select class="form-control-sm condensed-select col-md-3" bindLabel="label"
+                            bindValue="value" [items]="this._cmbSituacaoPassarOSSG" placeholder="Digite para filtrar"
+                            [appendTo]="'div'" formControlName="cmbSituacaoOSSubirVersao"
+                            [ngClass]="this.formularioGeral.controls['cmbSituacaoOSSubirVersao'].valid ? 'is-valid': 'is-invalid'">
+                          </ng-select>
+                        </div>
+                        <div class="col row">
+                          <label class="col-md-4 condensed-alinhado">Tempo para atualizar listagem de telefone:</label>
+                          <input type="number" class="col condensed-select form-control form-control-sm"
+                            formControlName="nsTempoAtualizacaoListagemTelefone"
+                            [ngClass]="this.formularioGeral.controls['nsTempoAtualizacaoListagemTelefone'].valid ? 'is-valid': 'is-invalid'">
+                          <label class="col-md-2">segundo(s)</label>
+                        </div>
+                        <div class="col row">
+                          <label class="col-md-4 condensed-alinhado">Departamento desenvolvimento:</label>
+                          <ng-select class="form-control-sm condensed-select col-md-3" placeholder="Digite para filtrar"
+                            [appendTo]="'div'" [items]="this._departamento"
+                            formControlName="cmbDepartamentoDesenvolvimento" bindLabel="label" bindValue="value"
+                            [ngClass]="this.formularioGeral.controls['cmbDepartamentoDesenvolvimento'].valid ? 'is-valid': 'is-invalid'">
+                          </ng-select>
+                        </div>
+                        <div class="col row">
+                          <label class="col-md-4 condensed-alinhado">Departamento suporte:</label>
+                          <ng-select class="form-control-sm condensed-select col-md-3" placeholder="Digite para filtrar"
+                            [appendTo]="'div'" [items]="this._departamento" formControlName="cmbDepartamentoSuporte"
+                            bindLabel="label" bindValue="value"
+                            [ngClass]="this.formularioGeral.controls['cmbDepartamentoSuporte'].valid ? 'is-valid': 'is-invalid'">
+                          </ng-select>
+                        </div>
+                        <div class="col row">
+                          <label class="col-md-4 condensed-alinhado">Departamento comercial:</label>
+                          <ng-select class="form-control-sm condensed-select col-md-3" placeholder="Digite para filtrar"
+                            [appendTo]="'div'" [items]="this._departamento" formControlName="cmbDepartamentoComercial"
+                            bindLabel="label" bindValue="value"
+                            [ngClass]="this.formularioGeral.controls['cmbDepartamentoComercial'].valid ? 'is-valid': 'is-invalid'">
+                          </ng-select>
+                        </div>
+                        <div class="col row">
+                          <label class="col-md-4 condensed-alinhado">Departamento do Suporte Análise:</label>
+                          <ng-select class="form-control-sm condensed-select col-md-3" placeholder="Digite para filtrar"
+                            bindLabel="label" bindValue="value" [items]="this._departamento"
+                            formControlName="cmbDepartamentoSuporteAnalise" [appendTo]="'div'"
+                            [ngClass]="this.formularioGeral.controls['cmbDepartamentoSuporteAnalise'].valid ? 'is-valid': 'is-invalid'">
+                          </ng-select>
+                        </div>
+                        <div class="col row">
+                          <label class="col-md-4 condensed-alinhado">Departamento da Qualidade/Inovação:</label>
+                          <ng-select class="form-control-sm condensed-select col-md-3" placeholder="Digite para filtrar"
+                            [appendTo]="'div'" [items]="this._departamento"
+                            formControlName="cmbDepartamentoQualidadeInovacao" bindLabel="label" bindValue="value"
+                            [ngClass]="this.formularioGeral.controls['cmbDepartamentoQualidadeInovacao'].valid ? 'is-valid': 'is-invalid'">
+                          </ng-select>
+                        </div>
+                        <div class="col row">
+                          <label class="col-md-4 condensed-alinhado">Quantidade de dias para atualizar a senha:</label>
+                          <input type="number" class="col condensed-select form-control form-control-sm"
+                            formControlName="nsTempoIntervaloAtualizarSenha"
+                            [ngClass]="this.formularioGeral.controls['nsTempoIntervaloAtualizarSenha'].valid ? 'is-valid': 'is-invalid'">
+                          <label class="col-md-2">dia(s)</label>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                  <div class="tab-pane fade" id="departamento" role="tabpanel" aria-labelledby="departamento">
+                    <div class="col mt-3 row">
+                      <div class="col-md-6">
+                        <div class="col row">
+                          <label class="col-auto condensed-alinhado">Departamento:</label>
+                          <ng-select class="form-control-sm condensed-select col-md-6" placeholder="Digite para filtrar"
+                            [appendTo]="'div'" [items]="this._departamento" [(ngModel)]="cmbDepartamento"
+                            bindLabel="label" bindValue="value" (ngModelChange)="cmbDepartamento_Change()"></ng-select>
+                        </div>
+                        <div class="col row">
+                          <label class="col-auto condensed-alinhado">Adicionar Parâmetro:</label>
+                          <ng-select class="form-control-sm condensed-select col-md-6" placeholder="Digite para filtrar"
+                            bindLabel="label" bindValue="value" [appendTo]="'div'" [(ngModel)]="cmbParametro"
+                            [items]="this._cmbParametro"></ng-select>
+                          <button type="button" class="btnImages col-auto condensed-alinhado"
+                            style="background-color: transparent; border: none; color: green;"
+                            (click)="localizarParametroAdd(cmbParametro)">
+                            <i class="icofont icofont-check-circled"></i>
+                          </button>
+                        </div>
+                      </div>
+                      <div class="col-md-6 ">
+                        <div class="col row">
+                          <label class="col-auto condensed-alinhado">Importar:</label>
+                          <ng-select class="form-control-sm condensed-select col-md-6" placeholder="Digite para filtrar"
+                            bindLabel="label" bindValue="value" [appendTo]="'div'" [items]="this._departamento"
+                            [(ngModel)]="cmbDepartamentoImportar"></ng-select>
+                          <button type="button" class="btnImages col-auto condensed-alinhado"
+                            style="background-color: transparent; border: none; color: green;"
+                            (click)="importarDepartamento()">
+                            <i class="icofont icofont-check-circled"></i>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col mt-3">
+                      <div class="col row" *ngFor="let parametro of this._camposParametroDepartamento">
+                        <label class="col-md-5">{{parametro.labelParametro}}</label>
+
+                        <app-departamento-parametro #eventDepartamentoParametro
+                          *ngIf="parametro.dataProvider.length > 0  && !parametro.selectCheckBox"
+                          class="col condensed-select" [optionValues]="parametro.dataProvider"
+                          [modelValue]="parametro.valor"
+                          (modelValueOut)="alterarValorParametro(parametro, eventDepartamentoParametro)">
+                        </app-departamento-parametro>
+
+                        <app-select-checkbox *ngIf="parametro.dataProvider != null && parametro.selectCheckBox"
+                          class="col condensed-alinhado" [_filtroValue]="parametro.dataProvider"></app-select-checkbox>
+
+                        <div class="col">
+                          <input *ngIf="parametro.dataProvider.length <= 0 " #eventDep
+                            class="form-control form-control-sm col condensed-select" type="number"
+                            [(value)]="parametro.valor" (change)="alterarValorParametro(parametro, eventDep.value)">
+                        </div>
+
+
+                        <label
+                          *ngIf="parametro.dataProvider.length <= 0 && parametro.id == 'nsTempoPesquisa'">dia(s)</label>
+
+                        <button *ngIf="parametro.padrao != 'S'" type="button" class="btnImages col-auto"
+                          style="background-color: transparent; border: none; color: red;"
+                          (click)="removerParametro(parametro)">
+                          <i class="icofont icofont-minus-circle"></i>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="tab-pane fade" id="empresa" role="tabpanel" aria-labelledby="empresa">
+                    <form [formGroup]="this.formularioEmpresaParceira">
+                      <div class="col mt-3">
+                        <div class="col row">
+                          <label class="col-md-5 condensed-alinhado">Situação para abrir O.S na SG:</label>
+                          <ng-select class="form-control-sm condensed-select col" placeholder="Digite para filtrar"
+                            bindLabel="label" bindValue="value" [appendTo]="'div'" [items]="this._cmbSituacaoPassarOSSG"
+                            formControlName="cmbSituacaoPassarOSSG" (ngModelChange)="validaFormularioEmpresaParceira()">
+                          </ng-select>
+                        </div>
+                        <div class="col row">
+                          <label class="col-md-5 condensed-alinhado">Cliente da O.S:</label>
+                          <input class="form-control form-control-sm condensed-select col" type="number"
+                            formControlName="txtParceiroClienteOS" (ngModelChange)="validaFormularioEmpresaParceira()"
+                            [ngClass]="this.formularioEmpresaParceira.controls['cmbSituacaoPassarOSSG'].value ? 
+                                          this.formularioEmpresaParceira.controls['txtParceiroClienteOS'].value ? 'is-valid': 'is-invalid' : null">
+                        </div>
+                        <div class="col row">
+                          <label class="col-md-5 condensed-alinhado">E-mail Acompanhamento de O.S:</label>
+                          <input class="form-control form-control-sm condensed-select col" type="email"
+                            formControlName="txtParceiroEmailAcompanhamentoOS"
+                            (ngModelChange)="validaFormularioEmpresaParceira()" (blur)="transformarEmArrayEmail()"
+                            [ngClass]="this.formularioEmpresaParceira.controls['cmbSituacaoPassarOSSG'].value ? 
+                                          this.formularioEmpresaParceira.controls['txtParceiroEmailAcompanhamentoOS'].value &&
+                                          this.formularioEmpresaParceira.controls['txtParceiroEmailAcompanhamentoOS'].valid ? 'is-valid': 'is-invalid' : null">
+                        </div>
+                        <div class="col row">
+                          <label class="col-md-5 condensed-alinhado">Produto da O.S:</label>
+                          <input class="form-control form-control-sm condensed-select col" type="number"
+                            formControlName="txtParceiroProdutoOS" (ngModelChange)="validaFormularioEmpresaParceira()"
+                            [ngClass]="this.formularioEmpresaParceira.controls['cmbSituacaoPassarOSSG'].value ? 
+                                          this.formularioEmpresaParceira.controls['txtParceiroProdutoOS'].value ? 'is-valid': 'is-invalid' : null">
+                        </div>
+                        <div class="col row">
+                          <label class="col-md-5 condensed-alinhado">Módulo da O.S:</label>
+                          <input class="form-control form-control-sm condensed-select col" type="number"
+                            formControlName="txtParceiroModuloOS"
+                            [ngClass]="this.formularioEmpresaParceira.controls['txtParceiroModuloOS'].valid ? 'is-valid': 'is-invalid'">
+                          <label class="col-md-5 condensed-alinhado" style="text-align: end;">Técnico da O.S:</label>
+                          <input class="form-control form-control-sm condensed-select col" type="number"
+                            formControlName="txtParceiroTecnicoOS" (ngModelChange)="validaFormularioEmpresaParceira()"
+                            [ngClass]="this.formularioEmpresaParceira.controls['cmbSituacaoPassarOSSG'].value ? 
+                                          this.formularioEmpresaParceira.controls['txtParceiroTecnicoOS'].value ? 'is-valid': 'is-invalid' : null">
+                        </div>
+                        <div class="col row">
+                          <label class="col-md-5 condensed-alinhado">Código da situação para finalizat O.S:</label>
+                          <input class="form-control form-control-sm condensed-select col" type="number"
+                            formControlName="txtParceiroCodSituacaoFinalizarOS"
+                            (ngModelChange)="validaFormularioEmpresaParceira()"
+                            [ngClass]="this.formularioEmpresaParceira.controls['cmbSituacaoPassarOSSG'].value ? 
+                                          this.formularioEmpresaParceira.controls['txtParceiroCodSituacaoFinalizarOS'].value ? 'is-valid': 'is-invalid' : null">
+                          <label class="col-md-5 condensed-alinhado" style="text-align: end;">Situação da O.S:</label>
+                          <input class="form-control form-control-sm condensed-select col" type="number"
+                            formControlName="txtParceiroSituacaoOS" (ngModelChange)="validaFormularioEmpresaParceira()"
+                            [ngClass]="this.formularioEmpresaParceira.controls['cmbSituacaoPassarOSSG'].value ? 
+                                          this.formularioEmpresaParceira.controls['txtParceiroSituacaoOS'].value ? 'is-valid': 'is-invalid' : null">
+                        </div>
+                      </div>
+                    </form>
+                    <div class="col mt-2" style="text-align: center;">
+                      <button type="button" class="btn btn-primary condensed col-md-4"><i
+                          class="icofont icofont-check"></i>Vinculo Empresa Parceira</button>
+                    </div>
+                  </div>
+                  <div class="tab-pane fade" id="treinamento" role="tabpanel" aria-labelledby="treinamento">
+                    <div class="col mt-3">
+                      <form [formGroup]="this.formularioTreinamento">
+                        <div class="col row">
+                          <label class="col-md-4 condensed-alinhado">Produto da O.S de Treinamento:</label>
+                          <ng-select class="form-control-sm col condensed-select-box" bindLabel="label"
+                            bindValue="value" [appendTo]="'div'" [items]="_cmbProdutoOSTreinamentoAutomatico"
+                            placeholder="Digite para filtrar" formControlName="cmbProdutoOSTreinamentoAutomatico"
+                            (ngModelChange)="cmbProdutoOSTreinamentoAutomatico_change()"
+                            [ngClass]="this.formularioTreinamento.controls['cmbProdutoOSTreinamentoAutomatico'].valid ? 'is-valid': 'is-invalid'">
+                          </ng-select>
+                        </div>
+                        <div class="col row">
+                          <label class="col-md-4 condensed-alinhado">Modulo da O.S de Treinamento:</label>
+                          <ng-select class="form-control-sm col condensed-select-box" bindLabel="label"
+                            bindValue="value" [appendTo]="'div'" [items]="_cmbModuloOSTreinamentoAutomatico"
+                            placeholder="Digite para filtrar" formControlName="cmbModuloOSTreinamentoAutomatico"
+                            [ngClass]="this.formularioTreinamento.controls['cmbModuloOSTreinamentoAutomatico'].valid ? 'is-valid': 'is-invalid'">
+                          </ng-select>
+                        </div>
+                        <div class="col row">
+                          <label class="col-md-4 condensed-alinhado">Categoria da O.S de Treinamento:</label>
+                          <ng-select class="form-control-sm col condensed-select-box" bindLabel="label"
+                            bindValue="value" [appendTo]="'div'" [items]="_cmbCategoriaOSTreinamentoAutomatico"
+                            placeholder="Digite para filtrar" formControlName="cmbCategoriaOSTreinamentoAutomatico"
+                            [ngClass]="this.formularioTreinamento.controls['cmbCategoriaOSTreinamentoAutomatico'].valid ? 'is-valid': 'is-invalid'">
+                          </ng-select>
+                        </div>
+                        <div class="col row">
+                          <label class="col-md-4 condensed-alinhado">Técnico da O.S de Treinamento:</label>
+                          <ng-select class="form-control-sm col condensed-select-box" bindLabel="label"
+                            bindValue="value" [appendTo]="'div'" [items]="_cmbTecnicoOSTreinamentoAutomatico"
+                            placeholder="Digite para filtrar" formControlName="cmbTecnicoOSTreinamentoAutomatico"
+                            [ngClass]="this.formularioTreinamento.controls['cmbTecnicoOSTreinamentoAutomatico'].valid ? 'is-valid': 'is-invalid'">
+                          </ng-select>
+                        </div>
+                        <div class="col row">
+                          <label class="col-md-4 condensed-alinhado">Situação da O.S de Treinamento:</label>
+                          <ng-select class="form-control-sm col condensed-select-box" bindLabel="label"
+                            bindValue="value" [appendTo]="'div'" [items]="_cmbSituacaoOSTreinamentoAutomatico"
+                            placeholder="Digite para filtrar" formControlName="cmbSituacaoOSTreinamentoAutomatico"
+                            [ngClass]="this.formularioTreinamento.controls['cmbSituacaoOSTreinamentoAutomatico'].valid ? 'is-valid': 'is-invalid'">
+                          </ng-select>
+                        </div>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+              </nav>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <div class="app-card-footer row col justify-content-end">
+    <div class="col-6 row ">
+      <button type="button" class="btn btn-primary condensed-alinhado col" (click)="salvar()"
+        [disabled]="this.formularioTreinamento.invalid || this.formularioGeral.invalid || this.formularioMonitor.invalid || !this.validaFormularioEmpresaParceira()">
+        <i class="icofont icofont-check-circled"></i> Salvar
+      </button>
+      <button type="button" class="btn btn-danger condensed-alinhado col" (click)="this.closed()">
+        <i class="icofont icofont-minus-circle"></i> Cancelar
+      </button>
+    </div>
+  </div>
+</app-card>

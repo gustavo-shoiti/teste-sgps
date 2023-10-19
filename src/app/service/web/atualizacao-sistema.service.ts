@@ -13,7 +13,7 @@ import { TokenCookieService } from 'src/app/cookie/token-cookie.service';
 export class AtualizacaoSistemaService extends AmfAbstractService<ResponseAmf>{
 
   constructor(_cookieService: CookieService) {
-    super(AtualizacaoSistemaService.name, ServiceConst.ATUALIZACAO_SISTEMA,new TokenCookieService(_cookieService));
+    super(AtualizacaoSistemaService.name, ServiceConst.ATUALIZACAO_SISTEMA, new TokenCookieService(_cookieService));
   }
 
   listar(filtros: Filtro[], quantidade: number, ultimaVersao: string){

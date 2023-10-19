@@ -1,35 +1,42 @@
-import { Component, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { HomeComponent } from 'src/app/component/home/home.component';
-import { CardComponent } from 'src/app/shared/card/card.component';
-import { SharedService } from 'src/app/shared/shared.service';
-
+import { OnInit, Component, ViewChild } from '@angular/core';
+import { ProjetoService } from 'src/app/service/web/projeto.service';
+import { AmfUtil } from 'src/app/util/amf-util';
+import { NotificationConst } from 'src/app/const/notification-const';
+import { NotificationService } from 'src/app/service/shared/notification.service';
+import { Router } from '@angular/router';
+import { ModalBasicComponent } from 'src/app/shared/modal-basic/modal-basic.component';
 @Component({
-  selector: 'app-versao-sistema',
-  templateUrl: './versao-sistema.component.html',
-  styleUrls: ['./versao-sistema.component.scss']
+  selector: "app-versao-sistema",
+  templateUrl: "./versao-sistema.component.html",
+  styleUrls: ["./versao-sistema.component.scss"],
 })
+
 export class VersaoSistemaComponent {
-  visivel = false;
-  @Input() index: number = 0;
-  openCard =false;
-  idTela = 0;
+  @ViewChild('modal') modal !: ModalBasicComponent;
+  versao = new Array<any>;
+  visible = false;
 
+  constructor(private _projetoService: ProjetoService,
+              private _notificationService: NotificationService) {}
 
-  @ViewChild('versao', { static: false }) versao!: CardComponent;
-
-  mensagem: string = "";
-  mensagemRecebida: string = "";
-
-  constructor(private sharedService: SharedService, private home: HomeComponent) {
+  open(){
+    this.listarVersao();
+    this.modal.show()
   }
 
-  hide(){
-    this.visivel = false;
+  private async listarVersao() {
+    try {
+      let res = await this._projetoService.listarVersaoSistema();
+      if (AmfUtil.validarResponse(res)) {
+        this.versao = res.data.body;
+      }
+    } catch (e: any) {
+      this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
+    }
   }
 
-  show(){
-    this.visivel= true
-  }
+  closed() {
+    this.modal.hide()
 
+  }
 }
-

@@ -1,7 +1,6 @@
 import { Component, ElementRef, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { AngularEditorConfig } from '@kolkov/angular-editor';
-import { SelectionType } from '@swimlane/ngx-datatable';
 import { HomeComponent } from 'src/app/component/home/home.component';
 import { ArquivoConst } from 'src/app/const/arquivo-const';
 import { FiltroConst } from 'src/app/const/filtro-const';
@@ -125,11 +124,7 @@ export class OrdemServicoComponent {
   @Input() abrirModal = "S";
 
   telaMotivoOSNaoAceitaValidar = null;
-
-  // Ngx datatable
-  _tableConfig = TableUtil.getConfig();
-  SelectionType = SelectionType;
-
+  
   // Combobox
   prioridade: any[] = [{ label: "ALTA", data: 'A' }, { label: "NORMAL", data: 'N' }, { label: "BAIXA", data: 'B' }];
 

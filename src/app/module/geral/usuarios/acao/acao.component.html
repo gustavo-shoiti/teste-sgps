@@ -1,0 +1,106 @@
+<app-card *ngIf="visible" [dialogClass]="'w-50'">
+  <div class="app-card-header col row">
+    <div class="col">
+      <label class="col">Cadastro de Ação para Usuário</label>
+    </div>
+    <div class="col-auto align-content-end">
+      <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;"
+        (click)="closed()">
+        <span >&Chi;</span>
+      </button>
+    </div>
+  </div>
+  <div class="app-card-body">
+    <form [formGroup]="this.formGroup">
+      <div class="col">
+        <div class="col row">
+          <label class="col-md-4">Ação:</label>
+          <ng-select class="form-control-sm condensed-select col-md-8" [items]="acoesUsuarioOptions"
+            formControlName="cmbAcaoUsuario" placeholder="Digite para pesquisar"
+            (ngModelChange)="this.cmbAcaoUsuario_change()" bindLabel="label" bindValue="value"
+            [ngClass]="!this.formGroup.controls['cmbAcaoUsuario'].value  ? 'is-invalid' : 'valid'">
+          </ng-select>
+        </div>
+        <div *ngIf="usarComplementoAcao" class="col">
+          <div class="col row" *ngIf="usarCmbCategoriaComplementoAcao">
+            <label class="col-md-4">Categoria:</label>
+            <ng-select class="form-control-sm condensed-select col-md-8"
+              [items]="_cmbComplementoAcao" formControlName="cmbCategoriaComplementoAcao" bindLabel="label" bindValue="value"
+              (ngModelChange)="this.cmbCategoriaComplementoAcao_change()" placeholder="Digite para pesquisar"
+              [ngClass]="!this.formGroup.controls['cmbCategoriaComplementoAcao'].value  ? 'is-invalid' : 'valid'">
+            </ng-select>
+          </div>
+          <div class="col row" *ngIf="usarCmbProdutoComplementoAcao">
+            <label class="col-md-4">Produto:</label>
+            <ng-select class="form-control-sm condensed-select col-md-8"
+              [items]="_cmbComplementoAcao" formControlName="cmbProdutoComplementoAcao" bindLabel="label" bindValue="value" 
+              (ngModelChange)="this.cmbProdutoComplementoAcao_change()" placeholder="Digite para pesquisar"
+              [ngClass]="!this.formGroup.controls['cmbProdutoComplementoAcao'].value ? 'is-invalid' : 'valid'">
+            </ng-select>
+          </div>
+          <div class="col row" *ngIf="usarCmbUsuarioComplementoAcao">
+            <label class="col-md-4">Código Técnico:</label>
+            <ng-select class="form-control-sm condensed-select col-md-8"
+              [items]="_cmbComplementoAcao" formControlName="cmbUsuarioComplementoAcao" bindLabel="label" bindValue="value"
+              (ngModelChange)="this.cmbUsuarioComplementoAcao_change()" placeholder="Digite para pesquisar"
+              [ngClass]="!this.formGroup.controls['cmbUsuarioComplementoAcao'].value ? 'is-invalid' : 'valid'">
+            </ng-select>
+          </div>
+        </div>
+        <div class="col row">
+          <label class="col-md-4">Departamento:</label>
+          <ng-select class="form-control-sm condensed-select col"
+            [items]="_cmbDepartamentos" formControlName="cmbDepartamentoAcao" bindLabel="label" bindValue="value"
+            (ngModelChange)="this.listarUsuarioAcao()" placeholder="Digite para pesquisar">
+          </ng-select>
+          <button class="col-auto btnImages condensed-alinhado" style="background-color: transparent; border: none; font-size: 15px;"
+            (click)="btnInserirTecnico_click()" [disabled]="this.usarCmbUsuarioComplementoAcao ? (!this.formGroup.controls['cmbDepartamentoAcao'].value || !this.formGroup.controls['cmbUsuarioComplementoAcao'].value) :
+                        this.usarCmbProdutoComplementoAcao ? (!this.formGroup.controls['cmbDepartamentoAcao'].value || !this.formGroup.controls['cmbProdutoComplementoAcao'].value) : 
+                        this.usarCmbCategoriaComplementoAcao ? (!this.formGroup.controls['cmbDepartamentoAcao'].value || !this.formGroup.controls['cmbCategoriaComplementoAcao'].value) : 
+                          !this.formGroup.controls['cmbDepartamentoAcao'].value ">
+            <i class="icofont icofont-plus-circle" style="color: green"></i>
+          </button>
+        </div>
+        <div class="col row">
+          <label class="col-md-4">Técnico:</label>
+          <ng-select class="form-control-sm condensed-select col-md-8"
+            [items]="_cmbTecnicoAcao" formControlName="cmbTecnicoAcao" (ngModelChange)="adicionarTecnico()"
+            placeholder="Digite para pesquisar" bindLabel="label" bindValue="value"
+            [disabled]="this.usarCmbUsuarioComplementoAcao ? this.formGroup.controls['cmbUsuarioComplementoAcao'].value == '' :
+                        this.usarCmbProdutoComplementoAcao ? this.formGroup.controls['cmbProdutoComplementoAcao'].value == '' : 
+                        this.usarCmbCategoriaComplementoAcao ? this.formGroup.controls['cmbCategoriaComplementoAcao'].value == '' : false ">
+          </ng-select>
+        </div>
+      </div>
+    </form>
+    <div class="col mt-3" style="height: calc(100vh - 300px); overflow: auto;">
+      <table class="table table-hover table-ligh">
+        <thead>
+          <tr>
+            <th> Código</th>
+            <th> Usuário</th>
+            <th> Opções</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of _gdUsuariosAcoes">
+            <td>{{row.fkIdTecnico}}</td>
+            <td class="ellipsisText">{{row.nomeTecnico}}</td>
+            <td class="ellipsisText">
+              <button *ngIf="permissaoExcluir" class="btnImages border-0" title="Excluir"
+              (click)="this.excluirTecnicoAcao(row)"
+              style="background-color: transparent; border: none; font-size: 15px; color: red;">
+              <i class="icofont icofont-trash"></i></button>
+            </td>
+          </tr>
+          <label *ngIf="_gdUsuariosAcoes.length <= 0">Nenhum Registro Encontrado</label>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="app-card-footer">
+    <button type="button" class="btn btn-success condensed-button" (click)="this.salvar()"
+      [disabled]="this._gdUsuariosAcoes.length <= 0" [ngClass]="this._gdUsuariosAcoes.length <= 0? 'disabled' : ''"><i
+        class="icofont icofont-check-circled"></i> Salvar</button>
+  </div>
+</app-card>

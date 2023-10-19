@@ -25,7 +25,8 @@ export class LoginComponent implements OnInit {
   @ViewChild(RouterOutlet) outlet!: RouterOutlet;
 
   readonly VERSION_BUILD = 5;
-
+  version = environment.version;
+  
   constructor(private _atualizacaoBancoService: AtualizacaoBancoService,
               private _notificationService: NotificationService,
               private _authService: AuthService,

@@ -13,7 +13,7 @@ import { TokenCookieService } from 'src/app/cookie/token-cookie.service';
 export class RevisionService extends AmfAbstractService<ResponseAmf>{
 
   constructor(_cookieService: CookieService) {
-    super(RevisionService.name, ServiceConst.REVISION,new TokenCookieService(_cookieService));
+    super(RevisionService.name, ServiceConst.REVISION, new TokenCookieService(_cookieService));
    }
 
    localizar(revisaoOrigemRetorno: string): Promise<ResponseAmf>{

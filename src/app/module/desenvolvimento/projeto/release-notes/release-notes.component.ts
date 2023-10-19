@@ -1,6 +1,5 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { SelectionType } from '@swimlane/ngx-datatable';
 import { HomeComponent } from 'src/app/component/home/home.component';
 import { ArquivoConst } from 'src/app/const/arquivo-const';
 import { FiltroConst } from 'src/app/const/filtro-const';
@@ -16,10 +15,8 @@ import { EquipeService } from 'src/app/service/web/equipe.service';
 import { ReleaseNotesService } from 'src/app/service/web/release-notes-service.service';
 import { TracService } from 'src/app/service/web/trac.service';
 import { UsuarioService } from 'src/app/service/web/usuario.service';
-import { CardComponent } from 'src/app/shared/card/card.component';
 import { AmfUtil } from 'src/app/util/amf-util';
 import { DateField } from 'src/app/util/date-field-util';
-import { TableUtil } from 'src/app/util/table-util';
 import { environment } from 'src/environments/environment';
 
 @Component({
@@ -28,8 +25,6 @@ import { environment } from 'src/environments/environment';
   styleUrls: ['./release-notes.component.scss']
 })
 export class ReleaseNotesComponent {
-  tableConfig = TableUtil.getConfig();
-  selectionType = SelectionType;
   selected: any[] = [];
 
   showAlterarTicket: boolean = false;

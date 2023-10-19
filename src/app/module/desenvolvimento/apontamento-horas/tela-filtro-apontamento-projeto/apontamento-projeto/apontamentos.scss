@@ -1,0 +1,97 @@
+
+/* linhas pares (even) */
+.tabela tbody tr:nth-child(even) {
+  background: #d5e5ed
+}
+/* linhas ímpares (odd) */
+.tabela tbody tr:nth-child(odd) {
+  background: #fff;
+
+}
+
+.inputTd:focus{
+  outline: auto;
+  background-color: #94d5f6;
+}
+
+::ng-deep .tdSabado {
+  width: 10px !important;
+  background-color: yellow !important;
+  border: none !important;
+  text-align: center;
+}
+
+::ng-deep .tdDomingo {
+  width: 10px !important;
+  background-color: red !important;
+  border: none !important;
+}
+
+
+
+::ng-deep .tab th, .tab td {
+  padding: 2px 5px !important;
+  vertical-align: top;
+  border: 1px solid #dee2e6;
+
+}
+
+.inputTd {
+  width: 60px;
+  border: none;
+  background-color: transparent;
+}
+
+.hp{
+  color: blue;
+  width: 80px;
+}
+
+.hr{
+  color: green;
+}
+//-----------------
+
+td {
+  text-align:center;
+}
+
+th {
+  background-color: #94d5f6;
+}
+
+.colunmFixed1 {
+  min-width: 300px;
+  position: sticky;
+  left: 0;
+  background-color: #94d5f6;
+}
+
+.colunmFixed2 {
+  min-width: 150px;
+  position: sticky;
+  left: 300px;
+  background-color: #94d5f6;
+}
+
+.colunmFixed3 {
+  min-width: 100px;
+  position: sticky;
+  left: 450px;
+  background-color: #94d5f6;
+}
+
+.colunmFixed4 {
+  min-width: 100px;
+  position: sticky;
+  left: 550px;
+  background-color: #94d5f6;
+}
+
+
+.tabela {
+  overflow:scroll;
+  flex-grow:1;
+  width:100%;
+  height: calc(100vh - 300px);
+}

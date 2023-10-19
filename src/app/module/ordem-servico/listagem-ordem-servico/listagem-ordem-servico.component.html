@@ -107,7 +107,7 @@
         (keyup.enter)="buscarOSSelecionado(eventMarcar.value)">
     </div>
 
-    <div class="col-md-12 mt-3 table-responsive" style="overflow: auto; width: 100%; height: 65vh;">
+    <div class="col-md-12 mt-3" style="max-height: calc(100vh - 300px); overflow: auto;">
       <table class="table table-hover table-ligh  ">
         <thead>
           <tr>
@@ -128,7 +128,7 @@
                 style="max-width: 500px; text-overflow: ellipsis; white-space: nowrap; overflow: hidden;">{{
                 getValue(row, coluna.field)}}</td>
             </ng-container>
-            <td>
+            <td class="ellipsisText">
               <button type="button" *ngIf="row.suptec.codticket != null && this.ticketAlterar"
                 class="btnImages border-0" title="Abrir Ticket" (click)="this.abreTicket(row)">
                 <i class="icofont icofont-paw border-0"></i>

@@ -1,0 +1,16 @@
+<app-modal-basic #modal [dialogClass]="'modal-md'">
+  <div class="app-modal-header col row">
+    <div class="col">
+      <label class="col">Versão do SGPSWeb</label>
+    </div>
+    <div class="col-auto align-content-end">
+      <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;"
+        (click)="closed()">
+        <span >&Chi;</span>
+      </button>
+    </div>
+  </div>
+  <div class="app-modal-body">
+    <label>{{'Versão: ' + onGetVersion()}}</label>
+  </div>
+</app-modal-basic>

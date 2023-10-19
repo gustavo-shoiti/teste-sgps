@@ -1,7 +1,4 @@
 @import "../node_modules/@ng-select/ng-select/themes/default.theme.css";
-@import '../node_modules/@swimlane/ngx-datatable/index.css';
-@import '../node_modules/@swimlane/ngx-datatable/themes/material.scss';
-@import '../node_modules/@swimlane/ngx-datatable/assets/icons.css';
 
 * {
     margin: 0;
@@ -23,6 +20,7 @@ body {
 .form-control-sm {
     font-size: 10px;
 }
+
 
 .condensed-alinhado{
   padding: 0px 5px 0px 5px !important;
@@ -121,11 +119,12 @@ body {
 
 .card-body{
   max-height: calc(100vh - 140px) !important; 
-  overflow-y: auto;
+  overflow: auto;
   overflow-x: hidden;
 }
 
 .ellipsisText{
+  max-width: 30vh;
   text-overflow: ellipsis;
   white-space: nowrap; 
   overflow: hidden;

@@ -20,7 +20,6 @@ import { Filtro } from 'src/app/model/filtro/filtro';
 import { NotificationService } from 'src/app/service/shared/notification.service';
 import { NotificationConst } from 'src/app/const/notification-const';
 import { AmfUtil } from 'src/app/util/amf-util';
-import { ColumnMode } from '@swimlane/ngx-datatable';
 import { Anexo } from 'src/app/model/web/anexo';
 
 class ImageSnippet {
@@ -76,8 +75,6 @@ export class SganexoComponent {
   dataAtualFormatada: string = "";
   filesAnexo = new Array();
   caminhoAnexoLocal = new Array();
-
-  ColumnMode = ColumnMode;
 
   columns = [{ prop: 'data' }, { name: 'nome' }, { name: 'ext' }];
 

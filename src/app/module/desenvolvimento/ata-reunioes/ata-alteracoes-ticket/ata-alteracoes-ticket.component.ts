@@ -21,7 +21,6 @@ import { Component, ViewChild } from '@angular/core';
 import { DateField } from 'src/app/util/date-field-util';
 import { Milestone } from 'src/app/model/trac/milestone';
 import { OrdemServicoComponent } from 'src/app/module/ordem-servico/ordem-servico/ordem-servico.component';
-import { SelectionType } from '@swimlane/ngx-datatable';
 import { UsuarioStorageService } from 'src/app/storage/web/usuario-storage.service';
 import { OrdemServicoService } from 'src/app/service/web/ordem-servico.service';
 import { TicketChangeService } from 'src/app/service/web/ticket-change.service';
@@ -54,8 +53,6 @@ export class AtaAlteracoesTicketComponent {
   participantes: any[] = [];
   ticktesRemovidos: any[] = [];
   ticktesSubstitutos: any[] = [];
-
-  SelectionType = SelectionType;
 
   colunasParticipantesCheck = [
     { name: 'Marcar', prop: 'check', width: '100' },

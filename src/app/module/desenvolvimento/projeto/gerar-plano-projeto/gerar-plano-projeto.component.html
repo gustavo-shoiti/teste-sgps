@@ -52,7 +52,7 @@
               aria-controls="pagina" aria-selected="false" (click)="selecionarAba('pagina')" [disabled]="_gdEquipe.length <= 0">Página Gerada</button>
           </div>
           <div class="tab-content" id="nav-tabContent">
-            <div class="tab-pane  mt-3 fade show active table-responsive" style="height: 40vh;" id="equipe" role="tabpanel" aria-labelledby="equipe">
+            <div class="tab-pane  mt-3 fade show active" style="height: calc(100vh - 280px); overflow: auto;" id="equipe" role="tabpanel" aria-labelledby="equipe">
               <table class="table table-hover table-ligh  ">
                 <thead>
                   <tr>
@@ -119,7 +119,7 @@
               </table>
             </div>
             <div class="tab-pane fade" id="treinamento" role="tabpanel" aria-labelledby="treinamento">
-              <div class="col mt-3 table-responsive" style="height: 40vh;">
+              <div class="col mt-3" style="height: calc(100vh - 280px); overflow: auto;">
                 <table class="table table-hover table-ligh  ">
                   <thead>
                     <tr>
@@ -146,7 +146,7 @@
               </div>
             </div>
             <div class="tab-pane fade" id="tabAnalise" role="tabpanel" aria-labelledby="tabAnalise">
-              <div class="col mt-3 table-responsive" style="height: 40vh;">
+              <div class="col mt-3" style="height: calc(100vh - 280px); overflow: auto;">
                 <table class="table table-hover table-ligh  ">
                   <thead>
                     <tr>
@@ -187,7 +187,7 @@
               </div>
             </div>
             <div class="tab-pane fade" id="tabRevisao" role="tabpanel" aria-labelledby="tabRevisao">
-              <div class="col-12 mt-3" style="height: 40vh;">
+              <div class="col-12 mt-3" style="height: calc(100vh - 280px); overflow: auto;">
                 <form [formGroup]="formularioRevisao" >
                   <div class="col-8">
                     <div class="col row">
@@ -208,10 +208,10 @@
               </div>
             </div>
             <div class="tab-pane fade" id="pagina" role="tabpanel" aria-labelledby="pagina">
-              <div class="col-12 mt-3" style="height: 40vh;">
+              <div class="col-12 mt-3" style="height: calc(100vh - 280px); overflow: auto;">
                 <form [formGroup]="formularioPaginaGerada">
                   <div class="col-12">
-                    <textarea name="" id="" style="width: 100%; height: 40vh; resize: none"
+                    <textarea name="" id="" style="width: 100%; height: calc(100vh - 280px); resize: none"
                       formControlName="paginaGerada"></textarea>
                   </div>
                 </form>

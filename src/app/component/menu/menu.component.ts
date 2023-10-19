@@ -32,7 +32,28 @@ export class MenuComponent {
             rotina: "",
             item: "",
           },
-        }
+        },
+        {
+          state: "usuarios",
+          short_label: "N",
+          name: "Usuários",
+          type: "sub",
+          children: [
+            {
+              state: "acao",
+              name: "Ação",
+              type: "link",
+              permission: {
+                rotina: "UsuarioAcao",
+                item: "listar",
+              },
+            },
+          ],
+          permission: {
+            rotina: "",
+            item: "",
+          },
+        },
       ],
       permission: {
         rotina: "",
@@ -275,6 +296,15 @@ export class MenuComponent {
                 item: "inserir",
               },
             },
+            {
+              state: "tela-filtro-apontamento-projeto",
+              name: "Apontamento Horas",
+              type: "link",
+              permission: {
+                rotina: "Apontamento",
+                item: "listar",
+              },
+            },
           ],
           permission: {
             rotina: "",
@@ -286,7 +316,73 @@ export class MenuComponent {
         rotina: "",
         item: "",
       },
-    }
+    },
+    {
+    state: "sistema",
+    short_label: "S",
+    name: "Sistema",
+    type: "sub",
+    icon: "icofont icofont-world",
+    children: [
+      {
+        state: "versao-sgpsweb",
+        short_label: "VS",
+        name: "Sobre",
+        type: "link",
+        children: [],
+        permission: {
+          rotina: "",
+          item: "",
+        },
+      },
+      {
+        state: "cadastro-parametro",
+        short_label: "CP",
+        name: "Parâmetros",
+        type: "link",
+        children: [],
+        permission: {
+          rotina: "Parametro",
+          item: "listar",
+        },
+      },
+      // {
+      //   state: "cadastro-parametro",
+      //   short_label: "CP",
+      //   name: "Parâmetros",
+      //   type: "link",
+      //   permission: {
+      //     rotina: "Parametro",
+      //     item: "listar",
+      //   },
+      // },
+      // {
+      //   state: "log-operacoes",
+      //   short_label: "LO",
+      //   name: "Log de Operações",
+      //   type: "link",
+      //   permission: {
+      //     rotina: "LogOperacoes",
+      //     item: "listar",
+      //   },
+      // },
+      // {
+      //   state: "trocar-equipe",
+      //   short_label: "VS",
+      //   name: "Trocar equipe",
+      //   type: "link",
+      //   permission: {
+      //     rotina: "",
+      //     item: "",
+      //   },
+      // },
+    ],
+    permission: {
+      rotina: "",
+      item: "",
+    },
+  },
+    
 ];
 
   _tokenCookie: TokenCookieService;
@@ -316,7 +412,7 @@ export class MenuComponent {
     if (link){
       switch (tab.state) {
         case 'versao-sistema':
-          this.home.versao.show()
+          this.home.versao.open()
           break;
         case 'alterar-ticket':
           this.home.openTicket();
@@ -371,6 +467,18 @@ export class MenuComponent {
         break;
         case 'listagem-apontamento-falta':
           this.home.listarApontamentoFalta.open()
+        break;
+        case 'versao-sgpsweb':
+          this.home.versaoSGPSWeb.open()
+         break;
+        case 'acao':
+          this.home.acao.open()
+        break;
+        case 'tela-filtro-apontamento-projeto':
+          this.home.filtroApontamentoProjeto.open()
+        break;
+        case 'cadastro-parametro':
+          this.home.cadastroParametro.open()
         break;
         default:
           break;

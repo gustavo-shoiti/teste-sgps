@@ -57,8 +57,8 @@
     <div class="col mt-3">
       <label for="">Qtde. apontamentos em falta listados: {{quantidadeRegistro}}</label>
     </div>
-    <div class="col-md-12 mt-3 table-responsive" style="overflow: auto; width: 100%">
-      <table class="table table-hover table-ligh  ">
+    <div class="col mt-3" style="max-height: calc(100vh - 290px); overflow: auto;">
+      <table class="table table-hover table-ligh">
         <thead>
           <tr>
             <ng-container *ngFor="let coluna of colunas">

@@ -42,7 +42,7 @@ export class AgendamentoGeral {
   cliente: string;
   fkIdWebProjeto: number;
   nomeProjeto: string;
-  atividadeGeral: AtividadeGeral;
+  atividadeGeral: AtividadeGeral | null;
   fkIdWebAtividadeGeral: number;
   nomeAtividadeGeral: string;
   tecnico: string;
@@ -140,7 +140,7 @@ export class AgendamentoGeral {
     this.cliente = cliente || '';
     this.fkIdWebProjeto = fkIdWebProjeto || 0;
     this.nomeProjeto = nomeProjeto || '';
-    this.atividadeGeral = atividadeGeral || new AtividadeGeral();
+    this.atividadeGeral = atividadeGeral || null;
     this.fkIdWebAtividadeGeral = fkIdWebAtividadeGeral || 0;
     this.nomeAtividadeGeral = nomeAtividadeGeral || '';
     this.tecnico = tecnico || '';

@@ -10,7 +10,7 @@
           <div class="text-center col-md-6" style="border-right: 1px solid; margin-top: auto; margin-bottom: auto;">
             <img [src]="this.onGetLogo()" alt="Gradient Able" class="logo">
           </div>
-          <div class="form-row col-md-5 m-auto" *ngIf="login">
+          <div class="col-md-5 m-auto" *ngIf="login">
             <div class="col">
               <label class="col-md-4">Login</label>
               <input class="col-md-8 form-control form-control-sm condensed" type="text" formControlName="login">
@@ -25,7 +25,7 @@
             <button *ngIf="login" class="btn btn-primary condensed col col-md-12 mt-2" (click)="onSubmit()">Entrar
             </button>
           </div>
-          <div class="form-row col-md-5 m-auto" *ngIf="!login">
+          <div class="col-md-5 m-auto" *ngIf="!login">
             <div class="col">
               <label class="col-md-4">Email</label>
               <input class="col-md-8 form-control form-control-sm condensed" type="email" formControlName="email">
@@ -39,6 +39,7 @@
           </div>
         </div>
       </form>
+      <label class="col-md-12 row justify-content-end" style="font-weight: bold; font-size: 8px;">Versão: {{version}}</label>
     </div>
   </div>
 </div>

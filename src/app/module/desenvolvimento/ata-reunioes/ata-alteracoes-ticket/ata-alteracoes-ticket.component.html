@@ -67,8 +67,8 @@
                   (change)="marcarTodosCheck()">
                 <label class="condensed col-auto condensed-alinhado"> Marcar todos</label>
               </div>
-              <div class="col mt-3 table-responsive" style="height: 40vh;">
-                <table class="table table-hover table-ligh  ">
+              <div class="col mt-3   " style="height: calc(100vh - 450px)">
+                <table class="table table-hover table-ligh">
                   <thead>
                     <tr>
                       <th></th>
@@ -102,8 +102,8 @@
                         class="icofont icofont-ui-add"></i> Inserir</button>
                     <label class="col-auto condensed-alinhado">Total: {{lblQtdeTicketRemovidos}}</label>
                   </div>
-                  <div class="col mt-3 table-responsive" style="height: 40vh;">
-                    <table class="table table-hover table-ligh  ">
+                  <div class="col mt-3" style="height: calc(100vh - 452px)">
+                    <table class="table table-hover table-ligh">
                       <thead>
                         <tr>
                           <th> # Retirada</th>
@@ -145,8 +145,8 @@
                         class="icofont icofont-ui-add"></i> Inserir</button>
                     <label class="col-auto condensed-alinhado">Total: {{lblQtdeTicketSubstituidos}}</label>
                   </div>
-                  <div class="col mt-3 table-responsive" style="height: 40vh;">
-                    <table class="table table-hover table-ligh  ">
+                  <div class="col mt-3" style="height: calc(100vh - 452px)">
+                    <table class="table table-hover table-ligh">
                       <thead>
                         <tr>
                           <th> # Inclusão</th>
@@ -159,7 +159,7 @@
                         <tr *ngFor="let row of ticktesSubstitutos">
                           <td>{{row.id}}</td>
                           <td>{{row.pontos}}</td>
-                          <td>{{row.motivo }}</td>
+                          <td class="ellipsisText"><span class="ellipsisText">{{row.motivo }}</span></td>
                           <td class="text-center">
                             <button type="button" class="btnImages border-0" title="'Visualizar ordem de serviço'"
                               (click)="visualizarOS(row.id, 'S')" style="color: green;">
