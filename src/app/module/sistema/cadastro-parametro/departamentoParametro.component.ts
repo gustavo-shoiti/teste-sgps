@@ -3,7 +3,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
 @Component({
     selector: 'app-departamento-parametro',
     template: `
-            <ng-select [items]="optionValues" [(ngModel)]="modelValue" class="form-control-sm col" placeholder="Selecionar" (ngModelChange)="get()"
+            <ng-select [items]="optionValues" [(ngModel)]="modelValue" class="form-control-sm col condensed-select" placeholder="Selecionar" (ngModelChange)="get()"
             bindLabel="label" bindValue="value" [appendTo]="'div'">
             </ng-select>
     `,

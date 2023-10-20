@@ -83,7 +83,7 @@
             aria-controls="note" aria-selected="false">Notes</button>
         </div>
         <div class="tab-content" id="nav-tabContent">
-          <div class="tab-pane mt-3 fade show active" style="max-height: calc(100vh - 360px); overflow: auto;"  id="part" role="tabpanel" aria-labelledby="part">
+          <div class="tab-pane mt-3 fade show active" style="max-height: calc(90vh - 360px); overflow: auto;"  id="part" role="tabpanel" aria-labelledby="part">
             <input type="checkbox" (change)="onMarcarTodosChange()" [(ngModel)]="ckMarcarTodos" />
             <label for="">Marcar todos</label>
             <table class="table table-hover table-ligh" >
@@ -108,7 +108,7 @@
             <div class="col mt-3"  style="text-align: center" *ngIf="isLoading">
               <span class="spinner-border text-primary" role="status" style="width: 15px; height: 15px;"></span>
             </div>
-            <div class="col mt-3" *ngIf="!isLoading" style="max-height: calc(100vh - 360px); overflow: auto;">
+            <div class="col mt-3" *ngIf="!isLoading" style="max-height: calc(90vh - 360px); overflow: auto;">
               <table class="table table-hover table-ligh" *ngIf="!ckExibirHTML; else exibirHTML">
                 <thead>
                   <tr>

@@ -1,0 +1,14 @@
+<div class="ar-container" *ngIf="acessosRapidos.length > 0">
+    <ul>
+        <li *ngFor="let acessoRapido of acessosRapidos">
+            <a [title]="acessoRapido.name">
+                <img [src]="acessoRapido.icon" (click)="abrirTela(acessoRapido.url)"/>
+            </a>
+        </li>
+        <li>
+            <a (click)="onLogout()" >
+                <img [src]="'assets/images/sg/acessosRapidos/logoff.png'" />
+            </a>
+        </li>
+    </ul>
+</div>

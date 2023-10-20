@@ -78,6 +78,7 @@ import { ApontamentoProjetoComponent } from '../module/desenvolvimento/apontamen
 import { HoraMaskDirective } from './diretiva/hora-mask-directive';
 import { CadastroParametroComponent } from '../module/sistema/cadastro-parametro/cadastro-parametro.component';
 import { DepartamentoParametroComnent } from '../module/sistema/cadastro-parametro/departamentoParametro.component';
+import { AcessoRapidoBarComponent } from '../component/acesso-rapido-bar/acesso-rapido-bar.component';
 
 
 @NgModule({
@@ -152,7 +153,8 @@ import { DepartamentoParametroComnent } from '../module/sistema/cadastro-paramet
     ApontamentoProjetoComponent,
     HoraMaskDirective,
     CadastroParametroComponent,
-    DepartamentoParametroComnent
+    DepartamentoParametroComnent,
+    AcessoRapidoBarComponent
   ],
   imports: [
     CommonModule,

@@ -117,8 +117,10 @@ body {
   transform: scale(2);
 }
 
+$altura-atalho: 65px;
+
 .card-body{
-  max-height: calc(100vh - 140px) !important; 
+  max-height: calc(100vh - 140px - $altura-atalho) !important; 
   overflow: auto;
   overflow-x: hidden;
 }
@@ -129,6 +131,8 @@ body {
   white-space: nowrap; 
   overflow: hidden;
 }
+
+
 
 
 

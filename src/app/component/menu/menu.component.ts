@@ -408,7 +408,7 @@ export class MenuComponent {
     return this.MENUITEMS.indexOf(comp);
   }
 
-  open(tab: any, link: boolean = false, item: any[]){
+  open(tab: any, link: boolean = false){
     if (link){
       switch (tab.state) {
         case 'versao-sistema':

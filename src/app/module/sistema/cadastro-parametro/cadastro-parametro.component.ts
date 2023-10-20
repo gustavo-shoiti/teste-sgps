@@ -192,6 +192,7 @@ export class CadastroParametroComponent {
   }
 
   closed() {
+    this._camposParametroDepartamento = [];
     this.visible = false;
   }
 
@@ -763,7 +764,7 @@ export class CadastroParametroComponent {
         this.inputDepartamento.id = "nsTempoPesquisa";
         this.inputDepartamento.name = ParametroConst.PARAMETRO_TEMPO_PESQUISA;
         this.inputDepartamento.labelParametro = parametro.labelParametro;
-        this.inputDepartamento.dataProvider = [null];
+        this.inputDepartamento.dataProvider = [];
         this.inputDepartamento.padrao = parametro.padrao;
         parametroValor = this._parametroDepartamento.find((parametro) => parametro.nomeParametro == ParametroConst.PARAMETRO_TEMPO_PESQUISA);
         this.inputDepartamento.valor = parametroValor ? parametroValor.valorParametro : "";

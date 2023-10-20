@@ -5,11 +5,10 @@ import { FiltroConst } from 'src/app/const/filtro-const';
 import { Filtro } from 'src/app/model/filtro/filtro';
 import { NotificationService } from 'src/app/service/shared/notification.service';
 import { EquipeService } from 'src/app/service/web/equipe.service';
-import { Component, ViewChild } from '@angular/core';
+import { Component } from '@angular/core';
 import { AmfUtil } from 'src/app/util/amf-util';
 import { NotificationConst } from 'src/app/const/notification-const';
 import { PermissionUtil } from 'src/app/util/permission-util';
-import { CardComponent } from 'src/app/shared/card/card.component';
 import { Equipe } from 'src/app/model/web/equipe';
 import { HomeComponent } from 'src/app/component/home/home.component';
 

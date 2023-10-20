@@ -11,7 +11,7 @@
     </div>
   </div>
   <div class="app-card-body">
-    <div class="row" style="max-height: calc(100vh - 180px); overflow: auto;">
+    <div class="row" style="max-height: calc(90vh - 180px); overflow: auto;">
       <div class="col-md-12">
         <nav>
           <div class="nav nav-tabs" id="nav-tab" role="tablist">
@@ -26,66 +26,84 @@
                 <div class="col mt-3">
                   <div class="col row">
                     <label class="col-md-4 condensed-alinhado">Tempo Máximo Atendimento Telefone:</label>
-                    <input type="number" class="col condensed-alinhado form-control form-control-sm"
-                      formControlName="nsTempoAtendimentoTel"
-                      [ngClass]="this.formularioMonitor.controls['nsTempoAtendimentoTel'].valid ? 'is-valid': 'is-invalid'">
+                    <div class="col-md-5 condensed-select">
+                      <input type="number" class="col condensed-alinhado form-control form-control-sm"
+                        formControlName="nsTempoAtendimentoTel"
+                        [ngClass]="this.formularioMonitor.controls['nsTempoAtendimentoTel'].valid ? 'is-valid': 'is-invalid'">
+                      </div>
                     <label class="col-md-2 condensed-alinhado">minutos(s)</label>
                   </div>
                   <div class="col row">
                     <label class="col-md-4 condensed-alinhado">Tempo Máximo Atendimento WebChat</label>
-                    <input type="number" class="col condensed-alinhado form-control form-control-sm"
+                    <div class="col-md-5 condensed-select">
+                      <input type="number" class="col condensed-alinhado form-control form-control-sm"
                       formControlName="nsTempoAtendimentoChat"
                       [ngClass]="this.formularioMonitor.controls['nsTempoAtendimentoChat'].valid ? 'is-valid': 'is-invalid'">
+                      </div>
                     <label class="col-md-2 condensed-alinhado">minuto(s)</label>
                   </div>
                   <div class="col row">
                     <label class="col-md-4 condensed-alinhado">Tempo Máximo Atendimento Suporte Remoto:</label>
-                    <input type="number" class="col condensed-alinhado form-control form-control-sm"
+                    <div class="col-md-5 condensed-select">
+                      <input type="number" class="col condensed-alinhado form-control form-control-sm"
                       formControlName="nsTempoAtendimentoSupRemoto"
                       [ngClass]="this.formularioMonitor.controls['nsTempoAtendimentoSupRemoto'].valid ? 'is-valid': 'is-invalid'">
+                    </div>
                     <label class="col-md-2 condensed-alinhado">minuto(s)</label>
                   </div>
                   <div class="col row">
                     <label class="col-md-4 condensed-alinhado">Tempo Máximo Atendimento Retorno:</label>
-                    <input type="number" class="col condensed-alinhado form-control form-control-sm"
+                    <div class="col-md-5 condensed-select">
+                      <input type="number" class="col condensed-alinhado form-control form-control-sm"
                       formControlName="nsTempoATendimentoRetorno"
                       [ngClass]="this.formularioMonitor.controls['nsTempoATendimentoRetorno'].valid ? 'is-valid': 'is-invalid'">
+                    </div>
                     <label class="col-md-2 condensed-alinhado">minuto(s)</label>
                   </div>
                   <div class="col row">
                     <label class="col-md-4 condensed-alinhado">Intervalo de atualização do Monitor de Operações:</label>
-                    <input type="number" class="col condensed-alinhado form-control form-control-sm"
+                    <div class="col-md-5 condensed-select">
+                      <input type="number" class="col condensed-alinhado form-control form-control-sm"
                       formControlName="nsIntervaloAtualizaMonitor"
                       [ngClass]="this.formularioMonitor.controls['nsIntervaloAtualizaMonitor'].valid ? 'is-valid': 'is-invalid'">
+                    </div>
                     <label class="col-md-2 condensed-alinhado">segundo(s)</label>
                   </div>
                   <div class="col row">
                     <label class="col-md-4 condensed-alinhado">Intervalo de atualização do Monitor de Operações
                       TV:</label>
-                    <input type="number" class="col condensed-alinhado form-control form-control-sm"
-                      formControlName="nsIntervaloAtualizaMonitorTV"
-                      [ngClass]="this.formularioMonitor.controls['nsIntervaloAtualizaMonitorTV'].valid ? 'is-valid': 'is-invalid'">
+                    <div class="col-md-5 condensed-select">
+                      <input type="number" class="col condensed-alinhado form-control form-control-sm"
+                        formControlName="nsIntervaloAtualizaMonitorTV"
+                        [ngClass]="this.formularioMonitor.controls['nsIntervaloAtualizaMonitorTV'].valid ? 'is-valid': 'is-invalid'">
+                    </div>
                     <label class="col-md-2 condensed-alinhado">segundo(s)</label>
                   </div>
                   <div class="col row">
                     <label class="col-md-4 condensed-alinhado">Intervalo de Gravação Automática da Ordem de
                       Serviço:</label>
-                    <input type="number" class="col condensed-alinhado form-control form-control-sm"
+                    <div class="col-md-5 condensed-select">
+                      <input type="number" class="col condensed-alinhado form-control form-control-sm"
                       formControlName="nsIntervaloGravaOrdemServico"
                       [ngClass]="this.formularioMonitor.controls['nsIntervaloGravaOrdemServico'].valid ? 'is-valid': 'is-invalid'">
+                    </div>
                     <label class="col-md-2 condensed-alinhado">segundo(s)</label>
                   </div>
                   <div class="col row">
                     <label class="col-md-4 condensed-alinhado">Estação para o usuário do Monitor TV:</label>
-                    <input type="number" class="col condensed-alinhado form-control form-control-sm"
+                    <div class="col-md-5 condensed-select">
+                      <input type="number" class="col condensed-alinhado form-control form-control-sm"
                       formControlName="nsEstacaoTV"
                       [ngClass]="this.formularioMonitor.controls['nsEstacaoTV'].valid ? 'is-valid': 'is-invalid'">
+                    </div>
                   </div>
                   <div class="col row">
                     <label class="col-md-4 condensed-alinhado">Tempo Máximo Agendamento Café:</label>
-                    <input type="number" class="col condensed-alinhado form-control form-control-sm"
+                    <div class="col-md-5 condensed-select">
+                      <input type="number" class="col condensed-alinhado form-control form-control-sm"
                       formControlName="nsTempoMaximoAgendamentoCafe"
                       [ngClass]="this.formularioMonitor.controls['nsTempoMaximoAgendamentoCafe'].valid ? 'is-valid': 'is-invalid'">
+                    </div>
                     <label class="col-md-2 condensed-alinhado">minuto(s)</label>
                   </div>
                 </div>
@@ -231,26 +249,25 @@
                       <div class="col row" *ngFor="let parametro of this._camposParametroDepartamento">
                         <label class="col-md-5">{{parametro.labelParametro}}</label>
 
-                        <app-departamento-parametro #eventDepartamentoParametro
-                          *ngIf="parametro.dataProvider.length > 0  && !parametro.selectCheckBox"
-                          class="col condensed-select" [optionValues]="parametro.dataProvider"
-                          [modelValue]="parametro.valor"
-                          (modelValueOut)="alterarValorParametro(parametro, eventDepartamentoParametro)">
-                        </app-departamento-parametro>
-
-                        <app-select-checkbox *ngIf="parametro.dataProvider != null && parametro.selectCheckBox"
-                          class="col condensed-alinhado" [_filtroValue]="parametro.dataProvider"></app-select-checkbox>
-
-                        <div class="col">
-                          <input *ngIf="parametro.dataProvider.length <= 0 " #eventDep
-                            class="form-control form-control-sm col condensed-select" type="number"
-                            [(value)]="parametro.valor" (change)="alterarValorParametro(parametro, eventDep.value)">
+                        <div class="col" *ngIf="parametro.dataProvider.length > 0  && !parametro.selectCheckBox">
+                            <app-departamento-parametro #eventDepartamentoParametro
+                            class="col" [optionValues]="parametro.dataProvider"
+                            [modelValue]="parametro.valor"
+                            (modelValueOut)="alterarValorParametro(parametro, eventDepartamentoParametro)">
+                            </app-departamento-parametro>
                         </div>
 
+                        <div class="col" style="margin-top: 5px;" *ngIf="parametro.dataProvider != null && parametro.selectCheckBox">
+                          <app-select-checkbox
+                            class="col" [_filtroValue]="parametro.dataProvider"></app-select-checkbox>
+                        </div>
 
-                        <label
-                          *ngIf="parametro.dataProvider.length <= 0 && parametro.id == 'nsTempoPesquisa'">dia(s)</label>
+                        <div class="col" *ngIf="parametro.dataProvider.length <= 0 " style="margin-top: 5px;">
+                          <input #eventDep class="form-control form-control-sm col" type="number" [(value)]="parametro.valor" (change)="alterarValorParametro(parametro, eventDep.value)">
+                        </div>
 
+                        <label class="col-auto condensed-alinhado"  *ngIf="parametro.dataProvider.length <= 0 && parametro.id == 'nsTempoPesquisa'">dia(s)</label>
+                        
                         <button *ngIf="parametro.padrao != 'S'" type="button" class="btnImages col-auto"
                           style="background-color: transparent; border: none; color: red;"
                           (click)="removerParametro(parametro)">
