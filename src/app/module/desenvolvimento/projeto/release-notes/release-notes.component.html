@@ -108,7 +108,7 @@
             <div class="col mt-3"  style="text-align: center" *ngIf="isLoading">
               <span class="spinner-border text-primary" role="status" style="width: 15px; height: 15px;"></span>
             </div>
-            <div class="col mt-3" *ngIf="!isLoading" style="max-height: calc(90vh - 360px); overflow: auto;">
+            <div class="col mt-3" *ngIf="!isLoading" style="height: calc(90vh - 360px); overflow: auto;">
               <table class="table table-hover table-ligh" *ngIf="!ckExibirHTML; else exibirHTML">
                 <thead>
                   <tr>
