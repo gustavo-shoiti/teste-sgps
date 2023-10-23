@@ -274,7 +274,7 @@
                       <div class="col-auto">
                         <input #rbResolverComoTeste type="radio" class="form-check-input" id="resolverComoTeste"
                           value="resolverComoTeste" name="rbgAcao" formControlName="rbgAcao"
-                          (click)="rgbAcao_itemClick(rbResolverComoTeste.value)">
+                          (click)="rgbAcao_itemClick(rbResolverComoTeste.value)" (ngModelChange)="listarRevisoes()">
                       </div>
                       <div class="col-auto">
                         <h6 class="condensed-col-sem-altura mt-1">Resolver
@@ -282,7 +282,7 @@
                       </div>
                       <div class="col" *ngIf="resolverComoTeste">
                         <ng-select id="resolverComoTeste" class="form-control-sm col-auto condensed-select"
-                          formControlName="resolverComoTeste" [items]="_enum" bindLabel="label" bindValue="value">
+                          formControlName="resolverComoTeste" [items]="_enum" bindLabel="label" bindValue="value" (ngModelChange)="cmbResolverComoTeste_change()">
                         </ng-select>
                       </div>
                       <small>A resolução será atribuida. O próximo estado será
@@ -293,7 +293,7 @@
                       <div class="col-auto">
                         <input #rbResolverComoNaoTeste type="radio" class="form-check-input" id="resolverComoNaoTeste"
                           value="resolverComoNaoTeste" name="rbgAcao" formControlName="rbgAcao"
-                          (click)="rgbAcao_itemClick(rbResolverComoNaoTeste.value)">
+                          (click)="rgbAcao_itemClick(rbResolverComoNaoTeste.value)" (ngModelChange)="listarRevisoes()">
                       </div>
                       <div class="col-auto">
                         <h6 class="condensed-col-sem-altura mt-1">Resolver
@@ -301,7 +301,7 @@
                       </div>
                       <div class="col">
                         <ng-select id="resolverComoNaoTeste" class="form-control-sm col-auto condensed-select"
-                          *ngIf="resolverComoNaoTeste" formControlName="resolverComoNaoTeste" [items]="_enum"
+                          *ngIf="resolverComoNaoTeste" formControlName="resolverComoNaoTeste" [items]="_enum" (ngModelChange)="cmbResolverComo_change()"
                           bindLabel="label" bindValue="value">
                         </ng-select>
                       </div>

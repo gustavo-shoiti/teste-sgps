@@ -657,7 +657,7 @@ export class AlterarTicketComponent{
     this.ticket.tecnico = 0;
 
     let ticketSituacaoForm = this.formularioAbaSituacao.value;
-    
+
     if (event == "manterNovo") {
       this.ticket.status = TicketConst.STATUS_NEW;
     } else if (event == "resolverComoNaoTeste" || this.resolverComoTeste) {
@@ -679,7 +679,7 @@ export class AlterarTicketComponent{
         let comentario = ticketSituacaoForm.txtComentario + (ticketSituacaoForm.txtComentario == "" ? "" : "\n") + TicketConst.SOLUCAO;
         ticketSituacaoForm.txtComentario = comentario;
       }
-     
+
     } else if (this.atribuirPara) {
       this.ticket.status = TicketConst.STATUS_NEW;
 
@@ -770,7 +770,7 @@ export class AlterarTicketComponent{
       observacaoRetrabalho: new FormControl(this.ticket.observacaoRetrabalho, Validators.required),
       pesoPlanejadoTeste: new FormControl(this.ticket.pesoPlanejadoTeste, Validators.required),
       releaseNotes: new FormControl(this.ticket.releaseNotes, Validators.required),
-      revisao: new FormControl('nao', Validators.required),
+      revisao: new FormControl('', Validators.required),
       localErro: new FormControl(this.ticket.localErro, Validators.required),
       chkTeste: new FormControl(false),
       txtMotivoPontoAlterado: new FormControl('')
@@ -992,7 +992,7 @@ export class AlterarTicketComponent{
   }
 
   async listarRevisoes() {
-
+    this.revisoes = "";
     let filtros = new Array<Filtro>();
     let filtroRevisao: Filtro;
 
@@ -1533,7 +1533,7 @@ export class AlterarTicketComponent{
     ticketChange.author = this.usuario.login;
     ticketChange.field = "comment";
 
-    if (ticketDetalheForm.rbgAcao = 'nao') {
+    if (ticketDetalheForm.revisao == 'nao') {
       mensagemComentario = "'''Alteracoes (SGPSWeb)'''\n" + ticketSituacaoDados.comentario;
     } else {
       mensagemComentario = ticketSituacaoDados.comentario;
@@ -1739,6 +1739,27 @@ export class AlterarTicketComponent{
   async permitirSalvarComCommitAposViradaVersao() {
     this.respostaValidacaoCommitEmViradaVersao = null;
     await this.verificarPendenciasTicket();
+  }
+
+  cmbResolverComo_change() {
+    this.ticket.resolution = this.formularioAbaSituacao.controls['resolverComoNaoTeste'].value;
+
+    if(this.formularioAbaSituacao.controls['resolverComoNaoTeste'].value == "wontfix") {
+      this.formularioAbaDetalheTicket.controls['revisao'].setValue("nao");
+    }else {
+      this.formularioAbaDetalheTicket.controls['revisao'].setValue("sim");
+    }
+
+  }
+
+  cmbResolverComoTeste_change(): void {
+    this.ticket.resolution = this.formularioAbaSituacao.controls['resolverComoNaoTeste'].value;
+
+    if(this.formularioAbaSituacao.controls['resolverComoTeste'].value == "wontfix") {
+      this.formularioAbaDetalheTicket.controls['revisao'].setValue("nao");
+    }else {
+      this.formularioAbaDetalheTicket.controls['revisao'].setValue("sim");
+    }
   }
 
   async salvar() {
