@@ -58,7 +58,7 @@ export class AlertService {
     }).then((result) => {
       if (result.value) {
         callbackConfirmYes();
-      }else{
+      }else if(result.dismiss === Swal.DismissReason.cancel){
         callbackConfirmNo();
       }
     });
