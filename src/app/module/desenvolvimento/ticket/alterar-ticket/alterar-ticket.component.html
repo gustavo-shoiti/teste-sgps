@@ -163,7 +163,7 @@
                   </div>
                   <div class="col">
                     <ng-select id="cmbRevisarManual" class="col form-control-sm" formControlName="cmbRevisarManual"
-                      [items]="_revManual">
+                      [items]="_revManual" bindLabel="label" bindValue="value">
                     </ng-select>
                   </div>
                 </div>
@@ -414,7 +414,7 @@
                   <div class="row col">
                     <label class="col-md-4">Prioridade:</label>
                     <ng-select id="cmbPrioridade" class="col condensed-select form-control-sm"
-                      formControlName="cmbPrioridade" [items]="_ticketPriority">
+                      formControlName="cmbPrioridade" [items]="_ticketPriority" bindLabel="label" bindValue="value">
                     </ng-select>
                   </div>
                   <div class="row col">
@@ -433,8 +433,8 @@
                     <label class="condensed-col-sem-altura col-md-4" *ngIf="isTarefa || isNp">Rev. Retrabalho:</label>
                     <label class="condensed-col-sem-altura col-md-4" *ngIf="isErro">Rev.
                       Retorno:</label>
-                    <input class="form-control form-control-sm col condensed" formControlName="txtRevisaoOrigemRetorno"
-                      (ngModelChange)="changeLocalizarRevisao($event)">
+                    <input #eventRev class="form-control form-control-sm col condensed" formControlName="txtRevisaoOrigemRetorno"
+                      (ngModelChange)="localizarRevisao(eventRev)">
                   </div>
                   <div class="row col" *ngIf="isRev">
                     <button type="button" class="col revisao" id="revisaoOrigem"
@@ -473,13 +473,13 @@
                   <div class="row col">
                     <label class="col-md-3">Tipo:</label>
                     <ng-select id="tipoRetrabalho" class="col condensed-select form-control-sm"
-                      formControlName="tipoRetrabalho" [items]="_tiposRetrabalho">
+                      formControlName="tipoRetrabalho" [items]="_tiposRetrabalho" bindLabel="label" bindValue="value">
                     </ng-select>
                   </div>
                   <div class="row col">
                     <label class="col-md-3">Pontos:</label>
                     <ng-select id="pontosRetrabalho" class="col-md-2 condensed-select form-control-sm"
-                      formControlName="pontosRetrabalho" [items]="_pontosRetrabalho">
+                      formControlName="pontosRetrabalho" [items]="_pontosRetrabalho" bindLabel="label" bindValue="value">
                     </ng-select>
                   </div>
                   <div class="row col">

@@ -4,18 +4,18 @@ export class Revision {
   _explicitType: string = 'trac.Revison';
 
     repos: number;
-	rev: String;
-	time: String;
-	author: String;
-	message: String;
-	ticket: String;
+	rev: string;
+	time: string;
+	author: string;
+	message: string;
+	ticket: string;
 
     constructor(repos?: number,
-				rev?: String,
-				time?: String,
-				author?: String,
-				message?: String,
-				ticket?: String){
+				rev?: string,
+				time?: string,
+				author?: string,
+				message?: string,
+				ticket?: string){
 		this.repos = repos || 0;
 		this.rev = rev || '';
 		this.time = time || '';

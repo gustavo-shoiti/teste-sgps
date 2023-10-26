@@ -51,6 +51,9 @@ import { TicketChangeService } from 'src/app/service/web/ticket-change.service';
 import { TicketUsuarioHistoricoService } from 'src/app/service/web/ticket-usuario-historico.service';
 import { ModalListagemApontamentoComponent } from './modal-listagem-apontamento/modal-listagem-apontamento.component';
 import { ModalMotivoPontoAlteradoComponent } from './modal-motivo-ponto-alterado/modal-motivo-ponto-alterado.component';
+import { TicketCustom } from 'src/app/model/trac/ticket-custom';
+import { AlertConst } from 'src/app/const/alert-const';
+import { TicketCustomService } from 'src/app/service/web/ticket-custom.service';
 
 @Component({
   selector: 'app-alterar-ticket',
@@ -221,7 +224,8 @@ export class AlterarTicketComponent{
     private _notificationService: NotificationService,
     private _tabVenService: TabVenService,
     private _ticketUsuarioHistorico: TicketUsuarioHistoricoService,
-    private homeComponent: HomeComponent
+    private homeComponent: HomeComponent,
+    private _ticketCustomService: TicketCustomService
   ) {
     this.limparTodosCampos();
     this._sprints = this._ticketService.getSprint().map(
@@ -561,12 +565,26 @@ export class AlterarTicketComponent{
 
   async localizarAutorDaRevisao() {
     try {
-      let ticket = this.formularioAbaDetalheTicket.value;
-      let res = await this._revisionService.localizar(ticket.revisaoOrigemRetorno);
-      let revisaoOrigemRetorno = Object.assign(new Revision(), res.data.body);
+      let formularioAbaDetalheTicket = this.formularioAbaDetalheTicket.value;
 
-      this.ticketRevisaoOrigemRetorno = revisaoOrigemRetorno.ticket;
-      this._revisaoOrigemRetorno = revisaoOrigemRetorno.author + "( " + revisaoOrigemRetorno.ticket + " )";
+      this.isRev =  false;
+      this.formularioAbaDetalheTicket.controls['revisao'].setValue("nao");
+
+      let res = await this._revisionService.localizar(formularioAbaDetalheTicket.txtRevisaoOrigemRetorno);
+      let revisaoOrigemRetorno = res.data.body;
+
+      if(revisaoOrigemRetorno.ticket == this.ordemServico.id){
+        this.formularioAbaDetalheTicket.controls['txtRevisaoOrigemRetorno'].setValue("");
+        this._notificationService.error(AlertConst.TITLE_DEFAULT, "Esta revisão se refere ao ticket aberto. Por favor, informar revisão do ticket que gerou o erro.");
+        return;
+      }
+
+      if(revisaoOrigemRetorno){
+        this.isRev = true;
+        this.ticketRevisaoOrigemRetorno = revisaoOrigemRetorno.ticket ?? "";
+        this._revisaoOrigemRetorno = revisaoOrigemRetorno.author + (revisaoOrigemRetorno.ticket ? "( " + revisaoOrigemRetorno.ticket + " )": "");
+        this.formularioAbaDetalheTicket.controls['revisao'].setValue("sim");
+      }
 
     } catch (e: any) {
       console.error(e);
@@ -591,28 +609,33 @@ export class AlterarTicketComponent{
 
   }
 
-  //changes
-  async changeLocalizarRevisao(rev: any) {
-    this.revisaoOrigem = rev;
-    let ticketDetalhes = this.formularioAbaDetalheTicket.value;
+  async localizarRevisao(rev: any){
+    if(rev.value != ""){
+      let ticketCustom = new TicketCustom();
+      ticketCustom.name = TicketCustom.NAME_REVISAO_ORIGEM_RETORNO;
+      ticketCustom.value = rev.value;
 
-    if (ticketDetalhes.txtRevisaoOrigemRetorno) {
-      let res = await this._revisionService.localizar(this.revisaoOrigem);
+      try {
+        let res = await this._ticketCustomService.localizarPorValor(ticketCustom)
+        let revisaoOrigemRetorno = new Revision();
 
-      let revisaoOrigemRetorno = Object.assign(new Revision(), res.data.body);
+        if(AmfUtil.validarResponse(res)){
+          revisaoOrigemRetorno = res.data.body;
 
-      if(!revisaoOrigemRetorno.ticket){
-        this.isRev = false;
-        return;
+          if(revisaoOrigemRetorno.ticket != this.ordemServico.id.toString() && this.numeroRevisaoTicket != rev.value){
+            await this._alertService.questionYesNo(AlertConst.TITLE_ATENCAO ,"Revisão de retorno " + rev.value + " utilizada no ticket #" + revisaoOrigemRetorno.ticket, () => this , () => {
+              this.isRev = false;
+              this.formularioAbaDetalheTicket.controls['txtRevisaoOrigemRetorno'].setValue("");
+            })
+          }
+        }
+
+        this.localizarAutorDaRevisao();
+
+      } catch (error: any) {
+        console.error(error);
+        this._notificationService.error(AlertConst.TITLE_DEFAULT, error.message);
       }
-
-      this.ticketRevisaoOrigemRetorno = revisaoOrigemRetorno.ticket;
-      this._revisaoOrigemRetorno = revisaoOrigemRetorno.author + "( " + revisaoOrigemRetorno.ticket + " )";
-
-      this.isRev = true;
-    }
-    else {
-      this.isRev = false;
     }
   }
 
@@ -851,6 +874,8 @@ export class AlterarTicketComponent{
     this.produtividade = "";
     this.codOrd = 0;
     this.abaSituacao = false;
+    this.isRev = false;
+    this._revisaoOrigemRetorno = "";
 
     this.tabSelecionada = "requisitos";
     this.titulo = "Alterar Ticket"
@@ -1199,7 +1224,7 @@ export class AlterarTicketComponent{
         return;
       }
 
-      if (this.revisoes == "" && ticketDetalhesForm.revisao == 'sim') {
+      if (this._revisaoOrigemRetorno == "" && ticketDetalhesForm.revisao == 'sim') {
         await this._alertService.message("Atenção!", "Não existe revisão para este Ticket. Por favor, informe uma revisão.");
         return;
       }
@@ -1689,7 +1714,7 @@ export class AlterarTicketComponent{
     this.ticket.type = ticketDetalhesForm.cmbTipo;
     this.ticket.priority = ticketDetalhesForm.cmbPrioridade;
     this.ticket.revisaoOrigemRetorno = ticketDetalhesForm.txtRevisaoOrigemRetorno;
-    this.ticket.ticketOrigemRetorno = ticketDetalhesForm.ticketOrigemRetorno;
+    this.ticket.ticketOrigemRetorno = this.ticketRevisaoOrigemRetorno;
     this.ticket.releaseNotes = ticketDetalhesForm.releaseNotes;
     this.ticket.keywords = ticketDetalhesForm.txtPalavrasChave;
     this.ticket.sprint = ticketForm.cmbSprint;
