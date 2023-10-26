@@ -1,17 +1,17 @@
 export class UsuarioHistoricoTicket {
 
-  	_explicitType: string = 'trac.UsuarioHistoricoTicket';
+  _explicitType = "web.UsuarioHistoricoTicket";
 
-  	id: number;
-	fkIdUsuario: number;
-	fkIdCodord: number;
+  id?: number = 0;
+	fkIdUsuario?: number;
+	fkIdCodord?: number;
 
 	constructor(id?: number,
 				fkIdUsuario?: number,
 				fkIdCodord?: number) {
-    	this.id = id || 0;
-		this.fkIdUsuario = fkIdUsuario || 0;
-		this.fkIdCodord = fkIdCodord || 0;
+    	this.id = id;
+		this.fkIdUsuario = fkIdUsuario;
+		this.fkIdCodord = fkIdCodord;
 	}
 
 }

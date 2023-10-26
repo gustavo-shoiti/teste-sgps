@@ -54,6 +54,7 @@ import { ModalMotivoPontoAlteradoComponent } from './modal-motivo-ponto-alterado
 import { TicketCustom } from 'src/app/model/trac/ticket-custom';
 import { AlertConst } from 'src/app/const/alert-const';
 import { TicketCustomService } from 'src/app/service/web/ticket-custom.service';
+import { UsuarioHistoricoTicket } from 'src/app/model/web/usuario-historico-ticket';
 
 @Component({
   selector: 'app-alterar-ticket',
@@ -223,7 +224,7 @@ export class AlterarTicketComponent{
     private _ticketChangeServe: TicketChangeService,
     private _notificationService: NotificationService,
     private _tabVenService: TabVenService,
-    private _ticketUsuarioHistorico: TicketUsuarioHistoricoService,
+    private _ticketUsuarioHistoricoService: TicketUsuarioHistoricoService,
     private homeComponent: HomeComponent,
     private _ticketCustomService: TicketCustomService
   ) {
@@ -1952,6 +1953,7 @@ export class AlterarTicketComponent{
     try {
       await this._ticketService.alterarTicket(this.ticket, this.salvarSituacao, this.transferirTecnico);
       await this.atualizarDadosUltimoTicketSalvo();
+      this.adicionarTicketAlterado(this.ticket);
 
       let toolTip: String = "Milestone: " + this.milestoneUltimoTicket + " - Versão: " + this.versaoUltimoTicket;
 
@@ -1962,6 +1964,7 @@ export class AlterarTicketComponent{
         // await this._alertService.question("Confirmação", "Tem Certeza que Deseja Sair?", this.modalTicket.hide())
       } else {
         this.limparTodosCampos();
+        this.limparAnexos();
       }
       this.abaSituacao = false;
 
@@ -1970,6 +1973,22 @@ export class AlterarTicketComponent{
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, "Não foi possível salvar dados do Ticket.");
     } finally {
       this.habilitaBotoeSalvar(false)
+    }
+  }
+
+  async adicionarTicketAlterado(ticket: Ticket){
+    this.ticketsAlterados.splice(this.ticketsAlterados.indexOf(ticket), 1);
+    this.ticketsAlterados.unshift(ticket);
+
+    let filtro = new UsuarioHistoricoTicket();
+    filtro.fkIdCodord = ticket.id;
+
+    try {
+      await this._ticketUsuarioHistoricoService.salvar(filtro)
+      await this.listarHistoricoTicketsUsuario();
+    } catch (error: any) {
+      console.error(error);
+      this._notificationService.error(NotificationConst.TITLE_DEFAULT, error.message);
     }
   }
 
@@ -2014,7 +2033,7 @@ export class AlterarTicketComponent{
 
   async listarHistoricoTicketsUsuario() {
     try {
-      let res = await this._ticketUsuarioHistorico.listar(this.usuario.id);
+      let res = await this._ticketUsuarioHistoricoService.listar(this.usuario.id);
       if (AmfUtil.validarResponse(res)) {
         this.ticketsAlterados = Object.assign(new Array(), res.data.body)
       }
