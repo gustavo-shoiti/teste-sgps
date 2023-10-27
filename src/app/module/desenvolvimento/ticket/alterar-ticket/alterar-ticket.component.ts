@@ -1142,8 +1142,8 @@ export class AlterarTicketComponent{
       validarAlteracaoPonto = true;
     }
 
-    if (ticketSituacaoForm.rbgAcao == "aceitar" && ticketForm.cmbMilestone == null) {
-      await this._alertService.message("Atenção", "Milestone é obrigatório ao aceitar o Ticket");
+    if (ticketSituacaoForm.rbgAcao == "aceitar" && ticketForm.cmbMilestone == "") {
+      await this._notificationService.warning("Atenção", "Milestone é obrigatório ao aceitar o Ticket");
       return;
     }
 
@@ -1156,93 +1156,93 @@ export class AlterarTicketComponent{
       if (this.isErro) {
         if (ticketDetalhesForm.tipoRetrabalho == null || ticketDetalhesForm.tipoRetrabalho == "") {
           this.tabSelecionada = 'detalhes';
-          await this._alertService.message("Atenção", "Campo tipo de retrabalho obrigatório quando o tipo do ticket for de erro");
+          await this._notificationService.warning("Atenção", "Campo tipo de retrabalho obrigatório quando o tipo do ticket for de erro");
           return;
         }
 
         if (ticketDetalhesForm.pontosRetrabalho < 0) {
           this.tabSelecionada = 'detalhes';
-          await this._alertService.message("Atenção", "Ponto de retrabalho obrigatório quando o tipo do ticket for de erro");
+          await this._notificationService.warning("Atenção", "Ponto de retrabalho obrigatório quando o tipo do ticket for de erro");
           return;
         }
 
         if (ticketDetalhesForm.observacaoRetrabalho == null || ticketDetalhesForm.observacaoRetrabalho.length < 6) {
           this.tabSelecionada = 'detalhes';
-          await this._alertService.message("Atenção", "Campo observação de retrabalho obrigatório quando o tipo do ticket for de erro");
+          await this._notificationService.warning("Atenção", "Campo observação de retrabalho obrigatório quando o tipo do ticket for de erro");
           return;
         }
 
         if (ticketDetalhesForm.txtRevisaoOrigemRetorno == "" || Number(ticketDetalhesForm.txtRevisaoOrigemRetorno) <= 0) {
           this.tabSelecionada = 'detalhes';
-          await this._alertService.message("Atenção", "Revisão de Origem do Retorno obrigatório quando o tipo do ticket for de erro");
+          await this._notificationService.warning("Atenção", "Revisão de Origem do Retorno obrigatório quando o tipo do ticket for de erro");
           return;
         }
 
         if (ticketDetalhesForm.localErro == null) {
           this.tabSelecionada = 'detalhes';
           ticketDetalhesForm.localErro = "I";
-          await this._alertService.message("Atenção", "O local do erro é obrigatorio quando o Ticket é um erro!");
+          await this._notificationService.warning("Atenção", "O local do erro é obrigatorio quando o Ticket é um erro!");
           return;
         }
       }
 
       if (ticketDetalhesForm.tipoRetrabalho != null && ticketDetalhesForm.pontosRetrabalho < 0) {
         this.tabSelecionada = 'detalhes';
-        await this._alertService.message("Atenção", "Ponto de retrabalho obrigatório quando houver tipo de retrabalho");
+        await this._notificationService.warning("Atenção", "Ponto de retrabalho obrigatório quando houver tipo de retrabalho");
         return;
       }
 
       if (ticketDetalhesForm.tipoRetrabalho == null && ticketDetalhesForm.pontosRetrabalho > 0) {
         this.tabSelecionada = 'detalhes';
-        await this._alertService.message("Atenção", "Tipo de retrabalho obrigatório quando houver ponto de retrabalho");
+        await this._notificationService.warning("Atenção", "Tipo de retrabalho obrigatório quando houver ponto de retrabalho");
         return;
       }
 
       if (ticketDetalhesForm.tipoRetrabalho != null) {
         if (ticketDetalhesForm.tipoRetrabalho != TicketConst.TIPO_ERRO && StringUtil.trim(ticketDetalhesForm.observacaoRetrabalho) == "") {
           this.tabSelecionada = 'detalhes';
-          await this._alertService.message("Atenção", "Campo observação retrabalho obrigatório quando o tipo de retrabalho for diferente de erro");
+          await this._notificationService.warning("Atenção", "Campo observação retrabalho obrigatório quando o tipo de retrabalho for diferente de erro");
           return;
         }
       }
 
       //duplicado
-      if (ticketDetalhesForm.pontosRetrabalho > 0 && ticketDetalhesForm.tipoRetrabalho == null) {
+      if (ticketDetalhesForm.pontosRetrabalho > 0 && ticketDetalhesForm.tipoRetrabalho == "") {
         this.tabSelecionada = 'detalhes';
-        await this._alertService.message("Atenção", "Campo Tipo Retrabalho Obrigatório Quando o Ticket Tiver Pontos de Retrabalho");
+        await this._notificationService.warning("Atenção", "Campo Tipo Retrabalho Obrigatório Quando o Ticket Tiver Pontos de Retrabalho");
         return;
       }
 
       if ((this.isNp || this.isErro || this.isTarefa) && (!ticketForm.cmbMilestone || !ticketForm.cmbVersao)) {
-        await this._alertService.message("Atenção", "Dados do projeto obrigatório");
+        await this._notificationService.warning("Atenção", "Dados do projeto obrigatório");
         return;
       }
 
       if ((this.isTarefa || this.isNp) && (Number(ticketForm.cmbPontos) <= 0)) {
-        await this._alertService.message("Atenção!", "Ponto do Ticket obrigatório");
+        await this._notificationService.warning("Atenção!", "Ponto do Ticket obrigatório");
         return;
       }
 
       if (this._revisaoOrigemRetorno == "" && ticketDetalhesForm.revisao == 'sim') {
-        await this._alertService.message("Atenção!", "Não existe revisão para este Ticket. Por favor, informe uma revisão.");
+        await this._notificationService.warning("Atenção!", "Não existe revisão para este Ticket. Por favor, informe uma revisão.");
         return;
       }
       let MENSAGEM_ALTERACOES: string = "'''Alteracoes''' (" + this.usuario.login.toString() + ")";
 
       if (ticketDetalhesForm.revisao == 'nao' && ticketSituacaoForm.txtComentario.length < 10 && this.ticket.comentarios.indexOf(this.usuario.login.toString()) == -1) {
         this.tabSelecionada = 'situacao';
-        await this._alertService.message("Atenção!", "Por favor, informe a solução do Ticket com pelo menos 10 caracteres.");
+        await this._notificationService.warning("Atenção!", "Por favor, informe a solução do Ticket com pelo menos 10 caracteres.");
         return;
       }
     }
 
-    if (ticketDetalhesForm.cmbPrioridade == null) {
+    if (ticketDetalhesForm.cmbPrioridade == "") {
       this.tabSelecionada = 'detalhes';
       await this._alertService.message("Atenção", "Prioridade é campo Obrigatório!");
       return;
     }
 
-    if (ticketDetalhesForm.pesoPlanejadoTeste == null && this.ticket.status != TicketConst.STATUS_CLOSED) {
+    if (ticketDetalhesForm.pesoPlanejadoTeste == "" && this.ticket.status != TicketConst.STATUS_CLOSED) {
       this.tabSelecionada = 'detalhes';
       await this._alertService.message("Atenção", "Peso planejado é campo Obrigatório!");
       return;
@@ -1909,8 +1909,8 @@ export class AlterarTicketComponent{
       this.ticket.status = TicketConst.STATUS_NEW;
       this.ticket.sitant = 16;
 
-      this.confirmaSalvar();
       this.limparDadosDeProjetoPO();
+      this.confirmaSalvar();
     } else if (!this.usuario.equipes[0].equipe.semProjeto) {
       this.projeto = Object.assign(new Projeto(), this.usuario.equipes[0].equipe.projetoAtivo);
       let sprintProjetoAtivoUsuario = await this._ultilitarioService.getSprint(this.dataAtual, this.projeto);
@@ -1938,6 +1938,11 @@ export class AlterarTicketComponent{
     this.formularioDados.controls['cmbMilestone'].setValue("");
     this.formularioDados.controls['cmbVersao'].setValue("");
     this.formularioDados.controls['cmbSprint'].setValue("");
+
+    this.ticket.milestone = "";
+    this.ticket.version = "";
+    this.ticket.sprint = 0;
+
   }
 
   mudarIdTecnico(event: any) {
