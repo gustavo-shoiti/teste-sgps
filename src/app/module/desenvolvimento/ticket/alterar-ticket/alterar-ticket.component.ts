@@ -1229,7 +1229,7 @@ export class AlterarTicketComponent{
       }
       let MENSAGEM_ALTERACOES: string = "'''Alteracoes''' (" + this.usuario.login.toString() + ")";
 
-      if (ticketDetalhesForm.revisao == 'nao' && ticketSituacaoForm.txtComentario.length < 10 && this.ticket.comentarios.indexOf(MENSAGEM_ALTERACOES) == -1) {
+      if (ticketDetalhesForm.revisao == 'nao' && ticketSituacaoForm.txtComentario.length < 10 && this.ticket.comentarios.indexOf(this.usuario.login.toString()) == -1) {
         this.tabSelecionada = 'situacao';
         await this._alertService.message("Atenção!", "Por favor, informe a solução do Ticket com pelo menos 10 caracteres.");
         return;
@@ -1776,7 +1776,7 @@ export class AlterarTicketComponent{
 
   }
 
-  cmbResolverComoTeste_change(): void {
+  cmbResolverComoTeste_change() {
     this.ticket.resolution = this.formularioAbaSituacao.controls['resolverComoNaoTeste'].value;
 
     if(this.formularioAbaSituacao.controls['resolverComoTeste'].value == "wontfix") {
