@@ -671,16 +671,18 @@ export class AlterarTicketComponent{
     }
   }
 
-  rgbAcao_itemClick(event: string) {
+  async rgbAcao_itemClick(event: string) {
     this.atribuirPara = event == "atribuirPara";
     this.reabrirPara = event == "reabrirPara";
     this.resolverComoTeste = event == "resolverComoTeste";
-    this.resolverComoNaoTeste = event == "resolverComoNaoTeste"
+    this.resolverComoNaoTeste = event == "resolverComoNaoTeste";
+
     this.ticket.owner = this.ticket.ownerOld;
     this.ticket.sitant = 0;
     this.ticket.tecnico = 0;
 
     let ticketSituacaoForm = this.formularioAbaSituacao.value;
+    await this.listarVinculoTecnicoProduto();
 
     if (event == "manterNovo") {
       this.ticket.status = TicketConst.STATUS_NEW;
@@ -690,7 +692,6 @@ export class AlterarTicketComponent{
       if (this.resolverComoTeste) {
         this.ticket.sitant = 60;
         this.ticket.teste = "S";
-        this.listarVinculoTecnicoProduto();
         this.ticket.resolution = ticketSituacaoForm.resolverComoTeste;
         this.ticket.tecnico = this.vinculoTecnicoProduto.codTecnicoPreteste;
         this.formularioAbaSituacao.controls['resolverComoTeste'].setValue('fixed');
@@ -725,14 +726,11 @@ export class AlterarTicketComponent{
       this.ticket.status = TicketConst.STATUS_CLOSED;
     } else if (event == "transferirTeste") {
       this.ticket.teste = "S";
-      this.listarVinculoTecnicoProduto();
       this.ticket.sitant = 60;
       this.ticket.tecnico = this.vinculoTecnicoProduto.codTecnicoPreteste;
-    } else if (event == "devolverPara") {
-      this.listarVinculoTecnicoProduto();
-      this.ticket.tecnico = this.vinculoTecnicoProduto.codTecnicoBacklog;
-      this.ticket.sitant = 6;
-
+    } else if (event == "devolverParaPO") {
+      this.ticket.status = TicketConst.STATUS_NEW;
+      this.ticket.sitant = 16;
     }
     else if (event == "reabrir") {
       this.ticket.status = TicketConst.STATUS_REOPENED;
@@ -1040,7 +1038,7 @@ export class AlterarTicketComponent{
     try {
       let res = await this._vinculoTecnicoProdutoService.localizar(this.formularioDados.controls['txtProduto'].value, this.formularioDados.controls['cmbMilestone'].value);
 
-      if (res != null) {
+      if (AmfUtil.validarResponse(res)) {
         this.vinculoTecnicoProduto = Object.assign(new VinculoTecnicoProduto(), res.data.body);
       }
     } catch (e: any) {
@@ -1794,6 +1792,7 @@ export class AlterarTicketComponent{
     let ticketForm = this.formularioDados.value;
     let ticketSituacaoForm = this.formularioAbaSituacao.value;
     let ticketDetalhesForm = this.formularioAbaDetalheTicket.value;
+    await this.listarVinculoTecnicoProduto();
 
     if (this.apenasVisualizar) {
       if (this.ticket.status == TicketConst.STATUS_CLOSED && this.versaoTicketInicial != this.ticket.version) {
@@ -1896,7 +1895,6 @@ export class AlterarTicketComponent{
     if ((ticketSituacaoForm.rbgAcao == 'resolverComoTeste' || ticketSituacaoForm.rbgAcao == 'transferirTeste')) {
       this.ticket.teste = "S";
       this.transferirTecnico = 1;
-      this.listarVinculoTecnicoProduto();
       this.ticket.tecnico = this.vinculoTecnicoProduto.codTecnicoPreteste;
       this.ticket.sitant = 60;
       this.salvarSituacao = true;
@@ -1904,12 +1902,13 @@ export class AlterarTicketComponent{
     } else if (ticketSituacaoForm.rbgAcao == 'resolverComoNaoTeste') {
       this.confirmaSalvar();
       this.salvarSituacao = true;
-    } else if (ticketSituacaoForm.rbgAcao == 'devolverPara') {
-      this.transferirTecnico = 1;
-      this.listarVinculoTecnicoProduto();
-      this.ticket.tecnico = this.vinculoTecnicoProduto.codTecnicoBacklog;
-      this.ticket.sitant = 6;
+    } else if (ticketSituacaoForm.rbgAcao == 'devolverParaPO') {
+      this.transferirTecnico = 2;
       this.salvarSituacao = true;
+
+      this.ticket.status = TicketConst.STATUS_NEW;
+      this.ticket.sitant = 16;
+
       this.confirmaSalvar();
       this.limparDadosDeProjetoPO();
     } else if (!this.usuario.equipes[0].equipe.semProjeto) {
@@ -1948,7 +1947,6 @@ export class AlterarTicketComponent{
   }
 
   async confirmaSalvar() {
-    await this.carregaObjetoTicket();
     this.habilitaBotoeSalvar(true)
     try {
       await this._ticketService.alterarTicket(this.ticket, this.salvarSituacao, this.transferirTecnico);
