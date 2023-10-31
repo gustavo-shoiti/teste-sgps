@@ -79,6 +79,7 @@ import { HoraMaskDirective } from './diretiva/hora-mask-directive';
 import { CadastroParametroComponent } from '../module/sistema/cadastro-parametro/cadastro-parametro.component';
 import { DepartamentoParametroComnent } from '../module/sistema/cadastro-parametro/departamentoParametro.component';
 import { AcessoRapidoBarComponent } from '../component/acesso-rapido-bar/acesso-rapido-bar.component';
+import { TelaCadastroQuestionarioDeAlteracaoDeOutraEquipeComponent } from '../module/desenvolvimento/ticket/alterar-ticket/tela-cadastro-questionario-de-alteracao-de-outra-equipe/tela-cadastro-questionario-de-alteracao-de-outra-equipe.component';
 
 
 @NgModule({
@@ -154,7 +155,8 @@ import { AcessoRapidoBarComponent } from '../component/acesso-rapido-bar/acesso-
     HoraMaskDirective,
     CadastroParametroComponent,
     DepartamentoParametroComnent,
-    AcessoRapidoBarComponent
+    AcessoRapidoBarComponent,
+    TelaCadastroQuestionarioDeAlteracaoDeOutraEquipeComponent
   ],
   imports: [
     CommonModule,

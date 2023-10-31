@@ -136,9 +136,9 @@ export class ApontamentoHorasComponent {
       this.idUsuario = this._usuario.id.toString();
     }
 
-    this.listarUsuarios();
+    await this.listarUsuarios();
     await this.dataAtualServidor();
-    this.horaFinalAtualServidor();
+    await this.horaFinalAtualServidor();
 
     this.apenasVisualizar = false;
     this.visualizarIcones = true;
@@ -825,9 +825,9 @@ export class ApontamentoHorasComponent {
       this.arrayApontamentosHoje = new Array();
       return;
     }
-    
+
     await this.permissoesOutros();
-    
+
     let diaSelecionadoString = this.formulario.controls['dtData'].value;
 
     let filtroTecnico: Filtro = new Filtro(FiltroConst.APONTAMENTO_ID_USUARIO, this.formulario.controls['cmbUsuario'].value);
@@ -1071,6 +1071,13 @@ export class ApontamentoHorasComponent {
 
   closed() {
     this.visible = false;
+  }
+
+  limparCampos(){
+    this._cmbProjeto = [];
+    this._cmbUsuarios = [];
+    this.cmbAtividadeApontamentoOptions = [];
+    this.gdApontamentosDia = [];
   }
 
   private async carregartickets() {

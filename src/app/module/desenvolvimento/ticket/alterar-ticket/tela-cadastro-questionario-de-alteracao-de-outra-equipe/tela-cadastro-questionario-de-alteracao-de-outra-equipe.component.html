@@ -1,0 +1,50 @@
+<app-modal-basic #modal [dialogClass]="'modal-lg'">
+  <div class="app-modal-header col row">
+    <div class="col">
+      <label class="col">Questionario de alteração de outra equipe</label>
+    </div>
+    <div class="col-auto align-content-end">
+      <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;" (click)="this.modal.hide()">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+  </div>
+  <div class="app-modal-body">
+    <div class="col">
+      <label for="" class="col-12">
+        {{questao01}}
+      </label>
+      <input type="radio"class="condensed-alinhado col-auto" name="equipe" value="Harbour" [(ngModel)]="rbgQuestao" (change)="perguntaDaQuestao_02()">
+      <label for="">Harbour</label>
+      <input type="radio"class="condensed-alinhado col-auto" name="equipe" value="Fivewin" [(ngModel)]="rbgQuestao" (change)="perguntaDaQuestao_02()">
+      <label for="">Fivewin</label>
+    </div>
+    <div class="col mt-2">
+      <label for="">{{questao02}}</label>
+      <ng-select name="select" class="form-control-sm condensed-select" (change)="cmbExistencia_changeHandler()" [items]="this._cbExistencia" bindLabel="label" bindValue="value" placeholder="Digite para filtrar" [(ngModel)]="cmbExistencia">
+      </ng-select>
+      <ng-select name="select" class="form-control-sm condensed-select" (change)="cmbImplementacao_changeHandler()" *ngIf="cmbImplementacaoVisible" [items]="this._cbImplementacao" bindLabel="label" bindValue="value" placeholder="Digite para filtrar" [(ngModel)]="cmbImplementacao">
+      </ng-select>
+    </div>
+    <div class="col mt-2" *ngIf="txtObservacaoVisible">
+      <label for="">Locais afetados / Observação:</label>
+      <textarea style="height: 10vmin !important; resize: none" class="form-control condensed-text-area"
+      name="txtAtaPreview" [(ngModel)]="txtObservacao"></textarea>
+    </div>
+  </div>
+  <div class="app-modal-footer col">
+    <div class="row">
+      <div class="col-md-6">
+        <button class="btn btn-danger condensed-button col-md-12" (click)="this.modal.hide()">
+          <i class="icofont icofont-minus-circle"></i> Cancelar
+        </button>
+      </div>
+      <div class="col-md-6">
+        <button class="btn btn-primary condensed-button col-md-12"
+          (click)="this.salvar()">
+          <i class="icofont icofont-check-circled"></i> Salvar
+        </button>
+      </div>
+    </div>
+  </div>
+</app-modal-basic>

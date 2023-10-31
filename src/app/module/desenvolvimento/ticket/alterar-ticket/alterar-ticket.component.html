@@ -90,7 +90,7 @@
             </div>
             <div class="col-md-3">
               <ng-select id="cmbSprint" class="condensed-select col form-control-sm" formControlName="cmbSprint"
-                [items]="_sprints" bindLabel="label" bindValue="value">
+                [items]="_sprints" bindLabel="label" bindValue="value" [appendTo]="'div'">
               </ng-select>
             </div>
           </div>
@@ -555,4 +555,5 @@
 </app-card>
 <app-modal-motivo-ponto-alterado #modalMotivoPontoAlterado></app-modal-motivo-ponto-alterado>
 <app-modal-listagem-apontamento #modalListagemApontamento></app-modal-listagem-apontamento>
+<app-tela-cadastro-questionario-de-alteracao-de-outra-equipe #modalQuestionarioAlteracaoOutraEquipe></app-tela-cadastro-questionario-de-alteracao-de-outra-equipe>
 <!-- <app-ordem-servico #telaOrdemServico [abrirModal]="N"></app-ordem-servico> -->

@@ -55,6 +55,7 @@ import { TicketCustom } from 'src/app/model/trac/ticket-custom';
 import { AlertConst } from 'src/app/const/alert-const';
 import { TicketCustomService } from 'src/app/service/web/ticket-custom.service';
 import { UsuarioHistoricoTicket } from 'src/app/model/web/usuario-historico-ticket';
+import { TelaCadastroQuestionarioDeAlteracaoDeOutraEquipeComponent } from './tela-cadastro-questionario-de-alteracao-de-outra-equipe/tela-cadastro-questionario-de-alteracao-de-outra-equipe.component';
 
 @Component({
   selector: 'app-alterar-ticket',
@@ -66,6 +67,7 @@ export class AlterarTicketComponent{
   @ViewChild('modalListagemApontamento') modalListagemApontamento!: ModalListagemApontamentoComponent;
   @ViewChild('modalMotivoPontoAlterado') modalMotivoPontoAlterado!: ModalMotivoPontoAlteradoComponent;
   @ViewChild("txtTicketHTML") txtTicketHTML!: ElementRef<HTMLInputElement>;
+  @ViewChild("modalQuestionarioAlteracaoOutraEquipe") modalQuestionarioAlteracaoOutraEquipe!: TelaCadastroQuestionarioDeAlteracaoDeOutraEquipeComponent;
 
   isErro: boolean = false;
   isNp: boolean = false;
@@ -574,7 +576,7 @@ export class AlterarTicketComponent{
       let res = await this._revisionService.localizar(formularioAbaDetalheTicket.txtRevisaoOrigemRetorno);
       let revisaoOrigemRetorno = res.data.body;
 
-      if(revisaoOrigemRetorno.ticket == this.ordemServico.id){
+      if(revisaoOrigemRetorno && revisaoOrigemRetorno.ticket == this.ordemServico.id){
         this.formularioAbaDetalheTicket.controls['txtRevisaoOrigemRetorno'].setValue("");
         this._notificationService.error(AlertConst.TITLE_DEFAULT, "Esta revisão se refere ao ticket aberto. Por favor, informar revisão do ticket que gerou o erro.");
         return;
@@ -1018,12 +1020,9 @@ export class AlterarTicketComponent{
   async listarRevisoes() {
     this.revisoes = "";
     let filtros = new Array<Filtro>();
-    let filtroRevisao: Filtro;
 
     try {
-
-      filtroRevisao = new Filtro(FiltroConst.REVISION_MESSAGE, this.codOrd.toString());
-      filtros.push(filtroRevisao);
+      filtros.push(new Filtro(FiltroConst.REVISION_MESSAGE, this.codOrd.toString()));
       let res = await this._revisionService.listar(filtros);
       this.revisoes = Object.assign(new String, res.data.body);
 
@@ -1223,7 +1222,7 @@ export class AlterarTicketComponent{
         return;
       }
 
-      if (this._revisaoOrigemRetorno == "" && ticketDetalhesForm.revisao == 'sim') {
+      if (this.revisoes == "" && ticketDetalhesForm.revisao == 'sim') {
         await this._notificationService.warning("Atenção!", "Não existe revisão para este Ticket. Por favor, informe uma revisão.");
         return;
       }
@@ -1260,7 +1259,7 @@ export class AlterarTicketComponent{
       if(AmfUtil.validarResponse(resp)){
         let verifica = resp.data.body;
         if (verifica.questionario != null) {
-          await this._alertService.message("Atenção", "Tela Cadastro Questionario de Alteração de outra Equipe não esta construida");
+          this.abrirTelaCadastroQuestionarioDeAlteracaoDeOutraEquipe()
         } else if (verifica.mensagem == true) {
           this.verificaRetrabalho();
         } else {
@@ -1278,6 +1277,12 @@ export class AlterarTicketComponent{
     } finally{
       this.habilitaBotoeSalvar(false)
     }
+  }
+
+  private abrirTelaCadastroQuestionarioDeAlteracaoDeOutraEquipe(){
+    this.modalQuestionarioAlteracaoOutraEquipe.carrega(Number(this.ticket.id));
+    this.modalQuestionarioAlteracaoOutraEquipe.telaAnterior = this;
+    this.modalQuestionarioAlteracaoOutraEquipe.open();
   }
 
   async verificaRetrabalho() {
@@ -1766,24 +1771,24 @@ export class AlterarTicketComponent{
   }
 
   cmbResolverComo_change() {
-    this.ticket.resolution = this.formularioAbaSituacao.controls['resolverComoNaoTeste'].value;
+    // this.ticket.resolution = this.formularioAbaSituacao.controls['resolverComoNaoTeste'].value;
 
-    if(this.formularioAbaSituacao.controls['resolverComoNaoTeste'].value == "wontfix") {
-      this.formularioAbaDetalheTicket.controls['revisao'].setValue("nao");
-    }else {
-      this.formularioAbaDetalheTicket.controls['revisao'].setValue("sim");
-    }
+    // if(this.formularioAbaSituacao.controls['resolverComoNaoTeste'].value == "wontfix") {
+    //   this.formularioAbaDetalheTicket.controls['revisao'].setValue("nao");
+    // }else {
+    //   this.formularioAbaDetalheTicket.controls['revisao'].setValue("sim");
+    // }
 
   }
 
   cmbResolverComoTeste_change() {
-    this.ticket.resolution = this.formularioAbaSituacao.controls['resolverComoNaoTeste'].value;
+    // this.ticket.resolution = this.formularioAbaSituacao.controls['resolverComoNaoTeste'].value;
 
-    if(this.formularioAbaSituacao.controls['resolverComoTeste'].value == "wontfix") {
-      this.formularioAbaDetalheTicket.controls['revisao'].setValue("nao");
-    }else {
-      this.formularioAbaDetalheTicket.controls['revisao'].setValue("sim");
-    }
+    // if(this.formularioAbaSituacao.controls['resolverComoTeste'].value == "wontfix") {
+    //   this.formularioAbaDetalheTicket.controls['revisao'].setValue("nao");
+    // }else {
+    //   this.formularioAbaDetalheTicket.controls['revisao'].setValue("sim");
+    // }
   }
 
   async salvar() {
@@ -2030,8 +2035,8 @@ export class AlterarTicketComponent{
     this.txtTarefa = (this.ticket.tarefa == "" ? "" : "\n") + this.txtTarefa + "\n" + "Considerar requisitos.";
   }
 
-  incrementaComentarioNoTicket(comentario: String) {
-    this.formularioAbaSituacao.controls['txtComentario'].setValue(this.formularioAbaSituacao.controls['txtComentario'].value + comentario);
+  incrementaComentarioNoTicket(comentario: string) {
+    this.ticket.comentario += comentario;
   }
 
   async listarHistoricoTicketsUsuario() {
