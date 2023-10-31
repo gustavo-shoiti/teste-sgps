@@ -77,18 +77,23 @@
   text-decoration: none;
 }
 
-.submenu li:hover{
-  background-color: #0e82c8;
+.submenu .submenu-item:hover{
+  background-color: #005090;
   border-radius: 5px;
   cursor: pointer;
+  .submenu-item-label {
+    color: white;
+  }
 }
 
 .submenu-subitem li:hover{
-  background-color: #0e82c8;
+  background-color: #005090;
   border-radius: 5px;
   cursor: pointer;
+  a {
+    color: white;
+  }
 }
-
 
 .dropdown-toggle {
   text-decoration: none;
