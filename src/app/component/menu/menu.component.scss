@@ -14,6 +14,7 @@
   display: inline-block;
   margin-right: 20px;
   color: white;
+  cursor: pointer;
 }
 
 .submenu {
@@ -22,7 +23,6 @@
   top: 100%;
   left: 0;
   background-color: white;
-  border: 1px solid #ddd;
   list-style: none;
   padding: 0;
   margin: 0;
@@ -56,7 +56,6 @@
   top: 0px;
   left: 100%;
   background-color: white;
-  border: 1px solid #ddd;
   list-style: none;
   padding: 0;
   margin: 0;
@@ -74,19 +73,22 @@
 }
 
 .submenu-subitem li a {
-  color: #333;
+  color: rgb(0, 0, 0);
   text-decoration: none;
 }
 
-.submenu li:hover {
-  background-color: #d5e5ed;
+.submenu li:hover{
+  background-color: #0e82c8;
+  border-radius: 5px;
   cursor: pointer;
 }
 
-.submenu-subitem li:hover {
-  background-color: #d5e5ed;
+.submenu-subitem li:hover{
+  background-color: #0e82c8;
+  border-radius: 5px;
   cursor: pointer;
 }
+
 
 .dropdown-toggle {
   text-decoration: none;

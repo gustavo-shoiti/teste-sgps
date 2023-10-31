@@ -17,10 +17,14 @@ body {
     background-size: cover;
 }
 
+.ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-marked {
+  background-color: #0e82c8 !important;
+  color: white;
+}
+
 .form-control-sm {
     font-size: 10px;
 }
-
 
 .condensed-alinhado{
   padding: 0px 5px 0px 5px !important;
@@ -120,7 +124,7 @@ body {
 $altura-atalho: 65px;
 
 .card-body{
-  max-height: calc(100vh - 140px - $altura-atalho) !important; 
+  max-height: calc(100vh - 140px - $altura-atalho) !important;
   overflow: auto;
   overflow-x: hidden;
 }
@@ -128,7 +132,7 @@ $altura-atalho: 65px;
 .ellipsisText{
   max-width: 30vh;
   text-overflow: ellipsis;
-  white-space: nowrap; 
+  white-space: nowrap;
   overflow: hidden;
 }
 
