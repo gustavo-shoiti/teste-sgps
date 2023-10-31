@@ -26,7 +26,6 @@
   list-style: none;
   padding: 0;
   margin: 0;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   text-decoration: none;
   list-style-type: none;
   width:max-content;
@@ -78,7 +77,7 @@
 }
 
 .submenu .submenu-item:hover{
-  background-color: #005090;
+  background-color: #324D59;
   border-radius: 5px;
   cursor: pointer;
   .submenu-item-label {
@@ -87,7 +86,7 @@
 }
 
 .submenu-subitem li:hover{
-  background-color: #005090;
+  background-color: #324D59;
   border-radius: 5px;
   cursor: pointer;
   a {
