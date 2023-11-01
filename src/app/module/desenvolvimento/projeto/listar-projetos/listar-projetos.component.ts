@@ -119,7 +119,7 @@ export class ListarProjetosComponent{
 
   copiar(row: any) {
     this._homeComponent.novoProjeto.apenasVisualizar = false;
-    this._homeComponent.novoProjeto.localizar(row.id)
+    this._homeComponent.novoProjeto.localizar(row.id, true)
     this._homeComponent.novoProjeto.title = "Novo Projeto";
     this._homeComponent.novoProjeto.open();
   }

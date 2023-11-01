@@ -1,6 +1,6 @@
 export const environment = {
   production: false,
-  version: '1.3.5-beta2',
+  version: '1.3.6-beta2',
   urlAnexo: 'http://localhost/SGPSWeb/',
   urlHost: 'http://sgps.sgsistemas.com.br/SGPSWeb',
   urlAmf: 'http://localhost/SGPSWeb/libs/amfphp/gateway.php',

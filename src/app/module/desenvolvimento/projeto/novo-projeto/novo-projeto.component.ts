@@ -1,6 +1,5 @@
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { Component, ViewChild } from '@angular/core';
-import { TableUtil } from 'src/app/util/table-util';
+import { Component} from '@angular/core';
 import { TracService } from 'src/app/service/web/trac.service';
 import { Projeto } from 'src/app/model/web/projeto';
 import { UsuarioService } from 'src/app/service/web/usuario.service';
@@ -18,7 +17,6 @@ import { AgendamentoGeralDesenvolvimentoService } from 'src/app/service/web/agen
 import { ProjetoService } from 'src/app/service/web/projeto.service';
 import { FiltroConst } from 'src/app/const/filtro-const';
 import { ModatpService } from 'src/app/service/sgps/modatp.service';
-import { CardComponent } from 'src/app/shared/card/card.component';
 import { AmfUtil } from 'src/app/util/amf-util';
 
 @Component({
@@ -819,6 +817,9 @@ export class NovoProjetoComponent{
       if (res != null) {
         let milestoneExiste: Boolean = false;
         this.projeto = Object.assign(new Projeto(), res.data.body);
+        if(copiar){
+          this.projeto.id = 0;
+        }
         for (let i = 0; i < this._milestone.length; i++) {
           if (this._milestone[i] == this.projeto.milestoneAtivo) {
             milestoneExiste = true;

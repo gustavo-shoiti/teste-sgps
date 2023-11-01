@@ -1070,10 +1070,12 @@ export class ApontamentoHorasComponent {
   }
 
   closed() {
+    this.limparCampos()
     this.visible = false;
   }
 
   limparCampos(){
+    this.formulario.reset();
     this._cmbProjeto = [];
     this._cmbUsuarios = [];
     this.cmbAtividadeApontamentoOptions = [];
