@@ -1,5 +1,4 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { Router } from '@angular/router';
 import { NotificationConst } from 'src/app/const/notification-const';
 import { Ticket } from 'src/app/model/trac/ticket';
 import { Auditoria } from 'src/app/model/web/auditoria';
@@ -15,12 +14,12 @@ import { StringUtil } from 'src/app/util/string-util';
 import { TableUtil } from 'src/app/util/table-util';
 
 @Component({
-  selector: 'app-modal-tela-listagem-abrir-os-projeto',
-  templateUrl: './modal-tela-listagem-abrir-os-projeto.component.html',
-  styleUrls: ['./modal-tela-listagem-abrir-os-projeto.component.scss']
+  selector: 'app-tela-listagem-abrir-os-projeto',
+  templateUrl: './tela-listagem-abrir-os-projeto.component.html',
+  styleUrls: ['./tela-listagem-abrir-os-projeto.component.scss']
 })
-export class ModalTelaListagemAbrirOsProjetoComponent implements OnInit {
-  @ViewChild('modal') modal;
+export class TelaListagemAbrirOsProjetoComponent {
+  // @ViewChild('modal') modal;
 
   titulo: String = "";
   tituloFeriado: String = "";
@@ -29,31 +28,24 @@ export class ModalTelaListagemAbrirOsProjetoComponent implements OnInit {
   ordenServico: OrdemServico[] = [];
   _arrayAuditoriaAlarme = new Array();
 
-  feriados: Object[];
+  feriados: any[] = [];
 
-  projeto: Projeto;
-  ticket: Ticket;
+  projeto: Projeto = new Projeto();
+  ticket: Ticket = new Ticket();
 
   loadSave: boolean = false
 
   _tableConfig = TableUtil.getConfig();
 
+  visible = false;
+
   constructor(private _feriadoService: FeriadoService,
     private _ordemServicoService: OrdemServicoService,
     private _alertService: AlertService,
     private _auditoriaService: AuditoriaService,
-    private _router: Router,
     private _notificationService: NotificationService) { }
 
-  ngOnInit() {
-    this.ticket = new Ticket();
-  }
-
-  show(){
-    this.modal.show();
-  }
-
-  openModal(projeto, arrayOrdensServico) {
+  open(projeto: Projeto, arrayOrdensServico: OrdemServico[]) {
     this._arrayOrdensServico = arrayOrdensServico;
     this.carregarInformacoes();
 
@@ -73,10 +65,10 @@ export class ModalTelaListagemAbrirOsProjetoComponent implements OnInit {
 
     this.listarFeriados();
 
-    this.modal.show();
+    this.visible = true;
   }
 
-  mudarData(row, data) {
+  mudarData(row: any, data: string) {
     let descricaoOS: String = "";
     this._arrayOrdensServico.forEach(ordenServico => {
 
@@ -92,13 +84,13 @@ export class ModalTelaListagemAbrirOsProjetoComponent implements OnInit {
   async listarFeriados() {
     try {
       let res = await this._feriadoService.listarParaApontamento(this.projeto.dtInicioProj, this.projeto.dtFimProj);
-      this.feriados = res.data.body;      
+      this.feriados = res.data.body;
       this.tituloFeriado = "";
       if(this.feriados.length > 0){
         this.onResultListarFeriados();
       }
-    } catch (e) {
-      console.log(e);
+    } catch (e: any) {
+      console.error(e);
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
     }
   }
@@ -112,7 +104,7 @@ export class ModalTelaListagemAbrirOsProjetoComponent implements OnInit {
     }
   }
 
-  carregarInformacoes(): void {
+  carregarInformacoes() {
     if (this._arrayOrdensServico.length == 0) {
       return;
     }
@@ -121,18 +113,14 @@ export class ModalTelaListagemAbrirOsProjetoComponent implements OnInit {
 
   async btnAbrirOS_clickHandler() {
     this.loadSave = true;
-    // this._arrayOrdensServico.forEach(element => {
-    //   element.data = "";
-    // });
-
     try {
       await this._ordemServicoService.salvarLista(this._arrayOrdensServico);
       this.onResultSalvar();
 
-    } catch (e) {
+    } catch (e: any) {
       this.loadSave = false;
+      console.error(e);
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
-      console.log(e);
     }
   }
 
@@ -155,8 +143,8 @@ export class ModalTelaListagemAbrirOsProjetoComponent implements OnInit {
   async salvaAuditoriaAlarme() {
     try {
       await this._auditoriaService.salvar(this._arrayAuditoriaAlarme);
-    }catch(e) {      
-      console.log(e);
+    }catch(e: any) {
+      console.error(e);
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
     } finally {
       this.loadSave = false;
@@ -165,12 +153,12 @@ export class ModalTelaListagemAbrirOsProjetoComponent implements OnInit {
     }
 }
 
-  onGetMessages(): any {
+  onGetMessages() {
     return TableUtil.getMessagesDefault();
   }
 
-  hide(): void {
-    this.modal.hide();
+  hide() {
+    this.visible = false;
     this._arrayOrdensServico = [];
 
   }

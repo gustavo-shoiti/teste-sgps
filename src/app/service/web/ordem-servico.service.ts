@@ -39,7 +39,7 @@ export class OrdemServicoService extends AmfAbstractService<ResponseAmf> {
     return super.invoke('salvar', [ordemservico]);
   }
 
-  salvarLista(ordensServico: OrdemServico) {
+  salvarLista(ordensServico: OrdemServico[]) {
     return super.invoke('salvarLista', [ordensServico]);
   }
 

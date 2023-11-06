@@ -23,18 +23,22 @@ import { Suptec } from 'src/app/model/sgps/suptec';
 import { Protec } from 'src/app/model/sgps/protec';
 import { TipoAtendimento } from 'src/app/const/tipo-atendimento';
 import { ProjetoUtil } from 'src/app/util/projeto-util';
-import { ModalTelaListagemAbrirOsProjetoComponent } from './modal-tela-listagem-abrir-os-projeto/modal-tela-listagem-abrir-os-projeto.component';
+import { TelaListagemAbrirOsProjetoComponent } from './tela-listagem-abrir-os-projeto/tela-listagem-abrir-os-projeto.component';
 import { Router } from '@angular/router';
+import { ModalBasicComponent } from 'src/app/shared/modal-basic/modal-basic.component';
+import { AlertConst } from 'src/app/const/alert-const';
+import { AmfUtil } from 'src/app/util/amf-util';
 
 @Component({
   selector: 'app-tela-filtro-abrir-os-projeto',
   templateUrl: './tela-filtro-abrir-os-projeto.component.html',
   styleUrls: ['./tela-filtro-abrir-os-projeto.component.scss']
 })
-export class TelaFiltroAbrirOsProjetoComponent implements OnInit {
-  @ViewChild('modal') modal;
-  @ViewChild('modalTelaAbririOSProjeto') modalTelaAbririOSProjeto: ModalTelaListagemAbrirOsProjetoComponent;
-  formulario: FormGroup;
+export class TelaFiltroAbrirOsProjetoComponent {
+  @ViewChild('modal') modal!: ModalBasicComponent;
+  // @ViewChild('modalTelaAbririOSProjeto') modalTelaAbririOSProjeto: ModalTelaListagemAbrirOsProjetoComponent;
+  @ViewChild('telaListagemAbrirOsProjeto', {static: false}) telaListagemAbrirOsProjeto!: TelaListagemAbrirOsProjetoComponent;
+  formulario!: FormGroup;
 
   private FORMATO_DATA_YYYYMMDD_BARRA: String = "YYYY/MM/DD";
   private FORMATO_DATA_DDMMYY_BARRA: String = "DD/MM/YY";
@@ -44,22 +48,23 @@ export class TelaFiltroAbrirOsProjetoComponent implements OnInit {
   titulo = 'Selecione o Apontamento';
 
   arrayOrdensServico = new Array();
-  selectedProjeto = new Projeto;
+  selectedProjeto = "";
   projeto = new Projeto();
   feriados = Array();
 
-  feriadoProjetoAnterior: Feriado;
-  feriadoProjetoAtual: Feriado;
-  usuario: Usuario;
-  equipe: Equipe;
+  feriadoProjetoAnterior!: Feriado;
+  feriadoProjetoAtual!: Feriado;
+  usuario = new Usuario;
+  equipe = new Equipe;
 
-  selectEquipes: UsuarioEquipe[] = [];
-  selectedEquipe: UsuarioEquipe = null;
+  selectEquipes = new Array();
+  selectedEquipe = "";
   equipes: UsuarioEquipe[] = [];
   projetos: Projeto[] = [];
+  projetosOptions = new Array();
   tickets: Ticket[] = [];
 
-  isCopiarProjetoAnterior;
+  isCopiarProjetoAnterior: boolean = false;
 
   constructor(
     private _usuarioStorage: UsuarioStorageService,
@@ -73,7 +78,7 @@ export class TelaFiltroAbrirOsProjetoComponent implements OnInit {
 
   }
 
-  ngOnInit() {
+  open() {
     this.usuario = this._usuarioStorage.get();
     this.carregarEquipes();
     this.modal.show();
@@ -85,19 +90,28 @@ export class TelaFiltroAbrirOsProjetoComponent implements OnInit {
   }
 
   private popularCmbEquipes() {
+    let equipeUsuario = new Array<UsuarioEquipe>();
     for (let equipe of this.equipes) {
-      this.selectEquipes.push(equipe);
+      equipeUsuario.push(equipe);
     }
 
-    this.selectedEquipe = this.selectEquipes[1];
+    this.selectEquipes = equipeUsuario.map(
+      (equipe: any) => ({'label':equipe.equipe.descricao, 'value':equipe.equipe.id})
+    );
+
+    this.selectedEquipe = equipeUsuario[0].equipe.id.toString();
+
+    this.cmbEquipe_changeHandler();
   }
 
-  private cmbEquipe_changeHandler() {
+  cmbEquipe_changeHandler() {
     if (this.selectedEquipe == null) {
       return;
     }
 
-    if (this.selectedEquipe.id != 0) {
+    let equipe = this.equipes.find(equipe => equipe.equipe.id == Number(this.selectedEquipe)) || new UsuarioEquipe();
+
+    if (equipe.equipe.id != 0) {
       this.carregarProjetosEquipe();
     }
   }
@@ -106,39 +120,47 @@ export class TelaFiltroAbrirOsProjetoComponent implements OnInit {
     let filtros: Filtro[] = [];
     let filtro: Filtro;
 
-    filtro = new Filtro(FiltroConst.PROJETO_ID_EQUIPE, this.selectedEquipe.equipe.id.toString());
+    filtro = new Filtro(FiltroConst.PROJETO_ID_EQUIPE, this.selectedEquipe);
     filtros.push(filtro);
 
     let res = await this._projetoService.listarAbertos(filtros);
     this.projetos = res.data.body;
+
+    this.projetosOptions = res.data.body.map(
+      (milestone: any) => ({'label':milestone.milestoneAtivo, 'value':milestone.id})
+    );
   }
 
-  private async cmbProjeto_changeHandler() {
+  async cmbProjeto_changeHandler() {
     this.listarFeriados();
     try {
-      let res = await this._equipeService.localizar(this.selectedProjeto.fkIdWebEquipe);
-
-      if (res.data.body != null) {
+      let res = await this._equipeService.localizar(Number(this.selectedEquipe));
+      if (AmfUtil.validarResponse(res)) {
         this.equipe = res.data.body as Equipe;
       } else {
         this.equipe = new Equipe;
       }
-    } catch (e) {
-      console.log(e);
+    } catch (e: any) {
+      console.error(e);
+      this._notificationService.error(AlertConst.TITLE_DEFAULT, e.message)
     }
   }
 
   private async listarFeriados() {
     try {
-      let res = await this._feriadoService.listarParaApontamento(this.selectedProjeto.dtInicioProj, this.selectedProjeto.dtFimProj);
+
+      let projeto = this.projetos.find(projeto => projeto.id == Number(this.selectedProjeto)) || new Projeto();
+
+      let res = await this._feriadoService.listarParaApontamento(projeto.dtInicioProj, projeto.dtFimProj);
 
       this.feriados = res.data.body;
-    } catch (e) {
-      console.log(e);
+    } catch (e: any) {
+      console.error(e);
+      this._notificationService.error(AlertConst.TITLE_DEFAULT, e.message)
     }
   }
 
-  private validarCampos() {
+  validarCampos() {
 
     if (!this.selectedEquipe) {
       this._notificationService.warning(NotificationConst.TITLE_WARNING, `Existe campos invalidos`);
@@ -154,14 +176,12 @@ export class TelaFiltroAbrirOsProjetoComponent implements OnInit {
   }
 
   private visualizarOS() {
-    this.projeto = this.selectedProjeto;
-
+    this.projeto = this.projetos.find(projeto => projeto.id == Number(this.selectedProjeto)) || new Projeto();
     if (this.equipe.id == 0) {
       this._alertService.message(`Atenção!`, `Este projeto não está associado a uma Equipe.`);
       return;
     }
 
-    //Manter ordenacao conforme requisito da O.S. #364390
     let arraySP12 = new Array();
     let arrayRetrospectiva = new Array();
     let arrayReview = new Array();
@@ -234,8 +254,7 @@ export class TelaFiltroAbrirOsProjetoComponent implements OnInit {
     }
 
     let baselinesCriadas: Boolean = false;
-    let SprintAtual: number;
-    let dataBaseline: Date;
+    let SprintAtual: number = 0;
 
     for (let d: number = 0; d < datasBaselineNaoRepetidas.length; d++) {
       let dataBaseline: Date = datasBaselineNaoRepetidas[d];
@@ -259,14 +278,14 @@ export class TelaFiltroAbrirOsProjetoComponent implements OnInit {
     }
 
     dataInicial = new Date(DateField.dateToString(new Date(this.projeto.dtInicioProj), this.FORMATO_DATA_YYYYMMDD_BARRA, this.projeto.dtInicioProj).toString());
-    let dataAtual: String;
-    let dataBaselineString: string;
+    let dataAtual: string = "";
+    let dataBaselineString: string = "";
 
-    let baselineAtual: String;
-    let baselineAnterior: String;
+    let baselineAtual: string = "";
+    let baselineAnterior: string = "";
 
-    let numeroBaseline: String;
-    let numeroBaselineAnterior: String;
+    let numeroBaseline: string = "";
+    let numeroBaselineAnterior: string = "";
 
     let sprint: number;
     let SprintAnterior: number;
@@ -277,8 +296,8 @@ export class TelaFiltroAbrirOsProjetoComponent implements OnInit {
       //o -1 é para representar os indices do array de baselines... (0, 1, 2 e 3)
       sprint = Number(ProjetoUtil.getSprint(dataInicial, this.projeto)) - 1;
 
-      dataBaselineString = DateField.dateToString(datasBaseline[sprint], this.FORMATO_DATA_DDMMYY_BARRA, datasBaseline[sprint].toLocaleDateString('pt-BR', {timeZone: 'UTC'})).toString();
-      dataAtual = DateField.dateToString(new Date(dataInicial), this.FORMATO_DATA_DDMMYY_BARRA, datasBaseline[sprint].toLocaleDateString('pt-BR', {timeZone: 'UTC'})).toString();
+      dataBaselineString = DateField.dateToString(datasBaseline[sprint], this.FORMATO_DATA_DDMMYY_BARRA, datasBaseline[sprint].toLocaleDateString('pt-BR', { timeZone: 'UTC' }));
+      dataAtual = DateField.dateToString(new Date(dataInicial), this.FORMATO_DATA_DDMMYY_BARRA, datasBaseline[sprint].toLocaleDateString('pt-BR', { timeZone: 'UTC' })).toString();
 
       if (this.projeto.qtdeBaseline == 1) {
         numeroBaseline = "BE";
@@ -378,11 +397,11 @@ export class TelaFiltroAbrirOsProjetoComponent implements OnInit {
 
     // Adianta uma semana no fim do projeto para criar as O.S. da semana seguinte
     dataFinal.setDate(dataFinal.getDate() + 7);
-    dataBaselineString = DateField.dateToString(new Date(datasBaseline[datasBaseline.length - 1]), this.FORMATO_DATA_DDMMYY_BARRA, datasBaseline[datasBaseline.length - 1].toLocaleDateString('pt-BR', {timeZone: 'UTC'}));
+    dataBaselineString = DateField.dateToString(new Date(datasBaseline[datasBaseline.length - 1]), this.FORMATO_DATA_DDMMYY_BARRA, datasBaseline[datasBaseline.length - 1].toLocaleDateString('pt-BR', { timeZone: 'UTC' }));
 
     while (FunctionsUtil.diasDeDiferenca(new Date(dataInicial), new Date(dataFinal)) >= 0) {
 
-      dataAtual =  (DateField.dateToString(new Date(dataInicial), this.FORMATO_DATA_YYYYMMDD_BARRA, dataInicial.toString()));
+      dataAtual = (DateField.dateToString(new Date(dataInicial), this.FORMATO_DATA_YYYYMMDD_BARRA, dataInicial.toString()));
 
       if (dataInicial.getDay() == diaRetrospectiva) {
         arrayRetrospectiva.push(this.criarOrdemServico(SprintAtual, FunctionsUtil.removeAcentos("RETROSPECTIVA - " + this.projeto.milestoneAtivo + " - BASELINE " + baselineAtual + " - "), dataBaselineString, dataAtual));
@@ -427,7 +446,7 @@ export class TelaFiltroAbrirOsProjetoComponent implements OnInit {
     this.verificarOSAbertas();
   }
 
-  private criarArrayOrdemServico(arrayOrdemServico) {
+  private criarArrayOrdemServico(arrayOrdemServico: any[]) {
     arrayOrdemServico.forEach(itens => {
       this.arrayOrdensServico.push(itens);
     });
@@ -457,7 +476,7 @@ export class TelaFiltroAbrirOsProjetoComponent implements OnInit {
 
     // Colocar 0 se for menos que 10
     suptec.hora = (agora.getHours() > 9 ? agora.getHours() : "0" + (agora.getHours())) + ":" + (agora.getMinutes() > 9 ? agora.getMinutes() : "0" + (agora.getMinutes()));
-    agora = null;
+    agora = new Date("");
 
     //Protec
     let protec: Protec = new Protec();
@@ -467,10 +486,10 @@ export class TelaFiltroAbrirOsProjetoComponent implements OnInit {
 
     //Ticket
     let ticket: Ticket = new Ticket();
-    if(ordemServico.id) {
+    if (ordemServico.id) {
       ticket.id = ordemServico.id;
-    }else {
-      ticket.id = null;
+    } else {
+      ticket.id = 0;
     }
     ticket.type = Ticket.TIPO_ATA;
     ticket.owner = this.projeto.nomeTecnico;
@@ -515,8 +534,9 @@ export class TelaFiltroAbrirOsProjetoComponent implements OnInit {
 
       this.onResultVerificarOSAbertas();
 
-    } catch (e) {
-      console.log(e);
+    } catch (e: any) {
+      console.error(e);
+      this._notificationService.error(AlertConst.TITLE_DEFAULT, e.message)
     }
   }
 
@@ -529,13 +549,14 @@ export class TelaFiltroAbrirOsProjetoComponent implements OnInit {
   }
 
   private abrirTelaListagemOSProjeto() {
-    this.modalTelaAbririOSProjeto.openModal(this.projeto, this.arrayOrdensServico);
-
+    this.telaListagemAbrirOsProjeto.open(this.projeto, this.arrayOrdensServico)
     this.arrayOrdensServico = new Array();
+    this.closed()
+
   }
 
   private isFeriado(data: Date): Boolean {
-    let dataConvertida: String = DateField.dateToString(new Date(data), this.FORMATO_DATA_DDMMYYYY_BARRA, data.toLocaleDateString('pt-BR', {timeZone: 'UTC'}));
+    let dataConvertida: String = DateField.dateToString(new Date(data), this.FORMATO_DATA_DDMMYYYY_BARRA, data.toLocaleDateString('pt-BR', { timeZone: 'UTC' }));
     for (let i: number = 0; i < this.feriados.length; i++) {
       if (dataConvertida == this.feriados[i].data) {
         return true;
@@ -544,7 +565,11 @@ export class TelaFiltroAbrirOsProjetoComponent implements OnInit {
     return false;
   }
 
-  private closed(){
-    this._router.navigate(['/home']);
+  closed() {
+    this.selectEquipes = [];
+    this.projetos = [];
+    this.selectedEquipe = "";
+    this.selectedProjeto = "";
+    this.modal.hide()
   }
 }

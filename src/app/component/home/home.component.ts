@@ -28,6 +28,7 @@ import { AcaoComponent } from 'src/app/module/geral/usuarios/acao/acao.component
 import { TelaFiltroApontamentoProjetoComponent } from 'src/app/module/desenvolvimento/apontamento-horas/tela-filtro-apontamento-projeto/tela-filtro-apontamento-projeto.component';
 import { ApontamentoProjetoComponent } from 'src/app/module/desenvolvimento/apontamento-horas/tela-filtro-apontamento-projeto/apontamento-projeto/apontamento-projeto.component';
 import { CadastroParametroComponent } from 'src/app/module/sistema/cadastro-parametro/cadastro-parametro.component';
+import { TelaFiltroAbrirOsProjetoComponent } from 'src/app/module/desenvolvimento/projeto/tela-filtro-abrir-os-projeto/tela-filtro-abrir-os-projeto.component';
 
 @Component({
   selector: 'app-home',
@@ -59,7 +60,8 @@ export class HomeComponent {
   @ViewChild('acao', {static: false}) acao!: AcaoComponent;
   @ViewChild('filtroApontamentoProjeto', {static: false}) filtroApontamentoProjeto!: TelaFiltroApontamentoProjetoComponent;
   @ViewChild('apontamentoProjeto', {static: false}) apontamentoProjeto!: ApontamentoProjetoComponent;
-  @ViewChild('cadastroParametro', {static: false}) cadastroParametro!: CadastroParametroComponent
+  @ViewChild('cadastroParametro', {static: false}) cadastroParametro!: CadastroParametroComponent;
+  @ViewChild('telaFiltroAbrirOsProjeto', {static: false}) telaFiltroAbrirOsProjeto!: TelaFiltroAbrirOsProjetoComponent;
 
   public consideraMonitorOperacoes: boolean = false;
   usuario = new Usuario;
@@ -102,6 +104,6 @@ export class HomeComponent {
     }else{
       this.consideraMonitorOperacoes = true;
     }
-  
+
   }
 }
