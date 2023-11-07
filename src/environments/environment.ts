@@ -1,6 +1,8 @@
+import packageInfo from '../../package.json';
+
 export const environment = {
   production: false,
-  version: '1.3.7-beta2',
+  version: packageInfo.version,
   urlAnexo: 'http://localhost/SGPSWeb/',
   urlHost: 'http://sgps.sgsistemas.com.br/SGPSWeb',
   urlAmf: 'http://localhost/SGPSWeb/libs/amfphp/gateway.php',
