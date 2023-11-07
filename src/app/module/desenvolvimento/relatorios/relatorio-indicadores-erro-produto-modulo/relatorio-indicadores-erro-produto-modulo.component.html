@@ -6,7 +6,7 @@
     <div class="col-auto align-content-end">
       <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;"
         (click)="this.closed()">
-        <span>&Chi;</span>
+        <span class="btn-close" aria-label="Close"></span>
       </button>
     </div>
   </div>
@@ -21,7 +21,7 @@
     </div>
     <div class="row col">
       <label class="col-auto condensed-alinhado">Produto:</label>
-      <ng-select [(ngModel)]="this.produtoSelecionada" [items]="this.filtroProduto" placeholder="Digite para filtrar" 
+      <ng-select [(ngModel)]="this.produtoSelecionada" [items]="this.filtroProduto" placeholder="Digite para filtrar"
       (ngModelChange)="this.marcarDesmarcarProduto()" bindLabel="label" bindValue="value"
       class="form-control-sm condensed-select col">
       </ng-select>

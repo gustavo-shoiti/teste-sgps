@@ -5,7 +5,7 @@
     </div>
     <div class="col-auto align-content-end">
       <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;" (click)="this.modal.hide()">
-        <span aria-hidden="true">&times;</span>
+        <span class="btn-close text-danger" aria-label="Close"></span>
       </button>
     </div>
   </div>
@@ -40,7 +40,7 @@
         </button>
       </div>
       <div class="col-md-6">
-        <button class="btn btn-primary condensed-button col-md-12"
+        <button class="btn btn-success condensed-button col-md-12"
           (click)="this.salvar()">
           <i class="icofont icofont-check-circled"></i> Salvar
         </button>

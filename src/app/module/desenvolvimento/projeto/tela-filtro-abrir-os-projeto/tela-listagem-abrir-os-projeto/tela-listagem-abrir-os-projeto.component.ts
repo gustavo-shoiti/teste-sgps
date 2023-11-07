@@ -68,6 +68,9 @@ export class TelaListagemAbrirOsProjetoComponent {
     this.visible = true;
   }
 
+  onActivate(row: any){
+
+  }
   mudarData(row: any, data: string) {
     let descricaoOS: String = "";
     this._arrayOrdensServico.forEach(ordenServico => {
@@ -93,6 +96,23 @@ export class TelaListagemAbrirOsProjetoComponent {
       console.error(e);
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
     }
+  }
+
+  isFeriado(row: any): boolean{
+    let value = row.ticket.summary?? "";
+
+
+    console.log(value);
+
+    let dataTicket: string = StringUtil.trim( value ).substr( StringUtil.trim( value ).length - 8, StringUtil.trim( value ).length );
+
+    console.log(dataTicket);
+
+    for (let i = 0; i < this.feriados.length; i++) {
+      if(dataTicket == this.feriados[i].data)
+        return true
+    }
+    return false
   }
 
   onResultListarFeriados() {

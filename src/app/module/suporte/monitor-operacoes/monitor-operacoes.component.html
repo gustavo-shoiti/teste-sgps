@@ -6,7 +6,7 @@
     <div class="col-auto align-content-end">
       <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;"
         (click)="closed()">
-        <span >&Chi;</span>
+        <span class="btn-close" aria-label="Close"></span>
       </button>
     </div>
   </div>
@@ -85,9 +85,9 @@
                 </button>
               </div>
               <div class="left" *ngFor="let atendimento of el.ticketsHistorico">
-                <button class="row " [ngStyle]="el.departamentoTecnico == 'Offline' ? {'opacity': '0.2'} : {'opacity': '1'}" [ngClass]="atendimento['tipoAtendimento'] == 'retornoProgramado' && dateCompare(atendimento['dataRetornoProgramado']) > 0 ? 
-                              atendimento.contatoParceiro != 'S' ? 'colorYellow' : 
-                                atendimento.contatoParceiro == 'S' ? 'colorBlue' :  'colorLightGrey' : 
+                <button class="row " [ngStyle]="el.departamentoTecnico == 'Offline' ? {'opacity': '0.2'} : {'opacity': '1'}" [ngClass]="atendimento['tipoAtendimento'] == 'retornoProgramado' && dateCompare(atendimento['dataRetornoProgramado']) > 0 ?
+                              atendimento.contatoParceiro != 'S' ? 'colorYellow' :
+                                atendimento.contatoParceiro == 'S' ? 'colorBlue' :  'colorLightGrey' :
                                   atendimento['tipoAtendimento'] == 'retorno' && atendimento['solicitaLigacao'] ? 'colorLightBlue' : 'colorLightGrey'"
                   style="text-align: left;" (click)="alterarAtendimento(atendimento.fkIdCodord, el.idTecnico, atendimento['tipoAtendimento'])">
                   <img *ngIf="atendimento['tipoAtendimento'] == 'retornoProgramado'" style="width: 40px;" src="{{retornoProgramadoImg}}" alt="">
@@ -97,7 +97,7 @@
                   <img *ngIf="atendimento['tipoAtendimento'] == 'whatsapp'" style="width: 40px;" src="{{whatsappImg}}" alt="">
                   <img *ngIf="atendimento['tipoAtendimento'] == 'retorno'" style="width: 40px;" src="{{retornoImg}}" alt="">
                   <label class="formatLabel" for=""
-                    title="( {{atendimento.fkIdCodord}} ) {{formatarLabel(atendimento['nomeFantasia'])}} - {{calculaQtdeDiasInverso(atendimento)}} - {{calculaQtdeDias(atendimento)}} 
+                    title="( {{atendimento.fkIdCodord}} ) {{formatarLabel(atendimento['nomeFantasia'])}} - {{calculaQtdeDiasInverso(atendimento)}} - {{calculaQtdeDias(atendimento)}}
                     {{atendimento.descricaoOS}}">
                     ( {{atendimento.fkIdCodord}} ) {{formatarLabel(atendimento['nomeFantasia'])}} -
                     {{calculaQtdeDiasInverso(atendimento)}} - {{calculaQtdeDias(atendimento)}}

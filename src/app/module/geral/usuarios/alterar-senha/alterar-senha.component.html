@@ -1,0 +1,59 @@
+<app-modal-basic #modalAlterarSenha [dialogClass]="'modal-lg'">
+  <div class="app-modal-header col row">
+    <div class="col">
+      <label class="col">{{this.titulo}}</label>
+    </div>
+    <div class="col-auto align-content-end">
+      <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;"
+        (click)="closed()">
+        <span class="btn-close" aria-label="Close"></span>
+      </button>
+    </div>
+  </div>
+	<div class="app-modal-body">
+    <form [formGroup]="this.formGroup">
+      <div class="row">
+        <div class="col-md-3">
+          <label for="id">Cód usuário:</label>
+          <input id="id" type="text" class="form-control form-control-sm" formControlName="id" readonly/>
+        </div>
+        <div class="col-md-5" *ngIf='!buscarUsuarios'>
+          <label for="nome">Nome Usuário:</label>
+          <input id="nome" type="text" class="form-control form-control-sm" formControlName="nome" readonly/>
+        </div>
+        <div class="col-md-5" *ngIf='buscarUsuarios'>
+          <label for="nome">Nome Usuário:</label>
+          <ng-select id="nome" class="form-control-sm" [items]="usuarioSelectOptions" formControlName="nome" (click)="this.onChangeNome()"
+            placeholder="Digite para pesquisar" (keyup.enter)="this.onChangeNome()" bindLabel="label" bindValue="value">
+          </ng-select>
+        </div>
+      </div>
+      <div class="row mt-2">
+        <div class="col-md-3">
+          <label for="login">Apelido:</label>
+          <input id="login" type="text" class="form-control form-control-sm" formControlName="login" readonly/>
+        </div>
+        <div class="col-md-3" *ngIf=senhaAtual>
+          <label for="senhaAtual">Senha atual:</label>
+          <input id="senhaAtual" type="password" class="form-control form-control-sm" formControlName="senhaAtual"
+          placeholder="Informe sua senha atual"/>
+        </div>
+        <div class="col-md-3">
+          <label for="novaSenha">Nova senha:</label>
+          <input id="novaSenha" type="password" class="form-control form-control-sm" formControlName="novaSenha"
+          placeholder="Informe uma nova senha"/>
+        </div>
+        <div class="col-md-3">
+          <label for="confirmarSenha">Confirmar senha:</label>
+          <input id="confirmarSenha" type="password" class="form-control form-control-sm" formControlName="confirmarSenha"
+          placeholder="Confirme sua nova senha"/>
+        </div>
+      </div>
+    </form>
+  </div>
+  <div class="app-modal-footer">
+    <div class="row col">
+      <button type="button" class="btn btn-success condensed-button col-auto" (click)="this.validaCampos()"><i class="icofont icofont-check-circled"></i> Salvar</button>
+    </div>
+  </div>
+</app-modal-basic>

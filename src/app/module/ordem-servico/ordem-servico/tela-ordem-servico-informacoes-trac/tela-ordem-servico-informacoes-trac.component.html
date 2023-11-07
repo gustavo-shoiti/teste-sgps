@@ -6,7 +6,7 @@
     <div class="col-auto align-content-end">
       <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;"
         (click)="this.modal.hide()">
-        <span >&Chi;</span>
+        <span class="btn-close" aria-label="Close"></span>
       </button>
     </div>
   </div>
@@ -60,7 +60,7 @@
   </div>
   <div class="col app-modal-footer">
     <div class="col row">
-      <button class="btn btn-primary btn-block condensed-alinhado col" (click)="salvar()">
+      <button class="btn btn-success btn-block condensed-alinhado col" (click)="salvar()">
         <i class="icofont icofont-check-circled"></i> Salvar</button>
       <button class="btn btn-danger btn-block condensed-alinhado col" (click)="this.modal.hide()">
         <i class="icofont icofont-minus-circle"></i> Cancelar</button>

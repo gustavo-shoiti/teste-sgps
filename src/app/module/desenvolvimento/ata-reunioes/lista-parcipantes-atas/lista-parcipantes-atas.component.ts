@@ -73,10 +73,8 @@ export class ListaParcipantesAtasComponent {
     this.listarParticipantes();
   }
 
-  async abrirAta(event: any) {
-    if (event.type == "dblclick") {
+  async abrirAta() {
       window.open("http://projetos.sgsistemas.com.br/sgsistemas/ticket/" + this.ticketAta, '_blank');
-    }
   }
 
   onClosed() {

@@ -82,6 +82,7 @@ import { AcessoRapidoBarComponent } from '../component/acesso-rapido-bar/acesso-
 import { TelaCadastroQuestionarioDeAlteracaoDeOutraEquipeComponent } from '../module/desenvolvimento/ticket/alterar-ticket/tela-cadastro-questionario-de-alteracao-de-outra-equipe/tela-cadastro-questionario-de-alteracao-de-outra-equipe.component';
 import { TelaFiltroAbrirOsProjetoComponent } from '../module/desenvolvimento/projeto/tela-filtro-abrir-os-projeto/tela-filtro-abrir-os-projeto.component';
 import { TelaListagemAbrirOsProjetoComponent } from '../module/desenvolvimento/projeto/tela-filtro-abrir-os-projeto/tela-listagem-abrir-os-projeto/tela-listagem-abrir-os-projeto.component';
+import { AlterarSenhaComponent } from '../module/geral/usuarios/alterar-senha/alterar-senha.component';
 
 
 @NgModule({
@@ -160,7 +161,8 @@ import { TelaListagemAbrirOsProjetoComponent } from '../module/desenvolvimento/p
     AcessoRapidoBarComponent,
     TelaCadastroQuestionarioDeAlteracaoDeOutraEquipeComponent,
     TelaFiltroAbrirOsProjetoComponent,
-    TelaListagemAbrirOsProjetoComponent
+    TelaListagemAbrirOsProjetoComponent,
+    AlterarSenhaComponent
   ],
   imports: [
     CommonModule,

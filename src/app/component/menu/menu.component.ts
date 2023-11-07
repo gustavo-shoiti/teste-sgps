@@ -5,7 +5,7 @@ import { TokenCookieService } from 'src/app/cookie/token-cookie.service';
 import { Usuario } from 'src/app/model/web/usuario';
 import { UsuarioPermissao } from 'src/app/model/web/usuario-permissao';
 import { AuthService } from 'src/app/service/auth/auth.service';
-import { UtilitarioService } from 'src/app/service/web/utilitario.service';
+import { CardComponent } from 'src/app/shared/card/card.component';
 import { UsuarioStorageService } from 'src/app/storage/web/usuario-storage.service';
 
 @Component({
@@ -26,6 +26,16 @@ export class MenuComponent {
         {
           state: "versao-sistema",
           name: "Versão do Sistema",
+          type: "link",
+          children: [],
+          permission: {
+            rotina: "",
+            item: "",
+          },
+        },
+        {
+          state: "alterar-senha",
+          name: "Alterar Senha",
           type: "link",
           children: [],
           permission: {
@@ -173,15 +183,15 @@ export class MenuComponent {
                 item: "listar",
               },
             },
-            {
-              state: "filtro-abrir-os-projeto",
-              name: "Abrir O.S. do Projeto",
-              type: "link",
-              permission: {
-                rotina: "AbrirOSProjeto",
-                item: "inserir",
-              },
-            },
+            // {
+            //   state: "filtro-abrir-os-projeto",
+            //   name: "Abrir O.S. do Projeto",
+            //   type: "link",
+            //   permission: {
+            //     rotina: "AbrirOSProjeto",
+            //     item: "inserir",
+            //   },
+            // },
             {
               state: "gerar-plano-projeto",
               name: "Gerar Plano de Projeto",
@@ -399,6 +409,8 @@ export class MenuComponent {
   childrens =  new Array();
   permissoes = new Array<UsuarioPermissao>();
 
+  _cad = new CardComponent;
+
   constructor(private home: HomeComponent,
               private authService: AuthService,
               private usuarioStorageService: UsuarioStorageService,
@@ -491,6 +503,9 @@ export class MenuComponent {
         break;
         case 'filtro-abrir-os-projeto':
           this.home.telaFiltroAbrirOsProjeto.open()
+        break;
+        case 'alterar-senha':
+          this.home.alterarSenha.open()
         break;
         default:
           break;

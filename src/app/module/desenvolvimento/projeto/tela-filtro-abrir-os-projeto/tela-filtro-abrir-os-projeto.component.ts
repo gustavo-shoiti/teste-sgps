@@ -73,10 +73,7 @@ export class TelaFiltroAbrirOsProjetoComponent {
     private _alertService: AlertService,
     private _ticketService: TicketService,
     private _equipeService: EquipeService,
-    private _feriadoService: FeriadoService,
-    private _router: Router) {
-
-  }
+    private _feriadoService: FeriadoService) {}
 
   open() {
     this.usuario = this._usuarioStorage.get();
@@ -192,8 +189,11 @@ export class TelaFiltroAbrirOsProjetoComponent {
     let arrayGeracaoBaseline = new Array();
     let arrayAlteracaoTicket = new Array();
 
-    let dataInicial: Date = new Date(DateField.dateToString(new Date(this.projeto.dtInicioProj), this.FORMATO_DATA_YYYYMMDD_BARRA, this.projeto.dtInicioProj).toString());
-    let dataFinal: Date = new Date(DateField.dateToString(new Date(this.projeto.dtFimProj), this.FORMATO_DATA_YYYYMMDD_BARRA, this.projeto.dtFimProj).toString());
+
+    console.log('this.projeto.dtInicioProj ', this.projeto.dtInicioProj);
+
+    let dataInicial: Date = new Date(this.projeto.dtInicioProj);
+    let dataFinal: Date = new Date(this.projeto.dtFimProj);
 
     let diaBaseline: number = FunctionsUtil.retornarDiaSemanaNumero(this.projeto.diaBaseline);
     let baselinePlanejamento: String;
@@ -216,10 +216,15 @@ export class TelaFiltroAbrirOsProjetoComponent {
       dataInicial.setDate(dataInicial.getDate() - 1);
     }
 
-    baselinePlanejamento = DateField.dateToString(new Date(dataInicial), this.FORMATO_DATA_YYYYMMDD, dataInicial.toString()) + "BR";
+    console.log('dataInicial ', dataInicial);
+
+
+    baselinePlanejamento = DateField.dateToString3(new Date(dataInicial), this.FORMATO_DATA_YYYYMMDD) + "BP";
 
     //Volta a dataInicial do projeto.
-    dataInicial = new Date(DateField.dateToString(new Date(this.projeto.dtInicioProj), this.FORMATO_DATA_YYYYMMDD_BARRA, this.projeto.dtInicioProj.toString()).toString());
+    console.log('this.projeto.dtInicioProj ', this.projeto.dtInicioProj);
+
+    dataInicial = new Date(this.projeto.dtInicioProj);
 
     let qtdeDiasEntreBaseline: number = 1;
 
@@ -259,11 +264,11 @@ export class TelaFiltroAbrirOsProjetoComponent {
     for (let d: number = 0; d < datasBaselineNaoRepetidas.length; d++) {
       let dataBaseline: Date = datasBaselineNaoRepetidas[d];
       if (dataBaseline.getDay() == diaGeracaoBaseline) {
-        let dataBaselineAux: String = DateField.dateToString(new Date(dataBaseline), this.FORMATO_DATA_DDMMYYYY_BARRA, dataBaseline.toString()).toString();
+        let dataBaselineAux: String = DateField.dateToString3(new Date(dataBaseline), this.FORMATO_DATA_DDMMYYYY_BARRA)?? ""
         if (this.isFeriado(dataBaseline)) {
           dataBaseline.setDate(dataBaseline.getDate() - 1);
         }
-        let baselineAtualAux: String = DateField.dateToString(new Date(dataBaseline), this.FORMATO_DATA_YYYYMMDD, dataBaseline.toString()).toString();
+        let baselineAtualAux: String = DateField.dateToString3(new Date(dataBaseline), this.FORMATO_DATA_YYYYMMDD)?? ""
 
         if (this.projeto.qtdeBaseline == 1) {
           baselineAtualAux += "BE";
@@ -272,12 +277,17 @@ export class TelaFiltroAbrirOsProjetoComponent {
         } else {
           baselineAtualAux += "B" + (d + 1);
         }
+
+        console.log('baselineAtualAux ', baselineAtualAux);
+
+
         arrayGeracaoBaseline.push(this.criarOrdemServico(SprintAtual, FunctionsUtil.removeAcentos("GERACAO DE BASELINE - " + this.projeto.milestoneAtivo + " - BASELINE " + baselineAtualAux + " - "), dataBaselineAux.toString(), dataBaselineAux));
         baselinesCriadas = true;
       }
     }
+    console.log('this.projeto.dtInicioProj ', this.projeto.dtInicioProj);
 
-    dataInicial = new Date(DateField.dateToString(new Date(this.projeto.dtInicioProj), this.FORMATO_DATA_YYYYMMDD_BARRA, this.projeto.dtInicioProj).toString());
+    dataInicial = new Date(this.projeto.dtInicioProj);
     let dataAtual: string = "";
     let dataBaselineString: string = "";
 
@@ -296,8 +306,12 @@ export class TelaFiltroAbrirOsProjetoComponent {
       //o -1 é para representar os indices do array de baselines... (0, 1, 2 e 3)
       sprint = Number(ProjetoUtil.getSprint(dataInicial, this.projeto)) - 1;
 
+      console.log('datasBaseline[sprint] ', datasBaseline[sprint]);
+      console.log('dataInicial ', dataInicial);
+
+
       dataBaselineString = DateField.dateToString(datasBaseline[sprint], this.FORMATO_DATA_DDMMYY_BARRA, datasBaseline[sprint].toLocaleDateString('pt-BR', { timeZone: 'UTC' }));
-      dataAtual = DateField.dateToString(new Date(dataInicial), this.FORMATO_DATA_DDMMYY_BARRA, datasBaseline[sprint].toLocaleDateString('pt-BR', { timeZone: 'UTC' })).toString();
+      dataAtual = DateField.dateToString3(new Date(dataInicial), this.FORMATO_DATA_DDMMYY_BARRA)?? ""
 
       if (this.projeto.qtdeBaseline == 1) {
         numeroBaseline = "BE";
@@ -324,8 +338,12 @@ export class TelaFiltroAbrirOsProjetoComponent {
         dataInicial.setDate(dataInicial.getDate() - 1);
       }
 
-      baselineAtual = DateField.dateToString(new Date(dataBaselineAtual), this.FORMATO_DATA_YYYYMMDD, dataBaselineAtual.toString()) + numeroBaseline;
-      baselineAnterior = DateField.dateToString(new Date(dataBaselineAnterior), this.FORMATO_DATA_YYYYMMDD, dataBaselineAnterior.toString()) + numeroBaselineAnterior;
+      baselineAtual = DateField.dateToString3(new Date(dataBaselineAtual), this.FORMATO_DATA_YYYYMMDD) + numeroBaseline;
+
+      console.log('dataBaselineAnterior.toString() ', dataBaselineAnterior.toString(), numeroBaselineAnterior);
+
+
+      baselineAnterior = DateField.dateToString3(new Date(dataBaselineAnterior), this.FORMATO_DATA_YYYYMMDD) + numeroBaselineAnterior;
 
       //SP1 criada para todas as Sprints
       if (dataInicial.getDay() == diaSp1) {
@@ -345,6 +363,9 @@ export class TelaFiltroAbrirOsProjetoComponent {
           arrayAuditoriaGQA.push(this.criarOrdemServico(SprintAtual, FunctionsUtil.removeAcentos("AUDITORIA DE GQA - " + this.projeto.milestoneAtivo + " - BASELINE " + baselinePlanejamento + " - "), dataBaselineString, dataAtual));
         }
       }
+
+      console.log('baselineAnterior', baselineAnterior);
+
 
       //Retrospectiva, Review e Geracao de Baseline não são criadas na primeira sprint
       if (Number(ProjetoUtil.getSprint(dataInicial, this.projeto)) > 1) {
@@ -397,6 +418,10 @@ export class TelaFiltroAbrirOsProjetoComponent {
 
     // Adianta uma semana no fim do projeto para criar as O.S. da semana seguinte
     dataFinal.setDate(dataFinal.getDate() + 7);
+
+    console.log('datasBaseline[datasBaseline.length - 1]', datasBaseline[datasBaseline.length - 1]);
+
+
     dataBaselineString = DateField.dateToString(new Date(datasBaseline[datasBaseline.length - 1]), this.FORMATO_DATA_DDMMYY_BARRA, datasBaseline[datasBaseline.length - 1].toLocaleDateString('pt-BR', { timeZone: 'UTC' }));
 
     while (FunctionsUtil.diasDeDiferenca(new Date(dataInicial), new Date(dataFinal)) >= 0) {
@@ -431,6 +456,9 @@ export class TelaFiltroAbrirOsProjetoComponent {
 
       dataInicial.setDate(dataInicial.getDate() + 1);
     }
+
+    console.log('arrayGeracaoBaseline' ,arrayGeracaoBaseline);
+
 
     // Sempre seguir essa ordenação conforme requisito da O.S #364390
     this.criarArrayOrdemServico(arraySP12);
@@ -472,6 +500,7 @@ export class TelaFiltroAbrirOsProjetoComponent {
     suptec.prioridade = this.projeto.prioridade;
     suptec.codcat = this.projeto.codCategoriaPadrao;
     let agora: Date = new Date();
+
     suptec.data = DateField.dateToString(new Date(agora), this.FORMATO_DATA_YYYYMMDD_BARRA, agora.toString());
 
     // Colocar 0 se for menos que 10

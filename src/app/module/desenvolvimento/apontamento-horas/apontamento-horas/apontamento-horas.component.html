@@ -6,7 +6,7 @@
     <div class="col-auto align-content-end">
       <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;"
         (click)="closed()">
-        <span >&Chi;</span>
+        <span class="btn-close" aria-label="Close"></span>
       </button>
     </div>
   </div>
@@ -58,7 +58,7 @@
         <div class="col-md-3 row">
           <div class="col-md-2 m-auto">
             <label for="" class="col-12" style="color: transparent;">. </label>
-            <button type="button" title="Anterior" style="border: none; background-color: transparent;"
+            <button type="button" tabindex="-1" title="Anterior" style="border: none; background-color: transparent;"
               (click)="this.voltaDia()" class="mt-2">
               <i class="icofont icofont-arrow-left"></i>
             </button>
@@ -76,7 +76,7 @@
           </div>
           <div class="col-md-2 m-auto">
             <label class="col-12" style="color: transparent;">.</label>
-            <button type="button" class="mt-2" title="Próximo" style="border: none; background-color: transparent;"
+            <button type="button" tabindex="-1" class="mt-2" title="Próximo" style="border: none; background-color: transparent;"
               (click)="this.adiantaDia()">
               <i class="icofont icofont-arrow-right"></i>
             </button>
@@ -84,7 +84,7 @@
         </div>
         <div class="col-2">
           <label class="condensed">Hora Inicial:</label>
-          <input type="time" class="form-control form-control-sm condensed linha-data__input-hora-ini"
+          <input appHoraMask class="form-control form-control-sm condensed linha-data__input-hora-ini"
             formControlName="txtHorarioInicio" [ngClass]="!this.formulario.controls['txtHorarioInicio'].valid &&
             this.formulario.controls['txtHorarioInicio'].touched
             ? 'is-invalid'
@@ -96,7 +96,7 @@
 
         <div class="col-2">
           <label class="condensed">Hora Final:</label>
-          <input type="time" class="form-control form-control-sm condensed linha-data__input-hora-fim"
+          <input appHoraMask class="form-control form-control-sm condensed linha-data__input-hora-fim"
             formControlName="txtHorarioFim" [ngClass]="!this.formulario.controls['txtHorarioFim'].valid &&
             this.formulario.controls['txtHorarioFim'].touched
             ? 'is-invalid'
@@ -127,21 +127,21 @@
           </div>
           <div *ngIf="!this.selectTicket" class="col-1">
             <label for="" class="col"></label>
-            <button class="mt-2 btnImages" style="background-color: transparent; border: none;" type="button"
+            <button class="mt-2 btnImages" tabindex="-1" style="background-color: transparent; border: none;" type="button"
               (click)="this.listTicket(true)">
               <i class="icofont icofont-search" style="color: #7AA4B9;"></i>
             </button>
           </div>
           <div *ngIf="this.selectTicket" class="col-10">
-            <label class="condensed">Lista de ticket(s) em seu nome:</label>
+            <label class="condensed col-12 text-truncate">lista de ticket(s) em seu nome:</label>
             <ng-select [items]="ticketSelectOptions" formControlName="txtTicket" placeholder="Digite para pesquisar"
-              bindLabel="label" bindValue="value" type="search" class="form-control-sm condensed-select"
+                bindLabel="label" bindValue="value" type="search" class="form-control-sm condensed-select-box"
               (ngModelChange)="this.listTicket(false)">
             </ng-select>
           </div>
           <div *ngIf="this.selectTicket" class="col-sm-1 btn-marge">
             <label for="" class="col"></label>
-            <button class="mt-2 btnImages" type="button" style="background-color: transparent; border: none;"
+            <button class="mt-2 btnImages" tabindex="-1" type="button" style="background-color: transparent; border: none;"
               (click)="this.listTicket(false)">
               <i class="icofont icofont-close-circled" style="color: #ff0000;"></i>
             </button>
@@ -235,7 +235,7 @@
       </button>
       <button [disabled]="!visualizarIcones" type="button" class="btn btn-success condensed-alinhado col"
         (click)="this.salvar()">
-        <i class="icofont icofont-check-circled"></i>Salvar
+        <i class="icofont icofont-check-circled"></i> Salvar
       </button>
       <button type="button" class="btn btn btn-danger condensed-alinhado col" (click)="this.closed()">
         <i class="icofont icofont-close-circled"></i>

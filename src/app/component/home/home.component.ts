@@ -29,6 +29,7 @@ import { TelaFiltroApontamentoProjetoComponent } from 'src/app/module/desenvolvi
 import { ApontamentoProjetoComponent } from 'src/app/module/desenvolvimento/apontamento-horas/tela-filtro-apontamento-projeto/apontamento-projeto/apontamento-projeto.component';
 import { CadastroParametroComponent } from 'src/app/module/sistema/cadastro-parametro/cadastro-parametro.component';
 import { TelaFiltroAbrirOsProjetoComponent } from 'src/app/module/desenvolvimento/projeto/tela-filtro-abrir-os-projeto/tela-filtro-abrir-os-projeto.component';
+import { AlterarSenhaComponent } from 'src/app/module/geral/usuarios/alterar-senha/alterar-senha.component';
 
 @Component({
   selector: 'app-home',
@@ -62,6 +63,7 @@ export class HomeComponent {
   @ViewChild('apontamentoProjeto', {static: false}) apontamentoProjeto!: ApontamentoProjetoComponent;
   @ViewChild('cadastroParametro', {static: false}) cadastroParametro!: CadastroParametroComponent;
   @ViewChild('telaFiltroAbrirOsProjeto', {static: false}) telaFiltroAbrirOsProjeto!: TelaFiltroAbrirOsProjetoComponent;
+  @ViewChild('alterarSenha', {static: false}) alterarSenha!: AlterarSenhaComponent;
 
   public consideraMonitorOperacoes: boolean = false;
   usuario = new Usuario;

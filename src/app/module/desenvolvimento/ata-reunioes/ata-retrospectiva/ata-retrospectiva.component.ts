@@ -786,7 +786,9 @@ export class AtaRetrospectivaComponent {
 
         this._alertService.withLink("Confirmação", mensagem, "", '');
       }
-    } catch (error) {
+    } catch (error: any) {
+      console.error(error);
+      this._notificationService.error(NotificationConst.TITLE_DEFAULT, error.message);
     }
   }
 

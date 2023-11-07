@@ -6,7 +6,7 @@
     <div class="col-auto align-content-end">
       <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;"
         (click)="closed()">
-        <span>&Chi;</span>
+        <span class="btn-close" aria-label="Close"></span>
       </button>
     </div>
   </div>
@@ -267,7 +267,7 @@
                         </div>
 
                         <label class="col-auto condensed-alinhado"  *ngIf="parametro.dataProvider.length <= 0 && parametro.id == 'nsTempoPesquisa'">dia(s)</label>
-                        
+
                         <button *ngIf="parametro.padrao != 'S'" type="button" class="btnImages col-auto"
                           style="background-color: transparent; border: none; color: red;"
                           (click)="removerParametro(parametro)">
@@ -290,7 +290,7 @@
                           <label class="col-md-5 condensed-alinhado">Cliente da O.S:</label>
                           <input class="form-control form-control-sm condensed-select col" type="number"
                             formControlName="txtParceiroClienteOS" (ngModelChange)="validaFormularioEmpresaParceira()"
-                            [ngClass]="this.formularioEmpresaParceira.controls['cmbSituacaoPassarOSSG'].value ? 
+                            [ngClass]="this.formularioEmpresaParceira.controls['cmbSituacaoPassarOSSG'].value ?
                                           this.formularioEmpresaParceira.controls['txtParceiroClienteOS'].value ? 'is-valid': 'is-invalid' : null">
                         </div>
                         <div class="col row">
@@ -298,7 +298,7 @@
                           <input class="form-control form-control-sm condensed-select col" type="email"
                             formControlName="txtParceiroEmailAcompanhamentoOS"
                             (ngModelChange)="validaFormularioEmpresaParceira()" (blur)="transformarEmArrayEmail()"
-                            [ngClass]="this.formularioEmpresaParceira.controls['cmbSituacaoPassarOSSG'].value ? 
+                            [ngClass]="this.formularioEmpresaParceira.controls['cmbSituacaoPassarOSSG'].value ?
                                           this.formularioEmpresaParceira.controls['txtParceiroEmailAcompanhamentoOS'].value &&
                                           this.formularioEmpresaParceira.controls['txtParceiroEmailAcompanhamentoOS'].valid ? 'is-valid': 'is-invalid' : null">
                         </div>
@@ -306,7 +306,7 @@
                           <label class="col-md-5 condensed-alinhado">Produto da O.S:</label>
                           <input class="form-control form-control-sm condensed-select col" type="number"
                             formControlName="txtParceiroProdutoOS" (ngModelChange)="validaFormularioEmpresaParceira()"
-                            [ngClass]="this.formularioEmpresaParceira.controls['cmbSituacaoPassarOSSG'].value ? 
+                            [ngClass]="this.formularioEmpresaParceira.controls['cmbSituacaoPassarOSSG'].value ?
                                           this.formularioEmpresaParceira.controls['txtParceiroProdutoOS'].value ? 'is-valid': 'is-invalid' : null">
                         </div>
                         <div class="col row">
@@ -317,7 +317,7 @@
                           <label class="col-md-5 condensed-alinhado" style="text-align: end;">Técnico da O.S:</label>
                           <input class="form-control form-control-sm condensed-select col" type="number"
                             formControlName="txtParceiroTecnicoOS" (ngModelChange)="validaFormularioEmpresaParceira()"
-                            [ngClass]="this.formularioEmpresaParceira.controls['cmbSituacaoPassarOSSG'].value ? 
+                            [ngClass]="this.formularioEmpresaParceira.controls['cmbSituacaoPassarOSSG'].value ?
                                           this.formularioEmpresaParceira.controls['txtParceiroTecnicoOS'].value ? 'is-valid': 'is-invalid' : null">
                         </div>
                         <div class="col row">
@@ -325,12 +325,12 @@
                           <input class="form-control form-control-sm condensed-select col" type="number"
                             formControlName="txtParceiroCodSituacaoFinalizarOS"
                             (ngModelChange)="validaFormularioEmpresaParceira()"
-                            [ngClass]="this.formularioEmpresaParceira.controls['cmbSituacaoPassarOSSG'].value ? 
+                            [ngClass]="this.formularioEmpresaParceira.controls['cmbSituacaoPassarOSSG'].value ?
                                           this.formularioEmpresaParceira.controls['txtParceiroCodSituacaoFinalizarOS'].value ? 'is-valid': 'is-invalid' : null">
                           <label class="col-md-5 condensed-alinhado" style="text-align: end;">Situação da O.S:</label>
                           <input class="form-control form-control-sm condensed-select col" type="number"
                             formControlName="txtParceiroSituacaoOS" (ngModelChange)="validaFormularioEmpresaParceira()"
-                            [ngClass]="this.formularioEmpresaParceira.controls['cmbSituacaoPassarOSSG'].value ? 
+                            [ngClass]="this.formularioEmpresaParceira.controls['cmbSituacaoPassarOSSG'].value ?
                                           this.formularioEmpresaParceira.controls['txtParceiroSituacaoOS'].value ? 'is-valid': 'is-invalid' : null">
                         </div>
                       </div>
@@ -397,7 +397,7 @@
   </div>
   <div class="app-card-footer row col justify-content-end">
     <div class="col-6 row ">
-      <button type="button" class="btn btn-primary condensed-alinhado col" (click)="salvar()"
+      <button type="button" class="btn btn-success condensed-alinhado col" (click)="salvar()"
         [disabled]="this.formularioTreinamento.invalid || this.formularioGeral.invalid || this.formularioMonitor.invalid || !this.validaFormularioEmpresaParceira()">
         <i class="icofont icofont-check-circled"></i> Salvar
       </button>

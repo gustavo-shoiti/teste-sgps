@@ -6,7 +6,7 @@
     <div class="col-auto align-content-end">
       <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;"
         (click)="this.closed()">
-        <span>&Chi;</span>
+        <span class="btn-close" aria-label="Close"></span>
       </button>
     </div>
   </div>
@@ -14,7 +14,7 @@
     <div class="row col">
       <label class="col-auto condensed-alinhado" style="text-align: end;">De:</label>
       <select [(ngModel)]="this.anoInicioSelecionado"
-      class="form-control form-control-sm col condensed-select" 
+      class="form-control form-control-sm col condensed-select"
       [ngClass]="this._anos && !this.anoInicioSelecionado ? 'is-invalid' : this._anos && this.anoInicioSelecionado ? 'is-valid' : null">
         <option *ngFor="let ano of _anos" [value]="ano">
           {{ano}}
@@ -30,7 +30,7 @@
     </div>
     <div class="row col">
       <label class="col-auto condensed-alinhado">Equipe:</label>
-      <ng-select [(ngModel)]="this.equipeSelecionada" [items]="this.filtroEquipe" bindLabel="label" bindValue="value" placeholder="Digite para filtrar" 
+      <ng-select [(ngModel)]="this.equipeSelecionada" [items]="this.filtroEquipe" bindLabel="label" bindValue="value" placeholder="Digite para filtrar"
       (ngModelChange)="this.marcarDesmarcarEquipe()"
       class="form-control-sm condensed-select col">
       </ng-select>

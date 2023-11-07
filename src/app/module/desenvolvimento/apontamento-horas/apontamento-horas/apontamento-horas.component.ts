@@ -1,9 +1,9 @@
 import { NotificationService } from 'src/app/service/shared/notification.service';
 import { FeriadoService } from 'src/app/service/web/feriado.service';
 import { Ticket } from 'src/app/model/trac/ticket';
-import { Component, ViewChild } from '@angular/core';
+import { Component } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { FiltroConst } from 'src/app/const/filtro-const';
 import { Filtro } from 'src/app/model/filtro/filtro';
 import { Option } from 'src/app/model/shared/option';
@@ -1059,11 +1059,6 @@ export class ApontamentoHorasComponent {
   onOpenTicket(codOrd: number) {
     this._homeComponent.openTicket(codOrd)
   }
-
-  private onGetMessages(): any {
-    return TableUtil.getMessagesDefault();
-  }
-
 
   async alterarOrdemServico(codigoOS: number) {
     this._homeComponent.openOrdemServico(codigoOS, true, false)

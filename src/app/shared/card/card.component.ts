@@ -41,7 +41,7 @@ export class CardComponent implements OnInit{
         this.dragging = true;
         this.initialX = event.clientX - draggableElement.offsetLeft;
         this.initialY = event.clientY - draggableElement.offsetTop;
-        this.zIndex = CardComponent.zIndexCounter++
+        this.zIndex = CardComponent.zIndexCounter ++
       }
 
     });

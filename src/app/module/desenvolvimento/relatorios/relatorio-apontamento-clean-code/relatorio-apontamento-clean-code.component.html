@@ -1,19 +1,19 @@
 <app-modal-basic #modal [dialogClass]="'modal-md'" [title]="'Relatório de Apontamento de Clean Code'">
-  <div class="app-modal-header col row">     
+  <div class="app-modal-header col row">
     <div class="col">
       <label class="col">Relatório de Apontamento de Clean Code</label>
     </div>
     <div class="col-auto align-content-end">
       <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;"
         (click)="this.closed()">
-        <span>&Chi;</span>
+        <span class="btn-close" aria-label="Close"></span>
       </button>
     </div>
   </div>
   <div class="app-modal-body">
     <div class="row col">
       <label class="col-md-2">Equipe:</label>
-      <ng-select [(ngModel)]="this.equipeSelecionada" [items]="this.filtroEquipe" bindLabel="label" bindValue="value" placeholder="Digite para filtrar" 
+      <ng-select [(ngModel)]="this.equipeSelecionada" [items]="this.filtroEquipe" bindLabel="label" bindValue="value" placeholder="Digite para filtrar"
       (ngModelChange)="loadCampos(); verificaEquipeSemProjeto()"
       [ngClass]="this.filtroEquipe && !this.equipeSelecionada ? 'is-invalid' : this.filtroEquipe && this.equipeSelecionada ? 'is-valid' : null"
       class="form-control-sm condensed-select col-md-10">
@@ -21,20 +21,20 @@
     </div>
     <div class="row col">
       <label class="col-md-2">Usuário:</label>
-      <ng-select [(ngModel)]="this.usuarioSelecionado" [items]="this.filtroUsuario" bindLabel="label" bindValue="value" placeholder="Digite para filtrar" 
+      <ng-select [(ngModel)]="this.usuarioSelecionado" [items]="this.filtroUsuario" bindLabel="label" bindValue="value" placeholder="Digite para filtrar"
       class="form-control-sm condensed-select col-md-10">
       </ng-select>
     </div>
     <div class="row col" *ngIf="!semProjeto" >
       <label class="col-md-2">Projeto:</label>
-      <ng-select [(ngModel)]="this.projetoSelecionado" [items]="this.filtroProjeto" bindLabel="label" bindValue="value" placeholder="Digite para filtrar" 
-      class="form-control-sm condensed-select col-md-10" 
+      <ng-select [(ngModel)]="this.projetoSelecionado" [items]="this.filtroProjeto" bindLabel="label" bindValue="value" placeholder="Digite para filtrar"
+      class="form-control-sm condensed-select col-md-10"
       [ngClass]="this.filtroProjeto && !this.projetoSelecionado ? 'is-invalid' : this.filtroProjeto && this.projetoSelecionado ? 'is-valid' : null">
       </ng-select>
     </div>
     <div class="row col" *ngIf="!semProjeto">
       <label class="col-md-2">Sprint:</label>
-      <ng-select [(ngModel)]="this.sprintSelecionada" [items]="this.filtroSprint" bindLabel="label" bindValue="value" placeholder="Digite para filtrar" 
+      <ng-select [(ngModel)]="this.sprintSelecionada" [items]="this.filtroSprint" bindLabel="label" bindValue="value" placeholder="Digite para filtrar"
       class="form-control-sm condensed-select col-md-10">
       </ng-select>
     </div>
