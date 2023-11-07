@@ -227,7 +227,7 @@ export class SganexoComponent {
   // EXCLUIR
 
   async excluirAnexo(id: any, nome: any) {
-    await this._alertService.questionYesNo("Atenção", "Deseja excluir o anexo " + nome +" ?", () => this.excluirAnexoConfirmado(id, nome), this)
+    await this._alertService.questionYesNo("Atenção", "Deseja excluir o anexo " + nome +" ?", () => this.excluirAnexoConfirmado(id, nome), () => this)
   }
 
   async excluirAnexoConfirmado(id: number, nome: number) {

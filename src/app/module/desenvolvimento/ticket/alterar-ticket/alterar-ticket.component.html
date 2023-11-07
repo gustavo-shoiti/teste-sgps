@@ -407,7 +407,7 @@
                   <div class="row col">
                     <label class="col-md-4">Tipo:</label>
                     <ng-select #event class="col condensed-select form-control-sm" id="cmbTipo"
-                      (ngModelChange)="[verificaTipoRetrabalho(event), change_cmbTipo()]" formControlName="cmbTipo"
+                      (change)="[verificaTipoRetrabalho(event), change_cmbTipo()]" formControlName="cmbTipo"
                       [items]="_tipoticket" bindLabel="label" bindValue="value">
                     </ng-select>
                   </div>

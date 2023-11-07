@@ -913,7 +913,7 @@ export class AlterarTicketComponent{
     try {
       let res = await this._tracService.listarReworkType();
       this._tiposRetrabalho = res.data.body.map(
-        (tipo: any) => new Option(`${tipo.descricao}`, tipo.descricao)
+        (tipo: any) => new Option(`${tipo.descricao}`, tipo.id)
       )
     } catch (e: any) {
       console.error(e);
@@ -1053,7 +1053,7 @@ export class AlterarTicketComponent{
       this.isErro = true;
       let tiposRetrabalho: any[];
       tiposRetrabalho = [{ descricao: TicketConst.TIPO_ERRO }, { descricao: TicketConst.TIPO_PROBLEMA_MERGE_VERSOES }];
-      this._tiposRetrabalho = tiposRetrabalho.map(tipo => new Option(`${tipo.descricao}`, tipo.descricao));
+      this._tiposRetrabalho = tiposRetrabalho.map(tipo => new Option(`${tipo.descricao}`, tipo.id));
     } else {
       this.isErro = false;
 
@@ -1287,23 +1287,19 @@ export class AlterarTicketComponent{
 
   async verificaRetrabalho() {
     let ticketDetalhesForm = this.formularioAbaDetalheTicket.value;
-    if (ticketDetalhesForm.tipoRetrabalho != null && ticketDetalhesForm.revisaoOrigemRetorno == "") {
-      await this._alertService.questionYesNo("Atenção", "Foi apontado Retrabalho sem uma Rev.Retrabalho! Deseja continuar mesmo assim?", this.OnResultverificaRetrabalho, this.OnResultverificaRetrabalhoNo);
+
+    if (ticketDetalhesForm.tipoRetrabalho && !ticketDetalhesForm.revisaoOrigemRetorno) {
+      await this._alertService.questionYesNo("Atenção", "Foi apontado Retrabalho sem uma Rev.Retrabalho! Deseja continuar mesmo assim?",() => {
+        this.validaRetrabalho = true;
+        this.salvar();
+      }, () => this);
     } else {
       this.validaRetrabalho = true;
       this.salvar();
     }
   }
 
-  OnResultverificaRetrabalho() {
-    this.validaRetrabalho = true;
-    this.salvar();
-  }
 
-  OnResultverificaRetrabalhoNo() {
-    this.validaRetrabalho = true;
-    this.salvar();
-  }
 
   async validarCommitEmViradaVersao() {
     try {
@@ -1854,16 +1850,16 @@ export class AlterarTicketComponent{
       return;
     }
 
-    let milestone = this._milestones.find(m => m.value == ticketForm.cmbMilestone);
 
-    let filtros = new Array();
-    filtros.push(new Filtro(FiltroConst.MILESTONE_NAME, milestone.value))
 
-    let res = await this._projetoService.localizarMilestone(filtros);
-    let projeto = Object.assign(new Projeto(), res.data.body);
-    let projetoAtivo = Object.assign(new Projeto(), projeto.projeto);
+    if (ticketForm.cmbMilestone.length > 0) {
 
-    if (ticketForm.cmbMilestone != null) {
+      let filtros = new Array();
+      filtros.push(new Filtro(FiltroConst.MILESTONE_NAME, ticketForm.cmbMilestone))
+
+      let res = await this._projetoService.localizarMilestone(filtros);
+      let projeto = Object.assign(new Projeto(), res.data.body);
+      let projetoAtivo = Object.assign(new Projeto(), projeto.projeto);
 
       let sprintSelecionada: number = ticketForm.cmbSprint != null ? ticketForm.cmbSprint : null;
       let milestoneSelecionado: string = ticketForm.cmbMilestone;
@@ -1886,11 +1882,11 @@ export class AlterarTicketComponent{
           this.salvarSituacao = true;
         }
       }
-    }
 
-    if (this.ticket.status == TicketConst.STATUS_ASSIGNED && ticketSituacaoForm.rbgAcao == 'acetar' && projeto.projetoAtivo == null) {
-      this.ticket.sitant = TicketConst.CODSIT_DESENVOLVIMENTO_SEM_MILESTONE;
-      this.salvarSituacao = true;
+      if (this.ticket.status == TicketConst.STATUS_ASSIGNED && ticketSituacaoForm.rbgAcao == 'acetar' && projeto.projetoAtivo == null) {
+        this.ticket.sitant = TicketConst.CODSIT_DESENVOLVIMENTO_SEM_MILESTONE;
+        this.salvarSituacao = true;
+      }
     }
 
     if (!this.validaRetrabalho) {

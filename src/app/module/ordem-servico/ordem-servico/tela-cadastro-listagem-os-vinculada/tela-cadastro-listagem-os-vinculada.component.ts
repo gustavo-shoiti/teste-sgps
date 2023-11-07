@@ -158,7 +158,7 @@ export class TelaCadastroListagemOsVinculadaComponent implements OnInit {
   excluirVinculo(row: any) {
     this._alertService.questionYesNo(NotificationConst.TITLE_ATENCAO, "Deseja excluir o vínculo com a O.S " + row.id + "?", () => {
       this.excluirConfirmado(row.idVinculo);
-    }, this)
+    }, () => this)
   }
 
   private async excluirConfirmado(idVinculo: number) {
