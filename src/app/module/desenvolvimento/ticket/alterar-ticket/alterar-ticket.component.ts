@@ -1051,9 +1051,6 @@ export class AlterarTicketComponent{
     tipo = tipo || this.formularioAbaDetalheTicket.controls['cmbTipo'].value;
     if (tipo == TicketConst.TIPO_ERRO_PARADA || tipo == TicketConst.TIPO_ERRO || tipo == TicketConst.TIPO_ERRO_RETORNO) {
       this.isErro = true;
-      let tiposRetrabalho: any[];
-      tiposRetrabalho = [{ descricao: TicketConst.TIPO_ERRO }, { descricao: TicketConst.TIPO_PROBLEMA_MERGE_VERSOES }];
-      this._tiposRetrabalho = tiposRetrabalho.map(tipo => new Option(`${tipo.descricao}`, tipo.id));
     } else {
       this.isErro = false;
 
@@ -1437,7 +1434,7 @@ export class AlterarTicketComponent{
     //Não existe parâmetros para tipo do ticket de Erro, então será fixo no código por enquanto
     if (this.isErro) {
       this.formularioAbaDetalheTicket.controls['localErro'].setValue(ticket.localErro);
-      if (ticket.tipoRetrabalho != null) {
+      if (ticket.tipoRetrabalho != null || ticket.tipoRetrabalho != "") {
         this.formularioAbaDetalheTicket.controls['tipoRetrabalho'].setValue(ticket.tipoRetrabalho);
       }
       this._pontos = [{ value: "0", label: "0" }, { value: "1", label: "1" }, { value: "2", label: "2" }, { value: "3", label: "3" }];
@@ -1857,12 +1854,26 @@ export class AlterarTicketComponent{
       let filtros = new Array();
       filtros.push(new Filtro(FiltroConst.MILESTONE_NAME, ticketForm.cmbMilestone))
 
+      console.log('filtro', filtros);
+
+
+
+
       let res = await this._projetoService.localizarMilestone(filtros);
+
+      console.log('res.', res.data.body);
+
+
       let projeto = Object.assign(new Projeto(), res.data.body);
       let projetoAtivo = Object.assign(new Projeto(), projeto.projeto);
 
       let sprintSelecionada: number = ticketForm.cmbSprint != null ? ticketForm.cmbSprint : null;
       let milestoneSelecionado: string = ticketForm.cmbMilestone;
+
+      console.log('this.dataAtual1 ', this.dataAtual);
+      console.log('projetoAtivo1 ', projetoAtivo);
+
+
 
       let sprintProjetoAtivoTicket: number = await this._ultilitarioService.getSprint(this.dataAtual,projetoAtivo);
       let milestoneProjetoAtivoTicket: string = projeto.milestoneAtivo;
@@ -1914,6 +1925,10 @@ export class AlterarTicketComponent{
       this.confirmaSalvar();
     } else if (!this.usuario.equipes[0].equipe.semProjeto) {
       this.projeto = Object.assign(new Projeto(), this.usuario.equipes[0].equipe.projetoAtivo);
+
+      console.log('this.dataAtual2 ', this.dataAtual);
+      console.log('projeto2 ', this.projeto);
+
       let sprintProjetoAtivoUsuario = await this._ultilitarioService.getSprint(this.dataAtual, this.projeto);
       let milestoneProjetoAtivoUsuario = this.projeto.milestoneAtivo;
       let parametro = this.parametros.find((param: Parametro) => param.nomeParametro == 'idDepartamentoDesenvolvimento');

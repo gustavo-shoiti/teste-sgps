@@ -32,6 +32,9 @@ export class UtilitarioService extends AmfAbstractService<ResponseAmf>{
   }
 
   getSprint(data: Date, projeto: Projeto) {
+    if(!projeto.fkIdWebEquipe)
+      return 0;
+
     let sprint: number = 0;
     let dataInicioProjeto: Date = new Date(projeto.dtInicioProj);
     let dataFimProjeto: Date = new Date(projeto.dtFimProj);
