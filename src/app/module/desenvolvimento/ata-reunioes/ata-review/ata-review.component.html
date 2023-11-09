@@ -193,7 +193,7 @@
                 </thead>
                 <tbody>
                   <tr *ngFor="let row of _gdTicketSelecionado">
-                    <td><input type="checkbox" [checked]="row.check" (change)="chkMarcar_changeTicketsComprometidos(row)"></td>
+                    <td><input type="checkbox" [checked]="row.check" (change)="chkMarcar_changeTicketsSelecionados(row)"></td>
                     <td>{{row.id}}</td>
                     <td>{{row.pontos}}</td>
                     <td>{{row.nomeTecnico}}</td>

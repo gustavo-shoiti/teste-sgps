@@ -176,7 +176,7 @@ export class AtaAlteracoesTicketComponent {
   async loadParticipantes() {
     let equipe: Equipe = new Equipe();
     let filtros = new Array<Filtro>();
-    let equipeSelecionada = this.formulario.controls["equipe"].value;    
+    let equipeSelecionada = this.formulario.controls["equipe"].value;
     this._equipes.forEach(element => {
       if (equipeSelecionada == element.id) {
         return equipe = element;
@@ -190,7 +190,7 @@ export class AtaAlteracoesTicketComponent {
     try {
       let res = await this._usuarioService.listar(filtros);
       if (AmfUtil.validarResponse(res)) {
-        this.participantes = res.data.body;        
+        this.participantes = res.data.body;
         this.loadMilestone(equipe.descricao);
       }
     } catch (e: any) {
@@ -235,7 +235,7 @@ export class AtaAlteracoesTicketComponent {
       let filtros = new Array<Filtro>();
 
       filtros.push(new Filtro(FiltroConst.TICKET_MILESTONE, milestoneSelecionado.name));
-      filtros.push(new Filtro(FiltroConst.TICKET_SPRINT, sprint.value));
+      filtros.push(new Filtro(FiltroConst.TICKET_SPRINT, sprint));
       filtros.push(new Filtro(FiltroConst.TICKET_TIPO, Ticket.TIPO_ATA));
 
       try {
@@ -258,7 +258,7 @@ export class AtaAlteracoesTicketComponent {
       let filtros = new Array<Filtro>();
 
       filtros.push(new Filtro(FiltroConst.TICKET_MILESTONE, milestoneSelecionado.name));
-      filtros.push(new Filtro(FiltroConst.TICKET_SPRINT, sprint.value));
+      filtros.push(new Filtro(FiltroConst.TICKET_SPRINT, sprint));
       filtros.push(new Filtro(FiltroConst.TICKET_SUMMARY_LIKE, TicketChange.TIPO_ALTERACAO_TICKET));
 
       let res = await this._ticketService.localizarTicketAtaReuniao(filtros);
@@ -328,7 +328,7 @@ export class AtaAlteracoesTicketComponent {
   async loadTicketRetirado(ataSp1: string) {
     let dadosTicketRetirado = new Array<any>();
     dadosTicketRetirado[0] = this.pegarMilestone(this.formulario.controls["milestone"].value).name;
-    dadosTicketRetirado[1] = (this.formulario.controls["sprint"].value).value;
+    dadosTicketRetirado[1] = this.formulario.controls["sprint"].value;
     dadosTicketRetirado[2] = ataSp1;
 
     try {
@@ -352,7 +352,7 @@ export class AtaAlteracoesTicketComponent {
     filtros.push(new Filtro(FiltroConst.TICKET_TIPO, Ticket.TIPO_NP));
     filtros.push(new Filtro(FiltroConst.TICKET_STATUS, Ticket.STATUS_CLOSED));
     filtros.push(new Filtro(FiltroConst.TICKET_MILESTONE, this.pegarMilestone(this.formulario.controls["milestone"].value).name));
-    filtros.push(new Filtro(FiltroConst.TICKET_SPRINT, (this.formulario.controls["sprint"].value).value));
+    filtros.push(new Filtro(FiltroConst.TICKET_SPRINT, this.formulario.controls["sprint"].value));
 
     try {
       let res = await this._ticketService.listar(filtros);
@@ -375,7 +375,7 @@ export class AtaAlteracoesTicketComponent {
     let milestone: Milestone = new Milestone();
 
     this._milestone.forEach(element => {
-      if (fkIdWebProjeto.value == element.fkIdWebProjeto) {
+      if (fkIdWebProjeto == element.fkIdWebProjeto) {
         milestone = element;
       }
     });
@@ -582,7 +582,7 @@ export class AtaAlteracoesTicketComponent {
     participantes = participantes.substring(0, participantes.length - 1); //retira a ultima virgula
     texto = texto + participantes + "\n";
 
-    texto = texto + "\n * Das Ordens de Serviço comprometidas na SP1 (#" + (this.formulario.controls["sp1"].value).value + "), " + "o Time, o Scrum Master e o Product " + "Owner concordaram em ";
+    texto = texto + "\n * Das Ordens de Serviço comprometidas na SP1 (#" + (this.formulario.controls["sp1"].value) + "), " + "o Time, o Scrum Master e o Product " + "Owner concordaram em ";
 
     let ticket: Ticket = new Ticket();
     let par: String = ""; // mudar aqui

@@ -632,6 +632,7 @@ export class AtaReviewComponent {
       });
     }
     this.atualizaTicketsComprometidos();
+    this.atualizarMarcarTodosTicketsSelecionados();
   }
 
   marcarTodosCheckTicketsSelecionados(){
@@ -664,9 +665,9 @@ export class AtaReviewComponent {
 
   selecionarTicket(row: any, inserir: boolean){
     let ticket = Object.assign(new Ticket(),row);
-    // ticket.check = false;
+
     if(!inserir){
-        this._gdTicketSelecionado.splice(row.index, 1);
+        this._gdTicketSelecionado.splice(this._gdTicketSelecionado.findIndex(item => item.id === row.id), 1);
         return;
     }
     let ticketTmp = Object.assign(new Ticket(), ticket)
@@ -681,7 +682,8 @@ export class AtaReviewComponent {
           ticketTmp.analise = "Aceita";
         }
       }
-      this._gdTicketSelecionado.push(ticketTmp);
+    this._gdTicketSelecionado.push(ticketTmp);
+    this.atualizarMarcarTodosTicketsSelecionados();
   }
 
   chkMarcar_changeTicketsComprometidos(row: any) {
@@ -696,7 +698,20 @@ export class AtaReviewComponent {
         }
       }
     });
+    this.atualizaMarcarTodosTicketsComprometidos();
     this.atualizaTicketsComprometidos();
+  }
+
+  atualizaMarcarTodosTicketsComprometidos(){
+    this.marcarTodosTicketsComprometidos = this._gdTicket.filter(linha => !linha.check).length <= 0;
+  }
+
+  atualizarMarcarTodosTicketsSelecionados(){
+    this.marcarTodosTicketsSelecionados = this._gdTicketSelecionado.filter(linha => !linha.check).length <= 0;
+  }
+
+  atualizarMarcarTodosParticipantes(){
+    this.marcarTodosParticipantes = this._participantes.filter(linha => !linha.check).length <= 0;
   }
 
   chkMarcar_changeTicketsSelecionados(row: any) {
@@ -709,6 +724,7 @@ export class AtaReviewComponent {
         }
       }
     });
+    this.atualizarMarcarTodosTicketsSelecionados();
   }
 
   confirmarCancelar() {
