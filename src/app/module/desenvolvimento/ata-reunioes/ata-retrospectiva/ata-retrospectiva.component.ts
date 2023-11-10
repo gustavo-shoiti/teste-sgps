@@ -801,16 +801,31 @@ export class AtaRetrospectivaComponent {
       this._notificationService.warning(NotificationConst.TITLE_ATENCAO, "")
     }
 
-    let equipe = this._equipes.find(equipe => equipe.id == this.formulario.controls['cmbEquipe'].value) || new Equipe();
+    let equipe: Equipe = this._equipes.find(equipe => equipe.id == this.formulario.controls['cmbEquipe'].value) || new Equipe();
+
     let urlItens: string = this._milestone.find(milestone => milestone.fkIdWebProjeto == this.formulario.controls['cmbMilestone'].value).projeto.urlItensConfiguracao;
     urlItens = urlItens.replace("source:", "http://projetos.sgsistemas.com.br/sgsistemas/browser/");
-    if (tipoRedirecionamento == "Indicadores") {
-      window.open(urlItens + "/Indicadores" + equipe + ".pdf?rev=" + this.txtNumeroRevisao, '_blank');
-    } else if (tipoRedirecionamento == "Retrabalho") {
-      window.open(urlItens + "/Retrabalho" + equipe + ".pdf?rev=" + this.txtNumeroRevisao, '_blank');
-    } else {
-      window.open(urlItens + "/CleanCode" + equipe + ".pdf?rev=" + this.txtNumeroRevisao, '_blank');
+    let link = "";
+
+    if (equipe.id == 1 || equipe.id == 10 || equipe.id == 15 || equipe.id == 16) {
+      if (tipoRedirecionamento == "Indicadores") {
+        link = urlItens + "/blob/" + this.txtNumeroRevisao + "/" + "Indicadores" + equipe.descricao + ".pdf";
+      } else if (tipoRedirecionamento == "Retrabalho") {
+        link = urlItens + "/blob/" + this.txtNumeroRevisao + "/" + "Retrabalho" + equipe.descricao + ".pdf";
+      } else {
+        link = urlItens + "/blob/" + this.txtNumeroRevisao + "/" + "CleanCode" + equipe.descricao + ".pdf";
+      }
+    }else{
+      if (tipoRedirecionamento == "Indicadores") {
+        link = urlItens + "/Indicadores" + equipe + ".pdf?rev=" + this.txtNumeroRevisao;
+      } else if (tipoRedirecionamento == "Retrabalho") {
+        link = urlItens + "/Retrabalho" + equipe + ".pdf?rev=" + this.txtNumeroRevisao;
+      } else {
+        link = urlItens + "/CleanCode" + equipe + ".pdf?rev=" + this.txtNumeroRevisao;
+      }
     }
+
+    window.open(link, "_blank");
   }
 
   previewChange() {

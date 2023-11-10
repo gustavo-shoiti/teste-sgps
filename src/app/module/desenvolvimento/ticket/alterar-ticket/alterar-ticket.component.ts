@@ -475,7 +475,7 @@ export class AlterarTicketComponent{
           }
         }
 
-        this.produtividade = "Ticket (Produtividade: " + this.ticket.produtividade + " )";
+        this.produtividade = "Ticket (Produtividade: " + (this.ticket.produtividade ?? 0) + " )";
 
         this.codOrd = os;
         await this.dadosUsuario();
@@ -1450,7 +1450,7 @@ export class AlterarTicketComponent{
       this.apenasVisualizar = true;
     }
 
-    this.produtividade = "Ticket (Produtividade: " + ticket.produtividade + ") ";
+    this.produtividade = "Ticket (Produtividade: " + (ticket.produtividade ?? 0) + ") ";
     if (StringUtil.trim(ticket.revisaoOrigemRetorno) != "") {
       this.localizarAutorDaRevisao();
     }
