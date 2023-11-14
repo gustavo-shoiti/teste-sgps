@@ -79,13 +79,13 @@
             <td>{{row.usuario}}</td>
             <td>{{row.data | date:'dd/MM/yyyy'}}</td>
             <td>{{row.dataversao | date:'dd/MM/yyyy'}}</td>
-            <td>{{row.tipoPrazoPrevisao.descricao}}</td>
-            <td>{{row.justificat}}</td>
-            <td>
-              <button class="btnImages border-0" *ngIf="tipoPrazoPermitidomanipilar == this.ordprev.tipoPrazoPrevisao.nome && previsaoEntregaOSExcluir && !apenasVisualizar" (click)="editarRegistro(row)">
+            <td class="col ellipsisText">{{row.tipoPrazoPrevisao.descricao}}</td>
+            <td class="col ellipsisText">{{row.justificat}}</td>
+            <td class="col ellipsisText">
+              <button class="btnImages border-0" *ngIf="this.tipoPrazoPermitidomanipilar == row.tipoPrazoPrevisao.nome && previsaoEntregaOSExcluir && !apenasVisualizar" (click)="editarRegistro(row)">
                 <i class="icofont icofont-ui-edit size-icon-button"></i>
               </button>
-              <button class="btnImages border-0" *ngIf="tipoPrazoPermitidomanipilar == this.ordprev.tipoPrazoPrevisao.nome && previsaoEntregaOSAlterar && !apenasVisualizar" (click)="excluirRegistro(row)">
+              <button class="btnImages border-0" *ngIf="this.tipoPrazoPermitidomanipilar == row.tipoPrazoPrevisao.nome && previsaoEntregaOSAlterar && !apenasVisualizar" (click)="excluirRegistro(row)">
                 <i class="icofont icofont-ui-delete size-icon-button" style="color: red;"></i>
               </button>
             </td>
