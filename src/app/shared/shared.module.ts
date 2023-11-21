@@ -83,6 +83,8 @@ import { TelaCadastroQuestionarioDeAlteracaoDeOutraEquipeComponent } from '../mo
 import { TelaFiltroAbrirOsProjetoComponent } from '../module/desenvolvimento/projeto/tela-filtro-abrir-os-projeto/tela-filtro-abrir-os-projeto.component';
 import { TelaListagemAbrirOsProjetoComponent } from '../module/desenvolvimento/projeto/tela-filtro-abrir-os-projeto/tela-listagem-abrir-os-projeto/tela-listagem-abrir-os-projeto.component';
 import { AlterarSenhaComponent } from '../module/geral/usuarios/alterar-senha/alterar-senha.component';
+import { OpcoesMonitorComponent } from '../module/suporte/monitor-operacoes/opcoes-monitor/opcoes-monitor.component';
+import { AgendamentoTecnicoComponent } from '../module/suporte/agendamento/agendamento-tecnico/agendamento-tecnico.component';
 
 
 @NgModule({
@@ -162,7 +164,9 @@ import { AlterarSenhaComponent } from '../module/geral/usuarios/alterar-senha/al
     TelaCadastroQuestionarioDeAlteracaoDeOutraEquipeComponent,
     TelaFiltroAbrirOsProjetoComponent,
     TelaListagemAbrirOsProjetoComponent,
-    AlterarSenhaComponent
+    AlterarSenhaComponent,
+    OpcoesMonitorComponent,
+    AgendamentoTecnicoComponent
   ],
   imports: [
     CommonModule,

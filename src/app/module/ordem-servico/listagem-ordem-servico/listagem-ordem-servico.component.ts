@@ -27,6 +27,7 @@ import { UsuarioStorageService } from 'src/app/storage/web/usuario-storage.servi
 import { OrdemServicoService } from 'src/app/service/web/ordem-servico.service';
 import { OrdemServico } from 'src/app/model/web/ordem-servico';
 import { HomeComponent } from 'src/app/component/home/home.component';
+import { TicketHistoricoService } from 'src/app/service/web/ticket-historico.service';
 
 @Component({
   selector: 'app-listagem-ordem-servico',
@@ -44,27 +45,27 @@ export class ListagemOrdemServicoComponent {
   formulario!: FormGroup;
 
   colunas = [
-    { idx: 0, id: "codord", width: 100, header: "O.S", field: "suptec.codord", tipo: "inteiro", visivel: true},
+    { idx: 0, id: "codord", width: 100, header: "O.S", field: "suptec.codord", tipo: "inteiro", visivel: true },
     { idx: 1, id: "codcli10", width: 70, header: "Código", field: "cliente.cadcli.codcli10", tipo: "inteiro", visivel: false },
     { idx: 2, id: "nomefan10", width: 250, header: "Cliente", field: "cliente.cadcli.nomefan10", tipo: "string", visivel: true },
     { idx: 3, id: "cgccpf10", width: 120, header: "CNPJ", field: "cliente.cadcli.cgccpf10", tipo: "inteiro", visivel: true },
     { idx: 4, id: "data", width: 100, header: "Data O.S", field: "suptec.data", tipo: "data", visivel: true, data: true },
-    { idx: 5, id: "dataultimamodificacao", width: 140, header: "Data Modificação", field: "dataUltimaModificacao", tipo: "data", visivel: false, data: true  },
-    { idx: 6, id: "dataversao", width: 80, header: "Versão", field: "suptec.dataversao", tipo: "inteiro", visivel: false, data: true  },
-    { idx: 7, id: "datafim", width: 90, header: "Data Final", field: "protec.datafim", tipo: "data", visivel: false, data: true  },
-    { idx: 8, id: "horafim", width: 80, header: "Hora Final", field: "protec.horafim", tipo: "data", visivel: false, data: true  },
+    { idx: 5, id: "dataultimamodificacao", width: 140, header: "Data Modificação", field: "dataUltimaModificacao", tipo: "data", visivel: false, data: true },
+    { idx: 6, id: "dataversao", width: 80, header: "Versão", field: "suptec.dataversao", tipo: "inteiro", visivel: false, data: true },
+    { idx: 7, id: "datafim", width: 90, header: "Data Final", field: "protec.datafim", tipo: "data", visivel: false, data: true },
+    { idx: 8, id: "horafim", width: 80, header: "Hora Final", field: "protec.horafim", tipo: "data", visivel: false, data: true },
     { idx: 9, id: "hora", width: 80, header: "Horário", field: "suptec.hora", tipo: "string", visivel: false },
     { idx: 10, id: "contato", width: 100, header: "Contato", field: "suptec.contato", tipo: "string", visivel: true },
     { idx: 11, id: "descricaoOS", width: 500, header: "Descrição O.S", field: "suptec.descricaoOS", tipo: "string", visivel: true },
     { idx: 12, id: "observacao", width: 150, header: "Observação", field: "suptec.observacao", tipo: "string", visivel: false },
     { idx: 13, id: "nomeTecnico", width: 150, header: "Técnico", field: "nomeTecnico", tipo: "string", visivel: true },
     { idx: 14, id: "descricaoSituacao", width: 130, header: "Situação", field: "descricaoSituacao", tipo: "string", visivel: false },
-    { idx: 15, id: "dataSituacao", width: 140, header: "Data da Situação", field: "dataSituacao", tipo: "data", visivel: false, dataHora: true  },
+    { idx: 15, id: "dataSituacao", width: 140, header: "Data da Situação", field: "dataSituacao", tipo: "data", visivel: false, dataHora: true },
     { idx: 16, id: "produto", width: 120, header: "Produto", field: "produto", tipo: "string", visivel: false },
     { idx: 17, id: "modulo", width: 200, header: "Módulo", field: "modulo", tipo: "string", visivel: false },
     { idx: 18, id: "categoriaDescrita", width: 160, header: "Categoria", field: "categoriaDescrita", tipo: "string", visivel: false },
-    { idx: 19, id: "ultimoAtendimento", width: 100, header: "Ultimo Atendimento", field: "ultimoAtendimento", tipo: "data" , visivel: false},
-    { idx: 20, id: "dataUltimoAtendimento", width: 90, header: "Tempo Atendimento", field: "faltaDefinir", tipo: "string", visivel: false, data: true  },
+    { idx: 19, id: "ultimoAtendimento", width: 100, header: "Ultimo Atendimento", field: "ultimoAtendimento", tipo: "data", visivel: false },
+    { idx: 20, id: "dataUltimoAtendimento", width: 90, header: "Tempo Atendimento", field: "faltaDefinir", tipo: "string", visivel: false, data: true },
     { idx: 21, id: "totalTempoOS", width: 90, header: "Tempo da O.S", field: "faltaDefinir", tipo: "string", visivel: false },
     { idx: 22, id: "solucao", width: 200, header: "Solução", field: "suptec.solucaoOS", tipo: "string", visivel: false },
     { idx: 23, id: "sla", width: 30, header: "S.L.A (Prioridade)", field: "sla", tipo: "string", visivel: false },
@@ -73,9 +74,9 @@ export class ListagemOrdemServicoComponent {
     { idx: 26, id: "parceiro", width: 80, header: "Distribuidor", field: "parceiro", tipo: "strig", visivel: false },
     { idx: 27, id: "classificacao", width: 80, header: "Classificação Cliente", field: "classificacao", tipo: "string", visivel: false },
     { idx: 28, id: "pontos", width: 80, header: "Pontos", field: "pontos", tipo: "inteiro", visivel: false },
-    { idx: 29, id: "consulta", width: 80, header: "Consulta", field: "qtdeConsulta", tipo: "string", visivel: false},
+    { idx: 29, id: "consulta", width: 80, header: "Consulta", field: "qtdeConsulta", tipo: "string", visivel: false },
     { idx: 30, id: "dependente", width: 80, header: "Dependente", field: "qtdeDependente", tipo: "inteiro", visivel: false },
-    { idx: 31, id: "departamento", width: 140, header: "Departamento", field: "departamento", tipo: "string", visivel: false}
+    { idx: 31, id: "departamento", width: 140, header: "Departamento", field: "departamento", tipo: "string", visivel: false }
   ];
 
   _cmbFiltrarPor = new Array(
@@ -166,6 +167,7 @@ export class ListagemOrdemServicoComponent {
   selectCampoFiltro2 = new Array()
 
   nsQuantidadeListagem: number = 100;
+  quantidadeOS: string = "0";
   status: string = "";
   dtDataDe: string = "";
   dtDataAte: string = "";
@@ -173,6 +175,7 @@ export class ListagemOrdemServicoComponent {
   ckbConsideraDataFinal: boolean = false;
   filtroPrimeiroTecnico: Boolean = false;
   trazerTickethistorico: boolean = false;
+
   carregando: boolean = false;
   visible: boolean = false;
 
@@ -202,9 +205,10 @@ export class ListagemOrdemServicoComponent {
     private _tabMunService: TabMunService,
     private _ordemServicoService: OrdemServicoService,
     private _usuarioFiltroService: UsuarioFiltroService,
-    private _homeComponet: HomeComponent) {}
+    private _homeComponet: HomeComponent,
+    private _ticketHistoricoService: TicketHistoricoService) { }
 
-  open(){
+  open() {
     this.loadPermissao();
     this.visible = true
     this.usuario = this._usuarioStorageService.get();
@@ -215,17 +219,17 @@ export class ListagemOrdemServicoComponent {
   }
 
   getValue(obj: any, field: string): string {
-    if(!field.indexOf("."))
+    if (!field.indexOf("."))
       return field
 
     const properties = field.split('.');
     return properties.reduce((prev, curr) => prev ? prev[curr] : undefined, obj);
   }
 
-  setVisivel(id: string){
+  setVisivel(id: string) {
     this.colunas.forEach(coluna => {
-      if(coluna.id == id){
-        coluna.visivel ? coluna.visivel = false: coluna.visivel = true;
+      if (coluna.id == id) {
+        coluna.visivel ? coluna.visivel = false : coluna.visivel = true;
       }
     });
   }
@@ -417,7 +421,7 @@ export class ListagemOrdemServicoComponent {
   }
 
   visualizaRegistro(row: any, visualizaRegistro: string) {
-    this._homeComponet.openOrdemServico(row.id.toString(),true,(visualizaRegistro == "S" ? true : false))
+    this._homeComponet.openOrdemServico(row.id.toString(), true, (visualizaRegistro == "S" ? true : false))
   }
 
   imprimirRegistro(row: any) {
@@ -480,7 +484,7 @@ export class ListagemOrdemServicoComponent {
   }
 
   async listar() {
-
+    this._gdOrdemServico = [];
     let filtros = new Array();
 
     if (this.nsQuantidadeListagem == 0 || this.nsQuantidadeListagem > 99999 || this.nsQuantidadeListagem == null) {
@@ -535,7 +539,7 @@ export class ListagemOrdemServicoComponent {
       this.carregando = true;
       let res = await this._ordemServicoService.listar(filtros, this.nsQuantidadeListagem, 0, this.trazerTickethistorico)
       if (AmfUtil.validarResponse(res)) {
-        this._gdOrdemServico = res.data.body;        
+        this._gdOrdemServico = res.data.body;
 
         if (this.salvarFiltroSelecionado) {
           let usuarioFiltro: UsuarioFiltro = new UsuarioFiltro();
@@ -801,6 +805,20 @@ export class ListagemOrdemServicoComponent {
     this.selectCheckBoxValueFiltro2 = "";
   }
 
+  limparTudo(){
+    this.cmbFiltrarPor1 = "";
+    this.selectValueFiltro1 = "";
+    this.inputTextValueFiltro1 = "";
+    this.inputNumberValueFiltro1 = "";
+    this.selectCheckBoxValueFiltro1 = "";
+
+    this.cmbFiltrarPor2 = "";
+    this.selectValueFiltro2 = "";
+    this.inputTextValueFiltro2 = "";
+    this.inputNumberValueFiltro2 = "";
+    this.selectCheckBoxValueFiltro2 = "";
+  }
+
   async filtroPorFiltroChange(filtro: number) {
     this.limparFiltro(filtro)
 
@@ -929,14 +947,14 @@ export class ListagemOrdemServicoComponent {
 
     this._gdOrdemServico.forEach(dados => {
       let row = "";
-      this.colunas.forEach(coluna =>{
-        if(coluna.visivel){
+      this.colunas.forEach(coluna => {
+        if (coluna.visivel) {
           row += this.getValue(dados, coluna.field) + "#|#"
         }
       })
       arrayDados.push(row)
     });
-    
+
     ExportaGrid.exportarListagemParaXLS(colunaSelecionada, arrayDados, "OrdemServico.xls", "Ordens de serviços");
 
   }
@@ -947,6 +965,63 @@ export class ListagemOrdemServicoComponent {
     } else {
       this.expandirConfigColuna = true;
     }
+  }
+
+  async listarOrdemServicoComAtendimentoDeHoje() {
+    this._gdOrdemServico = [];
+    let filtros = new Array();
+
+    if (this.selectValueFiltro1) {
+      filtros.push(new Filtro(FiltroConst.TICKET_HISTORICO_FK_ID_VENDEDOR, this.selectValueFiltro1));
+    }
+    filtros.push(new Filtro(FiltroConst.TICKET_HISTORICO_ATENDIMENTOS_HOJE, "vazio"));
+
+    try {
+      this.carregando = true;
+      let res = await this._ticketHistoricoService.listarOrdemServicoComAtendimentoHoje(filtros)
+      if (AmfUtil.validarResponse(res)) {
+        this._gdOrdemServico = Object.assign(new Array, res.data.body)
+        this.carregando = false;
+        this.quantidadeOS = this._gdOrdemServico.length.toString();
+
+        if(this._gdOrdemServico){
+          this._gdOrdemServico.forEach(os => {
+
+          });
+          this.marcarTodos = true;
+
+        } else {
+          this.marcarTodos = false;
+        }
+
+        if(this.salvarFiltroSelecionado){
+          let usuarioFiltro: UsuarioFiltro = new UsuarioFiltro();
+          usuarioFiltro.fkIdWebUsuario = this.usuario.id;
+          usuarioFiltro.nomeTela = UsuarioFiltro.TELA_LISTAGEM_ORDEM_SERVICO;
+          usuarioFiltro.nomeFiltro = UsuarioFiltro.FILTRAR_POR;
+
+          let valorFiltro1 = this.campoValor1 == 4 ? this.getValorCampo(1).replace(/,/g, "|") : this.getValorCampo(1);
+          usuarioFiltro.valorFiltro = this.cmbFiltrarPor1 + UsuarioFiltro.SEPARADOR_VALORES + valorFiltro1;
+
+          this.salvarFiltro(usuarioFiltro);
+
+          usuarioFiltro = new UsuarioFiltro();
+          usuarioFiltro.fkIdWebUsuario = this.usuario.id;
+          usuarioFiltro.nomeTela = UsuarioFiltro.TELA_LISTAGEM_ORDEM_SERVICO;
+          usuarioFiltro.nomeFiltro = UsuarioFiltro.FILTRAR_POR_1;
+
+          let valorFiltro2 = this.campoValor2 == 4 ? this.getValorCampo(2).replace(/,/g, "|") : this.getValorCampo(2);
+          usuarioFiltro.valorFiltro = this.cmbFiltrarPor2 + UsuarioFiltro.SEPARADOR_VALORES + valorFiltro2;
+
+          this.salvarFiltro(usuarioFiltro);
+        }
+
+      }
+    } catch (error: any) {
+      console.error(error);
+      this._notificacaoService.error(NotificationConst.TITLE_DEFAULT, error.message);
+    }
+
   }
 
   closed() {

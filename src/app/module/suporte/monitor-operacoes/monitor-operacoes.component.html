@@ -1,10 +1,18 @@
 <app-card #monitorOperacoes *ngIf="visible" [dialogClass]="'w-100'" [footer]="false">
   <div class="app-card-header col row">
     <div class="col">
-      <label class="col">Monitor de Operações</label>
+      <button class="btnImages col-auto" style="background-color: transparent; border: none; color: green;"
+        title="Nova ordem de serviço"><i class="icofont icofont-plus-circle"></i></button>
+      <button class="btnImages col-auto" style="background-color: transparent; border: none;"
+        title="Novo agendamento técnico"><i class="icofont icofont-file-alt"></i></button>
+      <button class="btnImages col-auto" style="background-color: transparent; border: none; color: green;"
+        title="Reabrir atendimento"><i class="icofont icofont-undo"></i></button>
+      <button class="btnImages col-auto" style="background-color: transparent; border: none;"
+        (click)="gerarSenhaSuporte()" title="Gerar senha de suporte"><i class="icofont icofont-key"></i></button>
+      <label class="col ms-3">{{title}} - {{ rxTime }}</label>
     </div>
     <div class="col-auto align-content-end">
-      <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;"
+      <button type="button" aria-hidden="true" class="col border-0" style="width: 20px; background-color: transparent;"
         (click)="closed()">
         <span class="btn-close" aria-label="Close"></span>
       </button>
@@ -14,14 +22,20 @@
     <div class="col row">
       <div class="col-md-3">
         <ng-select id="cmbDepartamento" class="form-control-sm condensed-select" [(ngModel)]="cmbDepartamentos"
-          (ngModelChange)="cmbDepartamento_change()" [items]="_cmbDepartamentos" bindLabel="label" bindValue="value">
+          (ngModelChange)="cmbDepartamento_change()" [items]="_cmbDepartamentos" bindLabel="label" bindValue="value"
+          [appendTo]="'div'">
         </ng-select>
       </div>
-      <div class="col-md-1" style="text-align: center;">
-        <img height="20px" width="20px" src="{{atualizarMonitor}}"alt="" (click)="listaAgendamentoTecnico()">
+      <div class="col-auto">
+        <input class="col-auto condensed-alinhado" type="checkbox" [(ngModel)]="ckAtualizaMonitor"
+          (change)="atualizarMonitor_change()">
+        <label class="col-auto condensed-alinhado">Atualização Automática</label>
+      </div>
+      <div class="col-auto condensed-alinhado" style="text-align: start;" *ngIf="atualizaMonitor">
+        <button class="btnImages col-auto" style="background-color: transparent; border: none; color: blue"
+          (click)="onClickAtualizarMonitor()" title="Atualizar monitor"><i class="icofont icofont-refresh"></i></button>
       </div>
     </div>
-
     <div class="tabela col mt-3" style="max-height: calc(90vh - 220px ); overflow: auto;">
       <table class="col">
         <thead class="col" style="height: 50px">
@@ -37,7 +51,7 @@
         </thead>
         <tbody class="col">
           <tr *ngFor="let el of _gdAtendimentos; index as i">
-            <td style="font-weight: bold;">
+            <td style="font-weight: bold;" (contextmenu)="onRightClickTecnico($event, el)">
               {{formatCod(el.idTecnico)}} - <label>{{formatarLabel(el.nomeTecnico)}}</label>
             </td>
             <td>{{el.qtdeOSAb}}</td>
@@ -46,21 +60,26 @@
             <td>{{el.estacao}}</td>
             <td>
               <div *ngIf="el.departamentoTecnico == 'Offline'">
-                <img src="{{pesoDesativado}}" alt="">
+                <button class="btnImages col-auto" style="background-color: transparent; border: none; color: grey"><i
+                    class="icofont icofont-star"></i></button>
               </div>
               <div *ngIf="el.peso == 0 && el.departamentoTecnico != 'Offline'">
-                <img src="{{pesoUm}}" alt="">
+                <button class="btnImages col-auto" style="background-color: transparent; border: none; color: green"><i
+                    class="icofont icofont-star"></i></button>
               </div>
               <div *ngIf="el.peso >= 1 && el.peso < 2 && el.departamentoTecnico != 'Offline'">
-                <img src="{{pesoDois}}" alt="">
+                <button class="btnImages col-auto"
+                  style="background-color: transparent; border: none; color: rgba(255, 255, 0, 0.857)"><i
+                    class="icofont icofont-star"></i></button>
               </div>
               <div *ngIf="el.peso >= 2 && el.departamentoTecnico != 'Offline'">
-                <img src="{{pesoTres}}" alt="">
+                <button class="btnImages col-auto" style="background-color: transparent; border: none; color: red"><i
+                    class="icofont icofont-star"></i></button>
               </div>
               <div>
               </div>
             </td>
-            <td >
+            <td>
               <div class="left" *ngFor="let agendamento of el.agendamentosTecnico">
                 <button class="colorBlue" *ngIf="agendamento['tipoAgendamento']=='A'"
                   (click)="onClickAgendamento(agendamento)">
@@ -85,19 +104,38 @@
                 </button>
               </div>
               <div class="left" *ngFor="let atendimento of el.ticketsHistorico">
-                <button class="row " [ngStyle]="el.departamentoTecnico == 'Offline' ? {'opacity': '0.2'} : {'opacity': '1'}" [ngClass]="atendimento['tipoAtendimento'] == 'retornoProgramado' && dateCompare(atendimento['dataRetornoProgramado']) > 0 ?
+                <button class="row "
+                  [ngStyle]="el.departamentoTecnico == 'Offline' ? {'opacity': '0.2'} : {'opacity': '1'}"
+                  [ngClass]="atendimento['tipoAtendimento'] == 'retornoProgramado' && dateCompare(atendimento['dataRetornoProgramado']) > 0 ?
                               atendimento.contatoParceiro != 'S' ? 'colorYellow' :
                                 atendimento.contatoParceiro == 'S' ? 'colorBlue' :  'colorLightGrey' :
-                                  atendimento['tipoAtendimento'] == 'retorno' && atendimento['solicitaLigacao'] ? 'colorLightBlue' : 'colorLightGrey'"
-                  style="text-align: left;" (click)="alterarAtendimento(atendimento.fkIdCodord, el.idTecnico, atendimento['tipoAtendimento'])">
-                  <img *ngIf="atendimento['tipoAtendimento'] == 'retornoProgramado'" style="width: 40px;" src="{{retornoProgramadoImg}}" alt="">
-                  <img *ngIf="atendimento['tipoAtendimento'] == 'suporteRemoto'" style="width: 40px;" src="{{suporteRemotoImg}}" alt="">
-                  <img *ngIf="atendimento['tipoAtendimento'] == 'telefone'" style="width: 40px;" src="{{telefoneImg}}" alt="">
-                  <img *ngIf="atendimento['tipoAtendimento'] == 'webChat'" style="width: 40px;" src="{{webChatImg}}" alt="">
-                  <img *ngIf="atendimento['tipoAtendimento'] == 'whatsapp'" style="width: 40px;" src="{{whatsappImg}}" alt="">
-                  <img *ngIf="atendimento['tipoAtendimento'] == 'retorno'" style="width: 40px;" src="{{retornoImg}}" alt="">
-                  <label class="formatLabel" for=""
-                    title="( {{atendimento.fkIdCodord}} ) {{formatarLabel(atendimento['nomeFantasia'])}} - {{calculaQtdeDiasInverso(atendimento)}} - {{calculaQtdeDias(atendimento)}}
+                                  atendimento['tipoAtendimento'] == 'retorno' && atendimento['solicitaLigacao'] ? 'colorLightBlue' : 'colorLightGrey'" style="text-align: left;"
+                  (click)="alterarAtendimento(atendimento.fkIdCodord, el.idTecnico, atendimento['tipoAtendimento'])"
+                  (contextmenu)="onRightClick($event, atendimento)">
+                  <button class="col-auto btnImages" title="Retorno programado"
+                    *ngIf="atendimento['tipoAtendimento'] == 'retornoProgramado'"
+                    style="background-color: transparent; border: none; color: blue;"><i
+                      class="icofont icofont-clock-time"></i></button>
+                  <button class="col-auto btnImages" title="Suporte remoto"
+                    *ngIf="atendimento['tipoAtendimento'] == 'suporteRemoto'"
+                    style="background-color: transparent; border: none; color: green"><i
+                      class="icofont icofont-eye-alt"></i></button>
+                  <button class="col-auto btnImages" title="Atendimento telefone"
+                    *ngIf="atendimento['tipoAtendimento'] == 'telefone'"
+                    style="background-color: transparent; border: none; color: red"><i
+                      class="icofont icofont-ui-call"></i></button>
+                  <button class="col-auto btnImages" title="Atendimento webChat"
+                    *ngIf="atendimento['tipoAtendimento'] == 'webChat'"
+                    style="background-color: transparent; border: none; color: rgb(255, 191, 0)"><i
+                      class="icofont icofont-support"></i></button>
+                  <button class="col-auto btnImages" title="Retorno" *ngIf="atendimento['tipoAtendimento'] == 'retorno'"
+                    style="background-color: transparent; border: none; color: darkmagenta;"><i
+                      class="icofont icofont-exclamation-tringle"></i></button>
+                  <button class="col-auto btnImages" title="Retorno"
+                    *ngIf="atendimento['tipoAtendimento'] == 'whatsapp'"
+                    style="background-color: transparent; border: none; color: green;"><i
+                      class="icofont icofont-whatsapp"></i></button>
+                  <label class="formatLabel" for="" title="( {{atendimento.fkIdCodord}} ) {{formatarLabel(atendimento['nomeFantasia'])}} - {{calculaQtdeDiasInverso(atendimento)}} - {{calculaQtdeDias(atendimento)}}
                     {{atendimento.descricaoOS}}">
                     ( {{atendimento.fkIdCodord}} ) {{formatarLabel(atendimento['nomeFantasia'])}} -
                     {{calculaQtdeDiasInverso(atendimento)}} - {{calculaQtdeDias(atendimento)}}
@@ -112,4 +150,5 @@
   </div>
 </app-card>
 <app-modal-atendimento-ordem-servico #modalAtendimentoOS></app-modal-atendimento-ordem-servico>
-<!-- <app-ordem-servico #ordemServico [abrirModal]="N" (window:keyup.esc)="keyEscPressed($event)"></app-ordem-servico> -->
+<app-opcoes-monitor #opcoes></app-opcoes-monitor>
+<app-tela-senha-suporte #senhaSuporte></app-tela-senha-suporte>

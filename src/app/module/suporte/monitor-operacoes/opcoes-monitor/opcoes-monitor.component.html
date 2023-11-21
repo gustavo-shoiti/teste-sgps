@@ -1,0 +1,25 @@
+<div *ngIf="visible" class="context-menu" [style.top]="top + 'px'" [style.left]="left + 'px'">
+  <ul *ngIf="agendamento">
+    <li><button class="btn btn-primary col-12 form-control-sm" (click)="alterarAtendimento()">Alterar
+        Atendimento</button> </li>
+    <li><button class="btn btn-primary col-12 form-control-sm" (click)="editarOS()">Editar O.S</button> </li>
+    <li><button class="btn btn-primary col-12 form-control-sm" (click)="gerarSenhaSuporte()">Gerar senha
+        suporte</button> </li>
+  </ul>
+  <ul *ngIf="!agendamento">
+    <li><button class="btn btn-primary col-12 form-control-sm" (click)="exibirOrdensDeServicoAbertas()">Exibir ordens de
+        serviço abertas</button> </li>
+    <li><button class="btn btn-primary col-12 form-control-sm" (click)="exibirOrdensDeServicoDeHoje()">Exibir ordens de
+        serviço de hoje</button> </li>
+    <li><button class="btn btn-primary col-12 form-control-sm" (click)="exibirAtendimentosDeHoje()">Exibir atendimentos
+        de hoje</button> </li>
+    <li><button class="btn btn-primary col-12 form-control-sm" (click)="novoAgendamentioTecnico()">Agendar
+        técnico</button> </li>
+    <li><button class="btn btn-primary col-12 form-control-sm" (click)="zerarEstacao()">Zerar estação do
+        usuario</button> </li>
+
+  </ul>
+</div>
+<app-modal-atendimento-ordem-servico #modalAtendimentoOS></app-modal-atendimento-ordem-servico>
+<app-agendamento-tecnico #agendamentoTecnico></app-agendamento-tecnico>
+<app-tela-senha-suporte #senhaSuporte></app-tela-senha-suporte>

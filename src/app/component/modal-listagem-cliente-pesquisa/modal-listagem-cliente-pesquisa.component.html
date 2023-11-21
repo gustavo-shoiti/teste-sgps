@@ -4,7 +4,7 @@
       <label class="col">{{this._title}}</label>
     </div>
     <div class="col-auto align-content-end">
-      <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;"
+      <button type="button" aria-hidden="true" class="col border-0" style="width: 15px; background-color: transparent;"
         (click)="this.modal.hide()">
         <span class="btn-close" aria-label="Close"></span>
       </button>
@@ -55,8 +55,8 @@
       <table class="table table-hover table-ligh">
         <thead>
           <tr>
-            <th> Cód. SgsCli</th>
-            <th> Cód. CadCli</th>
+            <th class="ellipsisText"> Cód. SgsCli</th>
+            <th class="ellipsisText"> Cód. CadCli</th>
             <th> Nome Fantasia</th>
             <th> Razão Social</th>
             <th> Situação</th>
@@ -73,18 +73,18 @@
         <tbody>
           <tr *ngFor="let row of _rows" (dblclick)="onActivate(row)">
             <td>{{row.sgscli.empresa}}</td>
-            <td>{{row.cadcli.codcli10}}</td>
-            <td>{{row.cadcli.nomefan10}}</td>
-            <td>{{row.cadcli.razsoc10}}</td>
+            <td class="ellipsisText">{{row.cadcli.codcli10}}</td>
+            <td class="ellipsisText">{{row.cadcli.nomefan10}}</td>
+            <td class="ellipsisText">{{row.cadcli.razsoc10}}</td>
             <td>{{row.situacao}}</td>
             <td>{{row.cadcli.cgccpf10}}</td>
-            <td>{{row.cidade}}</td>
-            <td>{{row.cadcli.endcli10}}</td>
-            <td>{{row.cadcli.bairro10}}</td>
+            <td class="ellipsisText">{{row.cidade}}</td>
+            <td class="ellipsisText">{{row.cadcli.endcli10}}</td>
+            <td class="ellipsisText">{{row.cadcli.bairro10}}</td>
             <td>{{row.cadcli.cepcli10}}</td>
-            <td>{{row.cadcli.fonecli10}}</td>
-            <td>{{row.cadcli.emailcli10}}</td>
-            <td>{{row.nomeResponsavel}}</td>
+            <td class="ellipsisText">{{row.cadcli.fonecli10}}</td>
+            <td class="ellipsisText">{{row.cadcli.emailcli10}}</td>
+            <td class="ellipsisText">{{row.nomeResponsavel}}</td>
           </tr>
           <label *ngIf="_rows.length <= 0">Nenhum Registro Encontrado</label>
         </tbody>

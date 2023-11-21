@@ -1,4 +1,4 @@
-import { Component, ViewChild} from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { Usuario } from 'src/app/model/web/usuario';
 import { Departamento } from 'src/app/model/web/departamento';
 import { DepartamentoService } from 'src/app/service/web/departamento.service';
@@ -20,6 +20,10 @@ import { MonitorOperacaoAtendimentoService } from 'src/app/service/web/monitor-o
 import { MonitorOperacaoAgendamentoService } from 'src/app/service/web/monitor-operacao-agendamento.service';
 import { ModalAtendimentoOrdemServicoComponent } from './modal-atendimento-ordem-servico/modal-atendimento-ordem-servico.component';
 import { HomeComponent } from 'src/app/component/home/home.component';
+import { OpcoesMonitorComponent } from './opcoes-monitor/opcoes-monitor.component';
+import { TicketHistorico } from 'src/app/model/web/ticket-historico';
+import { TelaSenhaSuporteComponent } from '../../ordem-servico/ordem-servico/tela-senha-suporte/tela-senha-suporte.component';
+import { map, share, Subscription, timer } from 'rxjs';
 
 @Component({
   selector: 'app-monitor-operacoes',
@@ -27,9 +31,11 @@ import { HomeComponent } from 'src/app/component/home/home.component';
   styleUrls: ['./monitor-operacoes.component.scss']
 })
 
-export class MonitorOperacoesComponent {
-
+export class MonitorOperacoesComponent implements OnInit {
   @ViewChild('modalAtendimentoOS') modalAtendimentoOS!: ModalAtendimentoOrdemServicoComponent;
+  @ViewChild('opcoes') opcoes !: OpcoesMonitorComponent;
+  @ViewChild('modalSenhaSuporte') modalSenhaSuporte!: TelaSenhaSuporteComponent;
+  @ViewChild('senhaSuporte') senhaSuporte!: TelaSenhaSuporteComponent;
 
   usuario: Usuario;
 
@@ -41,29 +47,24 @@ export class MonitorOperacoesComponent {
 
   parametro: Parametro[];
 
-  atendimentosVisiveis: Boolean = false;
-  fazendoChamada:Boolean = false;
-  monitorOperacaoListarOutros: boolean =  false;
+  atendimentosVisiveis: boolean = false;
+  fazendoChamada: boolean = false;
+  monitorOperacaoListarOutros: boolean = false;
   ordemServicoAlterar: boolean = false;
   ordemServicoAlterarOutros: boolean = false;
   consideraMonitorOperacoes: boolean = false;
   visible: boolean = false;
+  atualizaMonitor: boolean = false;
+  ckAtualizaMonitor: boolean = false;
 
-  cmbDepartamentos: String = "";
+  intervalo: any;
+  cmbDepartamentos: string = "";
+  title = "Monitor de Operações Suporte Técnico";
 
-  retornoProgramadoImg = "./assets/icon/monitor-operacoes/retorno_programado.png";
-  suporteRemotoImg = "./assets/icon/monitor-operacoes/vnc.png";
-  telefoneImg = "./assets/icon/monitor-operacoes/ligacao.png";
-  webChatImg = "./assets/icon/monitor-operacoes/livehelp.png";
-  whatsappImg = "./assets/icon/monitor-operacoes/whatsapp.png";
-  retornoImg = "./assets/icon/monitor-operacoes/retorno.png"
-
-  pesoDesativado = "./assets/icon/monitor-operacoes/estrela_cinza.png";
-  pesoUm = "./assets/icon/monitor-operacoes/estrela_verde.png";
-  pesoDois = "./assets/icon/monitor-operacoes/estrela_amarela.png";
-  pesoTres = "./assets/icon/monitor-operacoes/estrela_vermelha.png";
-
-  atualizarMonitor = "./assets/icon/monitor-operacoes/status.png"
+  time = new Date();
+  rxTime = "";
+  intervalId: any;
+  subscription!: Subscription;
 
   constructor(private _especialidadeTecnicoService: EspecialidadeTecnicoService,
     private _departamentoService: DepartamentoService,
@@ -75,19 +76,36 @@ export class MonitorOperacoesComponent {
     private _homeComponent: HomeComponent) {
     this.usuario = this._usuarioStorage.get();
     this.parametro = this._parametroStorageService.get();
+
   }
 
-  open(){
+  ngOnInit() {
+    this.subscription = timer(0, 1000)
+      .pipe(
+        map(() => new Date()),
+        share()
+      )
+      .subscribe(time => {
+        this.rxTime = time.toLocaleString("pt-BR", { hour12: false, timeZone: "America/Sao_Paulo" });
+      });
+  }
+
+  ngOnDestroy() {
+    clearInterval(this.intervalId);
+    if (this.subscription) {
+      this.subscription.unsubscribe();
+    }
+  }
+
+  open() {
     this.visible = true;
     this.parametros();
     this.listarEspecialidade();
     this.mostrarAtendimentos();
     this.listaAgendamentoTecnico();
-        // this.modalAtendimentoOS.open()
   }
 
-  private parametros(){
-
+  private parametros() {
     this.monitorOperacaoListarOutros = PermissionUtil.hasPermission(this._usuarioStorage.get().permissoes, 'MonitorDeOperacoes', 'listarOutros');
     this.ordemServicoAlterar = PermissionUtil.hasPermission(this._usuarioStorage.get().permissoes, 'OrdemDeServico', 'alterar');
     this.ordemServicoAlterarOutros = PermissionUtil.hasPermission(this._usuarioStorage.get().permissoes, 'OrdemDeServico', 'alterarOutros');
@@ -96,7 +114,6 @@ export class MonitorOperacoesComponent {
   private async listarEspecialidade() {
     try {
       let res = await this._especialidadeTecnicoService.listar(new Array());
-
       if (AmfUtil.validarResponse(res)) {
         this._especialidade = Object.assign(new Array(), res.data.boldy);
       }
@@ -111,8 +128,8 @@ export class MonitorOperacoesComponent {
     try {
       let res = await this._departamentoService.listar(new Array());
       if (AmfUtil.validarResponse(res)) {
-       let departamentos = new Array();
-       departamentos.push({
+        let departamentos = new Array();
+        departamentos.push({
           id: 0,
           nome: "Todos"
         });
@@ -159,72 +176,71 @@ export class MonitorOperacoesComponent {
     this.iniciarAtualizacaoMonitor();
   }
 
-  private pararAtualizacaoMonitor(){
-    // clearInterval(idSetInterval);
+  private pararAtualizacaoMonitor() {
+    clearInterval(this.intervalo);
   }
 
-  // clearInterval(idSetInterval){
-
-  // }
-
-  private iniciarAtualizacaoMonitor(){
-    const UM_SEGUNDO: number = 100000;
-
-    this.atualizarMonitorComTempoDaTelaAtualizar(UM_SEGUNDO);
-
+  private iniciarAtualizacaoMonitor() {
     let parametro: Parametro = this.parametro.find((parametro: Parametro) => parametro.nomeParametro == ParametroConst.PARAMETRO_INTERVALO_ATUALIZACAO_MONITOR_OPERACAO) || new Parametro();
 
     let intervaloAtualizaMonitor: string = parametro.valorParametro;
 
-    if(Number(intervaloAtualizaMonitor) < 30){
+    if (Number(intervaloAtualizaMonitor) < 30) {
       intervaloAtualizaMonitor = "30";
     }
 
-    if(this.usuario.atualizarMonitor == "N"){
-      // ckAtualizaMonitor.selected = false;
-      // atualizaMonitor.visible = true;
-      this._notificacaoService.success("Sucesso","Monitor Atualizado");
-      this.pararAtualizacaoMonitor();
+    intervaloAtualizaMonitor += "000";
+
+    this.atualizarMonitorComTempoDaTelaAtualizar(Number(intervaloAtualizaMonitor));
+
+    if (this.ckAtualizaMonitor) {
+      this.atualizaMonitor = false;
+      this._notificacaoService.success("Sucesso", "Monitor Atualizado");
     }
-    else{
-      // ckAtualizaMonitor.selected = true;
-      // atualizaMonitor.visible = false;
-      // idSetInterval = setInterval(atualizarMonitorComTempoDaTelaAtualizar, UM_SEGUNDO, intervaloAtualizaMonitor * 1000);
+    else {
+      this.atualizaMonitor = true;
+      this.pararAtualizacaoMonitor();
     }
   }
 
-  private atualizarMonitorComTempoDaTelaAtualizar(milisegundos: number){
-    if(!this.fazendoChamada){
+  private atualizarMonitorComTempoDaTelaAtualizar(milisegundos: number) {
+    if (!this.fazendoChamada) {
       this.fazendoChamada = true;
-      setInterval(() => {
+      this.intervalo = setInterval(() => {
         this.listaAgendamentoTecnico();
       }, milisegundos);
     }
   }
-  async listaAgendamentoTecnico(){
-    if(this.atendimentosVisiveis){
+
+  onClickAtualizarMonitor() {
+    this._notificacaoService.success("Sucesso", "Monitor Atualizado");
+    this.listaAgendamentoTecnico()
+  }
+
+  async listaAgendamentoTecnico() {
+    if (this.atendimentosVisiveis) {
       let filtros = new Array();
       let filtroGeral = new Filtro;
 
-      if(!this.monitorOperacaoListarOutros){
-        filtroGeral = new Filtro( FiltroConst.MONITOR_OPERACOES_USUARIO_LOGADO, String(this.usuario.id ));
+      if (!this.monitorOperacaoListarOutros) {
+        filtroGeral = new Filtro(FiltroConst.MONITOR_OPERACOES_USUARIO_LOGADO, String(this.usuario.id));
         filtros.push(filtroGeral);
       }
       let departamento = this._departamentos.find(depart => depart.id.toString() == this.cmbDepartamentos);
 
-      if( Number(this.cmbDepartamentos) > 0){
-        if(departamento.tipo == "D"){
-          filtroGeral = new Filtro( FiltroConst.MONITOR_OPERACOES_ID_DEPARTAMENTO, departamento.id );
-        }else if(departamento.tipo == "E" ) {
-          filtroGeral = new Filtro( FiltroConst.MONITOR_OPERACOES_USUARIO_ESPECIALIDADE, departamento.id );
+      if (Number(this.cmbDepartamentos) > 0) {
+        if (departamento.tipo == "D") {
+          filtroGeral = new Filtro(FiltroConst.MONITOR_OPERACOES_ID_DEPARTAMENTO, departamento.id);
+        } else if (departamento.tipo == "E") {
+          filtroGeral = new Filtro(FiltroConst.MONITOR_OPERACOES_USUARIO_ESPECIALIDADE, departamento.id);
         }
-        filtros.push( filtroGeral );
+        filtros.push(filtroGeral);
       }
 
       try {
         let res = await this._monitorOperacoesAgendamentoServicer.listar(filtros);
         this.fazendoChamada = true;
-        if(AmfUtil.validarResponse(res)){
+        if (AmfUtil.validarResponse(res)) {
           this._gdAgendamentos = res.data.body;
         }
         this.listaTecnicoOS();
@@ -236,23 +252,23 @@ export class MonitorOperacoesComponent {
     }
   }
 
-  private async listaTecnicoOS(){
-    if( this.atendimentosVisiveis){
+  private async listaTecnicoOS() {
+    if (this.atendimentosVisiveis) {
       let filtros = new Array<Filtro>();
       let filtroGeral = new Filtro;
 
-      if(!this.monitorOperacaoListarOutros){
-        filtroGeral = new Filtro( FiltroConst.MONITOR_OPERACOES_USUARIO_LOGADO, String( this.usuario.id ));
+      if (!this.monitorOperacaoListarOutros) {
+        filtroGeral = new Filtro(FiltroConst.MONITOR_OPERACOES_USUARIO_LOGADO, String(this.usuario.id));
         filtros.push(filtroGeral)
       }
 
       let departamento = this._departamentos.find(depart => depart.id.toString() == this.cmbDepartamentos);
 
-      if(this.cmbDepartamentos != ""){
-        if(departamento.tipo == "D"){
-          filtroGeral = new Filtro( FiltroConst.MONITOR_OPERACOES_ID_DEPARTAMENTO, departamento.id );
-        } else if(departamento.tipo == "E"){
-          filtroGeral = new Filtro( FiltroConst.MONITOR_OPERACOES_USUARIO_ESPECIALIDADE, departamento.id );
+      if (this.cmbDepartamentos != "") {
+        if (departamento.tipo == "D") {
+          filtroGeral = new Filtro(FiltroConst.MONITOR_OPERACOES_ID_DEPARTAMENTO, departamento.id);
+        } else if (departamento.tipo == "E") {
+          filtroGeral = new Filtro(FiltroConst.MONITOR_OPERACOES_USUARIO_ESPECIALIDADE, departamento.id);
         }
         filtros.push(filtroGeral);
       }
@@ -260,7 +276,7 @@ export class MonitorOperacoesComponent {
       try {
         let res = await this._monitorOperacaoAtendimentoService.listar(filtros, "MOP");
         this.fazendoChamada = false;
-        if(AmfUtil.validarResponse(res)){
+        if (AmfUtil.validarResponse(res)) {
           this.resultListTecnico(res.data.body);
         }
       } catch (error: any) {
@@ -270,17 +286,17 @@ export class MonitorOperacoesComponent {
     }
   }
 
-  private async resultListTecnico(res: any){
+  private async resultListTecnico(res: any) {
     let resultado = new Array(res);
     let atendimentos = resultado[0][0];
 
-    if(atendimentos.length == 0){
+    if (atendimentos.length == 0) {
       this._gdAtendimentos = new Array();
-    }else{
+    } else {
       this._gdAtendimentos = atendimentos;
 
       for (let i = 0; i < this._gdAtendimentos.length; i++) {
-        for( let j = 0; j < this._gdAgendamentos.length; j++ ) {
+        for (let j = 0; j < this._gdAgendamentos.length; j++) {
           if (this._gdAtendimentos[i].idTecnico == this._gdAgendamentos[j].idTecnico) {
             this._gdAtendimentos[i].agendamentosTecnico = this._gdAgendamentos[j].agendamentosTecnico;
           }
@@ -294,34 +310,25 @@ export class MonitorOperacoesComponent {
       for (let i = 0; i < this._gdAtendimentos.length; i++) {
         qtdeOSAb += Number(this._gdAtendimentos[i].qtdeOSAb);
         qtdeOSDia += Number(this._gdAtendimentos[i].qtdeOSDia);
-        if (this._gdAtendimentos[i].departamentoTecnico == "Offline"){
+        if (this._gdAtendimentos[i].departamentoTecnico == "Offline") {
           qtdeOffline++;
-        }else {
+        } else {
           qtdeOnline++;
         }
       }
-      // totalQuantidade.text = "On:" + qtdeOnline + " | Off: " + qtdeOffline;
-      // totalOSAb.text = qtdeOSAb.toString();
-      // totalOSDia.text = qtdeOSDia.toString();
     }
     this.fazendoChamada = false;
   }
 
-  private apresentarHorario( dataHorario: String ): void {
-    // horaAtual = dataHorario.substr( 11, 8 );
-    // this.title = "                                      Monitor de Operações Suporte Técnico " + "(" + horaAtual + ")";
-    // dataHoraAtual = dataHorario;
-  }
-
-  onClickAgendamento(agendamento: any){
+  onClickAgendamento(agendamento: any) {
 
   }
 
-  formatarLabel(texto: String){
-    return texto.slice(0,8)
+  formatarLabel(texto: String) {
+    return texto.slice(0, 8)
   }
 
-  formatCod(texto: String){
+  formatCod(texto: String) {
     return ("000" + texto).slice(-3)
   }
 
@@ -344,22 +351,22 @@ export class MonitorOperacoesComponent {
     return retorno;
   }
 
-  calculaQtdeDiasInverso(atendimento: any){
-    if(atendimento.tipoAtendimento != TipoAtendimento.VALOR_RETORNOPROGRAMADO){
+  calculaQtdeDiasInverso(atendimento: any) {
+    if (atendimento.tipoAtendimento != TipoAtendimento.VALOR_RETORNOPROGRAMADO) {
       let dataRetornoProramadoFormat = atendimento.dataInicial.split(/[\/\s]/gm);
       let dataFormatada = new Date(dataRetornoProramadoFormat[2] + '-' + dataRetornoProramadoFormat[0] + '-' + dataRetornoProramadoFormat[1] + ' ' + dataRetornoProramadoFormat[3]);
       return FunctionsUtil.calculaQtdeDiasInverso(new Date(), dataFormatada)
-    }else{
-      if(atendimento.dataRetornoProgramado == "" || atendimento.dataRetornoProgramado == null){
+    } else {
+      if (atendimento.dataRetornoProgramado == "" || atendimento.dataRetornoProgramado == null) {
         let dataRetornoProramadoFormat = atendimento.primeiraDataInicial.split(/[\/\s]/gm);
         let dataFormatada = new Date(dataRetornoProramadoFormat[2] + '-' + dataRetornoProramadoFormat[0] + '-' + dataRetornoProramadoFormat[1] + ' ' + dataRetornoProramadoFormat[3]);
         return FunctionsUtil.calculaQtdeDiasInverso(new Date(), dataFormatada)
-      }else{
-        if(atendimento.tipoAtendimento == TipoAtendimento.VALOR_RETORNOPROGRAMADO && this.dateCompare(atendimento.dataRetornoProgramado) > 0){
+      } else {
+        if (atendimento.tipoAtendimento == TipoAtendimento.VALOR_RETORNOPROGRAMADO && this.dateCompare(atendimento.dataRetornoProgramado) > 0) {
           let dataRetornoProramadoFormat = atendimento.dataRetornoProgramado.split(/[\/\s]/gm);
           let dataFormatada = new Date(dataRetornoProramadoFormat[2] + '-' + dataRetornoProramadoFormat[0] + '-' + dataRetornoProramadoFormat[1] + ' ' + dataRetornoProramadoFormat[3]);
           return FunctionsUtil.calculaQtdeDiasInverso(dataFormatada, new Date())
-        }else{
+        } else {
           let dataRetornoProramadoFormat = atendimento.dataRetornoProgramado.split(/[\/\s]/gm);
           let dataFormatada = new Date(dataRetornoProramadoFormat[2] + '-' + dataRetornoProramadoFormat[0] + '-' + dataRetornoProramadoFormat[1] + ' ' + dataRetornoProramadoFormat[3]);
           return FunctionsUtil.calculaQtdeDiasInverso(new Date(), dataFormatada)
@@ -368,26 +375,26 @@ export class MonitorOperacoesComponent {
     }
   }
 
-  calculaQtdeDias(atendimento: any){
+  calculaQtdeDias(atendimento: any) {
     let dataRetornoProramadoFormat = atendimento.primeiraDataInicial.split(/[\/\s]/gm);
     let dataFormatada = new Date(dataRetornoProramadoFormat[2] + '-' + dataRetornoProramadoFormat[0] + '-' + dataRetornoProramadoFormat[1] + ' ' + dataRetornoProramadoFormat[3]);
     return FunctionsUtil.calculaQtdeDiasInverso(new Date(), dataFormatada)
   }
 
-  alterarAtendimento(codord: number, idTecnico: number, tipoAtendimento: string){
-    if( idTecnico == this.usuario.fkIdVendedor ) {
+  alterarAtendimento(codord: number, idTecnico: number, tipoAtendimento: string) {
+    if (idTecnico == this.usuario.fkIdVendedor) {
       //É do usuário logado
-      if(this.ordemServicoAlterar ) {
+      if (this.ordemServicoAlterar) {
         //Tem Permissão para alterar
-        if( tipoAtendimento == TipoAtendimento.VALOR_RETORNO || tipoAtendimento == TipoAtendimento.VALOR_RETORNOPROGRAMADO ) {
+        if (tipoAtendimento == TipoAtendimento.VALOR_RETORNO || tipoAtendimento == TipoAtendimento.VALOR_RETORNOPROGRAMADO) {
           this.editarAtendimento(codord)
         } else {
           this.editarOrdemServico(codord);
         }
       }
-    }else if( this.ordemServicoAlterarOutros ) {
+    } else if (this.ordemServicoAlterarOutros) {
       //Não é do usuário logado e tem Permissão para alterar de outro
-      if( tipoAtendimento == TipoAtendimento.VALOR_RETORNO || tipoAtendimento == TipoAtendimento.VALOR_RETORNOPROGRAMADO ) {
+      if (tipoAtendimento == TipoAtendimento.VALOR_RETORNO || tipoAtendimento == TipoAtendimento.VALOR_RETORNOPROGRAMADO) {
         this.editarAtendimento(codord)
       } else {
         this.editarOrdemServico(codord);
@@ -395,34 +402,66 @@ export class MonitorOperacoesComponent {
     }
   }
 
-  cmbDepartamento_change(){
+  cmbDepartamento_change() {
     this.listaAgendamentoTecnico();
     this.reiniciarAtualizacaoMonitor();
   }
 
-  private async editarAtendimento(codord: number){
+  private async editarAtendimento(codord: number) {
     this.modalAtendimentoOS.alterarTipoAtendimento(codord);
     this.modalAtendimentoOS.open(() => this.listaAgendamentoTecnico());
   }
 
-  async editarOrdemServico( codigoOS: number ) {
+  async editarOrdemServico(codigoOS: number) {
     this._homeComponent.openOrdemServico(codigoOS, true, false)
-
   }
 
-  dateCompare(dataRetornoProgramado: string){
+  dateCompare(dataRetornoProgramado: string) {
     let dataFormatada = new Date("");
-    if(dataRetornoProgramado != null && dataRetornoProgramado != ""){
+    if (dataRetornoProgramado != null && dataRetornoProgramado != "") {
       let dataRetornoProramadoFormat = dataRetornoProgramado.split(/[\/\s]/gm);
       dataFormatada = new Date(dataRetornoProramadoFormat[2] + '-' + dataRetornoProramadoFormat[0] + '-' + dataRetornoProramadoFormat[1] + ' ' + dataRetornoProramadoFormat[3]);
     }
     return ObjetoUtil.dateCompare(new Date(), dataFormatada)
   }
 
-  closed(){
-    this.visible = false
+  atualizarMonitor_change() {
+    if (this.ckAtualizaMonitor) {
+      this.atualizaMonitor = false;
+      this.iniciarAtualizacaoMonitor();
+      return;
+    }
+    this.atualizaMonitor = true;
+    this.pararAtualizacaoMonitor();
   }
 
+  onRightClick(eventButton: MouseEvent, atendimento: TicketHistorico) {
+    eventButton.preventDefault()
+    this.opcoes.left = eventButton.pageX;
+    this.opcoes.top = eventButton.pageY;
+    this.opcoes.agendamento = true;
+    this.opcoes.ticketHistorico = atendimento;
+    this.opcoes.ordemServicoAlterar = this.ordemServicoAlterar;
+    this.opcoes.ordemServicoAlterarOutros = this.ordemServicoAlterarOutros;
+    this.opcoes.show();
+  }
+
+  onRightClickTecnico(eventButton: MouseEvent, atendimento: any) {
+    eventButton.preventDefault()
+    this.opcoes.left = eventButton.pageX;
+    this.opcoes.top = eventButton.pageY;
+    this.opcoes.agendamento = false;
+    this.opcoes.ticketHistorico = atendimento;
+    this.opcoes.ordemServicoAlterar = this.ordemServicoAlterar;
+    this.opcoes.ordemServicoAlterarOutros = this.ordemServicoAlterarOutros;
+    this.opcoes.show();
+  }
+
+  gerarSenhaSuporte() {
+    this.senhaSuporte.open();
+  }
+
+  closed() {
+    this.visible = false
+  }
 }
-
-

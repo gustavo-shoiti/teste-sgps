@@ -52,4 +52,7 @@ export class UsuarioService extends AmfAbstractService<ResponseAmf> {
     return super.invoke('atualizarStatusMonitor',[atulizaMonitor,usuarioId])
   }
 
+  limpaEstacao(idTecnico: string): Promise<ResponseAmf>{
+    return super.invoke('limpaEstacao',[idTecnico])
+  }
 }

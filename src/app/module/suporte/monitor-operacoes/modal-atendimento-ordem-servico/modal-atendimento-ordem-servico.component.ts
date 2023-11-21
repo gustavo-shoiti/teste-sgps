@@ -58,7 +58,7 @@ export class ModalAtendimentoOrdemServicoComponent {
   usuarioAcao: UsuarioAcao[];
   agendamentoGeral = new AgendamentoGeral();
 
-  _cmbTecnico = new Array(); 
+  _cmbTecnico = new Array();
 
   historicoTecnico: number = 0;
 
@@ -107,7 +107,7 @@ export class ModalAtendimentoOrdemServicoComponent {
 
   changeAtendimento(event: string) {
     this.retornoProgramado = event == "retornoProgramado" ? true : false;
-    if( ( this.formularioAtendimento.controls['rdGroupTiposAtendimento'].value != "" && this.ticketHistorico != null && this.formularioAtendimento.controls['rdGroupTiposAtendimento'].value != this.ticketHistorico.tipoAtendimento ) || 
+    if( ( this.formularioAtendimento.controls['rdGroupTiposAtendimento'].value != "" && this.ticketHistorico != null && this.formularioAtendimento.controls['rdGroupTiposAtendimento'].value != this.ticketHistorico.tipoAtendimento ) ||
         ( this.formularioAtendimento.controls['cmbTecnico'].value != "" && this.formularioAtendimento.controls['cmbTecnico'].value != this.ticketHistorico.fkIdVendedor)) {
           this.ticketHistorico.tipoAtendimento = this.formularioAtendimento.controls['rdGroupTiposAtendimento'].value;
     }
@@ -315,8 +315,8 @@ export class ModalAtendimentoOrdemServicoComponent {
       try {
         await this._ticketHistoricoService.salvar(this.ticketHistorico, "S");
         this.loadSave = false;
-        this.modalAtendimentoOS.hide();
-        
+        this.closed()
+
         if(this.callback)
           this.callback(true);
 
@@ -334,11 +334,11 @@ export class ModalAtendimentoOrdemServicoComponent {
 
       try {
         await this._protecService.salvar(protec)
-        this.modalAtendimentoOS.hide();
+        this.closed()
 
          if(this.callback)
           this.callback(true);
-      
+
       } catch (error: any) {
         console.error(error);
         this._notificacaoService.error(NotificationConst.TITLE_DEFAULT, error.message);
@@ -459,20 +459,9 @@ export class ModalAtendimentoOrdemServicoComponent {
     }
   }
 
-  hide(){
+  closed(){
+    this.formularioAtendimento.reset();
+    this.cliente = new Cliente();
     this.modalAtendimentoOS.hide();
   }
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

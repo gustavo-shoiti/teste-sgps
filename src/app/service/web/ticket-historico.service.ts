@@ -33,4 +33,8 @@ export class TicketHistoricoService extends AmfAbstractService<ResponseAmf> {
     return super.invoke('alterarHistorico', [ticketHistorico]);
   }
 
+  listarOrdemServicoComAtendimentoHoje(filtros: Filtro[]): Promise<ResponseAmf>{
+    return super.invoke('listarOrdemServicoComAtendimentoHoje', [filtros]);
+  }
+
 }

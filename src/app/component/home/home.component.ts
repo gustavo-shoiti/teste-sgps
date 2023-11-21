@@ -30,6 +30,10 @@ import { ApontamentoProjetoComponent } from 'src/app/module/desenvolvimento/apon
 import { CadastroParametroComponent } from 'src/app/module/sistema/cadastro-parametro/cadastro-parametro.component';
 import { TelaFiltroAbrirOsProjetoComponent } from 'src/app/module/desenvolvimento/projeto/tela-filtro-abrir-os-projeto/tela-filtro-abrir-os-projeto.component';
 import { AlterarSenhaComponent } from 'src/app/module/geral/usuarios/alterar-senha/alterar-senha.component';
+import { DateField } from 'src/app/util/date-field-util';
+import { FiltroConst } from 'src/app/const/filtro-const';
+import { AlertService } from 'src/app/service/shared/alert.service';
+import { AlertConst } from 'src/app/const/alert-const';
 
 @Component({
   selector: 'app-home',
@@ -70,7 +74,8 @@ export class HomeComponent {
   parametro: Parametro[] = [];
 
   constructor(private _usuarioStorage: UsuarioStorageService,
-              private _parametroStorage: ParametroStorageService) {
+              private _parametroStorage: ParametroStorageService,
+              private _alertService: AlertService) {
     this.loadUsuario();
   }
 
@@ -106,6 +111,55 @@ export class HomeComponent {
     }else{
       this.consideraMonitorOperacoes = true;
     }
+  }
 
+  async abrirTelaListagemOrdemServico(_idTecnico: number = 0, _tipoFiltro: string = "", dataInicio: string = "", dataFim: string = "" ){
+    if( _idTecnico != 0 && _tipoFiltro != "" ) {
+      await this.listagemOrdemServico.open();
+      await this.listagemOrdemServico.limparTudo();
+      this.listagemOrdemServico.salvarFiltroSelecionado = false;
+
+      switch( _tipoFiltro ) {
+        case "ordemServicoHoje":
+          this.listagemOrdemServico.status = "null or suptec.codsit is not null";
+          this.listagemOrdemServico.cmbFiltrarPor1 = FiltroConst.ORDEM_SERVICO_CODIGO_TECNICO;
+          await this.listagemOrdemServico.filtroPorFiltroChange(1);
+          this.listagemOrdemServico.selectValueFiltro1 = _idTecnico.toString();
+          this.listagemOrdemServico.dtDataDe = DateField.dateToString2(new Date(), "yyyy-mm-dd");
+          this.listagemOrdemServico.dtDataAte = DateField.dateToString2(new Date(), "yyyy-mm-dd");
+          this.listagemOrdemServico.listar();
+          break;
+        case "ordemServicoAberta":
+          this.listagemOrdemServico.status = "null";
+          this.listagemOrdemServico.cmbFiltrarPor1 = FiltroConst.ORDEM_SERVICO_CODIGO_TECNICO;
+          await this.listagemOrdemServico.filtroPorFiltroChange(1);
+          this.listagemOrdemServico.selectValueFiltro1 = _idTecnico.toString();
+          let dataAtual = new Date();
+          let data6MesesAtras = new Date(dataAtual.getFullYear(), dataAtual.getMonth() - 6, dataAtual.getDate());
+          this.listagemOrdemServico.dtDataDe = DateField.dateToString2(data6MesesAtras, "yyyy-mm-dd");
+          this.listagemOrdemServico.listar();
+          break;
+        case "ordemServicoAcompanhamentoAgendamento":
+          this.listagemOrdemServico.status = "null or suptec.codsit is not null";
+          this.listagemOrdemServico.cmbFiltrarPor1 = FiltroConst.ORDEM_SERVICO_CODIGO_TECNICO;
+          this.listagemOrdemServico.filtroPrimeiroTecnico = true;
+          break;
+        case "atendimentosDeHoje":
+          this.listagemOrdemServico.status = "null or suptec.codsit is not null";
+          this.listagemOrdemServico.cmbFiltrarPor1 = FiltroConst.ORDEM_SERVICO_CODIGO_TECNICO;
+          await this.listagemOrdemServico.filtroPorFiltroChange(1);
+          this.listagemOrdemServico.selectValueFiltro1 = _idTecnico.toString();
+          this.listagemOrdemServico.dtDataDe = DateField.dateToString2(new Date(), "yyyy-mm-dd");
+          this.listagemOrdemServico.dtDataAte = DateField.dateToString2(new Date(), "yyyy-mm-dd")
+          this.listagemOrdemServico.listarOrdemServicoComAtendimentoDeHoje();
+          break;
+        default:
+          this._alertService.message(AlertConst.TITLE_DEFAULT, "Não Implementado")
+          break;
+      }
+    } else {
+      this.listagemOrdemServico.salvarFiltroSelecionado = true;
+      this.listagemOrdemServico.selecionarFiltroPadraoDoUsuario();
+    }
   }
 }
