@@ -110,6 +110,24 @@ export class MenuComponent {
       icon: "icofont icofont-chart-histogram",
       children: [
         {
+          state: "agendamento",
+          short_label: "C",
+          name: "Agendamento",
+          type: "sub",
+          children: [
+            {
+              state: "agendar-tecnico",
+              name: "Agendar Técnico",
+              type: "link",
+              children: [],
+              permission: {
+                rotina: "AgendamentoDeTecnico",
+                item: "inserir",
+              },
+            },
+          ]
+        },
+        {
           state: "monitor-operacoes",
           name: "Monitor de operações",
           type: "link",
@@ -506,6 +524,9 @@ export class MenuComponent {
         break;
         case 'alterar-senha':
           this.home.alterarSenha.open()
+        break;
+        case 'agendar-tecnico':
+          this.home.agendamentoTecnico.open()
         break;
         default:
           break;

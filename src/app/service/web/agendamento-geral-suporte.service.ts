@@ -17,7 +17,7 @@ export class AgendamentoGeralSuporteService extends AmfAbstractService<ResponseA
     super(AgendamentoGeralSuporteService.name, ServiceConst.AGENDAMENTO_GERAL_SUPORTE, new TokenCookieService(_cookieService));
   }
 
-  salvar(agendamento: AgendamentoGeral, _arrayDiasSemanaSelecionado: []){
+  salvar(agendamento: AgendamentoGeral, _arrayDiasSemanaSelecionado: any[]){
 
     super.invoke('salvar', [agendamento, _arrayDiasSemanaSelecionado]);
   }
