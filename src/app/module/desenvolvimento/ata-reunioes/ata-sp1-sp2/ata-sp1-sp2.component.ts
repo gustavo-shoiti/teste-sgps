@@ -525,6 +525,15 @@ export class AtaSp1Sp2Component {
     this.txtAtaPreview = texto;
     this.vbAbas = false;
     this.telaPreview = true;
+
+    this.ataPreenchida.emailsDosParticipantes = new Array();
+
+    this._gdParticipante.forEach(participante => {
+      if (participante.checkSp2 || participante.checkSp1) {
+        this.ataPreenchida.emailsDosParticipantes.push(participante.email);
+      }
+    });
+
   }
 
   async exportar() {
