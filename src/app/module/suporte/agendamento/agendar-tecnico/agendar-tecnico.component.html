@@ -1,15 +1,13 @@
 <app-card #card [hidden]="!visible" [dialogClass]="'w-75'">
   <div class="app-card-header col row">
-    <div class="app-modal-header col row">
-      <div class="col">
-        <label class="col">Agendamento Técnico</label>
-      </div>
-      <div class="col-auto align-content-end">
-        <button type="button" aria-hidden="true" class="col border-0"
-          style="width: 20px; background-color: transparent;" (click)="closed()">
-          <span class="btn-close" aria-label="Close"></span>
-        </button>
-      </div>
+    <div class="col">
+      <label class="col">Agendamento Técnico</label>
+    </div>
+    <div class="col-auto align-content-end">
+      <button type="button" aria-hidden="true" class="col border-0"
+        style="width: 20px; background-color: transparent;" (click)="closed()">
+        <span class="btn-close" aria-label="Close"></span>
+      </button>
     </div>
   </div>
   <div class="app-card-body">
@@ -34,8 +32,8 @@
         <div class="col row">
           <div class="col-auto">
             <label for="dataInicio">Data Início:</label>
-            <input #event id="dataInicio" type="date" class="form-control form-control-sm" formControlName="dataInicio"
-              (blur)="this.loadAgendamentoDoDia($event)" />
+            <input id="dataInicio" type="date" class="form-control form-control-sm" formControlName="dataInicio"
+              (blur)="this.loadAgendamentoDoDiaChange($event)" />
           </div>
           <div class="col-auto">
             <label for="dataFim">Data Fim:</label>
@@ -70,9 +68,9 @@
           style="margin-left: 10px ;" />
         <label class="col-auto" style="margin-left: 10px ;"> Todos os dias:</label><br>
 
-        <label class="col-auto">{{lblDias}}</label>
+        <span class="col-auto" style="font-size: 10px;">{{lblDias}}</span>
       </div>
-      <div class="row">
+      <div class="row mt-2">
         <div class="col-md-2">
           <label for="ticket">Ticket:</label>
           <input id="ticket" type="text" class="form-control form-control-sm" formControlName="ticket" />
@@ -115,8 +113,11 @@
             <td>{{row.cliente}}</td>
             <td>{{row.cidadeEstado}}</td>
             <td>
+              <button type="button" *ngIf="row.ticket > 0" class="btnImages border-0" title="Visualizar O.S" (click)="this.abrirOS(row)">
+                <i class="icofont icofont-listine-dots border-0"></i>
+              </button>
               <button type="button" class="btnImages border-0" title="Editar" (click)="this.editaAgendamento(row)">
-                <i class="iicofont icofont-ui-edit border-0"></i>
+                <i class="icofont icofont-ui-edit border-0"></i>
               </button>
               <button type="button" class="btnImages border-0" title="Deletar" style="color: red"
                 (click)="this.onExcluir(row)">
@@ -137,9 +138,13 @@
       <button type="button" class="btn btn-success condensed-alinhado col" (click)="this.validarSalvar()">
         <i class="icofont icofont-check-circled"></i> Salvar
       </button>
+      <button type="button" class="btn btn-success condensed-alinhado col" (click)="this.finalizar()">
+        Finalizar 
+      </button>
       <button type="button" class="btn btn-danger condensed-alinhado col" (click)="this.closed()">
         <i class="icofont icofont-error"></i>Cancelar
       </button>
     </div>
   </div>
 </app-card>
+<app-modal-dias #modalDias></app-modal-dias>

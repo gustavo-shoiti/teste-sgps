@@ -86,6 +86,7 @@ import { AlterarSenhaComponent } from '../module/geral/usuarios/alterar-senha/al
 import { OpcoesMonitorComponent } from '../module/suporte/monitor-operacoes/opcoes-monitor/opcoes-monitor.component';
 import { AgendarTecnicoComponent } from '../module/suporte/agendamento/agendar-tecnico/agendar-tecnico.component';
 import { ModalAgendamentoTecnicoComponent } from '../module/suporte/agendamento/agendar-tecnico/modal-agendamento-tecnico/modal-agendamento-tecnico.component';
+import { ModalDiasComponent } from '../module/suporte/agendamento/modal-dias/modal-dias.component';
 
 
 @NgModule({
@@ -168,7 +169,8 @@ import { ModalAgendamentoTecnicoComponent } from '../module/suporte/agendamento/
     AlterarSenhaComponent,
     OpcoesMonitorComponent,
     AgendarTecnicoComponent,
-    ModalAgendamentoTecnicoComponent
+    ModalAgendamentoTecnicoComponent,
+    ModalDiasComponent
   ],
   imports: [
     CommonModule,

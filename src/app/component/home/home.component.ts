@@ -127,8 +127,8 @@ export class HomeComponent {
           this.listagemOrdemServico.cmbFiltrarPor1 = FiltroConst.ORDEM_SERVICO_CODIGO_TECNICO;
           await this.listagemOrdemServico.filtroPorFiltroChange(1);
           this.listagemOrdemServico.selectValueFiltro1 = _idTecnico.toString();
-          this.listagemOrdemServico.dtDataDe = DateField.dateToString2(new Date(), "yyyy-mm-dd");
-          this.listagemOrdemServico.dtDataAte = DateField.dateToString2(new Date(), "yyyy-mm-dd");
+          this.listagemOrdemServico.dtDataDe = DateField.dateToString(new Date(), "yyyy-mm-dd");
+          this.listagemOrdemServico.dtDataAte = DateField.dateToString(new Date(), "yyyy-mm-dd");
           this.listagemOrdemServico.listar();
           break;
         case "ordemServicoAberta":
@@ -138,7 +138,7 @@ export class HomeComponent {
           this.listagemOrdemServico.selectValueFiltro1 = _idTecnico.toString();
           let dataAtual = new Date();
           let data6MesesAtras = new Date(dataAtual.getFullYear(), dataAtual.getMonth() - 6, dataAtual.getDate());
-          this.listagemOrdemServico.dtDataDe = DateField.dateToString2(data6MesesAtras, "yyyy-mm-dd");
+          this.listagemOrdemServico.dtDataDe = DateField.dateToString(data6MesesAtras, "yyyy-mm-dd");
           this.listagemOrdemServico.listar();
           break;
         case "ordemServicoAcompanhamentoAgendamento":
@@ -151,8 +151,8 @@ export class HomeComponent {
           this.listagemOrdemServico.cmbFiltrarPor1 = FiltroConst.ORDEM_SERVICO_CODIGO_TECNICO;
           await this.listagemOrdemServico.filtroPorFiltroChange(1);
           this.listagemOrdemServico.selectValueFiltro1 = _idTecnico.toString();
-          this.listagemOrdemServico.dtDataDe = DateField.dateToString2(new Date(), "yyyy-mm-dd");
-          this.listagemOrdemServico.dtDataAte = DateField.dateToString2(new Date(), "yyyy-mm-dd")
+          this.listagemOrdemServico.dtDataDe = DateField.dateToString(new Date(), "yyyy-mm-dd");
+          this.listagemOrdemServico.dtDataAte = DateField.dateToString(new Date(), "yyyy-mm-dd")
           this.listagemOrdemServico.listarOrdemServicoComAtendimentoDeHoje();
           break;
         default:

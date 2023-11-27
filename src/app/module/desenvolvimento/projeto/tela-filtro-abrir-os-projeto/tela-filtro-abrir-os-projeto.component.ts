@@ -219,7 +219,7 @@ export class TelaFiltroAbrirOsProjetoComponent {
     console.log('dataInicial ', dataInicial);
 
 
-    baselinePlanejamento = DateField.dateToString3(new Date(dataInicial), this.FORMATO_DATA_YYYYMMDD) + "BP";
+    baselinePlanejamento = DateField.dateToString(new Date(dataInicial), this.FORMATO_DATA_YYYYMMDD) + "BP";
 
     //Volta a dataInicial do projeto.
     console.log('this.projeto.dtInicioProj ', this.projeto.dtInicioProj);
@@ -264,11 +264,11 @@ export class TelaFiltroAbrirOsProjetoComponent {
     for (let d: number = 0; d < datasBaselineNaoRepetidas.length; d++) {
       let dataBaseline: Date = datasBaselineNaoRepetidas[d];
       if (dataBaseline.getDay() == diaGeracaoBaseline) {
-        let dataBaselineAux: String = DateField.dateToString3(new Date(dataBaseline), this.FORMATO_DATA_DDMMYYYY_BARRA)?? ""
+        let dataBaselineAux: String = DateField.dateToString(new Date(dataBaseline), this.FORMATO_DATA_DDMMYYYY_BARRA)?? ""
         if (this.isFeriado(dataBaseline)) {
           dataBaseline.setDate(dataBaseline.getDate() - 1);
         }
-        let baselineAtualAux: String = DateField.dateToString3(new Date(dataBaseline), this.FORMATO_DATA_YYYYMMDD)?? ""
+        let baselineAtualAux: String = DateField.dateToString(new Date(dataBaseline), this.FORMATO_DATA_YYYYMMDD)?? ""
 
         if (this.projeto.qtdeBaseline == 1) {
           baselineAtualAux += "BE";
@@ -310,8 +310,8 @@ export class TelaFiltroAbrirOsProjetoComponent {
       console.log('dataInicial ', dataInicial);
 
 
-      dataBaselineString = DateField.dateToString(datasBaseline[sprint], this.FORMATO_DATA_DDMMYY_BARRA, datasBaseline[sprint].toLocaleDateString('pt-BR', { timeZone: 'UTC' }));
-      dataAtual = DateField.dateToString3(new Date(dataInicial), this.FORMATO_DATA_DDMMYY_BARRA)?? ""
+      dataBaselineString = DateField.dateToString(datasBaseline[sprint], this.FORMATO_DATA_DDMMYY_BARRA);
+      dataAtual = DateField.dateToString(new Date(dataInicial), this.FORMATO_DATA_DDMMYY_BARRA)?? ""
 
       if (this.projeto.qtdeBaseline == 1) {
         numeroBaseline = "BE";
@@ -338,12 +338,12 @@ export class TelaFiltroAbrirOsProjetoComponent {
         dataInicial.setDate(dataInicial.getDate() - 1);
       }
 
-      baselineAtual = DateField.dateToString3(new Date(dataBaselineAtual), this.FORMATO_DATA_YYYYMMDD) + numeroBaseline;
+      baselineAtual = DateField.dateToString(new Date(dataBaselineAtual), this.FORMATO_DATA_YYYYMMDD) + numeroBaseline;
 
       console.log('dataBaselineAnterior.toString() ', dataBaselineAnterior.toString(), numeroBaselineAnterior);
 
 
-      baselineAnterior = DateField.dateToString3(new Date(dataBaselineAnterior), this.FORMATO_DATA_YYYYMMDD) + numeroBaselineAnterior;
+      baselineAnterior = DateField.dateToString(new Date(dataBaselineAnterior), this.FORMATO_DATA_YYYYMMDD) + numeroBaselineAnterior;
 
       //SP1 criada para todas as Sprints
       if (dataInicial.getDay() == diaSp1) {
@@ -422,11 +422,11 @@ export class TelaFiltroAbrirOsProjetoComponent {
     console.log('datasBaseline[datasBaseline.length - 1]', datasBaseline[datasBaseline.length - 1]);
 
 
-    dataBaselineString = DateField.dateToString(new Date(datasBaseline[datasBaseline.length - 1]), this.FORMATO_DATA_DDMMYY_BARRA, datasBaseline[datasBaseline.length - 1].toLocaleDateString('pt-BR', { timeZone: 'UTC' }));
+    dataBaselineString = DateField.dateToString(new Date(datasBaseline[datasBaseline.length - 1]), this.FORMATO_DATA_DDMMYY_BARRA);
 
     while (FunctionsUtil.diasDeDiferenca(new Date(dataInicial), new Date(dataFinal)) >= 0) {
 
-      dataAtual = (DateField.dateToString(new Date(dataInicial), this.FORMATO_DATA_YYYYMMDD_BARRA, dataInicial.toString()));
+      dataAtual = (DateField.dateToString(new Date(dataInicial), this.FORMATO_DATA_YYYYMMDD_BARRA));
 
       if (dataInicial.getDay() == diaRetrospectiva) {
         arrayRetrospectiva.push(this.criarOrdemServico(SprintAtual, FunctionsUtil.removeAcentos("RETROSPECTIVA - " + this.projeto.milestoneAtivo + " - BASELINE " + baselineAtual + " - "), dataBaselineString, dataAtual));
@@ -501,7 +501,7 @@ export class TelaFiltroAbrirOsProjetoComponent {
     suptec.codcat = this.projeto.codCategoriaPadrao;
     let agora: Date = new Date();
 
-    suptec.data = DateField.dateToString(new Date(agora), this.FORMATO_DATA_YYYYMMDD_BARRA, agora.toString());
+    suptec.data = DateField.dateToString(new Date(agora), this.FORMATO_DATA_YYYYMMDD_BARRA);
 
     // Colocar 0 se for menos que 10
     suptec.hora = (agora.getHours() > 9 ? agora.getHours() : "0" + (agora.getHours())) + ":" + (agora.getMinutes() > 9 ? agora.getMinutes() : "0" + (agora.getMinutes()));
@@ -585,7 +585,7 @@ export class TelaFiltroAbrirOsProjetoComponent {
   }
 
   private isFeriado(data: Date): Boolean {
-    let dataConvertida: String = DateField.dateToString(new Date(data), this.FORMATO_DATA_DDMMYYYY_BARRA, data.toLocaleDateString('pt-BR', { timeZone: 'UTC' }));
+    let dataConvertida: String = DateField.dateToString(new Date(data), this.FORMATO_DATA_DDMMYYYY_BARRA);
     for (let i: number = 0; i < this.feriados.length; i++) {
       if (dataConvertida == this.feriados[i].data) {
         return true;

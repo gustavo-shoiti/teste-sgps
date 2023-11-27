@@ -199,7 +199,7 @@ export class ModalAtendimentoOrdemServicoComponent {
   async salvar() {
     this.loadSave = true
     let dataAtual: String;
-    dataAtual = DateField.dateToString2(new Date(), "YYYYMMDD");
+    dataAtual = DateField.dateToString(new Date(), "YYYYMMDD");
     if (this.formularioAtendimento.controls['rdGroupTiposAtendimento'].value == TipoAtendimento.VALOR_RETORNOPROGRAMADO) {
 
       if ((this.formularioAtendimento.controls['dtDataRetorno'].value == null || this.formularioAtendimento.controls['dtDataRetorno'].value == "")) {

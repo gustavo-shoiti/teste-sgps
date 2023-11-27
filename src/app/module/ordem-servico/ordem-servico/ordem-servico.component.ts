@@ -1042,7 +1042,7 @@ export class OrdemServicoComponent {
 
     if (this.ordemServico.ultimoHistorico.dataRetornoProgramado != null) {
       let dataUltimoTicketHistorico = new Date(this.ordemServico.ultimoHistorico.dataRetornoProgramado);
-      this.ordemServico.ultimoHistorico.dataRetornoProgramado = DateField.dateToString2(dataUltimoTicketHistorico, "DD/MM/YYYY") || '';
+      this.ordemServico.ultimoHistorico.dataRetornoProgramado = DateField.dateToString(dataUltimoTicketHistorico, "DD/MM/YYYY") || '';
     }
     if (this.ordemServico.ultimoHistorico.id != 0 && this.ordemServico.ultimoHistorico.tipoAtendimento != TipoAtendimento.VALOR_NENHUM) {
       this._tipoDeAtendimento = new Array({ value: TipoAtendimento.VALOR_TELEFONE, label: TipoAtendimento.LABEL_TELEFONE }, { value: TipoAtendimento.VALOR_WEBCHAT, label: TipoAtendimento.LABEL_WEBCHAT }, { value: TipoAtendimento.VALOR_WHATSAPP, label: TipoAtendimento.LABEL_WHATSAPP }, { value: TipoAtendimento.VALOR_SUPORTEREMOTO, label: TipoAtendimento.LABEL_SUPORTEREMOTO }, { value: TipoAtendimento.VALOR_RETORNO, label: TipoAtendimento.LABEL_RETORNO }, { value: TipoAtendimento.VALOR_RETORNOPROGRAMADO, label: TipoAtendimento.LABEL_RETORNOPROGRAMADO }, { value: TipoAtendimento.VALOR_FINALIZADO, label: TipoAtendimento.LABEL_FINALIZADO });
@@ -1227,7 +1227,7 @@ export class OrdemServicoComponent {
     //Tratamento Finalizado
     if (this.ordemServico.suptec.usufinal != null) {
       if (this.ordemServico.suptec.usufinal.toString() != "") {
-        let dataFim: string = DateField.dateToString2(new Date(this.ordemServico.protec.datafim), "DD/MM/YYYY") || '';
+        let dataFim: string = DateField.dateToString(new Date(this.ordemServico.protec.datafim), "DD/MM/YYYY") || '';
         this.titleText = this.titleText + " - Finalizada " + this.ordemServico.suptec.usufinal + " " + dataFim + " " + this.ordemServico.protec.horafim;
         this.msgFinalizado = true;
         titulo = this.titleText.toString();
@@ -1413,13 +1413,13 @@ export class OrdemServicoComponent {
 
     if (this.dtTreinamentosDataDe != "") {
       let dataInicio: Date = new Date(this.dtTreinamentosDataDe);
-      filtroDataDe = new Filtro(FiltroConst.TREINAMENTO_DATA_DE, DateField.dateToString(new Date(dataInicio), "yyyy-mm-dd", dataInicio.toLocaleDateString('pt-BR', { timeZone: 'UTC' })));
+      filtroDataDe = new Filtro(FiltroConst.TREINAMENTO_DATA_DE, DateField.dateToString(new Date(dataInicio), "yyyy-mm-dd"));
       filtro.push(filtroDataDe);
     }
 
     if (this.dtTreinamentosDataAte != "") {
       let dataFim: Date = new Date(this.dtTreinamentosDataAte);
-      filtroDataAte = new Filtro(FiltroConst.TREINAMENTO_DATA_ATE, DateField.dateToString(new Date(dataFim), "yyyy-mm-dd", dataFim.toLocaleDateString('pt-BR', { timeZone: 'UTC' })));
+      filtroDataAte = new Filtro(FiltroConst.TREINAMENTO_DATA_ATE, DateField.dateToString(new Date(dataFim), "yyyy-mm-dd"));
       filtro.push(filtroDataAte);
     }
 
@@ -2905,7 +2905,7 @@ export class OrdemServicoComponent {
     let ordprev: Ordprev = new Ordprev();
     ordprev.codord = this.ordemServico.id;
     ordprev.usuario = this._usuario.tabven.nome;
-    ordprev.dataversao = DateField.dateToString2(previsao, "DD/MM/YYYY") || "";
+    ordprev.dataversao = DateField.dateToString(previsao, "DD/MM/YYYY") || "";
     ordprev.justificat = "";
     ordprev.fkTipPrazo = this.idTipoPrazoPrevisao;
 
