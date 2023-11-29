@@ -4,8 +4,8 @@ import { DatePipe } from '@angular/common'
 export class DateField {
 
     static dateFormat(formato: String, dataString: String): string {
-        // formato: novo formato -> yyyy/mm/dd, yyyy-mm-dd, dd/mm/yyyy, dd-mm-yyyy
-        // dataString: sua data que deseja alterar -> Em formato string -> yyyy/mm/dd, yyyy-mm-dd, dd/mm/yyyy, dd-mm-yyyy
+        //  yyyy/mm/dd, yyyy-mm-dd, dd/mm/yyyy, dd-mm-yyyy,
+        // somente data yyyy-mm-dd podera ser transformada para dd/mm/yy,
 
         let format = formato.toLocaleLowerCase();
         let diaString;
@@ -23,26 +23,33 @@ export class DateField {
         } else {
             separador = "";
         }
-
-        //transforma de dd-mm-yyyy para yyyy-mm-dd
+        if(format.length == 8){
+          if(format.indexOf("y") == 6 && (dataString.indexOf("-") == 4 )){
+            anoString = dataString.slice(0, 4);
+            anoString = anoString.substring(2,4)
+            mesString = dataString.slice(5, 7);
+            diaString = dataString.slice(8, 10);
+            novaData = diaString + separador + mesString + separador + anoString;
+            return novaData;
+          }else{
+            alert.message("Atenção","Formato incorreta! para transforma em dd/mm/yy deve enviar data no formato yyyy-mm-dd." + dataString);
+          }
+        }
         if (format.indexOf("y") == 0 && (dataString.indexOf("-") == 2 || dataString.indexOf("/") == 2 || separador == "")) {
             diaString = dataString.slice(0, 2);
             mesString = dataString.slice(3, 5);
             anoString = dataString.slice(6, 10);
             novaData = anoString + separador + mesString + separador + diaString;
-        //transforma de yyyy-mm-dd para yyyy-mm-dd
         } else if (format.indexOf("y") == 0 && (dataString.indexOf("-") == 4 || dataString.indexOf("/") == 4 || separador == "")) {
             diaString = dataString.slice(8, 10);
             mesString = dataString.slice(5, 7);
             anoString = dataString.slice(0, 4);
             novaData = anoString + separador + mesString + separador + diaString;
-        //transforma de dd-mm-yyyy para dd-mm-yyyy
         } else if (format.indexOf("y") == 6 && (dataString.indexOf("-") == 2 || dataString.indexOf("/") == 2 || separador == "")) {
             diaString = dataString.slice(0, 2);
             mesString = dataString.slice(3, 5);
             anoString = dataString.slice(6, 10);
             novaData = diaString + separador + mesString + separador + anoString;
-        //transforma de yyyy-mm-dd para dd-mm-yyyy
         } else if (format.indexOf("y") == 6 && (dataString.indexOf("-") == 4 || dataString.indexOf("/") == 4 || separador == "")) {
             diaString = dataString.slice(8, 10);
             mesString = dataString.slice(5, 7);
@@ -144,7 +151,7 @@ export class DateField {
 
       let ano = data.getFullYear();
       let mes = ((data.getMonth() + 1) > 9 ? data.getMonth() + 1 : '0' + (data.getMonth() + 1));
-      let dia = (data.getDate() + 1 > 9 ? data.getDate() +1 : '0' + data.getDate() +1);
+      let dia = (data.getDate() > 9 ? data.getDate(): '0' + data.getDate());
       let format = formato.toLocaleLowerCase();
       let separador: string;
       let novaData: string;
@@ -162,7 +169,7 @@ export class DateField {
       } else if (format.indexOf("y") == 6) {
           novaData = dia + separador + mes + separador + ano;
       } else {
-          return null;
+          return "";
       }
 
       return novaData;

@@ -218,7 +218,7 @@ export class FunctionsUtil {
     return true;
   }
 
-  static removeAcentos(str: String): String {
+  static removeAcentos(str: string): string {
 
     var arrayCaracteres: Array<any> = new Array();
     arrayCaracteres.push({ pattern: /[äáàâãª]/g, char: 'a' });
@@ -247,10 +247,10 @@ export class FunctionsUtil {
     return str;
   }
 
-  static slugify(string: String): String {
+  static slugify(string: string): string {
     const pattern1: RegExp = /[^\w- .]/g; // Matches anything except word characters, space and -
     const pattern2: RegExp = / +/g; // Matches one or more space characters
-    var s: String = string;
+    var s: string = string;
     s = s.replace(pattern1, "").replace(pattern2, "_").toLowerCase();
     s = this.removeAcentos(s);
     return s;
@@ -357,7 +357,7 @@ export class FunctionsUtil {
         permitirAcao = true;
       }
     });
-  
+
     return permitirAcao;
   }
 

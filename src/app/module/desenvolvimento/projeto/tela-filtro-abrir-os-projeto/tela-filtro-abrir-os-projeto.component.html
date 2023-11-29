@@ -11,39 +11,25 @@
     </div>
   </div>
   <div class="app-modal-body">
-    <div class="col-12 projetoInput">
+    <div class="col-12">
       <div>
-        Equipe:
-        <!-- <select class="form-control form-control-sm condensed-select col-md-12 " name="selectEquipes" [(ngModel)]="selectedEquipe"
-          (change)="this.cmbEquipe_changeHandler()">
-          <option *ngFor="let option of selectEquipes" [ngValue]="option">{{option.equipe.descricao}}</option>
-        </select> -->
-
-        <ng-select id="filtroEquipe" [multiple]="false" bindLabel="label" bindValue="value"
-            [(ngModel)]="selectedEquipe" [items]="selectEquipes"
-            (ngModelChange)="cmbEquipe_changeHandler()"
-            class="form-control-sm col condensed-select"></ng-select>
+        <label>Equipe:</label>
+        <ng-select id="filtroEquipe" [multiple]="false" bindLabel="label" bindValue="value" [(ngModel)]="selectedEquipe"
+          [items]="selectEquipes" (ngModelChange)="cmbEquipeChange()" class="form-control-sm col condensed-select">
+        </ng-select>
       </div>
-      <div class="projetoInput">
-        <div class="projetoInput">
-          Projeto:
-          <!-- <select class="form-control form-control-sm condensed-select col-md-12" name="selectedProjeto"
-            [(ngModel)]="this.selectedProjeto" (change)="this.cmbProjeto_changeHandler()">
-            <option *ngFor="let option of projetos" [value] ="option">{{option.milestoneAtivo}}</option>
-          </select> -->
-
-          <ng-select id="filtroMilestone" [multiple]="false" bindLabel="label" bindValue="value"
-            [(ngModel)]="selectedProjeto" [items]="projetosOptions"
-            (ngModelChange)="cmbProjeto_changeHandler()"
-            class="form-control-sm col condensed-select"></ng-select>
-        </div>
+      <div class="mt-2">
+        <label>Projeto:</label>
+        <ng-select id="filtroMilestone" [multiple]="false" bindLabel="label" bindValue="value"
+          [(ngModel)]="selectedProjeto" [items]="projetosOptions" (ngModelChange)="cmbProjetoChange()"
+          class="form-control-sm col condensed-select"></ng-select>
       </div>
     </div>
   </div>
   <div class="app-modal-footer">
     <div class="">
-      <button type="button" class="btn btn-primary condensed" (click)="this.validarCampos()"
-       [disabled]="selectedEquipe == '' || selectedProjeto == '' ? true : false "><i class="fa fa-eye"
+      <button type="button" class="btn btn-primary condensed" (click)="validarCampos()"
+        [disabled]="selectedEquipe == '' || selectedProjeto == '' ? true : false "><i class="fa fa-eye"
           aria-hidden="true"></i> Pré-Visualizar O.S</button>
     </div>
   </div>
