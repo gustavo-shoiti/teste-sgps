@@ -183,15 +183,15 @@ export class MenuComponent {
                 item: "listar",
               },
             },
-            // {
-            //   state: "filtro-abrir-os-projeto",
-            //   name: "Abrir O.S. do Projeto",
-            //   type: "link",
-            //   permission: {
-            //     rotina: "AbrirOSProjeto",
-            //     item: "inserir",
-            //   },
-            // },
+            {
+              state: "filtro-abrir-os-projeto",
+              name: "Abrir O.S. do Projeto",
+              type: "link",
+              permission: {
+                rotina: "AbrirOSProjeto",
+                item: "inserir",
+              },
+            },
             {
               state: "gerar-plano-projeto",
               name: "Gerar Plano de Projeto",

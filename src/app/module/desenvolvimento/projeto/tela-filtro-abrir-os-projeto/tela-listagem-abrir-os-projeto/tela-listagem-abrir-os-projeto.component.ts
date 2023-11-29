@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component } from '@angular/core';
 import { NotificationConst } from 'src/app/const/notification-const';
 import { Ticket } from 'src/app/model/trac/ticket';
 import { Auditoria } from 'src/app/model/web/auditoria';
@@ -19,26 +19,21 @@ import { TableUtil } from 'src/app/util/table-util';
   styleUrls: ['./tela-listagem-abrir-os-projeto.component.scss']
 })
 export class TelaListagemAbrirOsProjetoComponent {
-  // @ViewChild('modal') modal;
-
-  titulo: String = "";
-  tituloFeriado: String = "";
+  titulo: string = "";
+  tituloFeriado: string = "";
 
   _arrayOrdensServico: OrdemServico[] = [];
-  ordenServico: OrdemServico[] = [];
+  ordemServico: OrdemServico[] = [];
   _arrayAuditoriaAlarme = new Array();
-
   feriados: any[] = [];
 
   projeto: Projeto = new Projeto();
   ticket: Ticket = new Ticket();
 
   loadSave: boolean = false
+  visible: boolean = false;
 
   _tableConfig = TableUtil.getConfig();
-
-  visible = false;
-
   constructor(private _feriadoService: FeriadoService,
     private _ordemServicoService: OrdemServicoService,
     private _alertService: AlertService,
@@ -52,34 +47,27 @@ export class TelaListagemAbrirOsProjetoComponent {
     this.titulo = projeto.milestoneAtivo;
     this.projeto = projeto;
 
-    let dataOrdenServico: String;
-    let dataOrdenServicoDate;
-    let dataOrdenServicoArray;
+    let dataOrdemServico: string;
+    let dataOrdemServicoDate;
+    let dataOrdemServicoArray;
 
-    this._arrayOrdensServico.forEach(ordenServico => {
-      dataOrdenServico = StringUtil.trim(ordenServico.descricaoOS).substr(StringUtil.trim(ordenServico.descricaoOS).length - 10, StringUtil.trim(ordenServico.descricaoOS).length);
-      dataOrdenServicoArray = dataOrdenServico.split('/');
-      dataOrdenServicoDate = new Date(dataOrdenServicoArray[2] + '-' + dataOrdenServicoArray[1] + '-' + dataOrdenServicoArray[0]);
-      ordenServico.data = DateField.dateFormat('yyyy-mm-dd', (dataOrdenServicoArray[2] + '-' + dataOrdenServicoArray[1] + '-' + dataOrdenServicoArray[0])).toString();
+    this._arrayOrdensServico.forEach(ordemServico => {
+      dataOrdemServico = ordemServico.data;
+      dataOrdemServicoArray = dataOrdemServico.split('/');
+      dataOrdemServicoDate = new Date(dataOrdemServicoArray[2] + '-' + dataOrdemServicoArray[1] + '-' + dataOrdemServicoArray[0]);
+      ordemServico.data = DateField.dateFormat('yyyy-mm-dd', ordemServico.data);
     });
-
     this.listarFeriados();
-
     this.visible = true;
   }
 
-  onActivate(row: any){
-
-  }
   mudarData(row: any, data: string) {
-    let descricaoOS: String = "";
-    this._arrayOrdensServico.forEach(ordenServico => {
-
-      if (row.descricaoOS == ordenServico.descricaoOS) {
-        descricaoOS = ordenServico.descricaoOS.slice(0, -10);
-        let dataF = new Date(data);
-
-        ordenServico.descricaoOS = descricaoOS + '' + DateField.dateFormat('dd/mm/yyyy', data);
+    let dateFormat = DateField.dateFormat('dd/mm/yy', data);
+    this._arrayOrdensServico.forEach(ordemServico => {
+      if (row.ticket.summary == ordemServico.ticket.summary) {
+        ordemServico.ticket.summary = StringUtil.trim(ordemServico.ticket.summary).substring(0, StringUtil.trim(ordemServico.ticket.summary).length - 8) + dateFormat;
+        ordemServico.suptec.descricao2 = dateFormat;
+        ordemServico.data = data;
       }
     });
   }
@@ -89,7 +77,7 @@ export class TelaListagemAbrirOsProjetoComponent {
       let res = await this._feriadoService.listarParaApontamento(this.projeto.dtInicioProj, this.projeto.dtFimProj);
       this.feriados = res.data.body;
       this.tituloFeriado = "";
-      if(this.feriados.length > 0){
+      if (this.feriados.length > 0) {
         this.onResultListarFeriados();
       }
     } catch (e: any) {
@@ -98,19 +86,12 @@ export class TelaListagemAbrirOsProjetoComponent {
     }
   }
 
-  isFeriado(row: any): boolean{
-    let value = row.ticket.summary?? "";
-
-
-    console.log(value);
-
-    let dataTicket: string = StringUtil.trim( value ).substr( StringUtil.trim( value ).length - 8, StringUtil.trim( value ).length );
-
-    console.log(dataTicket);
-
+  isFeriado(row: any): boolean {
+    let dataTicket = DateField.dateFormat("dd/mm/yyyy", row.data);
     for (let i = 0; i < this.feriados.length; i++) {
-      if(dataTicket == this.feriados[i].data)
+      if (dataTicket == this.feriados[i].data) {
         return true
+      }
     }
     return false
   }
@@ -131,7 +112,7 @@ export class TelaListagemAbrirOsProjetoComponent {
     this.ticket = this._arrayOrdensServico[0].ticket as Ticket;
   }
 
-  async btnAbrirOS_clickHandler() {
+  async abrirOS() {
     this.loadSave = true;
     try {
       await this._ordemServicoService.salvarLista(this._arrayOrdensServico);
@@ -147,7 +128,7 @@ export class TelaListagemAbrirOsProjetoComponent {
   onResultSalvar() {
     let expressao: RegExp = /AUDITORIA DE GC - /;
     this._arrayOrdensServico.forEach((ordemServico: OrdemServico) => {
-      if (expressao.test(ordemServico.descricaoOS)) {
+      if (expressao.test(ordemServico.ticket.summary)) {
         let auditoria: Auditoria = new Auditoria();
         auditoria.fkIdProjeto = this.projeto.id;
         auditoria.realizado = 'N';
@@ -156,14 +137,13 @@ export class TelaListagemAbrirOsProjetoComponent {
         this._arrayAuditoriaAlarme.push(auditoria);
       }
     });
-
     this.salvaAuditoriaAlarme();
   }
 
   async salvaAuditoriaAlarme() {
     try {
       await this._auditoriaService.salvar(this._arrayAuditoriaAlarme);
-    }catch(e: any) {
+    } catch (e: any) {
       console.error(e);
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
     } finally {
@@ -171,7 +151,7 @@ export class TelaListagemAbrirOsProjetoComponent {
       this._alertService.message(`Confirmação`, `Ordens de Serviços abertas com sucesso!`);
       this.hide();
     }
-}
+  }
 
   onGetMessages() {
     return TableUtil.getMessagesDefault();
@@ -180,7 +160,5 @@ export class TelaListagemAbrirOsProjetoComponent {
   hide() {
     this.visible = false;
     this._arrayOrdensServico = [];
-
   }
-
 }

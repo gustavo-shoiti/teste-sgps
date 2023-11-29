@@ -12,28 +12,26 @@
   </div>
   <div class="app-card-body">
     <div class="row m-t-20">
-      <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
-        <label for="ticket">Milestone: <b>{{ ticket.milestone }}</b></label>
+      <div class="col-md-6">
+        <label>Milestone: <b>{{ ticket.milestone }}</b></label>
       </div>
-      <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
-        <label for="descricao">Status: <b>{{ ticket.status }}</b></label>
-      </div>
-    </div>
-
-    <div class="row m-t-20">
-      <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
-        <label for="ticket">Owner: <b>{{ ticket.owner }}</b></label>
-      </div>
-      <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
-        <label for="descricao">Componente: <b>{{ ticket.component }}</b></label>
+      <div class="col-md-6">
+        <label>Status: <b>{{ ticket.status }}</b></label>
       </div>
     </div>
-
     <div class="row m-t-20">
-      <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
-        <label for="ticket">Type: <b>{{ ticket.type }}</b></label>
+      <div class="col-md-6">
+        <label>Owner: <b>{{ ticket.owner }}</b></label>
       </div>
-      <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+      <div class="col-md-6">
+        <label>Componente: <b>{{ ticket.component }}</b></label>
+      </div>
+    </div>
+    <div class="row m-t-20">
+      <div class="col-md-6">
+        <label>Type: <b>{{ ticket.type }}</b></label>
+      </div>
+      <div class="col-md-6">
       </div>
     </div>
     <div class="col-md-12 mt-3" style="height: calc(90vh - 290px); overflow: auto;">
@@ -42,33 +40,31 @@
           <tr>
             <th> Descrição</th>
             <th> Data</th>
-
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let row of _arrayOrdensServico" (dblclick)="onActivate(row)">
-            <td [ngStyle]="{'background-color': this.isFeriado(row) ? 'red' : '' }">{{row.descricaoOS}}</td>
-            <td>
-              <input id="data" #eventDescricao value="{{ row.data }}" type="date" class="form-control form-control-sm condensed"
-              (change)='mudarData(row, eventDescricao.value)' />
+          <tr *ngFor="let row of _arrayOrdensServico">
+            <td [ngStyle]="{'background-color': this.isFeriado(row) ? 'red' : '' }">{{row.ticket.summary}}</td>
+            <td [ngStyle]="{'background-color': this.isFeriado(row) ? 'red' : '' }">
+              <input id="data" #eventDescricao value="{{ row.data }}" type="date"
+                class="form-control form-control-sm condensed" (change)='mudarData(row, eventDescricao.value)' />
             </td>
-
           </tr>
           <label *ngIf="_arrayOrdensServico.length <= 0">Nenhum Registro Encontrado</label>
         </tbody>
       </table>
     </div>
   </div>
-
   <div class="app-card-footer">
     <div class="col row">
-        <label class="col-md-6" style="color: red;">{{ tituloFeriado }} </label>
-        <button id="btnNovo" class="btn btn-danger condensed-alinhado col" type="button" value="Salvar"
+      <label class="col-md-6" style="color: red;">{{ tituloFeriado }} </label>
+      <button id="btnNovo" class="btn btn-danger condensed-alinhado col" type="button" value="Salvar"
         (click)="this.hide()"><i class="icofont icofont-close-circled"></i>Voltar</button>
-        <button id="btnSalvar" class="btn btn-success condensed-alinhado col" type="button" value="Salvar"
-        (click)="this.btnAbrirOS_clickHandler()">
-        <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true" *ngIf="this.loadSave" style="margin-right: 10px;"></span>
-        <i class="icofont icofont-check-circled"  *ngIf="!this.loadSave"></i> Salvar</button>
+      <button id="btnSalvar" class="btn btn-success condensed-alinhado col" type="button" value="Salvar"
+        (click)="this.abrirOS()">
+        <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true" *ngIf="this.loadSave"
+          style="margin-right: 10px;"></span>
+        <i class="icofont icofont-check-circled" *ngIf="!this.loadSave"></i> Salvar</button>
     </div>
   </div>
 </app-card>
