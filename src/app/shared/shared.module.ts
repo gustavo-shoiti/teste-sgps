@@ -87,6 +87,7 @@ import { OpcoesMonitorComponent } from '../module/suporte/monitor-operacoes/opco
 import { AgendarTecnicoComponent } from '../module/suporte/agendamento/agendar-tecnico/agendar-tecnico.component';
 import { ModalAgendamentoTecnicoComponent } from '../module/suporte/agendamento/agendar-tecnico/modal-agendamento-tecnico/modal-agendamento-tecnico.component';
 import { ModalDiasComponent } from '../module/suporte/agendamento/modal-dias/modal-dias.component';
+import { NovaOrdemServicoComponent } from '../module/ordem-servico/nova-ordem-servico/nova-ordem-servico.component';
 
 
 @NgModule({
@@ -170,7 +171,8 @@ import { ModalDiasComponent } from '../module/suporte/agendamento/modal-dias/mod
     OpcoesMonitorComponent,
     AgendarTecnicoComponent,
     ModalAgendamentoTecnicoComponent,
-    ModalDiasComponent
+    ModalDiasComponent,
+    NovaOrdemServicoComponent
   ],
   imports: [
     CommonModule,

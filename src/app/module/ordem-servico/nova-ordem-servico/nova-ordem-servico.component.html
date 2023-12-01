@@ -1,0 +1,289 @@
+<app-card [dialogClass]="'w-75'" *ngIf="visible">
+    <div class="app-card-header col row">
+        <div class="col">
+            <label class="col">{{this.titulo}}</label>
+        </div>
+        <div class="col-auto align-content-end">
+            <button type="button" aria-hidden="true" class="col border-0"
+                style="width: 20px; background-color: transparent;" (click)="this.closed()">
+                <span class="btn-close" aria-label="Close"></span>
+            </button>
+        </div>
+    </div>
+    <div class="app-card-body">
+        <div class="row">
+            <div class="col-md-3 mt-2">
+                <div class="text-center" [hidden]="this.clickLoad==true">
+                    <div class="spinner-border" style="width: 3rem; height: 3rem; position:absolute; left:40%; top:45%;"
+                        role="status">
+                        <span class="sr-only">Loading...</span>
+                    </div>
+                </div>
+                <div class="col" style="height: 100%; overflow: auto;">
+                    <table class="table table-striped  ">
+                      <thead>
+                        <th> Telefone</th>
+                        <th class="ellipsisText"> Nome Fantasia</th>
+                        <th > CPF\CNPJ</th>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let row of clienteLigacao; let i = index">
+                          <td> row.telefone</td>
+                          <td> row.nomeFantasia</td>
+                          <td> row.cpfCnpj</td>
+                        </tr>
+                      </tbody>
+
+                    </table>
+                  </div>
+                <!-- <ngx-datatable (activate)="onActivate($event)" class="data-table table-responsive"
+                    [rows]="this.clienteLigacao" [columnMode]="this._tableConfig.columnMode"
+                    [headerHeight]="this._tableConfig.headerHeight" [footerHeight]="this._tableConfig.footerHeight"
+                    [rowHeight]="this._tableConfig.rowHeight" [limit]="this._tableConfig.limit"
+                    [messages]="this.onGetMessages()" [scrollbarV]="true" [scrollbarH]="true"
+                    style="max-height: 65vh;max-width: 93vw;">
+                    <ngx-datatable-column name="Telefone" prop="telefone" [sortable]="true" [resizeable]="true"
+                        [width]="110" [maxWidth]="350">
+                        <ng-template let-row="row" ngx-datatable-cell-template
+                            class="hover-overlay ripple shadow-1-strong rounded">
+                            {{ row.telefone | telefoneMascara }}
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column name="Nome Fantasia" prop="nomeFantasia" [sortable]="true" [resizeable]="true"
+                        [width]="120" [maxWidth]="350">
+                        <ng-template let-row="row" ngx-datatable-cell-template
+                            class="hover-overlay ripple shadow-1-strong rounded">
+                            {{ row.nomeFantasia }}
+                        </ng-template>
+                    </ngx-datatable-column>
+                    <ngx-datatable-column name="Cpf/Cnpj" prop="cpfCnpj" [sortable]="true" [resizeable]="true"
+                        [width]="120" [maxWidth]="350">
+                        <ng-template let-row="row" ngx-datatable-cell-template
+                            class="hover-overlay ripple shadow-1-strong rounded">
+                            {{ row.cpfCnpj | cpfMascara}}
+                        </ng-template>
+                    </ngx-datatable-column>
+                </ngx-datatable> -->
+            </div>
+            <form class="col-md-9" [formGroup]="this.formulario" *ngIf="this.formulario" (ngSubmit)="onSubmit()"
+                (keydown.enter)="$event.preventDefault()">
+                <div class="row mt-2 col border-bottom">
+                    <h4>Cliente:</h4>
+                </div>
+                <div class="row">
+                    <div class="col-md-2">
+                        <label for="clienteSgscli" class="condensed">Cód. SgsCli</label>
+                        <input OnlyNumber formControlName="clienteSgs" id="clienteSgs" type="search"
+                            class="form-control form-control-sm condensed" autocomplete="off"
+                            (keyup.enter)="this.filtroCampo('clienteSgs');" />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="condensed">Razão Social</label>
+                        <input formControlName="nome" type="search" autocomplete="off"
+                            class="form-control form-control-sm condensed" (keyup.enter)="this.filtroCampo('nome')" />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="condensed">Fantasia</label>
+                        <input formControlName="fantasia" type="search" class="form-control form-control-sm condensed"
+                            autocomplete="off" (keyup.enter)="this.filtroCampo('fantasia')" />
+                    </div>
+                    <div class="col-md-2">
+                        <label class="condensed">CPF/CNPJ</label>
+                        <input OnlyNumber formControlName="cnpjClienteSG" type="search"
+                            class="form-control form-control-sm condensed" autocomplete="off"
+                            (keyup.enter)="this.filtroCampo('cnpjClienteSG')"
+                            [ngModel]="this.formulario.value.cnpjClienteSG.replaceAll('.','').replaceAll('-','').replaceAll('/','') " />
+                    </div>
+                    <div class="col-md-2">
+                        <label class="col-12 condensed-alinhado text-white"></label>
+                        <button type="button" class="border-0 btnImages condensed-alinhado justify-content-end "
+                            style="height: 23px; background-color: transparent;" (click)="this.onBuscar()"><i
+                                class="icofont icofont-ui-search"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-2">
+                        <label class="condensed">Cód. Cadcli</label>
+                        <input OnlyNumber formControlName="cadCli" type="search" autocomplete="off"
+                            class="form-control form-control-sm condensed" (keyup.enter)="this.filtroCampo('cadCli')" />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="condensed">Contato</label>
+                        <input formControlName="contato" type="text" autocomplete="off"
+                            class="form-control form-control-sm condensed"
+                            [ngClass]="formulario.controls['contato'].touched ? formulario.value.contato == ''?'is-invalid':'is-valid' : 'is-touched'" />
+                        <div class="invalid-feedback ">
+                            Favor Digitar um nome para Contato.
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="condensed">Técnico Responsável</label>
+                        <input formControlName="tecnicoResponsavel" type="text"
+                            class="form-control form-control-sm condensed" readonly />
+                    </div>
+                    <div class="col-md-2">
+                        <label class="condensed">Distribuidor</label>
+                        <input formControlName="distribuidor" type="text" class="form-control form-control-sm condensed"
+                            readonly />
+                    </div>
+                    <div class="col-md-2">
+                        <label class="condensed">Classificação</label>
+                        <input formControlName="classificacao" type="text"
+                            class="form-control form-control-sm condensed" readonly />
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-5">
+                        <label class="condensed">Produto(s)</label>
+                        <input formControlName="produtos" type="text" class="form-control form-control-sm condensed"
+                            readonly />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="condensed">Distribuidor 2</label>
+                        <input type="text" class="form-control form-control-sm condensed" readonly />
+                    </div>
+                    <div class="col-md-3 ">
+                        <label class="col-12 condensed-alinhado text-white"></label>
+                        <label class="condensed-alinhado">Distribuidor</label>
+                        <input type="checkbox" formGroupName="contatoParceiro" class="condensed-alinhado"
+                            (change)="this.contatoParceiro === 'N'? this.contatoParceiro = 'S': this.contatoParceiro = 'N'">
+                    </div>
+                </div>
+                <div class="row mt-2 mb-0 animate-show-hide" [hidden]="this.listaHistorico==undefined">
+                    <div class="col-md-12 m-b-0">
+                        <label>Último Atendimento Realizado:</label>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="condensed">O.S.:</label><br>
+                        <button class="pl-1 m-b-0 mt-2" *ngIf="this.listaHistorico!=undefined" type="text"
+                            (click)="this.carregarOS(this.listaHistorico.fkIdCodord); $event.preventDefault();"
+                            (change)="this.ultimaOSAberta = -1" class="btn btn-block condensed historico"
+                            style="background-color: rgb(245, 245, 245) !important;">
+                            <i class="fa fa-folder-open-o" aria-hidden="true"></i> {{this.listaHistorico.fkIdCodord}}
+                        </button>
+                    </div>
+                    <div class="col-md-1">
+                        <label class="condensed">Código</label>
+                        <p class="pl-1 m-b-0 mt-2" *ngIf="this.listaHistorico!=undefined">
+                            {{this.listaHistorico.fkIdVendedor}}</p>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="condensed">Técnico</label>
+                        <p class="pl-1 m-b-0 mt-2" *ngIf="this.listaHistorico!=undefined">
+                            {{this.listaHistorico.nomeTecnico}}
+                        </p>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="condensed">Tipo Atendimento</label>
+                        <p class="pl-1 m-b-0 mt-2" *ngIf="this.listaHistorico!=undefined">
+                            {{this.listaHistorico.tipoAtendimento | uppercase}}
+                        </p>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="condensed">Data</label>
+                        <p class="pl-1 m-b-0 mt-2" *ngIf="this.listaHistorico!=undefined">
+                            {{this.listaHistorico.dataInicio}}</p>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="condensed">Hora</label>
+                        <p class="pl-1 m-b-0 mt-2" *ngIf="this.listaHistorico!=undefined">
+                            {{this.listaHistorico.horaInicio}}</p>
+                    </div>
+                </div>
+                <div class="row mt-2 col border-bottom">
+                    <h4>Técnico:</h4>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <label class="condensed">Técnico</label>
+                        <ng-select formControlName="tecnico" class="form-control-sm condensed-select"
+                            [(ngModel)]="this.tecnicoSelecionado" [items]="this.listaTecnicosSelectOptions"
+                            placeholder="Selecione o Técnico" [appendTo]="'div'">
+                        </ng-select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="condensed">Categoria</label>
+                        <ng-select formControlName="categoria" class="form-control-sm condensed-select"
+                            [items]="this.listaCategoriasOption" placeholder="Selecione a Categoria" [appendTo]="'div'"
+                            (ngModelChange)="this.mudarCategoriaComMotivo($event)">
+                        </ng-select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="condensed">Tipo Atendimento</label>
+                        <ng-select formControlName="tipoAtendimento" class="form-control-sm condensed-select"
+                            [items]="this.tipoDeAtendimento" placeholder="Selecione um Atendimento"
+                            (ngModelChange)="this.mudarTipoAtendimento($event)" [appendTo]="'div'">
+                        </ng-select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="col-12 condensed-alinhado text-white"></label>
+                        <label class="condensed-alinhado">O.S. de Reclamação</label>
+                        <input type="checkbox" formControlName="osReclamacao" class="condensed-alinhado">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <label class="condensed">Descrição da O.S.</label>
+                        <input formControlName="descricaoOS" type="text" autocomplete="off"
+                            class="form-control form-control-sm condensed" />
+                    </div>
+                </div>
+                <div class="row" *ngIf="this.tipoAtendimentoRetornoProgramado == true">
+                    <div class="col-md-4">
+                        <label class="col-md-4 condensed">Data</label>
+                        <input formControlName="tecData" type="datetime-local"
+                            class="form-control form-control-sm condensed" (change)="onDateChange()"
+                            [ngClass]="formulario.controls['tecData'].touched ? formulario.value.tecData < this.dataAtual?'is-invalid':'is-valid' : 'is-touched'" />
+                    </div>
+                    <div class="col-md-8">
+                        <label class="col-md-8 condensed">Observação</label>
+                        <input formControlName="tecObservacao" type="text"
+                            class="form-control form-control-sm condensed" />
+                    </div>
+                </div>
+                <div class="row" *ngIf="this.categoriaComMotivo == true">
+                    <div class="col-md-12">
+                        <label class="condensed">Motivo da Alteração</label>
+                        <input formControlName="motivoAlteracao" type="text"
+                            class="form-control form-control-sm condensed" />
+                    </div>
+                </div>
+                <div class="row" *ngIf="this.categoriaComMotivo == true">
+                    <div class="col-md-12">
+                        <label class="condensed">Resultado da Alteração</label>
+                        <input formControlName="resultadoAlteracao" type="text"
+                            class="form-control form-control-sm condensed" />
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="app-card-footer">
+        <div class="col-md-12 row">
+            <div class="col-md-6">
+                <button class="col-auto border-0" type="text" (click)="this.carregarOS(ultimaOSAberta)"
+                    style="background-color: transparent;">
+                    O.S: {{this.ultimaOSAberta}}
+                </button>
+                <h4 class="col-auto" [ngClass]="this.situacao?
+                this.situacao=='Inativo'?'text-danger':'text-primary':'text-white'" *ngIf="situacao!=''">
+                    Cliente {{this.situacao}}!
+                </h4>
+            </div>
+            <div class="col-md-6 row justify-content-end">
+                <button *ngIf="this.formulario" class="btn btn-primary condensed-alinhado col-md-3" type="button"
+                    value="Abrir O.S"
+                    [disabled]="!this.formulario.valid || (this.tipoAtendimentoRetornoProgramado == true && this.dataAtual > this.formulario.controls['tecData'].value)"
+                    [ngClass]="this.formulario.invalid ? 'disabled' : ''">
+                    <i class="icofont icofont-check-circled" [ngClass]="this.formulario.invalid ? 'false' : 'true'"></i>
+                    Abrir O.S</button>
+                <button class="btn btn-danger condensed-alinhado col-md-3" type="button" value="Salvar"
+                    (click)="closed()">
+                    <i class="icofont icofont-close-circled"></i> Cancelar</button>
+            </div>
+        </div>
+    </div>
+</app-card>
+<!-- <app-modal-listagem-cliente-pesquisa #modalListagem (close)="this.onCloseModal()"></app-modal-listagem-cliente-pesquisa>
+<app-ordem-servico [abrirModal]="N" #OS></app-ordem-servico> -->

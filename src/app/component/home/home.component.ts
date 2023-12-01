@@ -35,6 +35,7 @@ import { FiltroConst } from 'src/app/const/filtro-const';
 import { AlertService } from 'src/app/service/shared/alert.service';
 import { AlertConst } from 'src/app/const/alert-const';
 import { AgendarTecnicoComponent } from 'src/app/module/suporte/agendamento/agendar-tecnico/agendar-tecnico.component';
+import { NovaOrdemServicoComponent } from 'src/app/module/ordem-servico/nova-ordem-servico/nova-ordem-servico.component';
 
 @Component({
   selector: 'app-home',
@@ -70,6 +71,7 @@ export class HomeComponent {
   @ViewChild('telaFiltroAbrirOsProjeto', {static: false}) telaFiltroAbrirOsProjeto!: TelaFiltroAbrirOsProjetoComponent;
   @ViewChild('alterarSenha', {static: false}) alterarSenha!: AlterarSenhaComponent;
   @ViewChild('agendamentoTecnico', {static: false}) agendamentoTecnico!: AgendarTecnicoComponent;
+  @ViewChild('novaOrdemServico', {static: false}) novaOrdemServico!: NovaOrdemServicoComponent;
 
   public consideraMonitorOperacoes: boolean = false;
   usuario = new Usuario;
