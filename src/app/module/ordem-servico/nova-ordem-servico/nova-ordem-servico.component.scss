@@ -2,3 +2,7 @@
 .table-striped>tbody>tr:nth-child(odd)>th {
    background-color: #aedbf1;
 }
+
+.ellipsisText {
+   max-width: 20vh !important;
+}

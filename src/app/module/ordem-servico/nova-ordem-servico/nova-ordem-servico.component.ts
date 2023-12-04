@@ -11,7 +11,6 @@ import { TabVenService } from '../../../service/sgps/tabven.service';
 import { Filtro } from '../../../model/filtro/filtro';
 import { FiltroConst } from '../../../const/filtro-const';
 import { ClienteService } from '../../../service/web/cliente.service';
-import { TableUtil } from '../../../util/table-util';
 import { AmfUtil } from '../../../util/amf-util';
 import { OrdemServico } from '../../../model/web/ordem-servico';
 import { NotificationService } from '../../../service/shared/notification.service';
@@ -24,6 +23,7 @@ import { OrdemServicoService } from '../../../service/web/ordem-servico.service'
 import { ClienteLigacaoService } from '../../../service/web/cliente-ligacao.service';
 import { Option } from '../../../model/shared/option';
 import { ListarSGPSService } from '../../../service/sgps/listar-sgps.service';
+import { ModalListagemClientePesquisaComponent } from 'src/app/component/modal-listagem-cliente-pesquisa/modal-listagem-cliente-pesquisa.component';
 
 @Component({
     selector: 'app-nova-ordem-servico',
@@ -34,7 +34,7 @@ import { ListarSGPSService } from '../../../service/sgps/listar-sgps.service';
 export class NovaOrdemServicoComponent {
 
     @Input() showOnInit: boolean = true;
-    // @ViewChild('modalListagem') modalListagem: ModalListagemClientePesquisaComponent;
+    @ViewChild('modalListagem') modalListagem!: ModalListagemClientePesquisaComponent;
 
     _cliente: Cliente = new Cliente();
     formulario!: FormGroup;
@@ -318,11 +318,13 @@ export class NovaOrdemServicoComponent {
     }
 
     filtroCampo(campo: string) {
+        console.log('campo', campo);
+        
         this.cleanForm();
         switch (true) {
             case campo == 'clienteSgs': {
-                // this.modalListagem.filtroSelecionado = FiltroConst.CLIENTE_PESQUISA_CODIGO_SGS;
-                // this.modalListagem.textoFiltro = this.formulario.controls.clienteSgs.value;
+                this.modalListagem.filtroSelecionado = FiltroConst.CLIENTE_PESQUISA_CODIGO_SGS;
+                this.modalListagem.textoFiltro = this.formulario.controls['clienteSgs'].value;
                 break;
             }
             case campo == 'cadCli': {
@@ -331,8 +333,8 @@ export class NovaOrdemServicoComponent {
                 break;
             }
             case campo == 'fantasia': {
-                // this.modalListagem.filtroSelecionado = FiltroConst.CLIENTE_PESQUISA_NOME_FANTASIA;
-                // this.modalListagem.textoFiltro = this.formulario.controls.fantasia.value;
+                this.modalListagem.filtroSelecionado = FiltroConst.CLIENTE_PESQUISA_NOME_FANTASIA;
+                this.modalListagem.textoFiltro = this.formulario.controls['fantasia'].value;
                 break;
             }
             case campo == 'nome': {
@@ -346,8 +348,8 @@ export class NovaOrdemServicoComponent {
                 break;
             }
         }
-        // this.modalListagem.loadClienteService();
-        // this.modalListagem.open();
+        this.modalListagem.loadClienteService();
+        this.modalListagem.open();
     }
 
     mudarCategoriaComMotivo(event: any) {

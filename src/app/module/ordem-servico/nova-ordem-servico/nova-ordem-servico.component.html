@@ -12,60 +12,32 @@
     </div>
     <div class="app-card-body">
         <div class="row">
-            <div class="col-md-3 mt-2">
+            <div class="col-md-4 mt-2">
                 <div class="text-center" [hidden]="this.clickLoad==true">
                     <div class="spinner-border" style="width: 3rem; height: 3rem; position:absolute; left:40%; top:45%;"
                         role="status">
                         <span class="sr-only">Loading...</span>
                     </div>
                 </div>
-                <div class="col" style="height: 100%; overflow: auto;">
+                <div class="col" style="height: 400px ; overflow: auto;">
                     <table class="table table-striped  ">
-                      <thead>
-                        <th> Telefone</th>
-                        <th class="ellipsisText"> Nome Fantasia</th>
-                        <th > CPF\CNPJ</th>
-                      </thead>
-                      <tbody>
-                        <tr *ngFor="let row of clienteLigacao; let i = index">
-                          <td> row.telefone</td>
-                          <td> row.nomeFantasia</td>
-                          <td> row.cpfCnpj</td>
-                        </tr>
-                      </tbody>
+                        <thead>
+                            <th> Telefone</th>
+                            <th class="ellipsisText"> Nome Fantasia</th>
+                            <th> CPF\CNPJ</th>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let row of clienteLigacao; let i = index">
+                                <td class="ellipsisText" ><small title="{{ row.telefone | telefoneMascara }}">{{ row.telefone | telefoneMascara }}</small></td>
+                                <td class="ellipsisText"><small title="{{ row.nomeFantasia }}">{{ row.nomeFantasia }}</small></td>
+                                <td class="ellipsisText"><small title="{{ row.cpfCnpj | cpfMascara}}">{{ row.cpfCnpj | cpfMascara}}</small></td>
+                            </tr>
+                        </tbody>
 
                     </table>
-                  </div>
-                <!-- <ngx-datatable (activate)="onActivate($event)" class="data-table table-responsive"
-                    [rows]="this.clienteLigacao" [columnMode]="this._tableConfig.columnMode"
-                    [headerHeight]="this._tableConfig.headerHeight" [footerHeight]="this._tableConfig.footerHeight"
-                    [rowHeight]="this._tableConfig.rowHeight" [limit]="this._tableConfig.limit"
-                    [messages]="this.onGetMessages()" [scrollbarV]="true" [scrollbarH]="true"
-                    style="max-height: 65vh;max-width: 93vw;">
-                    <ngx-datatable-column name="Telefone" prop="telefone" [sortable]="true" [resizeable]="true"
-                        [width]="110" [maxWidth]="350">
-                        <ng-template let-row="row" ngx-datatable-cell-template
-                            class="hover-overlay ripple shadow-1-strong rounded">
-                            {{ row.telefone | telefoneMascara }}
-                        </ng-template>
-                    </ngx-datatable-column>
-                    <ngx-datatable-column name="Nome Fantasia" prop="nomeFantasia" [sortable]="true" [resizeable]="true"
-                        [width]="120" [maxWidth]="350">
-                        <ng-template let-row="row" ngx-datatable-cell-template
-                            class="hover-overlay ripple shadow-1-strong rounded">
-                            {{ row.nomeFantasia }}
-                        </ng-template>
-                    </ngx-datatable-column>
-                    <ngx-datatable-column name="Cpf/Cnpj" prop="cpfCnpj" [sortable]="true" [resizeable]="true"
-                        [width]="120" [maxWidth]="350">
-                        <ng-template let-row="row" ngx-datatable-cell-template
-                            class="hover-overlay ripple shadow-1-strong rounded">
-                            {{ row.cpfCnpj | cpfMascara}}
-                        </ng-template>
-                    </ngx-datatable-column>
-                </ngx-datatable> -->
+                </div>
             </div>
-            <form class="col-md-9" [formGroup]="this.formulario" *ngIf="this.formulario" (ngSubmit)="onSubmit()"
+            <form class="col-md-8" [formGroup]="this.formulario" *ngIf="this.formulario" (ngSubmit)="onSubmit()"
                 (keydown.enter)="$event.preventDefault()">
                 <div class="row mt-2 col border-bottom">
                     <h4>Cliente:</h4>
@@ -84,8 +56,7 @@
                     </div>
                     <div class="col-md-3">
                         <label class="condensed">Fantasia</label>
-                        <input formControlName="fantasia" type="search" class="form-control form-control-sm condensed"
-                            autocomplete="off" (keyup.enter)="this.filtroCampo('fantasia')" />
+                        <input formControlName="fantasia" type="search" class="form-control form-control-sm condensed" (keyup.enter)="this.filtroCampo('fantasia')" />
                     </div>
                     <div class="col-md-2">
                         <label class="condensed">CPF/CNPJ</label>
@@ -285,5 +256,5 @@
         </div>
     </div>
 </app-card>
-<!-- <app-modal-listagem-cliente-pesquisa #modalListagem (close)="this.onCloseModal()"></app-modal-listagem-cliente-pesquisa>
-<app-ordem-servico [abrirModal]="N" #OS></app-ordem-servico> -->
+<app-modal-listagem-cliente-pesquisa #modalListagem></app-modal-listagem-cliente-pesquisa>
+<!-- <app-ordem-servico [abrirModal]="N" #OS></app-ordem-servico>  -->

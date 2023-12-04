@@ -88,6 +88,7 @@ import { AgendarTecnicoComponent } from '../module/suporte/agendamento/agendar-t
 import { ModalAgendamentoTecnicoComponent } from '../module/suporte/agendamento/agendar-tecnico/modal-agendamento-tecnico/modal-agendamento-tecnico.component';
 import { ModalDiasComponent } from '../module/suporte/agendamento/modal-dias/modal-dias.component';
 import { NovaOrdemServicoComponent } from '../module/ordem-servico/nova-ordem-servico/nova-ordem-servico.component';
+import { PipesModule } from '../component/pipes/pipes.module';
 
 
 @NgModule({
@@ -179,6 +180,7 @@ import { NovaOrdemServicoComponent } from '../module/ordem-servico/nova-ordem-se
     ReactiveFormsModule,
     BrowserAnimationsModule,
     BrowserModule,
+    PipesModule,
     ToastrModule.forRoot({
       positionClass: 'toast-top-right'
     }),
