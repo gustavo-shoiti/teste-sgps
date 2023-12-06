@@ -430,7 +430,6 @@ export class OrdemServicoComponent {
   }
 
   onClose() {
-    this.limparTela();
     this.visible = false;
     this.habilitaSalvar(false);
   }
@@ -916,7 +915,6 @@ export class OrdemServicoComponent {
         this.limparTela();
       }
       this.listarAnexos();
-      // FuncoesNotificacao.limparNotificacaoTicket(codord);
     } catch (error: any) {
       console.error(error);
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, error.message);
