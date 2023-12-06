@@ -49,7 +49,7 @@ export class TelaCadastroQuestionarioDeAlteracaoDeOutraEquipeComponent {
 		this.perguntaDaQuestao_02();
   }
 
-  perguntaDaQuestao_01(): void {
+  perguntaDaQuestao_01() {
     this.questao01 = "1) Onde alteração/correção foi implementada?";
   }
 

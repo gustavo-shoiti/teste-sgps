@@ -1278,6 +1278,7 @@ export class AlterarTicketComponent{
 
   private abrirTelaCadastroQuestionarioDeAlteracaoDeOutraEquipe(){
     this.modalQuestionarioAlteracaoOutraEquipe.carrega(Number(this.ticket.id));
+    this.modalQuestionarioAlteracaoOutraEquipe.usuario = this.usuario;
     this.modalQuestionarioAlteracaoOutraEquipe.telaAnterior = this;
     this.modalQuestionarioAlteracaoOutraEquipe.open();
   }
