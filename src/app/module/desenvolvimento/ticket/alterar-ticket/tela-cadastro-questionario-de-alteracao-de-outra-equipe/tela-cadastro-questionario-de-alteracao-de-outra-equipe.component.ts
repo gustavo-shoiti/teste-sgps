@@ -205,9 +205,10 @@ export class TelaCadastroQuestionarioDeAlteracaoDeOutraEquipeComponent {
       mensagemComentarioQuestao02 += QuestionarioDeAlteracaoDeOutraEquipe.HARBOUR + " - ";
     }
 
-    mensagemComentarioQuestao02 += this.cmbExistencia;
+    mensagemComentarioQuestao02 += this.cmbExistencia == 'S' ? "Existe" :  "Não Existe";
     if (this.cmbExistencia == QuestionarioDeAlteracaoDeOutraEquipe.EXISTENTE) {
-      mensagemComentarioQuestao02 += " - " + this.cmbImplementacao;
+      let implementado = this._cbImplementacao.find(i => i.value == this.cmbImplementacao)
+      mensagemComentarioQuestao02 += " - " + implementado?.label;
       if (this.txtObservacao != "") {
         mensagemComentarioQuestao02 += " - " + this.txtObservacao;
       }
