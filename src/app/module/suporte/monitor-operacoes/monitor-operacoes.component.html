@@ -22,7 +22,7 @@
     <div class="col row">
       <div class="col-md-3">
         <ng-select id="cmbDepartamento" class="form-control-sm condensed-select" [(ngModel)]="cmbDepartamentos"
-          (ngModelChange)="cmbDepartamento_change()" [items]="_cmbDepartamentos" bindLabel="label" bindValue="value"
+          (ngModelChange)="cmbDepartamento_change()" [items]="_departamentos" bindLabel="nome"
           [appendTo]="'div'">
         </ng-select>
       </div>
@@ -81,22 +81,19 @@
             </td>
             <td>
               <div class="left" *ngFor="let agendamento of el.agendamentosTecnico">
-                <button class="colorBlue" *ngIf="agendamento['tipoAgendamento']=='A'"
-                  (click)="onClickAgendamento(agendamento)">
+                <button class="colorBlue" *ngIf="agendamento['tipoAgendamento']=='A'">
                   <label class="formatLabel" for=""
                     title="{{agendamento['descricaoTipoAgendamento']}} {{agendamento.horaInicio}} às {{agendamento.horaFim}}">
                     {{agendamento['descricaoTipoAgendamento']}} {{agendamento.horaInicio}} às {{agendamento.horaFim}}
                   </label>
                 </button>
-                <button class="colorYellow" *ngIf="agendamento['tipoAgendamento'] =='I'"
-                  (click)="onClickAgendamento(agendamento)">
+                <button class="colorYellow" *ngIf="agendamento['tipoAgendamento'] =='I'">
                   <label class="formatLabel" for=""
                     title="{{agendamento['descricaoTipoAgendamento']}} {{agendamento.horaInicio}} às {{agendamento.horaFim}}">
                     {{agendamento['descricaoTipoAgendamento']}} {{agendamento.horaInicio}} às {{agendamento.horaFim}}
                   </label>
                 </button>
-                <button class="colorRed" *ngIf="agendamento['tipoAgendamento']=='E'"
-                  (click)="onClickAgendamento(agendamento)">
+                <button class="colorRed" *ngIf="agendamento['tipoAgendamento']=='E'">
                   <label class="formatLabel" for=""
                     title="{{agendamento['descricaoTipoAgendamento']}} {{agendamento.horaInicio}} às {{agendamento.horaFim}}">
                     {{agendamento['descricaoTipoAgendamento']}} {{agendamento.horaInicio}} às {{agendamento.horaFim}}

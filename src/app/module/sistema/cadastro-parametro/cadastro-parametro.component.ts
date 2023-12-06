@@ -192,6 +192,11 @@ export class CadastroParametroComponent {
   }
 
   closed() {
+    this.carregarFormularioMonitor();
+    this.carregarFormulariGeral();
+    this.carregarFormulariEmpresaParceira();
+    this.carregarFormularioTreinamento();
+    this.carregarParametros();
     this._camposParametroDepartamento = [];
     this.visible = false;
   }

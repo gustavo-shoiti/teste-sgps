@@ -230,7 +230,7 @@ export class AlterarTicketComponent{
     private homeComponent: HomeComponent,
     private _ticketCustomService: TicketCustomService
   ) {
-    this.limparTodosCampos();
+    this.iniciarFormulario();
     this._sprints = this._ticketService.getSprint().map(
       sprint => new Option(`${sprint}`, sprint)
     );
@@ -359,7 +359,7 @@ export class AlterarTicketComponent{
 
   onClose() {
     this.visible = false;
-    this.limparTodosCampos();
+    this.iniciarFormulario();
   }
 
   //router
@@ -406,7 +406,7 @@ export class AlterarTicketComponent{
       return;
 
     this.loading = true;
-    await this.limparTodosCampos();
+    await this.iniciarFormulario();
     await this.localizarOS(Number(os));
     await this.irParaTrac();
     await this.limparAnexos();
@@ -482,7 +482,7 @@ export class AlterarTicketComponent{
         this.preencherFormulario();
 
       } else {
-        await this._alertService.questionYesNo(" CONFIRMAÇÃO ", "O Ticket digitado não existe no Trac!\nDeseja verificar o ticket na tela Ordem de Serviço?", () => this.abreOrdemServico(), () => this.limparTodosCampos());
+        await this._alertService.questionYesNo(" CONFIRMAÇÃO ", "O Ticket digitado não existe no Trac!\nDeseja verificar o ticket na tela Ordem de Serviço?", () => this.abreOrdemServico(), () => this.iniciarFormulario());
         this.loading = false;
       }
 
@@ -805,7 +805,7 @@ export class AlterarTicketComponent{
     this.loading = false;
   }
 
-  limparTodosCampos() {
+  iniciarFormulario() {
     this.formularioDados = new FormGroup({
       txtTicket: new FormControl('', Validators.required),
       txtProduto: new FormControl('', Validators.required),
@@ -1982,7 +1982,7 @@ export class AlterarTicketComponent{
       if (this.fecharAposSalvar) {
         // await this._alertService.question("Confirmação", "Tem Certeza que Deseja Sair?", this.modalTicket.hide())
       } else {
-        this.limparTodosCampos();
+        this.iniciarFormulario();
         this.limparAnexos();
       }
       this.abaSituacao = false;
@@ -2026,10 +2026,10 @@ export class AlterarTicketComponent{
   }
 
   async cancelarAlteracoes() {
-    this.limparTodosCampos()
+    this.iniciarFormulario()
 
     if (this.foiAlterado) {
-      await this._alertService.question('Confirmação', 'O Ticket possui alterações!\nDeseja continuar e cancelar todas as alterações?', this.limparTodosCampos());
+      await this._alertService.question('Confirmação', 'O Ticket possui alterações!\nDeseja continuar e cancelar todas as alterações?', this.iniciarFormulario());
     }
   }
 

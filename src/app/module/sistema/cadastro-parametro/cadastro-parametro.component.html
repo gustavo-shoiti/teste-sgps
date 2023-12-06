@@ -396,6 +396,9 @@
     </div>
   </div>
   <div class="app-card-footer row col justify-content-end">
+    <div class="col-6">
+      <small class="text-primary col">Insira valor zero (0) para não validar o tempo do parâmetro</small>
+    </div>
     <div class="col-6 row ">
       <button type="button" class="btn btn-success condensed-alinhado col" (click)="salvar()"
         [disabled]="this.formularioTreinamento.invalid || this.formularioGeral.invalid || this.formularioMonitor.invalid || !this.validaFormularioEmpresaParceira()">

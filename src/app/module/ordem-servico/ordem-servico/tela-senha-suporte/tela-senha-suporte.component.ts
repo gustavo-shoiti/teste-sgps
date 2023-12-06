@@ -130,6 +130,8 @@ export class TelaSenhaSuporteComponent {
 
   onCloseModal() {
     this.openListagemCliente(this.modalListagem.afterBuscar);
+    this.modalSenhaSuporte.hide();
+    this.formulario.reset();
   }
 
 }

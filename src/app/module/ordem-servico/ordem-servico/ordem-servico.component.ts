@@ -124,7 +124,7 @@ export class OrdemServicoComponent {
   @Input() abrirModal = "S";
 
   telaMotivoOSNaoAceitaValidar = null;
-  
+
   // Combobox
   prioridade: any[] = [{ label: "ALTA", data: 'A' }, { label: "NORMAL", data: 'N' }, { label: "BAIXA", data: 'B' }];
 
@@ -716,9 +716,7 @@ export class OrdemServicoComponent {
       utilizaTef: new FormControl('', Validators.required),
     });
 
-    this.formularioCadastroCliente.disable();
-    this.formularioCadastroDistribuidor.disable();
-    this.formularioCadastroAdicionais.disable();
+;
   }
 
   async loadPermissao() {
@@ -946,7 +944,17 @@ export class OrdemServicoComponent {
     this.txtObservacao = "";
     this.btnVincularOS = "C 0 D 0";
     this.tabDescricao.nativeElement.click();
-    this.carregarFormulario();
+    this.formularioCliente.reset();
+    this.formularioProduto.reset();
+    this.formularioOs.reset();
+    this.formularioTrac.reset();
+    this.formularioCadastroCliente.reset();
+    this.formularioCadastroDistribuidor.reset();
+    this.formularioCadastroAdicionais.reset();
+    this.formularioClienteServidor.reset();
+    this.formularioCadastroCliente.disable();
+    this.formularioCadastroDistribuidor.disable();
+    this.formularioCadastroAdicionais.disable()
   }
 
   private desabilitarComboBox() {
@@ -2552,7 +2560,7 @@ export class OrdemServicoComponent {
 
       let cmbTipoAtendimento = this._tipoDeAtendimento.find(atendimento => atendimento.value == this.formularioOs.controls['cmbTipoAtendimento'].value) || new TipoDeAtendimento;
 
-      if (cmbTipoAtendimento.label != TipoAtendimento.LABEL_NENHUM && this._usuario.departamento.id == idDepartamentoSuporte) {        
+      if (cmbTipoAtendimento.label != TipoAtendimento.LABEL_NENHUM && this._usuario.departamento.id == idDepartamentoSuporte) {
         if (this.historicoTecnico != this.formularioProduto.controls['cmbTecnicos'].value) {
           if (this.historioAtendimento != cmbTipoAtendimento.label) {
             if (cmbTipoAtendimento.label != TipoAtendimento.LABEL_RETORNO
@@ -2584,7 +2592,7 @@ export class OrdemServicoComponent {
                 || this.historioAtendimento == TipoAtendimento.LABEL_RETORNOPROGRAMADO
                 || this.historioAtendimento == TipoAtendimento.LABEL_FINALIZADO) {
                 this.agendarTecnico(this.ordemServico.id, tecnico.codigo);
-              } else {                
+              } else {
                 await this.editarAgendamento();
               }
             }
@@ -2852,7 +2860,7 @@ export class OrdemServicoComponent {
   private async editarAgendamento() {
     let cmbTipoAtendimento = this._tipoDeAtendimento.find(atendimento => atendimento.value == this.formularioOs.controls['cmbTipoAtendimento'].value) || new TipoDeAtendimento;
     await this._agendamentoGeralSuporteService.editarAgendamento(this.formularioProduto.controls['cmbTecnicos'].value, this.ordemServico.id, cmbTipoAtendimento.label);
-    this._notificationService.success(NotificationConst.TITLE_SUCCESS, "Atendimento alterado para O.S " + this.ordemServico.id); 
+    this._notificationService.success(NotificationConst.TITLE_SUCCESS, "Atendimento alterado para O.S " + this.ordemServico.id);
   }
 
   private async salvarNotificacao() {

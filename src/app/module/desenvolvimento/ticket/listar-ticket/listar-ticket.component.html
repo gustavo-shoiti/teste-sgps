@@ -96,7 +96,7 @@
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let row of rows; let i = index">
+            <tr *ngFor="let row of rows; let i = index" (dblclick)="alterarOrdemServico(row)">
               <ng-container *ngFor="let coluna of colunas">
                 <td style="max-width: 500px; text-overflow: ellipsis; white-space: nowrap; overflow: hidden;" [hidden]="!coluna.visible">{{row[coluna.field]}}</td>
               </ng-container>
@@ -109,7 +109,6 @@
                 title="Alterar Ordem de serviço" (click)="alterarOrdemServico(row)">
                 <i class="icofont icofont-list"></i>
               </button>
-
               </td>
             </tr>
             <label *ngIf="rows.length <= 0">Nenhum Registro Encontrado</label>
