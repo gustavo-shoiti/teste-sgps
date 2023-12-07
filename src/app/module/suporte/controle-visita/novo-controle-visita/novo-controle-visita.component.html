@@ -1,0 +1,176 @@
+<app-card *ngIf="visible" [dialogClass]="'w-75'">
+  <div class="app-card-header col row">
+    <div class="col">
+      <label class="col">Novo controle de visita</label>
+    </div>
+    <div class="col-auto align-content-end">
+      <button type="button" aria-hidden="true" class="col border-0" style="width: 20px; background-color: transparent;"
+        (click)="closed()">
+        <span class="btn-close" aria-label="Close"></span>
+      </button>
+    </div>
+  </div>
+  <div class="app-card-body">
+
+    <div class="container">
+      <form [formGroup]="formulario" class="form" autocomplete="off">
+        <div class="row">
+          <div class="col-4">
+            <label for="codigo">Código:</label>
+            <input id="codigo" type="text" class="form-control form-control-sm" readonly formControlName="codigo" />
+          </div>
+          <div class="col-4">
+            <label for="filial">Filial:</label>
+            <select name="filial" id="filial" class="form-control form-control-sm condensed" formControlName="filial">
+              <option *ngFor="let filial of _filial" [ngValue]="filial.codfil99">
+                {{filial.apelido99}}
+              </option>
+            </select>
+          </div>
+          <div class="col-4 condensed-col-sem-altura">
+            <label for="tipoVisita">Tipo visita:</label>
+            <select name="tipoVisita" id="tipoVisita" class="form-control form-control-sm condensed"
+              formControlName="tipoVisita" (ngModelChange)="changeTipovisita($event)">
+              <option *ngFor="let tipoVisita of _tipoVisita" [ngValue]="tipoVisita.idTipo">
+                {{tipoVisita.nomeTipo}}
+              </option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-4">
+            <label for="tecnico">Técnico:</label>
+            <select name="tecnico" id="tecnico" class="form-control form-control-sm condensed" formControlName="tecnico"
+              (ngModelChange)="localizarUsuario($event)">
+              <option *ngFor="let tecnico of _tecnico" [ngValue]="tecnico.id">
+                {{tecnico.nome}}
+              </option>
+            </select>
+          </div>
+          <div class="col-3">
+            <label for="cpf">CPF/CNPJ Cliente:</label>
+            <input id="cpf" type="text" class="form-control form-control-sm condensed" formControlName="cpf"
+              (keyup.enter)="pesquisaCpfCnpj()" />
+          </div>
+          <div class="col-1">
+            <div (click)="pesquisaCpfCnpj()">
+              <i class="fa fa-search align-top" aria-hidden="true"></i>
+            </div>
+          </div>
+          <div class="col-4 condensed-col-sem-altura">
+            <label for="dataVisita">Data visita:</label>
+            <input id="dataVisita" type="date" class="form-control form-control-sm condensed"
+              formControlName="dataVisita" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-2">
+            <label >Desloca. Ini:</label>
+            <input id="deslocamentoInicial" type="text" class="form-control form-control-sm condensed"
+              placeholder="--:--" formControlName="deslocamentoInicial" />
+          </div>
+          <div class="col-2">
+            <label for="horaInicialVisita">Hora Ini. Visita:</label>
+            <input id="horaInicialVisita" type="text" class="form-control form-control-sm condensed" placeholder="--:--"
+              formControlName="horaInicialVisita" />
+          </div>
+          <div class="col-2">
+            <label for="Intervalo">Intervalo:</label>
+            <input id="IntervaloIni" type="text" class="form-control form-control-sm condensed" placeholder="--:--"
+              formControlName="intervaloIni" />
+          </div>
+          <div class="col-2">
+            <input id="IntervaloFim" type="text" class="form-control form-control-sm condensed"
+              placeholder="--:--" formControlName="intervaloFim" />
+          </div>
+          <div class="col-2">
+            <label for="horaFimVisita">Hora Fim Visita:</label>
+            <input id="horaFimVisita" type="text" class="form-control form-control-sm condensed" placeholder="--:--"
+              formControlName="horaFimVisita" />
+          </div>
+          <div class="col-2 condensed-col-sem-altura">
+            <label for="deslocamentoFinal">Desloca. Fim:</label>
+            <input id="deslocamentoFinal" type="text" class="form-control form-control-sm condensed" placeholder="--:--"
+              formControlName="deslocamentoFinal" />
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-4">
+            <label >Contato:</label>
+            <input id="contato" type="text" class="form-control form-control-sm condensed" formControlName="contato" />
+          </div>
+          <div class="col-4">
+            <label for="email">E-mail contato:</label>
+            <input id="email" type="text" class="form-control form-control-sm condensed" formControlName="email" />
+          </div>
+          <div class="col-4 condensed-col-sem-altura">
+            <label for="assunto">Assunto:</label>
+            <input id="assunto" type="text" class="form-control form-control-sm condensed" formControlName="assunto" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-12 mt-2">
+            <label >O.S Pendência:</label>
+            <input class="form-control form-control-sm condensed"  type="text"
+              formControlName="ordemServico">
+            <button (click)="abrirOrdemServico()"
+              title="'Abrir nova ordem de serviço'"></button>
+            <button (click)="visualizarOS()" title="'Visualizar ordem serviço'"
+            ></button>
+          </div>
+        </div>
+
+      </form>
+
+      <!-- DESCRIÇÃO -->
+      <form [formGroup]="formularioAbas" class="mt-2">
+        <nav>
+          <div class="nav nav-tabs" id="nav-tab" role="tablist">
+            <button class="nav-link col active" data-bs-toggle="tab" data-bs-target="#cvDescricao" type="button" role="tab" aria-controls="cvDescricao" aria-selected="false">Descrição</button>
+            <button class="nav-link col" data-bs-toggle="tab" data-bs-target="#cvOrdemServico" type="button" role="tab" aria-controls="cvOrdemServico" aria-selected="false">Ordem de Serviço</button>
+            <button class="nav-link col" data-bs-toggle="tab" data-bs-target="#cvControleVisita" type="button" role="tab" aria-controls="cvControleVisita" aria-selected="false">Controle de Visita</button>
+            <button class="nav-link col" data-bs-toggle="tab" data-bs-target="#cvTreinamento" type="button" role="tab" aria-controls="cvTreinamento" aria-selected="false">Treinamento</button>
+            <button class="nav-link col" data-bs-toggle="tab" data-bs-target="#cvCheckList" type="button" role="tab" aria-controls="cvCheckList" aria-selected="false">CheckList</button>
+          </div>
+          <div class="tab-content" id="nav-tabContent">
+            <div class="tab-pane fade show active" id="cvDescricao" role="tabpanel" aria-labelledby="cvDescricao">
+              <h1>1</h1>
+            </div>
+            <div class="tab-pane fade show" id="cvOrdemServico" role="tabpanel" aria-labelledby="cvOrdemServico">
+              <h1>2</h1>
+            </div>
+            <div class="tab-pane fade show" id="cvControleVisita" role="tabpanel" aria-labelledby="cvControleVisita">
+              <h1>3</h1>
+            </div>
+            <div class="tab-pane fade show" id="cvTreinamento" role="tabpanel" aria-labelledby="cvTreinamento">
+              <h1>4</h1>
+            </div>
+            <div class="tab-pane fade show" id="cvCheckList" role="tabpanel" aria-labelledby="cvCheckList">
+              <h1>5</h1>
+            </div>
+          </div>
+        </nav>
+      </form>
+    </div>
+  </div>
+
+  <div class="app-card-footer row justify-content-end">
+    <div class="col-6 row">
+      <button type="button" class="btn btn-danger col" (click)="this.carregarFormulario()"><i
+          class="icofont icofont-error" value="Cancelar"></i>Cancelar</button>
+      <button type="button" *ngIf="this.btnSalvarEditar" class="btn btn-success col"
+        (click)="this.validacoesSalvar()"><i class="icofont icofont-check" value="Salvar"></i>Salvar</button>
+      <button type="button" *ngIf="!this.btnSalvarEditar" class="btn btn-primary col"
+        (click)="this.editar()"><i class="icofont icofont-check" value="Editar"></i>Editar</button>
+    </div>
+  </div>
+
+</app-card>
+<!-- <app-nova-ordem-servico #modalNovaOs ></app-nova-ordem-servico>
+<app-ordem-servico #modalOs ></app-ordem-servico>
+<app-modal-listagem-cliente-pesquisa #modalListagemClientePesquisa (close)="validateCnpjCpf()"></app-modal-listagem-cliente-pesquisa> -->
+
+<!-- <app-modal-listagem-simples-cliente #modalListagemSimplesCliente (selected)="validateCpfCnpj($event)"></app-modal-listagem-simples-cliente> -->

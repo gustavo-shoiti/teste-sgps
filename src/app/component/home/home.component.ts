@@ -34,6 +34,7 @@ import { DateField } from 'src/app/util/date-field-util';
 import { FiltroConst } from 'src/app/const/filtro-const';
 import { AlertService } from 'src/app/service/shared/alert.service';
 import { AlertConst } from 'src/app/const/alert-const';
+import { NovoControleVisitaComponent } from 'src/app/module/suporte/controle-visita/novo-controle-visita/novo-controle-visita.component';
 
 @Component({
   selector: 'app-home',
@@ -68,6 +69,7 @@ export class HomeComponent {
   @ViewChild('cadastroParametro', {static: false}) cadastroParametro!: CadastroParametroComponent;
   @ViewChild('telaFiltroAbrirOsProjeto', {static: false}) telaFiltroAbrirOsProjeto!: TelaFiltroAbrirOsProjetoComponent;
   @ViewChild('alterarSenha', {static: false}) alterarSenha!: AlterarSenhaComponent;
+  @ViewChild('novoControleVisita', {static: false}) novoControleVisita!: NovoControleVisitaComponent;
 
   public consideraMonitorOperacoes: boolean = false;
   usuario = new Usuario;
