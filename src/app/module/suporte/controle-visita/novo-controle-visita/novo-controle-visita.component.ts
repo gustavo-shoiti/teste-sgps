@@ -1,5 +1,5 @@
 import { Parametro } from 'src/app/model/web/parametro';
-import { Component, Input, OnInit, ElementRef } from '@angular/core';
+import { Component, Input, OnInit, ElementRef, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Filtro } from 'src/app/model/filtro/filtro';
 import { UtilitarioService } from 'src/app/service/web/utilitario.service';
@@ -34,6 +34,8 @@ import { DateField } from 'src/app/util/date-field-util';
 import { AlertConst } from 'src/app/const/alert-const';
 import { OrdemServicoComponent } from 'src/app/module/ordem-servico/ordem-servico/ordem-servico.component';
 import { ControleVisitaService } from 'src/app/service/web/controle-visita.service';
+import { ModalListagemClientePesquisaComponent } from 'src/app/component/modal-listagem-cliente-pesquisa/modal-listagem-cliente-pesquisa.component';
+import { HomeComponent } from 'src/app/component/home/home.component';
 
 @Component({
   selector: 'app-novo-controle-visita',
@@ -42,7 +44,7 @@ import { ControleVisitaService } from 'src/app/service/web/controle-visita.servi
 })
 export class NovoControleVisitaComponent {
 
-  // @ViewChild('modalListagemClientePesquisa') modalListacemClientePesquisa: ModalListagemClientePesquisaComponent;
+  @ViewChild('modalListagemClientePesquisa') modalListacemClientePesquisa!: ModalListagemClientePesquisaComponent;
   // @ViewChild('modalListagemSimplesCliente') modalListagemSimplesCliente: ModalListagemSimplesClienteComponent;
   // @ViewChild('modalNovoControleVisita') modalNovoControleVisita;
   //@ViewChild('modal') modalNovaOrdemServico: NovaOrdemServicoComponent;
@@ -61,10 +63,6 @@ export class NovoControleVisitaComponent {
 
   formulario!: FormGroup;
   formularioAbas!: FormGroup;
-
-  maskHour = [/\d/, /\d/, ':', /\d/, /\d/];
-  maskCpf = [/\d/, /\d/, /\d/, '.', /\d/, /\d/, /\d/, '.', /\d/, /\d/, /\d/, '-', /\d/, /\d/];
-  maskCnpj = [/\d/, /\d/, '.', /\d/, /\d/, /\d/, '.', /\d/, /\d/, /\d/, '/', /\d/, /\d/, /\d/, /\d/, '-', /\d/, /\d/];
 
   parametro = new Parametro;
   usuario = new Usuario;
@@ -149,14 +147,14 @@ export class NovoControleVisitaComponent {
     private _treinamentoService: TreinamentoService,
     private _notificationService: NotificationService,
     private _parametroService: ParametroService,
-    element: ElementRef) {
+    element: ElementRef,
+    private _homeComponent: HomeComponent) {
     this.carregarFormulario();
     this.dataAtualServidor();
     this.element = element.nativeElement;
   }
 
   open() {
-      // this.modalNovoControleVisita.show();
       this.visible = true;
 
       this.dadosUsuario();
@@ -248,7 +246,10 @@ export class NovoControleVisitaComponent {
 
     try {
       let res = await this._filialService.listar(new Array);
-      this._filial = Object.assign(new Array, res.data.body);
+      this._filial = res.data.body.map((filial: any) => ({"label": filial.apelido99, "value": filial.codfil99}));
+
+      console.log(this._filial);
+
 
     } catch (e: any) {
       console.log(e);
@@ -266,7 +267,7 @@ export class NovoControleVisitaComponent {
       usuario = new Filtro(FiltroConst.USUARIO_BLOQUEADO, "N");
       filtros.push(usuario);
       let res = await this._usuarioService.listar(filtros, NovoControleVisitaComponent.QUANTIDADE_LISTAGEM_USUARIO);
-      this._tecnico = Object.assign(new Array(), res.data.body);
+      this._tecnico = res.data.body.map((tecnico: any) => ({"label": tecnico.nome, "value": tecnico.id}));
 
       this.formulario.controls['tecnico'].setValue(this.usuario.id.toString())
 
@@ -295,15 +296,16 @@ export class NovoControleVisitaComponent {
       let res = await this._usuarioService.localizar(Number(id));
       this.tecnicoSelecionado = Object.assign(new Usuario(), res.data.body);
 
-    } catch (e) {
+    } catch (e: any) {
       console.log(e);
+      this._notificationService.error(AlertConst.TITLE_DEFAULT, e.message);
     }
   }
 
   async listarTipoVisita() {
     try {
       let res = await this._tipoVisitaService.listar(new Array);
-      this._tipoVisita = Object.assign(new Array, res.data.body);
+      this._tipoVisita = res.data.body.map((tipo: any) => ({"label": tipo.nomeTipo ,"value": tipo.idTipo}));
 
     } catch (e: any) {
       console.log(e);
@@ -328,8 +330,13 @@ export class NovoControleVisitaComponent {
         this.formulario.controls['dataVisita'].setValue(dataAtualFormatada);
       }
 
-    } catch (e) {
+      if(formularioAbas.dataUtimoBackupSistema == ""){
+        this.formularioAbas.controls['dataUtimoBackupSistema'].setValue(dataAtualFormatada);
+      }
+
+    } catch (e: any) {
       console.log(e);
+      this._notificationService.error(AlertConst.TITLE_DEFAULT, e.message);
     }
   }
 
@@ -723,8 +730,9 @@ export class NovoControleVisitaComponent {
     try {
       let res = await this._controleVisitaService.salvar(this.controleVisita, this.usuario.departamento.id.toString())
       this.onResultSalvar(res);
-    } catch (e) {
+    } catch (e: any) {
       console.log(e);
+      this._notificationService.error(AlertConst.TITLE_DEFAULT, e.message);
     }
   }
 
@@ -899,8 +907,9 @@ export class NovoControleVisitaComponent {
         this.home();
       }
 
-    } catch (e) {
+    } catch (e: any) {
       console.log(e);
+      this._notificationService.error(AlertConst.TITLE_DEFAULT, e.message);
     }
 
   }
@@ -920,8 +929,9 @@ export class NovoControleVisitaComponent {
         this.tipoAgendamentoTecnicoDeslocamento = Object.assign(new AtividadeGeral(), res.data.body);
       }
 
-    } catch (e) {
+    } catch (e: any) {
       console.log(e)
+      this._notificationService.error(AlertConst.TITLE_DEFAULT, e.message);
     }
   }
 
@@ -969,7 +979,9 @@ export class NovoControleVisitaComponent {
       });
 
 
-    } catch (e) {
+    } catch (e: any) {
+      console.log(e)
+      this._notificationService.error(AlertConst.TITLE_DEFAULT, e.message);
 
     }
   }
@@ -1017,8 +1029,9 @@ export class NovoControleVisitaComponent {
     try {
       let res = await this._controleVisitaService.localizar(id);
       this.onResultLocalizar(res);
-    } catch (e) {
+    } catch (e: any) {
       console.log(e);
+      this._notificationService.error(AlertConst.TITLE_DEFAULT, e.message);
     }
   }
 
@@ -1104,8 +1117,9 @@ export class NovoControleVisitaComponent {
     try {
       let res = await this._controleVisitaService.localizarChecklistResposta(idControleVisita);
       this.onResultLocalizarChecklistResposta(res);
-    } catch (e) {
+    } catch (e: any) {
       console.log(e);
+      this._notificationService.error(AlertConst.TITLE_DEFAULT, e.message);
     }
 
   }
@@ -1200,15 +1214,17 @@ export class NovoControleVisitaComponent {
 
       this.resultadoBuscaCliente(this.cliente);
     } catch (e) {
-      await this._alertService.message("Atenção", "Cliente não encontrado");
       console.log(e);
+      this._notificationService.error(AlertConst.TITLE_DEFAULT, "Cliente não encontrado");
     }
   }
 
   async pesquisaCpfCnpj() {
     let open: boolean = true;
     let filtro = [];
-    if (this.formulario.value.cpf !== '') {
+    console.log('this.formulario.controlsvalue ', this.formulario.value.cpf);
+
+    if (this.formulario.value.cpf != '') {
       try {
         filtro.push(new Filtro(FiltroConst.CLIENTE_PESQUISA_CNPJ_CPF,this.formulario.value.cpf));
         let res = await this._clienteService.listar(filtro, 2);
@@ -1218,14 +1234,14 @@ export class NovoControleVisitaComponent {
           }
         }
       } catch (e: any) {
-        console.error('erro', e);
+        console.error(e);
         this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
       }
     }
     if (open) {
-      // this.modalListacemClientePesquisa.textoFiltro = this.formulario.value.cpf;
-      // this.modalListacemClientePesquisa.filtroSelecionado = FiltroConst.CLIENTE_PESQUISA_CNPJ_CPF;
-      // this.modalListacemClientePesquisa.open();
+      this.modalListacemClientePesquisa.textoFiltro = this.formulario.value.cpf.replace(/[^0-9]/g,'');
+      this.modalListacemClientePesquisa.filtroSelecionado = FiltroConst.CLIENTE_PESQUISA_CNPJ_CPF;
+      this.modalListacemClientePesquisa.open();
       open = true;
     } else {
       // document.getElementById('dataVisita').focus();
@@ -1241,10 +1257,10 @@ export class NovoControleVisitaComponent {
   // }
 
   validateCnpjCpf() {
-    // this.formulario.controls['cpf'].setValue(this.modalListacemClientePesquisa.afterBuscar.cadcli.cgccpf10);
-    // this.cpfCnpjAtual = this.modalListacemClientePesquisa.afterBuscar.cadcli.cgccpf10;
-    // this.codigoCliente = this.modalListacemClientePesquisa.afterBuscar.cadcli.codcli10;
-    // this.codigoSgscli = this.modalListacemClientePesquisa.afterBuscar.sgscli.empresa;
+    this.formulario.controls['cpf'].setValue(this.modalListacemClientePesquisa.afterBuscar.cadcli.cgccpf10);
+    this.cpfCnpjAtual = this.modalListacemClientePesquisa.afterBuscar.cadcli.cgccpf10;
+    this.codigoCliente = this.modalListacemClientePesquisa.afterBuscar.cadcli.codcli10;
+    this.codigoSgscli = this.modalListacemClientePesquisa.afterBuscar.sgscli.empresa;
   }
 
   txtCPF_CNPJ_keyUpHandler() {
@@ -1262,6 +1278,7 @@ export class NovoControleVisitaComponent {
     let formulario = this.formulario.value;
 
     // this.modalOs.editar(formulario.ordemServico == '' ? 0 : Number(formulario.ordemServico));
+    this._homeComponent.openOrdemServico(this.formulario.controls['ordemServico'].value, false, true);
 
   }
 
@@ -1287,9 +1304,9 @@ export class NovoControleVisitaComponent {
       this.salvar();
       return;
 
-    } catch (e) {
-      await this._alertService.message("** ATENÇÃO **", "Ordem de servico não cadastrada!");
+    } catch (e: any) {
       console.log(e);
+      this._notificationService.error(NotificationConst.TITLE_DEFAULT, "Ordem de servico não cadastrada!");
     }
 
   }
@@ -1303,6 +1320,7 @@ export class NovoControleVisitaComponent {
     let formularioAbas = this.formularioAbas.value;
     if (this.codigoCliente <= 0) {
       await this._alertService.message("Atenção", "Selecione um cliente!");
+      this.carregandoOrdemServico = false;
       return;
     }
 
@@ -1336,8 +1354,9 @@ export class NovoControleVisitaComponent {
       setTimeout(() => {
         console.log(this._rows_controle_visita);
       }, 100);
-    } catch (e) {
+    } catch (e: any) {
       console.log(e);
+      this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
     }
 
   }
@@ -1359,8 +1378,9 @@ export class NovoControleVisitaComponent {
       await this._controleVisitaService.excluir(row);
       this._notificationService.success(NotificationConst.TITLE_SUCCESS, 'Excluido com sucesso!');
       this.listarControleDeVisitas(20);
-    } catch (e) {
+    } catch (e: any) {
       console.log(e);
+      this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
     }
 
   }
@@ -1381,6 +1401,7 @@ export class NovoControleVisitaComponent {
 
     if (this.codigoCliente <= 0) {
       await this._alertService.message("Atenção", "Selecione um cliente!")
+      this.carregandoOrdemServico = false;
       return;
     }
 
@@ -1430,8 +1451,9 @@ export class NovoControleVisitaComponent {
         console.log(this._rows_ordem_servico);
       }, 100);
 
-    } catch (e) {
+    } catch (e: any) {
       console.log(e);
+      this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
     }
 
 
@@ -1445,6 +1467,7 @@ export class NovoControleVisitaComponent {
 
     if (this.codigoCliente <= 0) {
       await this._alertService.message("Atenção", "Selecione um cliente!");
+      this.carregandoOrdemServico = false;
       return;
     }
 
@@ -1481,8 +1504,8 @@ export class NovoControleVisitaComponent {
     try {
       let res = await this._treinamentoService.listar(filtros);
       this._rows_treinamento = Object.assign(new Array, res.data.body);
-    } catch (error) {
-
+    } catch (e: any) {
+      this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
     }
 
     try {
@@ -1494,8 +1517,9 @@ export class NovoControleVisitaComponent {
       setTimeout(() => {
         console.log(this._rows_treinamento);
       }, 100);
-    } catch (e) {
+    } catch (e: any) {
       console.log(e);
+      this._notificationService.error(AlertConst.TITLE_DEFAULT, e.message);
     }
 
   }
@@ -1522,22 +1546,6 @@ export class NovoControleVisitaComponent {
   close() {
     this.home();
     this.alteraVisibilidadeTelaOrdemServico(true);
-  }
-
-  cpfcnpjmask(event: any) {
-    this.cpfCnpjAtual = '';
-    let numbers = new String(event.replace(/\D/gim, ''));
-
-    if (numbers) {
-      this.cpfCnpjAtual = numbers.toString();
-
-      if (numbers.length <= 11) {
-        this.maskCpfCnpj = [/[0-9]/, /[0-9]/, /[0-9]/, '.', /[0-9]/, /[0-9]/, /[0-9]/, '.', /[0-9]/, /[0-9]/, /[0-9]/, '-', /[0-9]/, /[0-9]/, /[0-9]/];
-      } else {
-        this.maskCpfCnpj = [/[0-9]/, /[0-9]/, '.', /[0-9]/, /[0-9]/, /[0-9]/, '.', /[0-9]/, /[0-9]/, /[0-9]/, '/', /[0-9]/, /[0-9]/, /[0-9]/, /[0-9]/, '-', /[0-9]/, /[0-9]/];
-      }
-
-    }
   }
 
 
