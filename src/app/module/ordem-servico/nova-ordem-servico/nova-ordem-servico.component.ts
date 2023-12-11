@@ -24,6 +24,14 @@ import { ClienteLigacaoService } from '../../../service/web/cliente-ligacao.serv
 import { Option } from '../../../model/shared/option';
 import { ListarSGPSService } from '../../../service/sgps/listar-sgps.service';
 import { ModalListagemClientePesquisaComponent } from 'src/app/component/modal-listagem-cliente-pesquisa/modal-listagem-cliente-pesquisa.component';
+import { HomeComponent } from 'src/app/component/home/home.component';
+import { TipoAtendimento } from 'src/app/const/tipo-atendimento';
+import { AlertConst } from 'src/app/const/alert-const';
+import { DateField } from 'src/app/util/date-field-util';
+import { FunctionsUtil } from 'src/app/util/functions-util';
+import { UsuarioAcaoConst } from 'src/app/const/usuario-acao-const';
+import { UsuarioAcaoStorageService } from 'src/app/storage/web/usuario-acao-storage.service';
+import { UsuarioAcao } from 'src/app/model/web/usuario-acao';
 
 @Component({
     selector: 'app-nova-ordem-servico',
@@ -39,8 +47,10 @@ export class NovaOrdemServicoComponent {
     _cliente: Cliente = new Cliente();
     formulario!: FormGroup;
     _usuario = new Usuario;
+    _usuarioAcao: UsuarioAcao[] = [];
     listaHistorico: TicketHistorico | null = new TicketHistorico();
     dataAtual = new Date();
+    ordemServico: OrdemServico = new OrdemServico();
 
     ultimaOSAberta: any;
     clienteLigacao: any;
@@ -56,10 +66,11 @@ export class NovaOrdemServicoComponent {
         { value: "nenhum", label: "Nenhum" },
         { value: "telefone", label: "Telefone" },
         { value: "webChat", label: "WebChat" },
-        { value: "whatsapp", label: "Whatsapp" },
         { value: "suporteRemoto", label: "Suporte Remoto" },
         { value: "retorno", label: "Retorno" },
-        { value: "retornoProgramado", label: "Retorno Programado" }
+        { value: "retornoProgramado", label: "Retorno Programado" },
+        { value: "whatsapp", label: "Whatsapp" },
+
     ];
     
     tecnicoSelecionado: string = "";
@@ -87,14 +98,17 @@ export class NovaOrdemServicoComponent {
         private _ticketHistorico: TicketHistoricoService,
         private _utilitarioService: UtilitarioService,
         private _alertService: AlertService,
-        private _motivoResultadoAlteracaoOSService: MotivoResultadoAlteracaoOSService) {
+        private _motivoResultadoAlteracaoOSService: MotivoResultadoAlteracaoOSService,
+        private _homeComponent: HomeComponent,
+        private _usuarioAcaoStorageService: UsuarioAcaoStorageService) {
         this.formularioBuilder();
+        this._usuario = Object.assign(new Usuario(), this._usuarioStorage.get());
+        this._usuarioAcao = Object.assign(new Array(), this._usuarioAcaoStorageService.get());
     }
 
     async open(buscar?: any) {
-        // this.formularioBuilder(buscar);
+        this.formularioBuilder(buscar);
         // this.OS.telaPrincipal = false;
-        this._usuario = await this._usuarioStorage.get();
         this.titulo = "Nova Ordem de Serviço";
         // this.modal.show();
         this.loadClienteLigacao();
@@ -104,14 +118,13 @@ export class NovaOrdemServicoComponent {
     }
 
 
-    async onActivate(event: any) {
-        if (event.type == 'click') {
-            if (event.row.telefone) {
-                this.foneClick = event.row.telefone.replaceAll('-', '').replaceAll('(', '').replaceAll(')', '');
-                await this.loadBuscarPorTelefone();
-                this.open(this.buscarPorTelefone[0]);
-            }
+    async onActivate(row: any) {
+        if (row.telefone) {
+            this.foneClick = row.telefone.replaceAll('-', '').replaceAll('(', '').replaceAll(')', '');
+            await this.loadBuscarPorTelefone();
+            this.open(this.buscarPorTelefone[0]);
         }
+        
     }
 
     async executarModar() {
@@ -126,14 +139,14 @@ export class NovaOrdemServicoComponent {
 
 
     onCloseModal() {
-        // this.open(this.modalListagem.afterBuscar);
+        this.resultadoPesquisa(this.modalListagem.afterBuscar);
     }
 
     carregarOS(os: number) {
-        // this.close.emit();
-        // this.OS.modal.show();
-        // this.OS.buscarOS(Number(os));
+        this.closed();
+        this._homeComponent.openOrdemServico(os)
     }
+
 
     onBuscar() {
         // this.modalListagem.open();
@@ -172,6 +185,10 @@ export class NovaOrdemServicoComponent {
             tecObservacao: new FormControl(''),
             osReclamacao: new FormControl(false)
         });
+
+    }
+
+    resultadoPesquisa(buscar: any){
         if (buscar) {
             this.ultimaOSAberta = 0;
             let varBuscar = buscar;
@@ -199,6 +216,49 @@ export class NovaOrdemServicoComponent {
             this.formulario.controls['osReclamacao'].setValue(false);
         }
         this.formulario.controls['tipoAtendimento'].value != '' ? null : this.formulario.controls['tipoAtendimento'].setValue('nenhum');
+
+    }
+
+    salvar(){
+        if(this.formulario.controls['tipoAtendimento'].value){
+            this.ordemServico.tipoAtendimento = this.formulario.controls['tipoAtendimento'].value;
+        }else {
+            this.ordemServico.tipoAtendimento = TipoAtendimento.VALOR_NENHUM;
+        }
+
+        if(this.ordemServico.tipoAtendimento == TipoAtendimento.VALOR_RETORNOPROGRAMADO){
+            if(!this.formulario.controls['tecData'].value){
+                this._alertService.message(AlertConst.TITLE_WARNING, "Existe campo invalidos!");
+                this.formulario.controls['tcData'].invalid;
+                return;
+            }
+        }
+
+
+
+        let dataRetorno = new Date()
+		let dataHoje = new Date()
+
+        dataRetorno = new Date(this.formulario.controls['tecData'].value);
+        dataHoje = this.dataAtual;
+
+        if(dataHoje > dataRetorno){
+            this._alertService.message(AlertConst.TITLE_WARNING, "Digite um horário de retorno posterior ao atual!");
+            this.formulario.controls['tcData'].invalid;
+            return;
+        }
+
+        this.formulario.controls['tecnico'].invalid;
+
+        if(!FunctionsUtil.verificarAcaoUsuarioComplemento(Number(this.formulario.controls['tecnico'].value), UsuarioAcaoConst.USUARIO_PASSAR_OS, this._usuario, this._usuarioAcao )){
+            this._alertService.message(AlertConst.TITLE_WARNING, "Sem permissão de transferir O.S para usuario");
+            return;
+        }
+
+        if(!this._cliente || this.formulario.controls['cadCli'].value != this._cliente.cadcli.codcli10.toString()){
+            this._alertService.message( AlertConst.TITLE_WARNING, "O cliente digitado no campo Cód. Cadcli é diferente do cliente carregado. Faça a pesquisa novamente!");
+            return;
+        }
     }
 
     async onSubmit() {
@@ -259,7 +319,6 @@ export class NovaOrdemServicoComponent {
     }
 
     closed() {
-        // this.modal.hide('/home');
         this.visible = false;
     }
 
@@ -267,14 +326,21 @@ export class NovaOrdemServicoComponent {
         this.situacao = "";
         try {
             this.clickLoad = false;
-            let filtroRow = [new Filtro(FiltroConst.CLIENTE_PESQUISA_TELEFONE, this.foneClick.toString())];
+            let filtroRow = [];
+            filtroRow.push(new Filtro(FiltroConst.CLIENTE_PESQUISA_TELEFONE, this.foneClick.toString()));
+            console.log('filtroRow', filtroRow);
+            
             let res = await this._clienteService.listar(filtroRow);
             if (AmfUtil.validarResponse(res)) {
                 this.buscarPorTelefone = res.data.body;
+                console.log('this.buscarPorTelefone', this.buscarPorTelefone);
+                
                 this.clickLoad = true;
             }
         } catch (e: any) {
+            console.error(e);
             this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
+            
         }
     }
 
