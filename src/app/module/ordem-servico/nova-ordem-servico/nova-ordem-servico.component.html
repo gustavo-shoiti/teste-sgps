@@ -26,7 +26,7 @@
                             <th> CPF\CNPJ</th>
                         </thead>
                         <tbody >
-                            <tr *ngFor="let row of clienteLigacao; let i = index" (dblclick)="onActivate(row)">
+                            <tr *ngFor="let row in clienteLigacao; let i = index" (dblclick)="onActivate(row)">
                                 <td class="ellipsisText" ><small title="{{ row.telefone | telefoneMascara }}">{{ row.telefone | telefoneMascara }}</small></td>
                                 <td class="ellipsisText"><small title="{{ row.nomeFantasia }}">{{ row.nomeFantasia }}</small></td>
                                 <td class="ellipsisText"><small title="{{ row.cpfCnpj | cpfMascara}}">{{ row.cpfCnpj | cpfMascara}}</small></td>
@@ -36,7 +36,7 @@
                     </table>
                 </div>
             </div>
-            <form class="col-md-8" [formGroup]="this.formulario" *ngIf="this.formulario" (ngSubmit)="onSubmit()"
+            <form class="col-md-8" [formGroup]="this.formulario"
                 (keydown.enter)="$event.preventDefault()">
                 <div class="row mt-2 col border-bottom">
                     <h4>Cliente:</h4>
@@ -229,8 +229,7 @@
             </form>
         </div>
     </div>
-    <div class="app-card-footer">
-        <div class="col-md-12 row">
+    <div class="app-card-footer row">
             <div class="col-md-6 row">
                 <button class="col-auto border-0" type="text" (click)="this.carregarOS(ultimaOSAberta)"
                     style="background-color: transparent;">
@@ -252,7 +251,6 @@
                     (click)="closed()">
                     <i class="icofont icofont-close-circled"></i> Cancelar</button>
             </div>
-        </div>
     </div>
 </app-card>
 <app-modal-listagem-cliente-pesquisa #modalListagem (close)="this.onCloseModal()"></app-modal-listagem-cliente-pesquisa>
