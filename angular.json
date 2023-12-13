@@ -73,10 +73,10 @@
               "outputHashing": "all"
             },
             "homologation": {
-              "buildOptimizer": false,
-              "optimization": false,
+              "buildOptimizer": true,
+              "optimization": true,
               "vendorChunk": false,
-              "extractLicenses": false,
+              "extractLicenses": true,
               "sourceMap": false,
               "namedChunks": false,
               "fileReplacements": [

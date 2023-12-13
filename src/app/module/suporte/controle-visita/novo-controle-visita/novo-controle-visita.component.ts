@@ -91,7 +91,6 @@ export class NovoControleVisitaComponent {
 
   codigoCliente: number = 0;
   codigoSgscli: number = 0;
-  idpesquisa: number = 0;
   QUANTIDADE_LISTAGEM_USUARIO: number = 1000;
   codigoPesquisa: number = 0;
   idPergunta1: number = 0;
@@ -780,22 +779,22 @@ export class NovoControleVisitaComponent {
   async alterarRegistro(id: number) {
     this.abaSelecionada = "cvDescricao" + this.codigoPesquisa
     this.codigoPesquisa = id;
+
     if (this.apenasVisualizar) {
       this.formulario.disable();
       this.formularioAbas.disable();
       this.btnSalvarEditar = false;
-      this.localizarPesquisa(id)
     } else {
       this.btnSalvarEditar = true;
-      this.idpesquisa = id;
-      this.editar();
+      this.formulario.enable();
+      this.formularioAbas.enable();
     }
+    this.localizarPesquisa()
   }
 
-  async localizarPesquisa(id: number) {
-    this.idpesquisa = id;
+  async localizarPesquisa() {
     try {
-      let res = await this._controleVisitaService.localizar(id);
+      let res = await this._controleVisitaService.localizar(this.codigoPesquisa);
       this.onResultLocalizar(res);
     } catch (e: any) {
       console.error(e);
@@ -1075,7 +1074,7 @@ export class NovoControleVisitaComponent {
   }
 
   alterarControleVisita(row: any) {
-    this._homeComponent.openControleVisita(row.id, false)
+    this._homeComponent.openControleVisita(row.id)
   }
 
   async excluirControleVisita(row: any) {
