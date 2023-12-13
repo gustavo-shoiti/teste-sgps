@@ -406,8 +406,7 @@ export class AtaRetrospectivaComponent {
 
     try {
       let milestone = this._milestone.find(milestone => milestone.fkIdWebProjeto == formulario.cmbMilestone).name;
-      let res = await this._projetoService.listarIndicadoresRestrospectiva(milestone, sprint, this.usuario.id);
-
+      let res = await this._projetoService.listarIndicadoresRestrospectiva(milestone, sprint);
       if (AmfUtil.validarResponse(res)) {
         this._indicadoresProjeto = Object.assign(new Array(), res.data.body);
       }

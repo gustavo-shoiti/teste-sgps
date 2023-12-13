@@ -582,7 +582,7 @@ export class ReleaseNotesComponent {
           if(AmfUtil.validarResponse(res)){
             let resposta: string = res.data.body;
 
-            this._alert.questionDinamic("Exemplo de e-mail (não será exportado para site)", resposta,  "Enviar", "Voltar", ()=>this.enviarEmailGrupo());
+            this._alert.questionDinamic("Exemplo de e-mail (não será exportado para site)", resposta,  "Enviar", "Voltar", ()=>this.enviarEmailGrupo(), () => {});
           }
         }catch(e: any){
           console.error("ReleaseNotes.enviarEmailGrupoPrevisualizar", e);
@@ -617,7 +617,7 @@ export class ReleaseNotesComponent {
         let res = await this._releaseNotes.enviarEmail(destinatarios, produtoNome, tipoEmail);
         if(AmfUtil.validarResponse(res)){
           let resposta: string = res.data.body;
-          this._alert.questionDinamic("Exemplo de e-mail (não será exportado para site)", resposta,  "Enviar", "Voltar", ()=>this.enviarEmail());
+          this._alert.questionDinamic("Exemplo de e-mail (não será exportado para site)", resposta,  "Enviar", "Voltar", ()=>this.enviarEmail(), () => {});
         }
       }catch(e: any){
         console.error("ReleaseNotes.enviarEmailPrevisualizar", e);

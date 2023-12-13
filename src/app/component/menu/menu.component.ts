@@ -538,7 +538,7 @@ export class MenuComponent {
           this.home.alterarSenha.open()
           break;
         case 'novo-controle-visita':
-          this.home.novoControleVisita.open()
+          this.home.openControleVisita()
           break;
         default:
           break;

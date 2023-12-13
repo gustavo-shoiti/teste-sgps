@@ -183,6 +183,8 @@ export class SganexoComponent {
       case '.txt':
       case '.prn':
       case '.bmp':
+      case '.json':
+      case '.zip':
         break;
       default:
         this._alertService.message("Erro", "Formato não suportado");
@@ -293,6 +295,7 @@ export class SganexoComponent {
           case '.txt':
           case '.prn':
           case '.bmp':
+          case '.json':
             if(row.id != 0){
               window.open(environment.urlAnexo + this.diretorio +  this.valorFiltro + "/" + row.nome + row.tipo, row.nome + row.tipo);
             }else{

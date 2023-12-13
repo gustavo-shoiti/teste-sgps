@@ -1,11 +1,10 @@
 import { Parametro } from 'src/app/model/web/parametro';
-import { Component, Input, OnInit, ElementRef, ViewChild } from '@angular/core';
+import { Component, Input, ElementRef, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Filtro } from 'src/app/model/filtro/filtro';
 import { UtilitarioService } from 'src/app/service/web/utilitario.service';
 import { AgendamentoGeral } from 'src/app/model/web/agendamento-geral';
 import { AtividadeGeral } from 'src/app/model/web/atividade-geral';
-import { Router } from '@angular/router';
 import { ControleVisita } from 'src/app/model/web/controle-visita';
 import { AtividadeGeralService } from 'src/app/service/web/atividade-geral.service';
 import { FilialService } from 'src/app/service/sgps/cad-fil.service';
@@ -13,9 +12,7 @@ import { TipoVisitaService } from 'src/app/service/sgps/tipo-visita.service';
 import { StringUtil } from 'src/app/util/string-util';
 import { TreinamentoService } from 'src/app/service/web/treinamento.service';
 import { NotificationConst } from 'src/app/const/notification-const';
-import { Treinamento } from 'src/app/model/web/treinamento';
 import { AmfUtil } from 'src/app/util/amf-util';
-import { ParametroService } from 'src/app/service/web/parametro.service';
 import { OrdemServico } from 'src/app/model/web/ordem-servico';
 import { TableUtil } from 'src/app/util/table-util';
 import { Usuario } from 'src/app/model/web/usuario';
@@ -36,6 +33,8 @@ import { OrdemServicoComponent } from 'src/app/module/ordem-servico/ordem-servic
 import { ControleVisitaService } from 'src/app/service/web/controle-visita.service';
 import { ModalListagemClientePesquisaComponent } from 'src/app/component/modal-listagem-cliente-pesquisa/modal-listagem-cliente-pesquisa.component';
 import { HomeComponent } from 'src/app/component/home/home.component';
+import { environment } from 'src/environments/environment';
+import { ParametroConst } from 'src/app/const/parametro-const';
 
 @Component({
   selector: 'app-novo-controle-visita',
@@ -45,12 +44,11 @@ import { HomeComponent } from 'src/app/component/home/home.component';
 export class NovoControleVisitaComponent {
 
   @ViewChild('modalListagemClientePesquisa') modalListacemClientePesquisa!: ModalListagemClientePesquisaComponent;
-  // @ViewChild('modalListagemSimplesCliente') modalListagemSimplesCliente: ModalListagemSimplesClienteComponent;
-  // @ViewChild('modalNovoControleVisita') modalNovoControleVisita;
-  //@ViewChild('modal') modalNovaOrdemServico: NovaOrdemServicoComponent;
-  // @ViewChild('modalNovaOs') modalNovaOs: NovaOrdemServicoComponent;
-  // @ViewChild('modalOs') modalOs: OrdemServicoComponent;
+  @ViewChild('cvCheckList') cvCheckList!: ElementRef;
+  @ViewChild('cvDescricao') cvDescricao!: ElementRef;
 
+  formulario!: FormGroup;
+  formularioAbas!: FormGroup;
 
   _rows_ordem_servico = new Array<OrdemServico>();
   _rows_controle_visita = new Array<any>();
@@ -58,13 +56,13 @@ export class NovoControleVisitaComponent {
   _filial = new Array();
   _tecnico = new Array();
   _tipoVisita = new Array();
+  _statusOs = new Array();
+  opcoesStatusOS = [
+    { "valor": "TODAS_ABERTAS", "label": "Todas em aberto" },
+    { "valor": "TODAS", "label": "Todas" },
+    { "valor": "TODAS_FECHADAS", "label": "Todas fechadas" }];
 
-  _tableConfig = TableUtil.getConfig();
-
-  formulario!: FormGroup;
-  formularioAbas!: FormGroup;
-
-  parametro = new Parametro;
+  parametro: Parametro[] = [];
   usuario = new Usuario;
   cliente = new Cliente;
   controleVisita = new ControleVisita;
@@ -80,57 +78,43 @@ export class NovoControleVisitaComponent {
   tipoVisita: boolean = false;
   gerarAgendamentoDeslocamentoControleVisita: boolean = false;
   bloquearSalvar: boolean = false;
-  apenasVisualizar = false;
+  apenasVisualizar: boolean = false;
   btnSalvarEditar: boolean = true;
   validCpfCnpj: boolean = false;
-  visible = false;
+  visible: boolean = false;
+  carregandoOrdemServico: boolean = false;
+  carregandoControleVisita: boolean = false;
+  vbPergunta9: boolean = false;
+  salvando: boolean = false;
 
   dataAtual = new Date;
 
   codigoCliente: number = 0;
   codigoSgscli: number = 0;
   idpesquisa: number = 0;
-  static QUANTIDADE_LISTAGEM_USUARIO: number = 1000;
+  QUANTIDADE_LISTAGEM_USUARIO: number = 1000;
+  codigoPesquisa: number = 0;
+  idPergunta1: number = 0;
+  idPergunta3: number = 0;
+  idPergunta4: number = 0;
+  idPergunta7: number = 0;
+  idPergunta8: number = 0;
+  idPergunta9: number = 0;
+  idPergunta10: number = 0;
 
+  maskCpfCnpj: any;
+  FORMATO_DATA_DDMMYYYY_BARRA: string = "DD/MM/YYYY";
+  abaSelecionada: string = "";
   MESSAGE_ERROR: string = "CLIENTE_NAO_ENCONTRADO";
   cpfCnpjAtual: string = '';
-  tabSelecionada: string = "";
-  maskCpfCnpj: any;
-  private FORMATO_DATA_DDMMYYYY_BARRA: string = "DD/MM/YYYY";
 
-  element:HTMLElement;
-
-  private idPergunta1: number = 0;
-  private idPergunta2: number = 0;
-  private idPergunta3: number = 0;
-  private idPergunta4: number = 0;
-  private idPergunta5: number = 0;
-  // private idPergunta6: number = 0;
-  private idPergunta7: number = 0;
-  private idPergunta8: number = 0;
-  private idPergunta9: number = 0;
-  // private idPergunta10: number = 0;
-
-  /**perguntas**/
-
-  pergunta1 = null;
-  pergunta3 = null;
-  pergunta4 = null;
-  pergunta5 = null;
-  // pergunta6 = null;
-  pergunta7 = null;
-  pergunta8 = null;
-  pergunta9 = null;
-  // pergunta10 = null;
-
-  _statusOs = new Array();
-
-  opcoesStatusOS = [
-    { "valor": "TODAS_ABERTAS", "label": "Todas em aberto" },
-    { "valor": "TODAS", "label": "Todas" },
-    { "valor": "TODAS_FECHADAS", "label": "Todas fechadas" }];
-
-  @Input() abrirModal = "S";
+  pergunta1 = "";
+  pergunta3 = "";
+  pergunta4 = "";
+  pergunta7 = "";
+  pergunta8 = "";
+  pergunta9 = "";
+  pergunta10 = "";
 
   constructor(private _filialService: FilialService,
     private _usuarioService: UsuarioService,
@@ -139,56 +123,20 @@ export class NovoControleVisitaComponent {
     private _utilitarioService: UtilitarioService,
     private _alertService: AlertService,
     private _controleVisitaService: ControleVisitaService,
-    private _router: Router,
     private _parametroStorageService: ParametroStorageService,
     private _atividadeGeralService: AtividadeGeralService,
     private _clienteService: ClienteService,
     private _ordemServicoService: OrdemServicoService,
     private _treinamentoService: TreinamentoService,
     private _notificationService: NotificationService,
-    private _parametroService: ParametroService,
-    element: ElementRef,
     private _homeComponent: HomeComponent) {
     this.carregarFormulario();
     this.dataAtualServidor();
-    this.element = element.nativeElement;
+    this.dadosParametro();
   }
 
   open() {
-      this.visible = true;
-
-      this.dadosUsuario();
-      this.listarFilial();
-      this.dataAtualServidor();
-      this.localizarAgendamento();
-      this.localizarTipoAgendamentoDeslocamentoInicialFinal();
-      this.listarPerguntasChecklist();
-      this.listarUsuario();
-      this.listarTipoVisita();
-
-      //this.carregarParametro();
-
-      if (this.cliente) {
-        this.resultadoBuscaCliente(this.cliente);
-      }
-
-      if (this.novoRegistro) {
-        this.tabSelecionada = 'tabCheckList';
-      }
-
-  }
-
-  // @HostListener('window: resize')
-  // resizeRealTime() {
-  //   let modal = (<HTMLElement>this.element.childNodes[0].childNodes[0].childNodes[0].childNodes[0].childNodes[2]);
-  //   modal.style.height = window.innerHeight - 180 + 'px';
-  //   console.log('resize!');
-  //   console.log(window.innerHeight);
-  //   console.log(modal);
-  // }
-
-  executarModal(){
-    // this.modalNovoControleVisita.show();
+    this.visible = true;
     this.dadosUsuario();
     this.listarFilial();
     this.dataAtualServidor();
@@ -197,89 +145,63 @@ export class NovoControleVisitaComponent {
     this.listarPerguntasChecklist();
     this.listarUsuario();
     this.listarTipoVisita();
-
-    //this.carregarParametro();
-
     if (this.cliente) {
-      console.log('entrou ', this.cliente);
       this.resultadoBuscaCliente(this.cliente);
     }
-
-    if (this.novoRegistro) {
-      this.tabSelecionada = 'tabCheckList';
-    }
-
+    this.abaSelecionada = "cvDescricao" + this.codigoPesquisa
   }
 
-  closed(){
-    // this.modalNovoControleVisita.hide();
+  closed() {
     this.visible = false
-    this.formulario.reset()
-    this.formularioAbas.reset()
   }
 
   async dadosUsuario() {
     try {
       let res = await this._usuarioStorageService.get();
       this.usuario = Object.assign(new Usuario(), res);
-
-
     } catch (e: any) {
-      console.log(e);
+      console.error(e);
       this._notificationService.error(AlertConst.TITLE_DEFAULT, e.message);
     }
   }
 
   async dadosParametro() {
     try {
-      let res = await this._parametroStorageService.get();
-      this.parametro = Object.assign(new Parametro(), res);
-
+      this.parametro = this._parametroStorageService.get();
     } catch (e: any) {
-      console.log(e);
+      console.error(e);
       this._notificationService.error(AlertConst.TITLE_DEFAULT, e.message);
     }
   }
 
-
   async listarFilial() {
-
     try {
       let res = await this._filialService.listar(new Array);
-      this._filial = res.data.body.map((filial: any) => ({"label": filial.apelido99, "value": filial.codfil99}));
-
-      console.log(this._filial);
-
-
+      this._filial = res.data.body.map((filial: any) => ({ "label": filial.apelido99, "value": filial.codfil99 }));
     } catch (e: any) {
-      console.log(e);
+      console.error(e);
       this._notificationService.error(AlertConst.TITLE_DEFAULT, e.message);
     }
-
   }
 
   async listarUsuario() {
-
     let filtros = new Array<Filtro>();
     let usuario: Filtro;
 
     try {
       usuario = new Filtro(FiltroConst.USUARIO_BLOQUEADO, "N");
       filtros.push(usuario);
-      let res = await this._usuarioService.listar(filtros, NovoControleVisitaComponent.QUANTIDADE_LISTAGEM_USUARIO);
-      this._tecnico = res.data.body.map((tecnico: any) => ({"label": tecnico.nome, "value": tecnico.id}));
-
+      let res = await this._usuarioService.listar(filtros, this.QUANTIDADE_LISTAGEM_USUARIO);
+      this._tecnico = res.data.body.map((tecnico: any) => ({ "label": tecnico.nome, "value": tecnico.id }));
       this.formulario.controls['tecnico'].setValue(this.usuario.id.toString())
-
       let tecnicoId = this.formulario.controls['tecnico'].value;
 
       this.localizarUsuario(tecnicoId);
 
     } catch (e: any) {
-      console.log(e);
+      console.error(e);
       this._notificationService.error(AlertConst.TITLE_DEFAULT, e.message);
     }
-
   }
 
   async localizarUsuario(idUsuario: string) {
@@ -287,7 +209,6 @@ export class NovoControleVisitaComponent {
     if ((idUsuario.toString()).indexOf(":") !== -1) {
       id = idUsuario.toString().split(': ', 2);
       id = id[1];
-
     } else {
       id = idUsuario.toString();
     }
@@ -295,9 +216,8 @@ export class NovoControleVisitaComponent {
     try {
       let res = await this._usuarioService.localizar(Number(id));
       this.tecnicoSelecionado = Object.assign(new Usuario(), res.data.body);
-
     } catch (e: any) {
-      console.log(e);
+      console.error(e);
       this._notificationService.error(AlertConst.TITLE_DEFAULT, e.message);
     }
   }
@@ -305,10 +225,10 @@ export class NovoControleVisitaComponent {
   async listarTipoVisita() {
     try {
       let res = await this._tipoVisitaService.listar(new Array);
-      this._tipoVisita = res.data.body.map((tipo: any) => ({"label": tipo.nomeTipo ,"value": tipo.idTipo}));
+      this._tipoVisita = res.data.body.map((tipo: any) => ({ "label": tipo.nomeTipo, "value": tipo.idTipo }));
 
     } catch (e: any) {
-      console.log(e);
+      console.error(e);
       this._notificationService.error(AlertConst.TITLE_DEFAULT, e.message);
     }
   }
@@ -325,33 +245,28 @@ export class NovoControleVisitaComponent {
       if (formularioAbas.dataProximaVisita == "") {
         this.formularioAbas.controls['dataProximaVisita'].setValue(dataAtualFormatada);
       }
-
       if (formulario.dataVisita == "") {
         this.formulario.controls['dataVisita'].setValue(dataAtualFormatada);
       }
-
-      if(formularioAbas.dataUtimoBackupSistema == ""){
+      if (formularioAbas.dataUtimoBackupSistema == "") {
         this.formularioAbas.controls['dataUtimoBackupSistema'].setValue(dataAtualFormatada);
       }
-
     } catch (e: any) {
-      console.log(e);
+      console.error(e);
       this._notificationService.error(AlertConst.TITLE_DEFAULT, e.message);
     }
   }
 
   async validacoesSalvar() {
     let formulario = this.formulario.value;
-
     this.cpfCnpjAtual = formulario.cpf;
-
     if (formulario.filial == "") {
       await this._alertService.message("Atenção", "Campo filial não selecionado!");
       return;
     } else if (formulario.tipoVisita == "") {
       await this._alertService.message("Atenção", "Campo tipo da visita não selecionado!");
       return;
-    } else if (formulario.tecnico == "" && this.usuario.departamento.nome == "supervisor") {
+    } else if (formulario.tecnico == "") {
       await this._alertService.message("Atenção", "Campo técnico não selecionado!");
       return;
     } else if (formulario.contato == "") {
@@ -380,91 +295,60 @@ export class NovoControleVisitaComponent {
         await this._alertService.message("Atenção", "Digite um horario inicial visita menor que o intervalo inicial.");
         return;
       }
-
-      //Intervalo as 10
-      //Final da visita as 9
       else if (formulario.horaFimVisita < formulario.intervaloIni) {
         await this._alertService.message("Atenção", "Digite um intervalo inicial menor que o horario final.");
         return;
       }
-
-      //Final do Intervalo as 10
-      //Inicio da visita as 11
       else if (formulario.horaInicialVisita > formulario.intervaloFim) {
         await this._alertService.message("Atenção", "Digite um intervalo final maior que o horario inicial.");
         return;
       }
-
-      //Final do Intervalo as 10
-      //Final da visita as 9
       else if (formulario.horaFimVisita < formulario.intervaloFim) {
         await this._alertService.message("Atenção", "Digite um intervalo final menor que o horario final.");
         return;
       }
     }
-    // else if (!cpf.isValid(this.cpfCnpjAtual.toString())) {
-    //   if (!cnpj.isValid(this.cpfCnpjAtual.toString())) {
-    //     await this._alertService.message("Atenção", "Campo CPF/CNPJ cliente invalido!");
-    //     return;
-    //   }
-    // }
     this.validarPerguntaCheckList();
   }
 
   async validarPerguntaCheckList() {
     let formularioAbas = this.formularioAbas.value;
     let formulario = this.formulario.value;
+
     if (formularioAbas.descricao == '' && this.tipoVisita == false) {
       await this._alertService.message("Atenção", "Descrição da Visita é Obrigatório.");
-      this.tabSelecionada = 'tabDescricao';
+      this.cvDescricao.nativeElement.click();
       return;
     } else if (formularioAbas.tarefa == '' && this.tipoVisita == true) {
       await this._alertService.message("Atenção", "Tarefas da Visita é Obrigatório.");
-      this.tabSelecionada = 'tabDescricao';
+      this.cvDescricao.nativeElement.click();
       return;
     } else if (formularioAbas.backupSistema == '') {
-      await this._alertService.message("Atenção", "Não preenchido na aba CheckList a questão: " + this.pergunta1);
-      this.tabSelecionada = 'tabCheckList';
+      this.aviso(this.pergunta1)
       return;
     }
-    // else if (formularioAbas.backupServidor == '') {
-    //   await this._alertService.message("Atenção", "Não preenchido na aba CheckList a questão: " + this.pergunta10);
-    //   this.tabSelecionada = 'tabCheckList';
-    //   return;
-    // }
-    else if (formularioAbas.servidorNotas == '') {
-      await this._alertService.message("Atenção", "Não preenchido na aba CheckList a questão: " + this.pergunta8);
-      this.tabSelecionada = 'tabCheckList';
+    else if (formularioAbas.rbgPergunta10 == '') {
+      this.aviso(this.pergunta10)
       return;
     }
-    else if (formularioAbas.backupRealizado == '' && this.manager == true) {
-      await this._alertService.message("Atenção", "Não preenchido na aba CheckList a questão: " + this.pergunta9);
-      this.tabSelecionada = 'tabCheckList';
+    else if (formularioAbas.rbgPergunta8 == '') {
+      this.aviso(this.pergunta8)
+      return;
+    }
+    else if (formularioAbas.backupRealizado == '' && this.vbPergunta9 == true) {
+      this.aviso(this.pergunta9)
       return;
     }
     else if (formularioAbas.fechamento == '') {
-      await this._alertService.message("Atenção", "Não preenchido na aba CheckList a questão: " + this.pergunta3);
-      this.tabSelecionada = 'tabCheckList';
+      this.aviso(this.pergunta3)
       return;
     }
-    else if (formularioAbas.clienteScanntech == '') {
-      await this._alertService.message("Atenção", "Não preenchido na aba CheckList a questão: " + this.pergunta4);
-      this.tabSelecionada = 'tabCheckList';
+    else if (formularioAbas.rbgPergunta4 == '') {
+      this.aviso(this.pergunta4)
       return;
     }
-    else if (formularioAbas.vendas == '') {
-      await this._alertService.message("Atenção", "Não preenchido na aba CheckList a questão: " + this.pergunta5);
-      this.tabSelecionada = 'tabCheckList';
-      return;
-    }
-    // else if (formularioAbas.sincronizacao == '') {
-    //   await this._alertService.message("Atenção", "Não preenchido na aba CheckList a questão: " + this.pergunta6);
-    //   this.tabSelecionada = 'tabCheckList';
-    //   return;
-    // }
     else if (formularioAbas.clieneSGBI == '') {
-      await this._alertService.message("Atenção", "Não preenchido na aba CheckList a questão: " + this.pergunta7);
-      this.tabSelecionada = 'tabCheckList';
+      this.aviso(this.pergunta7)
       return;
     }
 
@@ -475,18 +359,19 @@ export class NovoControleVisitaComponent {
     }
   }
 
-  async salvar() {
+  async aviso(pergunta: string) {
+    await this._alertService.message("Atenção", "Não preenchido na aba CheckList a questão: " + pergunta);
+    this.cvCheckList.nativeElement.click();
+  }
 
+  async salvar() {
     let formularioAbas = this.formularioAbas.value;
     let formulario = this.formulario.value;
 
     this.controleVisita = new ControleVisita();
-
     this.controleVisita.cpfCnpj = formulario.cpf.toString();
-
     let dataVisita: Date = new Date(formulario.dataVisita);
-    //let dataVisitaFormatada = (dataVisita.getDate() > 9 ? dataVisita.getDate() : "0" + dataVisita.getDate()) + "/" + ((dataVisita.getMonth() + 1) > 9 ? (dataVisita.getMonth() + 1).toString() : '0' + (dataVisita.getMonth() + 1).toString()) + "/" + dataVisita.getFullYear();
-    let dataVisitaFormatada: string = DateField.dateToString(new Date(dataVisita), this.FORMATO_DATA_DDMMYYYY_BARRA, dataVisita.toLocaleDateString('pt-BR', {timeZone: 'UTC'}));
+    let dataVisitaFormatada: string = DateField.dateToString(new Date(dataVisita), this.FORMATO_DATA_DDMMYYYY_BARRA, dataVisita.toLocaleDateString('pt-BR', { timeZone: 'UTC' }));
 
     this.controleVisita.id = Number(formulario.codigo);
     this.controleVisita.fkIdFilial = Number(formulario.filial);
@@ -498,31 +383,26 @@ export class NovoControleVisitaComponent {
     } else {
       this.controleVisita.horarioInicio = "";
     }
-
     if (formulario.deslocamentoInicial != "") {
       this.controleVisita.horarioDeslocamentoInicial = formulario.deslocamentoInicial + ":59";
     } else {
       this.controleVisita.horarioDeslocamentoInicial = "";
     }
-
     if (formulario.intervaloIni != "") {
       this.controleVisita.intervaloInicio = formulario.intervaloIni + ":00";
-    }else{
+    } else {
       this.controleVisita.intervaloInicio = "";
     }
-
-    if (formulario.intervaloFim.text != "") {
+    if (formulario.intervaloFim != "") {
       this.controleVisita.intervaloFim = formulario.intervaloFim + ":00";
-    }else{
+    } else {
       this.controleVisita.intervaloFim = "";
     }
-
     if (formulario.deslocamentoFinal != "") {
       this.controleVisita.horarioDeslocamentoFinal = formulario.deslocamentoFinal + ":59";
     } else {
       this.controleVisita.horarioDeslocamentoFinal = "";
     }
-
     if (formulario.horaFimVisita != "") {
       this.controleVisita.horarioFinal = formulario.horaFimVisita + ":00";
     } else {
@@ -530,7 +410,7 @@ export class NovoControleVisitaComponent {
     }
 
     let dataProximaVisita: Date = new Date(formularioAbas.dataProximaVisita);
-    let dataProximaVisitaFormatada =(dataProximaVisita.getDate() > 9 ? dataProximaVisita.getDate() : "0" + dataProximaVisita.getDate()) + "/" + ((dataProximaVisita.getMonth() + 1) > 9 ? (dataProximaVisita.getMonth() + 1).toString() : '0' + (dataProximaVisita.getMonth() + 1).toString()) + "/" + dataProximaVisita.getFullYear();
+    let dataProximaVisitaFormatada = (dataProximaVisita.getDate() > 9 ? dataProximaVisita.getDate() : "0" + dataProximaVisita.getDate()) + "/" + ((dataProximaVisita.getMonth() + 1) > 9 ? (dataProximaVisita.getMonth() + 1).toString() : '0' + (dataProximaVisita.getMonth() + 1).toString()) + "/" + dataProximaVisita.getFullYear();
 
     this.controleVisita.fkIdUsuario = formulario.tecnico;
     this.controleVisita.contato = formulario.contato;
@@ -541,9 +421,9 @@ export class NovoControleVisitaComponent {
     this.controleVisita.dataProximaVisita = dataProximaVisitaFormatada;
     this.controleVisita.email = formulario.email;
     this.controleVisita.fkIdOrdemServico = formulario.ordemServico == '' ? 0 : Number(formulario.ordemServico);
-    this.controleVisita.agendamentoTecnico = new Array;
+    this.controleVisita.agendamentoTecnico = new Array();
 
-    let agendamentoTecnicoTemporaria: AgendamentoGeral;
+    let agendamentoTecnicoTemporaria = new AgendamentoGeral();
 
     if (this.gerarAgendamentoDeslocamentoControleVisita) {
       agendamentoTecnicoTemporaria = this.criarAgendamentoDeslocamentoInicial();
@@ -557,29 +437,27 @@ export class NovoControleVisitaComponent {
       }
     }
 
+    let codcliControleVisita: Parametro = this.parametro.find((parametro: Parametro) => parametro.nomeParametro == ParametroConst.PARAMETRO_CODCLI_CONTROLE_VISITA) || new Parametro();
+
     try {
       agendamentoTecnicoTemporaria = this.criarAgendamentoControleVisita();
     } catch (e) {
-      console.log(e);
-      //await this._alertService.question("Não foi possível encontrar o cliente desejado.\nO Agendamento será feito para o cliente " + 'SGPSWeb.codcliControleVisita.valorParametro' + ". Deseja continuar?", "Salvar com cliente padrão", this.confirmarSalvar());
+      console.error(e);
+      await this._alertService.question("Não foi possível encontrar o cliente desejado.\nO Agendamento será feito para o cliente " + codcliControleVisita.valorParametro + ". Deseja continuar?", "Salvar com cliente padrão", this.confirmarSalvar());
       return;
     }
 
-    if (agendamentoTecnicoTemporaria != null) {
+    if (!agendamentoTecnicoTemporaria) {
       this.controleVisita.agendamentoTecnico.push(agendamentoTecnicoTemporaria);
     }
 
     let resposta1: ControleVisitaRespostas = new ControleVisitaRespostas();
-    let resposta2: ControleVisitaRespostas = new ControleVisitaRespostas();
     let resposta3: ControleVisitaRespostas = new ControleVisitaRespostas();
     let resposta4: ControleVisitaRespostas = new ControleVisitaRespostas();
-    let resposta5: ControleVisitaRespostas = new ControleVisitaRespostas();
-    let resposta6: ControleVisitaRespostas = new ControleVisitaRespostas();
     let resposta7: ControleVisitaRespostas = new ControleVisitaRespostas();
     let resposta8: ControleVisitaRespostas = new ControleVisitaRespostas();
     let resposta9: ControleVisitaRespostas = new ControleVisitaRespostas();
     let resposta10: ControleVisitaRespostas = new ControleVisitaRespostas();
-    let fkIdWebUsuario: ControleVisitaRespostas = new ControleVisitaRespostas();
 
     this.controleVisita.checklistRespostas = new Array();
 
@@ -595,98 +473,43 @@ export class NovoControleVisitaComponent {
     if (formularioAbas.nomePessoaBackupSistema != "") {
       resposta1.resposta3 = formularioAbas.nomePessoaBackupSistema;
     }
-
-    // resposta1.fkIdWebUsuario = this.usuario.id;
-    resposta1.fkIdWebUsuario = 0;
-    resposta1.fkIdControleVisita = 0;
-    resposta1.id = 0;
-    resposta1.ordem = 0;
     this.controleVisita.checklistRespostas.push(resposta1);
-    // resposta10.fkIdPergunta = this.idPergunta10;
-    // if (formularioAbas.backupServidor != null) {
-    //   resposta10.resposta1 = formularioAbas.backupServidor.toString();
-    // }
-    // if (formularioAbas.dataUtimoBackupServidor != "") {
-    //   let data: Date = new Date(formularioAbas.dataUtimoBackupServidor);
-    //   resposta10.resposta2 = data.getFullYear() + "-" + ((data.getMonth() + 1) > 9 ? (data.getMonth() + 1).toString() : '0' + (data.getMonth() + 1).toString()) + "-" + (data.getDate() > 9 ? data.getDate() : "0" + data.getDate());
-    // }
-    // if (formularioAbas.nomePessoaBackupServidor != "") {
-    //   resposta10.resposta3 = formularioAbas.nomePessoaBackupServidor;
-    // }
-    // // resposta10.fkIdWebUsuario = this.usuario.id;
-    // resposta10.fkIdWebUsuario = 0;
-    // resposta10.fkIdControleVisita = 0;
-    // resposta10.id = 0;
-    // resposta10.ordem = 0;
-    // this.controleVisita.checklistRespostas.push(resposta10);
-    resposta8.fkIdPergunta = this.idPergunta8;
-    if (formularioAbas.servidorNotas != null) {
-      resposta8.resposta1 = formularioAbas.servidorNotas.toString();
+    resposta10.fkIdPergunta = this.idPergunta10;
+    if (formularioAbas.rbgPergunta10 != null) {
+      resposta10.resposta1 = formularioAbas.rbgPergunta10.toString();
     }
-    // resposta8.fkIdWebUsuario = this.usuario.id;
-    resposta8.fkIdWebUsuario = 0;
-    resposta8.fkIdControleVisita = 0;
-    resposta8.id = 0;
-    resposta8.ordem = 0;
+    if (formularioAbas.dtDataPergunta10 != "") {
+      let data: Date = new Date(formularioAbas.dtDataPergunta10);
+      resposta10.resposta2 = data.getFullYear() + "-" + ((data.getMonth() + 1) > 9 ? (data.getMonth() + 1).toString() : '0' + (data.getMonth() + 1).toString()) + "-" + (data.getDate() > 9 ? data.getDate() : "0" + data.getDate());
+    }
+    if (formularioAbas.txtPessoaPergunta10 != "") {
+      resposta10.resposta3 = formularioAbas.txtPessoaPergunta10;
+    }
+    this.controleVisita.checklistRespostas.push(resposta10);
+    resposta8.fkIdPergunta = this.idPergunta8;
+    if (formularioAbas.rbgPergunta8 != null) {
+      resposta8.resposta1 = formularioAbas.rbgPergunta8.toString();
+    }
     this.controleVisita.checklistRespostas.push(resposta8);
     resposta9.fkIdPergunta = this.idPergunta9;
-    if (formularioAbas.backupRealizado != null && formularioAbas.servidorNotas != "Não Utiliza") {
+    if (formularioAbas.backupRealizado != null && formularioAbas.rbgPergunta8 != "Não Utiliza") {
       resposta9.resposta1 = formularioAbas.backupRealizado.toString();
     }
-    if (formularioAbas.dataUltimoBackup != "" && formularioAbas.servidorNotas != "Não Utiliza") {
+    if (formularioAbas.dataUltimoBackup != "" && formularioAbas.rbgPergunta8 != "Não Utiliza") {
       let data: Date = new Date(formularioAbas.dataUltimoBackup);
       resposta9.resposta2 = data.getFullYear() + "-" + ((data.getMonth() + 1) > 9 ? (data.getMonth() + 1).toString() : '0' + (data.getMonth() + 1).toString()) + "-" + (data.getDate() > 9 ? data.getDate() : "0" + data.getDate());
     }
-    // resposta9.fkIdWebUsuario = this.usuario.id;
-    resposta9.fkIdWebUsuario = 0;
-    resposta9.fkIdControleVisita = 0;
-    resposta9.id = 0;
-    resposta9.ordem = 0;
     this.controleVisita.checklistRespostas.push(resposta9);
     resposta3.fkIdPergunta = this.idPergunta3;
     if (formularioAbas.fechamento != null) {
       resposta3.resposta1 = formularioAbas.fechamento.toString();
     }
-    // resposta3.fkIdWebUsuario = this.usuario.id;
-    resposta3.fkIdWebUsuario = 0;
-    resposta3.fkIdControleVisita = 0;
-    resposta3.id = 0;
-    resposta3.ordem = 0;
     this.controleVisita.checklistRespostas.push(resposta3);
     resposta4.fkIdPergunta = this.idPergunta4;
-    if (formularioAbas.clienteScanntech != null) {
-      resposta4.resposta1 = formularioAbas.clienteScanntech.toString();
+    if (formularioAbas.rbgPergunta4 != null) {
+      resposta4.resposta1 = formularioAbas.rbgPergunta4.toString();
     }
-    // resposta4.fkIdWebUsuario = this.usuario.id;
-    resposta4.fkIdWebUsuario = 0;
-    resposta4.fkIdControleVisita = 0;
-    resposta4.id = 0;
-    resposta4.ordem = 0;
     this.controleVisita.checklistRespostas.push(resposta4);
-    resposta5.fkIdPergunta = this.idPergunta5;
-    if (formularioAbas.vendas != null) {
-      resposta5.resposta1 = formularioAbas.vendas.toString();
-    }
-    if (formularioAbas.dataVendas != "") {
-      let data: Date = new Date(formularioAbas.dataVendas);
-      resposta5.resposta2 = data.getFullYear() + "-" + ((data.getMonth() + 1) > 9 ? (data.getMonth() + 1).toString() : '0' + (data.getMonth() + 1).toString()) + "-" + (data.getDate() > 9 ? data.getDate() : "0" + data.getDate());
-    }
-    // resposta5.fkIdWebUsuario = this.usuario.id;
-    resposta5.fkIdWebUsuario = 0;
-    resposta5.fkIdControleVisita = 0;
-    resposta5.id = 0;
-    resposta5.ordem = 0;
-    this.controleVisita.checklistRespostas.push(resposta5);
-    // resposta6.fkIdPergunta = this.idPergunta6;
-    // if (formularioAbas.sincronizacao != null) {
-    //   resposta6.resposta1 = formularioAbas.sincronizacao.toString();
-    // }
-    // // resposta6.fkIdWebUsuario = this.usuario.id;
-    // resposta6.fkIdWebUsuario = 0;
-    // resposta6.fkIdControleVisita = 0;
-    // resposta6.id = 0;
-    // resposta6.ordem = 0;
-    // this.controleVisita.checklistRespostas.push(resposta6);
     resposta7.fkIdPergunta = this.idPergunta7;
     if (formularioAbas.clieneSGBI != null) {
       resposta7.resposta1 = formularioAbas.clieneSGBI.toString();
@@ -695,43 +518,30 @@ export class NovoControleVisitaComponent {
       let data: Date = new Date(formularioAbas.dataUtimaImportacao);
       resposta7.resposta2 = data.getFullYear() + "-" + ((data.getMonth() + 1) > 9 ? (data.getMonth() + 1).toString() : '0' + (data.getMonth() + 1).toString()) + "-" + (data.getDate() > 9 ? data.getDate() : "0" + data.getDate());
     }
-    // resposta7.fkIdWebUsuario = this.usuario.id;
-    resposta7.fkIdWebUsuario = 0;
-    resposta7.fkIdControleVisita = 0;
-    resposta7.id = 0;
-    resposta7.ordem = 0;
+
     this.controleVisita.checklistRespostas.push(resposta7);
-
-    this.controleVisita.codParceiro = NaN;
-    this.controleVisita.fkIdOrdemServico = 0;
-    this.controleVisita.codigoCliente = 0;
-    this.controleVisita.idPesquisa = 0;
-    this.controleVisita.intervaloFim = '';
-
     this.bloquearSalvar = false;
 
     try {
+      this.salvando = true
       let res = await this._controleVisitaService.salvar(this.controleVisita, this.usuario.departamento.id.toString());
       this.onResultSalvar(res);
     } catch (e: any) {
+      console.error(e);
+
       this.bloquearSalvar = true;
-      await this._alertService.message("Atenção", e.message);
+      await this._alertService.message(AlertConst.TITLE_DEFAULT, e.message);
+      this.salvando = false
       return;
     }
-
-  }
-
-  abrirOs(event: any) {
-    // this.modalOs.editar(Number(event));
   }
 
   async confirmarSalvar() {
-
     try {
       let res = await this._controleVisitaService.salvar(this.controleVisita, this.usuario.departamento.id.toString())
       this.onResultSalvar(res);
     } catch (e: any) {
-      console.log(e);
+      console.error(e);
       this._notificationService.error(AlertConst.TITLE_DEFAULT, e.message);
     }
   }
@@ -740,31 +550,19 @@ export class NovoControleVisitaComponent {
     await this._alertService.message("Atenção", "Salvo com Sucesso");
     this.carregarFormulario();
     this.dataAtualServidor();
-    //this.bloquearSalvar = true;
-    // let id: String;
-    // id = res["id"].toString();
-    //let formulario = this.formulario.value;
+    this.salvando = false
 
-    // if (formulario.codigo == 0) {
-    //   await this._alertService.questionYesNo("Novo controle de visita cadastrado com sucesso!\n Deseja Imprimir Visita? ", "Atenção", this, this.home())
+    if (this.formulario.controls['codigo'].value == 0) {
+      this._alertService.questionDinamic(AlertConst.TITLE_WARNING, "Novo controle de visita cadastrado com sucesso!\n Deseja Imprimir Visita? ", "Sim", "Não", () => {
+        window.open(environment.urlHost + "/relatorio/RelatorioControleVisita.php?id=" + res.data.body["id"], "_blank");
+      }, () => { })
+    } else {
+      this._alertService.questionDinamic(AlertConst.TITLE_WARNING, "Controle de visita alterado com sucesso!\n Deseja Imprimir Visita? ", "Sim", "Não", () => {
+        window.open(environment.urlHost + "/relatorio/RelatorioControleVisita.php?id=" + res.data.body["id"], "_blank");
+      }, () => { })
+    }
 
-    //   // let link: String = "../relatorio/RelatorioControleVisita.php?id=" + id;
-    //   // // ExternalInterface.call( "window.open('" + link + "','','scrollbars=yes, resizable=yes, height=500, width=800, top=0, left=0, scrollbars=2')" );
-    //   // this.alteraVisibilidadeTelaOrdemServico(true);
-
-    // } else {
-    //   await this._alertService.questionYesNo("Controle de visita alterado com sucesso!\n Deseja Imprimir Visita? ", "Atenção", this, this.home())
-
-    //   // var link: String = "../relatorio/RelatorioControleVisita.php?id=" + id;
-    //   // // ExternalInterface.call( "window.open('" + link + "','','scrollbars=yes, resizable=yes, height=500, width=800, top=0, left=0, scrollbars=2')" );
-
-    //   // this.alteraVisibilidadeTelaOrdemServico(true);
-    // }
-
-  }
-
-  home() {
-    this._router.navigate(['/home']);
+    this.visible = false;
   }
 
   criarAgendamentoDeslocamentoInicial(): AgendamentoGeral {
@@ -775,8 +573,7 @@ export class NovoControleVisitaComponent {
       if (formulario.deslocamentoInicial != "" && formulario.horaInicialVisita != "") {
 
         let dataVisita: Date = new Date(formulario.dataVisita);
-        // let dataVisitaFormatada = (dataVisita.getDate() > 9 ? dataVisita.getDate() : "0" + dataVisita.getDate()) + "/" + ((dataVisita.getMonth() + 1) > 9 ? (dataVisita.getMonth() + 1).toString() : '0' + (dataVisita.getMonth() + 1).toString()) + "/" + dataVisita.getFullYear();
-        let dataVisitaFormatada: String = DateField.dateToString(new Date(dataVisita), this.FORMATO_DATA_DDMMYYYY_BARRA, dataVisita.toLocaleDateString('pt-BR', {timeZone: 'UTC'}));
+        let dataVisitaFormatada: String = DateField.dateToString(new Date(dataVisita), this.FORMATO_DATA_DDMMYYYY_BARRA, dataVisita.toLocaleDateString('pt-BR', { timeZone: 'UTC' }));
 
         agendamentoTecnico = new AgendamentoGeral();
         agendamentoTecnico.fkIdTecnico = this.tecnicoSelecionado.fkIdVendedor;
@@ -789,7 +586,7 @@ export class NovoControleVisitaComponent {
 
         agendamentoTecnico.dataFim = dataVisitaFormatada + " " + formulario.horaInicialVisita + ":00";
         agendamentoTecnico.horaFim = formulario.horaInicialVisita + ":00";
-        agendamentoTecnico.tempo = 0; // a ser calculado no banco
+        agendamentoTecnico.tempo = 0;
 
         agendamentoTecnico.agendadoPor = this.usuario.tabven.nome;
         agendamentoTecnico.diasSemana = [];
@@ -798,11 +595,9 @@ export class NovoControleVisitaComponent {
 
         if (this.codigoCliente != 0) {
           agendamentoTecnico.fkCodcliCadcli = Number(this.codigoCliente);
-
         } else {
           agendamentoTecnico.fkCodcliCadcli = 0;
         }
-
       }
     }
     return agendamentoTecnico;
@@ -815,8 +610,7 @@ export class NovoControleVisitaComponent {
       agendamentoTecnico = new AgendamentoGeral();
 
       let dataVisita: Date = new Date(formulario.dataVisita);
-      // let dataVisitaFormatada = (dataVisita.getDate() > 9 ? dataVisita.getDate() : "0" + dataVisita.getDate()) + "/" + ((dataVisita.getMonth() + 1) > 9 ? (dataVisita.getMonth() + 1).toString() : '0' + (dataVisita.getMonth() + 1).toString()) + "/" + dataVisita.getFullYear();
-      let dataVisitaFormatada: String = DateField.dateToString(new Date(dataVisita), this.FORMATO_DATA_DDMMYYYY_BARRA, dataVisita.toLocaleDateString('pt-BR', {timeZone: 'UTC'}));
+      let dataVisitaFormatada: String = DateField.dateToString(new Date(dataVisita), this.FORMATO_DATA_DDMMYYYY_BARRA, dataVisita.toLocaleDateString('pt-BR', { timeZone: 'UTC' }));
 
       agendamentoTecnico.fkIdTecnico = this.tecnicoSelecionado.fkIdVendedor;
       agendamentoTecnico.dataInicio = dataVisitaFormatada + " " + formulario.horaInicialVisita + ":01";
@@ -832,7 +626,7 @@ export class NovoControleVisitaComponent {
       agendamentoTecnico.dataFim = dataVisitaFormatada + " " + formulario.horaFimVisita + ":00";
       agendamentoTecnico.horaFim = formulario.horaFimVisita + ":00";
 
-      agendamentoTecnico.tempo = 0; // a ser calculado no banco
+      agendamentoTecnico.tempo = 0;
 
       agendamentoTecnico.agendadoPor = this.usuario.tabven.nome;
       agendamentoTecnico.diasSemana = [];
@@ -840,11 +634,9 @@ export class NovoControleVisitaComponent {
 
       if (this.codigoCliente != 0) {
         agendamentoTecnico.fkCodcliCadcli = Number(this.codigoCliente);
-
       } else {
         agendamentoTecnico.fkCodcliCadcli = 0;
       }
-
     }
     return agendamentoTecnico;
   }
@@ -857,8 +649,7 @@ export class NovoControleVisitaComponent {
       if (formulario.deslocamentoFinal != "" && formulario.horaFimlVisita != "") {
 
         let dataVisita: Date = new Date(formulario.dataVisita);
-        // let dataVisitaFormatada = (dataVisita.getDate() > 9 ? dataVisita.getDate() : "0" + dataVisita.getDate()) + "/" + ((dataVisita.getMonth() + 1) > 9 ? (dataVisita.getMonth() + 1).toString() : '0' + (dataVisita.getMonth() + 1).toString()) + "/" + dataVisita.getFullYear();
-        let dataVisitaFormatada: String = DateField.dateToString(new Date(dataVisita), this.FORMATO_DATA_DDMMYYYY_BARRA, dataVisita.toLocaleDateString('pt-BR', {timeZone: 'UTC'}));
+        let dataVisitaFormatada: String = DateField.dateToString(new Date(dataVisita), this.FORMATO_DATA_DDMMYYYY_BARRA, dataVisita.toLocaleDateString('pt-BR', { timeZone: 'UTC' }));
 
         agendamentoTecnico = new AgendamentoGeral();
         agendamentoTecnico.fkIdTecnico = this.tecnicoSelecionado.fkIdVendedor;
@@ -879,7 +670,6 @@ export class NovoControleVisitaComponent {
 
         if (this.codigoCliente != 0) {
           agendamentoTecnico.fkCodcliCadcli = Number(this.codigoCliente);
-
         } else {
           agendamentoTecnico.fkCodcliCadcli = 0;
         }
@@ -890,47 +680,44 @@ export class NovoControleVisitaComponent {
 
   async localizarAgendamento() {
     let idAgendamentoControleVisita = 0;
-    //idAgendamentoDeslocamentoControleVisita = SGPSWeb.idAgendamentoDeslocamentoControleVisita.valorParametro;
+    let parametro: Parametro = this.parametro.find((parametro: Parametro) => parametro.nomeParametro == ParametroConst.PARAMETRO_AGENDAMENTO_CONTROLE_VISITA) || new Parametro();
+
+    idAgendamentoControleVisita = Number(parametro.valorParametro);
+
     if (idAgendamentoControleVisita == 0) {
       return;
     }
 
     try {
       let res = await this._atividadeGeralService.localizar(idAgendamentoControleVisita);
-
       if (res != null) {
         this.atividadeAgendamentoControleVisita = Object.assign(new AtividadeGeral(), res.data.body);
       }
       else {
-        await this._alertService.message("Falta de Parâmetro",
-          "O parâmetro Agendamento Controle de Visita não está definido para o seu Departamento. Defina no menu Sistema >> Parâmetros.");
-        this.home();
+        await this._alertService.message("Falta de Parâmetro", "O parâmetro Agendamento Controle de Visita não está definido para o seu Departamento. Defina no menu Sistema >> Parâmetros.");
+        this.closed();
       }
-
     } catch (e: any) {
-      console.log(e);
+      console.error(e);
       this._notificationService.error(AlertConst.TITLE_DEFAULT, e.message);
     }
-
   }
 
   async localizarTipoAgendamentoDeslocamentoInicialFinal() {
     let idAgendamentoDeslocamentoControleVisita = 0;
-    //idAgendamentoDeslocamentoControleVisita = SGPSWeb.idAgendamentoDeslocamentoControleVisita.valorParametro;
+    let parametro: Parametro = this.parametro.find((parametro: Parametro) => parametro.nomeParametro == ParametroConst.PARAMETRO_AGENDAMENTO_DESLOCAMENTO_CONTROLE_VISITA) || new Parametro();
+    idAgendamentoDeslocamentoControleVisita = Number(parametro.valorParametro);
     if (idAgendamentoDeslocamentoControleVisita == 0) {
       return;
     }
     this.gerarAgendamentoDeslocamentoControleVisita = true;
-
     try {
       let res = await this._atividadeGeralService.localizar(idAgendamentoDeslocamentoControleVisita);
-
       if (res != null) {
         this.tipoAgendamentoTecnicoDeslocamento = Object.assign(new AtividadeGeral(), res.data.body);
       }
-
     } catch (e: any) {
-      console.log(e)
+      console.error(e)
       this._notificationService.error(AlertConst.TITLE_DEFAULT, e.message);
     }
   }
@@ -954,14 +741,7 @@ export class NovoControleVisitaComponent {
         } else if (ordem == 4 && ehUsado) {
           this.idPergunta4 = perguntas.id;
           this.pergunta4 = perguntas.descricao;
-        } else if (ordem == 5 && ehUsado) {
-          this.idPergunta5 = perguntas.id;
-          this.pergunta5 = perguntas.descricao;
         }
-        // else if (ordem == 6 && ehUsado) {
-        //   this.idPergunta6 = perguntas.id;
-        //   this.pergunta6 = perguntas.descricao;
-        // }
         else if (ordem == 7 && ehUsado) {
           this.idPergunta7 = perguntas.id;
           this.pergunta7 = perguntas.descricao;
@@ -972,71 +752,58 @@ export class NovoControleVisitaComponent {
           this.idPergunta9 = perguntas.id;
           this.pergunta9 = perguntas.descricao;
         }
-        // else if (ordem == 10 && ehUsado) {
-        //   this.idPergunta10 = perguntas.id;
-        //   this.pergunta10 = perguntas.descricao;
-        // }
+        else if (ordem == 10 && ehUsado) {
+          this.idPergunta10 = perguntas.id;
+          this.pergunta10 = perguntas.descricao;
+        }
       });
 
 
     } catch (e: any) {
-      console.log(e)
+      console.error(e)
       this._notificationService.error(AlertConst.TITLE_DEFAULT, e.message);
 
     }
   }
 
-  async alterarRegistro(id: number) {
-    if (!this.novoRegistro) {
-      this.tabSelecionada = 'tabDescricao';
+  mostrarPerguntaEsconder(event: any) {
+    this.vbPergunta9 = false;
+    if (event == "Manager" || event == "SGDFe") {
+      this.vbPergunta9 = true;
     }
+  }
+
+  mudaAbaSelecionada(aba: string) {
+    this.abaSelecionada = aba + this.codigoPesquisa.toString()
+  }
+
+  async alterarRegistro(id: number) {
+    this.abaSelecionada = "cvDescricao" + this.codigoPesquisa
+    this.codigoPesquisa = id;
     if (this.apenasVisualizar) {
       this.formulario.disable();
-      // this.formulario.controls['tipoVisita'].disable();
-      // this.formulario.controls['cpf'].disable();
-      // this.formulario.controls['dataVisita'].disable();
-      // this.formulario.controls['deslocamentoInicial'].disable();
-      // this.formulario.controls['horaInicialVisita'].disable();
-      // this.formulario.controls['intervaloIni'].disable();
-      // this.formulario.controls['intervaloFim'].disable();
-      // this.formulario.controls.horaFimVisita.disable();
-      // this.formulario.controls.deslocamentoFinal.disable();
-      // this.formulario.controls.tecnico.disable();
-      // this.formulario.controls.contato.disable();
-      // this.formulario.controls.email.disable();
-      // this.formulario.controls.assunto.disable();
-
       this.formularioAbas.disable();
-      // this.formularioAbas.controls.tarefa.disable();
-      // this.formularioAbas.controls.dataProximaVisita.disable();
-      // this.formularioAbas.controls.pendencia.disable();
-
       this.btnSalvarEditar = false;
-
       this.localizarPesquisa(id)
-    }else{
+    } else {
       this.btnSalvarEditar = true;
       this.idpesquisa = id;
       this.editar();
     }
-
-
-
   }
 
-  async localizarPesquisa(id: number){
+  async localizarPesquisa(id: number) {
     this.idpesquisa = id;
     try {
       let res = await this._controleVisitaService.localizar(id);
       this.onResultLocalizar(res);
     } catch (e: any) {
-      console.log(e);
+      console.error(e);
       this._notificationService.error(AlertConst.TITLE_DEFAULT, e.message);
     }
   }
 
   atribuirMascaraCPF() {
-
     let codigoCNPJCPF: String = this.controleVisita.cpfCnpj.toString();
     if (codigoCNPJCPF) {
       if (codigoCNPJCPF.length == 14) {
@@ -1069,25 +836,20 @@ export class NovoControleVisitaComponent {
       } else {
         this.formulario.controls['deslocamentoInicial'].setValue(this.controleVisita.horarioDeslocamentoInicial.slice(0, 5));
       }
-
       if (this.controleVisita.horarioInicio == null) {
         this.formulario.controls['horaInicialVisita'].setValue("");
-
       } else {
         this.formulario.controls['horaInicialVisita'].setValue(this.controleVisita.horarioInicio.slice(0, 5));
       }
-
       if (this.controleVisita.intervaloInicio) {
         this.formulario.controls['intervaloIni'].setValue(this.controleVisita.intervaloInicio.slice(0, 5));
         this.formulario.controls['intervaloFim'].setValue(this.controleVisita.intervaloFim.slice(0, 5));
       }
-
       if (this.controleVisita.horarioFinal == null) {
         this.formulario.controls['horaFimVisita'].setValue("");
       } else {
         this.formulario.controls['horaFimVisita'].setValue(this.controleVisita.horarioFinal.slice(0, 5));
       }
-
       if (this.controleVisita.horarioDeslocamentoFinal == null) {
         this.formulario.controls['deslocamentoFinal'].setValue("");
       } else {
@@ -1108,8 +870,6 @@ export class NovoControleVisitaComponent {
       if (formulario.cpf) {
         this.pesquisaCnpjCpf();
       }
-      // this.modalNovoControleVisita.show();
-
     }
   }
 
@@ -1118,82 +878,55 @@ export class NovoControleVisitaComponent {
       let res = await this._controleVisitaService.localizarChecklistResposta(idControleVisita);
       this.onResultLocalizarChecklistResposta(res);
     } catch (e: any) {
-      console.log(e);
+      console.error(e);
       this._notificationService.error(AlertConst.TITLE_DEFAULT, e.message);
     }
-
   }
 
   onResultLocalizarChecklistResposta(event: any) {
     let arrayResposta: Array<any>;
     arrayResposta = Object.assign(new Array, event.data.body);
-
     arrayResposta.forEach(resposta => {
-      if (resposta.ordem == Number(1)) {
-        if(resposta.resposta2 != ""){
-          let data: Date = new Date(resposta.resposta2);
-          this.formularioAbas.controls['dataUtimoBackupSistema'].setValue(data.getFullYear() + "-" + ((data.getMonth() + 1) > 9 ? (data.getMonth() + 1).toString() : '0' + (data.getMonth() + 1).toString()) + "-" +(data.getDate() > 9 ? data.getDate() : "0" + data.getDate()));
-        }
-        this.formularioAbas.controls['backupSistema'].setValue(resposta.resposta1);
-        this.formularioAbas.controls['nomePessoaBackupSistema'].setValue(resposta.resposta3);
-
-      } else if (resposta.ordem == Number(3)) {
-        this.formularioAbas.controls['fechamento'].setValue(resposta.resposta1);
-
-      } else if (resposta.ordem == Number(4)) {
-        this.formularioAbas.controls['clienteScanntech'].setValue(resposta.resposta1);
-
-      } else if (resposta.ordem == Number(5)) {
-
-        if(resposta.resposta2 != ""){
-          let data: Date = new Date(resposta.resposta2);
-          this.formularioAbas.controls['dataVendas'].setValue(data.getFullYear() + "-" + ((data.getMonth() + 1) > 9 ? (data.getMonth() + 1).toString() : '0' + (data.getMonth() + 1).toString()) + "-" + (data.getDate() > 9 ? data.getDate() : "0" + data.getDate()));
-        }
-        this.formularioAbas.controls['vendas'].setValue(resposta.resposta1);
-
-      } else if (resposta.ordem == Number(6)) {
-        this.formularioAbas.controls['sincronizacao'].setValue(resposta.resposta1);
-
-      } else if (resposta.ordem == Number(7)) {
-        this.formularioAbas.controls['clieneSGBI'].setValue(resposta.resposta1);
-        if(resposta.resposta2 != ""){
-          let data: Date = new Date(resposta.resposta2);
-          this.formularioAbas.controls['dataUtimaImportacao'].setValue(data.getFullYear() + "-" + ((data.getMonth() + 1) > 9 ? (data.getMonth() + 1).toString() : '0' + (data.getMonth() + 1).toString()) + "-" + (data.getDate() > 9 ? data.getDate() : "0" + data.getDate()));
-        }
-
-      } else if (resposta.ordem == Number(8)) {
-        this.formularioAbas.controls['servidorNotas'].setValue(resposta.resposta1);
-
-      } else if (resposta.ordem == Number(9)) {
-        if(resposta.resposta2 != ""){
-          let data: Date = new Date(resposta.resposta2);
-          this.formularioAbas.controls['dataUltimoBackup'].setValue(data.getFullYear() + "-" + ((data.getMonth() + 1) > 9 ? (data.getMonth() + 1).toString() : '0' + (data.getMonth() + 1).toString()) + "-" + (data.getDate() > 9 ? data.getDate() : "0" + data.getDate()));
-        }
-        this.formularioAbas.controls['backupRealizado'].setValue(resposta.resposta1);
-
-      } else if (resposta.ordem == Number(10)) {
-        if(resposta.resposta2 != ""){
-          let data: Date = new Date(resposta.resposta2);
-          this.formularioAbas.controls['dataUtimoBackupServidor'].setValue(data.getFullYear() + "-" + ((data.getMonth() + 1) > 9 ? (data.getMonth() + 1).toString() : '0' + (data.getMonth() + 1).toString()) + "-" + (data.getDate() > 9 ? data.getDate() : "0" + data.getDate()));
-        }
-        this.formularioAbas.controls['backupServidor'].setValue(resposta.resposta1);
-        this.formularioAbas.controls['nomePessoaBackupServidor'].setValue(resposta.resposta3);
-
+      switch (Number(resposta.ordem)) {
+        case 1:
+          this.formularioAbas.controls['backupSistema'].setValue(resposta.resposta1)
+          this.formularioAbas.controls['dataUtimoBackupSistema'].setValue(resposta.resposta2)
+          this.formularioAbas.controls['nomePessoaBackupSistema'].setValue(resposta.resposta3)
+          break;
+        case 3:
+          this.formularioAbas.controls['fechamento'].setValue(resposta.resposta1)
+          break;
+        case 4:
+          this.formularioAbas.controls['rbgPergunta4'].setValue(resposta.resposta1)
+          break;
+        case 7:
+          this.formularioAbas.controls['clieneSGBI'].setValue(resposta.resposta1)
+          this.formularioAbas.controls['dataUtimaImportacao'].setValue(resposta.resposta2)
+          break;
+        case 8:
+          this.formularioAbas.controls['rbgPergunta8'].setValue(resposta.resposta1)
+          break;
+        case 9:
+          this.formularioAbas.controls['backupRealizado'].setValue(resposta.resposta1)
+          this.formularioAbas.controls['dataUltimoBackup'].setValue(resposta.resposta2)
+          break;
+        case 10:
+          this.formularioAbas.controls['rbgPergunta10'].setValue(resposta.resposta1)
+          this.formularioAbas.controls['dtDataPergunta10'].setValue(resposta.resposta2)
+          this.formularioAbas.controls['txtPessoaPergunta10'].setValue(resposta.resposta3)
+          break;
       }
     });
   }
 
   resultadoBuscaCliente(cliente: Cliente) {
     this.codigoCliente = cliente.cadcli.codcli10;
-
     this.codigoSgscli = cliente.sgscli.empresa;
     this.clienteTreinamento = new Cliente();
     if (!this.IsCPF(this.cpfCnpjAtual.toString())) {
       this.clienteTreinamento = cliente;
     }
-
     this.formulario.controls['cpf'].setValue(cliente.cadcli.cgccpf10.toString());
-
     return true;
   }
 
@@ -1207,14 +940,12 @@ export class NovoControleVisitaComponent {
 
       let res = await this._clienteService.listar(filtros);
       let cliente = Object.assign(new Cliente(), res.data.body);
-
       this.cliente = cliente[0];
-
       this.formulario.controls['cpf'].setValue(cliente[0].cadcli.cgccpf10);
 
       this.resultadoBuscaCliente(this.cliente);
     } catch (e) {
-      console.log(e);
+      console.error(e);
       this._notificationService.error(AlertConst.TITLE_DEFAULT, "Cliente não encontrado");
     }
   }
@@ -1222,11 +953,9 @@ export class NovoControleVisitaComponent {
   async pesquisaCpfCnpj() {
     let open: boolean = true;
     let filtro = [];
-    console.log('this.formulario.controlsvalue ', this.formulario.value.cpf);
-
     if (this.formulario.value.cpf != '') {
       try {
-        filtro.push(new Filtro(FiltroConst.CLIENTE_PESQUISA_CNPJ_CPF,this.formulario.value.cpf));
+        filtro.push(new Filtro(FiltroConst.CLIENTE_PESQUISA_CNPJ_CPF, this.formulario.value.cpf));
         let res = await this._clienteService.listar(filtro, 2);
         if (AmfUtil.validarResponse(res)) {
           if (res.data.body.length === 1 && res.data.body[0].cadcli.cgccpf10 === this.formulario.value.cpf) {
@@ -1239,22 +968,14 @@ export class NovoControleVisitaComponent {
       }
     }
     if (open) {
-      this.modalListacemClientePesquisa.textoFiltro = this.formulario.value.cpf.replace(/[^0-9]/g,'');
+      this.modalListacemClientePesquisa.textoFiltro = this.formulario.value.cpf.replace(/[^0-9]/g, '');
       this.modalListacemClientePesquisa.filtroSelecionado = FiltroConst.CLIENTE_PESQUISA_CNPJ_CPF;
       this.modalListacemClientePesquisa.open();
       open = true;
     } else {
-      // document.getElementById('dataVisita').focus();
+      this.formulario.controls['dataVisita'].markAsTouched()
     }
   }
-
-  // validateCpfCnpj(event: any) {
-  //   this.modalListagemSimplesCliente.close();
-  //   this.formulario.controls.cpf.setValue(event.cadcli.cgccpf10);
-  //   this.cpfCnpjAtual = event.cadcli.cgccpf10;
-  //   this.codigoCliente = event.cadcli.codcli10;
-  //   this.codigoSgscli = event.sgscli.empresa;
-  // }
 
   validateCnpjCpf() {
     this.formulario.controls['cpf'].setValue(this.modalListacemClientePesquisa.afterBuscar.cadcli.cgccpf10);
@@ -1271,15 +992,11 @@ export class NovoControleVisitaComponent {
   }
 
   abrirOrdemServico() {
-    // this.modalNovaOs.executarModar();
+    this._notificationService.warning(AlertConst.TITLE_WARNING, "Tela em Desenvolvimento");
   }
 
   visualizarOS() {
-    let formulario = this.formulario.value;
-
-    // this.modalOs.editar(formulario.ordemServico == '' ? 0 : Number(formulario.ordemServico));
     this._homeComponent.openOrdemServico(this.formulario.controls['ordemServico'].value, false, true);
-
   }
 
   txtOrdemServico_enter(): void {
@@ -1287,9 +1004,7 @@ export class NovoControleVisitaComponent {
     if (StringUtil.trim(formulario.ordemServico).length == 0) {
       return;
     }
-
     this.localizarOrdemServico();
-
   }
 
   async localizarOrdemServico() {
@@ -1305,17 +1020,14 @@ export class NovoControleVisitaComponent {
       return;
 
     } catch (e: any) {
-      console.log(e);
+      console.error(e);
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, "Ordem de servico não cadastrada!");
     }
 
   }
 
-  /******************************************************
-              * Funções da aba Controle de Visita
-  * ****************************************************/
-
-  async listarControleDeVisitas(limite: number) {
+  async listarControleDeVisitas() {
+    this.carregandoControleVisita = true;
     let formulario = this.formulario.value;
     let formularioAbas = this.formularioAbas.value;
     if (this.codigoCliente <= 0) {
@@ -1345,28 +1057,25 @@ export class NovoControleVisitaComponent {
       filtroDataAte = new Filtro(FiltroConst.CONTROLE_VISITA_DATA_ATE, dataFormat);
       filtros.push(filtroDataAte);
     }
-
     try {
       let res = await this._controleVisitaService.listar(filtros);
-
-      this._rows_controle_visita = res.data.body.map((row: any) => Object.assign(ControleVisita.getInstance(), row));
-
-      setTimeout(() => {
-        console.log(this._rows_controle_visita);
-      }, 100);
+      this.carregandoControleVisita = false;
+      if (AmfUtil.validarResponse(res)) {
+        this._rows_controle_visita = res.data.body.map((row: any) => Object.assign(ControleVisita.getInstance(), row));
+      }
     } catch (e: any) {
-      console.log(e);
+      console.error(e);
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
+      this.carregandoControleVisita = false;
     }
-
   }
 
   visualizaControleVisita(row: any) {
-    this.alterarRegistro(row);
+    this._homeComponent.openControleVisita(row.id, true)
   }
 
   alterarControleVisita(row: any) {
-    this.alterarRegistro(row);
+    this._homeComponent.openControleVisita(row.id, false)
   }
 
   async excluirControleVisita(row: any) {
@@ -1377,24 +1086,20 @@ export class NovoControleVisitaComponent {
     try {
       await this._controleVisitaService.excluir(row);
       this._notificationService.success(NotificationConst.TITLE_SUCCESS, 'Excluido com sucesso!');
-      this.listarControleDeVisitas(20);
+      this.listarControleDeVisitas();
     } catch (e: any) {
-      console.log(e);
+      console.error(e);
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
     }
 
   }
 
   imprimirControleVisita(row: any) {
-    // var link: String = "../relatorio/RelatorioControleVisita.php?id=" + row.selectedItem.id;
-    // ExternalInterface.call( "window.open('" + link + "','','scrollbars=yes, resizable=yes, height=500, width=800, top=0, left=0, scrollbars=2')" );
+    let link = environment.urlHost + "/relatorio/RelatorioControleVisita.php?id=" + row.id;
+    window.open(link);
   }
 
-  /******************************************************
-           * Funções da aba Ordens de Serviço
-   * ****************************************************/
-  carregandoOrdemServico: boolean = false;
-  async listarOrdemServico(limite: number) {
+  async listarOrdemServico() {
     this.carregandoOrdemServico = true;
 
     let formularioAbas = this.formularioAbas.value;
@@ -1411,8 +1116,6 @@ export class NovoControleVisitaComponent {
     let filtroStatus: Filtro;
     let status: String;
     this._rows_ordem_servico = new Array<OrdemServico>();
-
-    //filtros.addItem( new Filtro( FiltroConstants.ORDEM_SERVICO_CODIGO_CLIENTE, codigoCliente.toString()));
 
     filtros.push(new Filtro(FiltroConst.ORDEM_SERVICO_CODIGO_SGSCLI, this.codigoSgscli.toString()));
 
@@ -1439,29 +1142,17 @@ export class NovoControleVisitaComponent {
     }
     filtroStatus = new Filtro(FiltroConst.ORDEM_SERVICO_STATUS, status.toString());
     filtros.push(filtroStatus);
-
     try {
-
-
       let res = await this._ordemServicoService.listar(filtros, 20);
       this.carregandoOrdemServico = false;
       this._rows_ordem_servico = res.data.body.map((row: any) => Object.assign(OrdemServico.getInstance(), row));
-
-      setTimeout(() => {
-        console.log(this._rows_ordem_servico);
-      }, 100);
-
     } catch (e: any) {
-      console.log(e);
+      this.carregandoOrdemServico = false;
+      console.error(e);
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
     }
-
-
   }
 
-  /******************************************************
-     * Funções da aba Treinamentos
-  * ****************************************************/
   async listarTreinamentos(limite: number) {
     let formularioAbas = this.formularioAbas.value;
 
@@ -1472,8 +1163,6 @@ export class NovoControleVisitaComponent {
     }
 
     let filtros: Array<any> = new Array();
-    let filtroDataDe: Filtro;
-    let filtroDataAte: Filtro;
     let filtroGeral: Filtro;
 
     if (!this.IsCPF(this.cpfCnpjAtual.toString())) {
@@ -1483,69 +1172,22 @@ export class NovoControleVisitaComponent {
       await this._alertService.message("Atenção", "Não é posível fazer uma pesquisa por CPF!");
       return;
     }
-
     if (formularioAbas.dataDeTreinamento != "") {
-      let data = new Date(formularioAbas.dataDeTreinamento);
-      let dataFormat = data.getFullYear() + "-" + (data.getMonth() + 1 > 9 ? (data.getMonth() + 1).toString() : "0" + (data.getMonth() + 1).toString()) + "-" + (data.getDate() > 9 ? data.getDate() : "0" + data.getDate());
-
-      filtroDataDe = new Filtro(FiltroConst.TREINAMENTO_DATA_DE, dataFormat);
-      filtros.push(filtroDataDe);
+      filtros.push(new Filtro(FiltroConst.TREINAMENTO_DATA_DE, formularioAbas.dataDeTreinamento));
     }
-
     if (formularioAbas.dataAteTreinamento) {
-
-      let data = new Date(formularioAbas.dataAteTreinamento);
-      let dataFormat = data.getFullYear() + "-" + (data.getMonth() + 1 > 9 ? (data.getMonth() + 1).toString() : "0" + (data.getMonth() + 1).toString()) + "-" + (data.getDate() > 9 ? data.getDate() : "0" + data.getDate());
-
-      filtroDataAte = new Filtro(dataFormat);
-      filtros.push(filtroDataAte);
+      filtros.push(new Filtro(FiltroConst.TREINAMENTO_DATA_ATE, formularioAbas.dataAteTreinamento));
     }
-
     try {
       let res = await this._treinamentoService.listar(filtros);
       this._rows_treinamento = Object.assign(new Array, res.data.body);
     } catch (e: any) {
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
     }
-
-    try {
-
-      let res = await this._treinamentoService.listar(filtros);
-
-      this._rows_treinamento = res.data.body.map((row: any) => Object.assign(Treinamento.getInstance(), row));
-
-      setTimeout(() => {
-        console.log(this._rows_treinamento);
-      }, 100);
-    } catch (e: any) {
-      console.log(e);
-      this._notificationService.error(AlertConst.TITLE_DEFAULT, e.message);
-    }
-
-  }
-
-  visualizaTreinamento() {
-
   }
 
   cadastrarNovoTreinamento() {
-
-  }
-
-  alterarRegistro_dbClick() {
-
-  }
-
-  alteraVisibilidadeTelaOrdemServico(telaOrdemServicoVisivel: Boolean) {
-    if (this.telaAnterior != null) {
-      //this.telaAnterior = telaOrdemServicoVisivel;
-    }
-  }
-
-
-  close() {
-    this.home();
-    this.alteraVisibilidadeTelaOrdemServico(true);
+    this._notificationService.error(AlertConst.TITLE_WARNING, "Tela em Desenvolvimento");
   }
 
 
@@ -1557,11 +1199,8 @@ export class NovoControleVisitaComponent {
     }
   }
 
-
   verificaEscolhaTipo() {
     let formulario = this.formulario.value;
-
-
     if (formulario.tipoVisita == null) {
       return;
     }
@@ -1575,8 +1214,6 @@ export class NovoControleVisitaComponent {
     else {
       this.tipoVisita = false;
     }
-
-    //PopUpManager.centerPopUp( this );
   }
 
 
@@ -1621,26 +1258,27 @@ export class NovoControleVisitaComponent {
       dataDeTreinamento: new FormControl('', Validators.required),
       dataAteTreinamento: new FormControl('', Validators.required),
 
-      // -Inicio aba Checklist--
+      // ---
       backupSistema: new FormControl('', Validators.required),
       dataUtimoBackupSistema: new FormControl('', Validators.required),
       nomePessoaBackupSistema: new FormControl('', Validators.required),
       // ---
+      rbgPergunta10: new FormControl('', Validators.required),
+      dtDataPergunta10: new FormControl('', Validators.required),
+      txtPessoaPergunta10: new FormControl('', Validators.required),
+      //---
       backupServidor: new FormControl('', Validators.required),
       dataUtimoBackupServidor: new FormControl('', Validators.required),
       nomePessoaBackupServidor: new FormControl('', Validators.required),
       // ---
-      servidorNotas: new FormControl('', Validators.required),
+      rbgPergunta8: new FormControl('', Validators.required),
       // ---
       backupRealizado: new FormControl('', Validators.required),
       dataUltimoBackup: new FormControl('', Validators.required),
       // ---
       fechamento: new FormControl('', Validators.required),
       // ---
-      clienteScanntech: new FormControl('', Validators.required),
-      // ---
-      vendas: new FormControl('', Validators.required),
-      dataVendas: new FormControl('', Validators.required),
+      rbgPergunta4: new FormControl('', Validators.required),
       // ---
       sincronizacao: new FormControl('', Validators.required),
       // ---
@@ -1648,7 +1286,6 @@ export class NovoControleVisitaComponent {
       dataUtimaImportacao: new FormControl('', Validators.required),
 
     })
-
   }
 
   changeUtilizaManage(event: any) {
@@ -1660,7 +1297,7 @@ export class NovoControleVisitaComponent {
   }
 
   changeTipovisita(event: string) {
-    let tipo = event.substr(3);
+    let tipo = event.substring(3);
     if (tipo === "1" || tipo === "2") {
       this.tipoVisita = true;
     } else {
@@ -1669,31 +1306,13 @@ export class NovoControleVisitaComponent {
   }
 
   editar() {
-    this.btnSalvarEditar = true; // true = btnEditar escondido e btnSalvar visivel
-
+    this.btnSalvarEditar = true;
     this.apenasVisualizar = false;
+    this.formulario.enable();
+    this.formularioAbas.enable();
+  }
 
-    this.executarModal();
-    this.formulario.controls['filial'].enable();
-    this.formulario.controls['tipoVisita'].enable();
-    this.formulario.controls['cpf'].enable();
-    this.formulario.controls['dataVisita'].enable();
-    this.formulario.controls['deslocamentoInicial'].enable();
-    this.formulario.controls['horaInicialVisita'].enable();
-    this.formulario.controls['intervaloIni'].enable();
-    this.formulario.controls['intervaloFim'].enable();
-    this.formulario.controls['horaFimVisita'].enable();
-    this.formulario.controls['deslocamentoFinal'].enable();
-    this.formulario.controls['tecnico'].enable();
-    this.formulario.controls['contato'].enable();
-    this.formulario.controls['email'].enable();
-    this.formulario.controls['assunto'].enable();
-
-    this.formularioAbas.controls['descricao'].enable();
-    this.formularioAbas.controls['tarefa'].enable();
-    this.formularioAbas.controls['dataProximaVisita'].enable();
-    this.formularioAbas.controls['pendencia'].enable();
-
-    this.localizarPesquisa(this.idpesquisa)
+  alterarRegistro_dbClick(row: any) {
+    this._notificationService.warning(AlertConst.TITLE_WARNING, "Tela em Desenvolvimento");
   }
 }

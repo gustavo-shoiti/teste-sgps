@@ -60,8 +60,8 @@ export class ProjetoService extends AmfAbstractService<ResponseAmf>{
     return super.invoke('listarVersaoSistema', []);
   }
 
-  listarIndicadoresRestrospectiva(milestone: string, sprint: string, id: number): Promise<ResponseAmf> {
-    return super.invoke('listarIndicadoresRestrospectiva', [milestone, sprint,id]);
+  listarIndicadoresRestrospectiva(milestone: string, sprint: string): Promise<ResponseAmf> {
+    return super.invoke('listarIndicadoresRestrospectiva', [milestone, sprint]);
   }
 
   excluir(id: number): Promise<ResponseAmf> {
