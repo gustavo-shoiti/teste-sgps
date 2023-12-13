@@ -26,7 +26,7 @@
                             <th> CPF\CNPJ</th>
                         </thead>
                         <tbody >
-                            <tr *ngFor="let row in clienteLigacao; let i = index" (dblclick)="onActivate(row)">
+                            <tr *ngFor="let row of clienteLigacao; let i = index" (dblclick)="onActivate(row)">
                                 <td class="ellipsisText" ><small title="{{ row.telefone | telefoneMascara }}">{{ row.telefone | telefoneMascara }}</small></td>
                                 <td class="ellipsisText"><small title="{{ row.nomeFantasia }}">{{ row.nomeFantasia }}</small></td>
                                 <td class="ellipsisText"><small title="{{ row.cpfCnpj | cpfMascara}}">{{ row.cpfCnpj | cpfMascara}}</small></td>
@@ -43,26 +43,26 @@
                 </div>
                 <div class="row">
                     <div class="col-md-2">
-                        <label for="clienteSgscli" class="condensed">Cód. SgsCli</label>
-                        <input OnlyNumber formControlName="clienteSgs" id="clienteSgs" type="search"
+                        <label class="condensed">Cód. SgsCli</label>
+                        <input OnlyNumber formControlName="txtCodigoClienteSgsCli" type="search"
                             class="form-control form-control-sm condensed" autocomplete="off"
                             (keyup.enter)="this.filtroCampo('clienteSgs');" />
                     </div>
                     <div class="col-md-3">
                         <label class="condensed">Razão Social</label>
-                        <input formControlName="nome" type="search" autocomplete="off"
-                            class="form-control form-control-sm condensed" (keyup.enter)="this.filtroCampo('nome')" />
+                        <input formControlName="txtRazao" type="search" autocomplete="off"
+                            class="form-control form-control-sm condensed" (keyup.enter)="this.filtroCampo('txtRazao')" />
                     </div>
                     <div class="col-md-3">
                         <label class="condensed">Fantasia</label>
-                        <input formControlName="fantasia" type="search" class="form-control form-control-sm condensed" (keyup.enter)="this.filtroCampo('fantasia')" />
+                        <input formControlName="txtNome" type="search" class="form-control form-control-sm condensed" (keyup.enter)="this.filtroCampo('txtNome')" />
                     </div>
                     <div class="col-md-2">
                         <label class="condensed">CPF/CNPJ</label>
-                        <input OnlyNumber formControlName="cnpjClienteSG" type="search"
+                        <input OnlyNumber formControlName="txtCPF" type="search"
                             class="form-control form-control-sm condensed" autocomplete="off"
-                            (keyup.enter)="this.filtroCampo('cnpjClienteSG')"
-                            [ngModel]="this.formulario.value.cnpjClienteSG.replaceAll('.','').replaceAll('-','').replaceAll('/','') " />
+                            (keyup.enter)="this.filtroCampo('txtCPF')"
+                            [ngModel]="this.formulario.value.txtCPF.replaceAll('.','').replaceAll('-','').replaceAll('/','') " />
                     </div>
                     <div class="col-md-2">
                         <label class="col-12 condensed-alinhado text-white"></label>
@@ -75,52 +75,52 @@
                 <div class="row">
                     <div class="col-md-2">
                         <label class="condensed">Cód. Cadcli</label>
-                        <input OnlyNumber formControlName="cadCli" type="search" autocomplete="off"
-                            class="form-control form-control-sm condensed" (keyup.enter)="this.filtroCampo('cadCli')" />
+                        <input OnlyNumber formControlName="txtCodigoClienteCadCli" type="search" autocomplete="off"
+                            class="form-control form-control-sm condensed" (keyup.enter)="this.filtroCampo('txtCodigoClienteCadCli')" />
                     </div>
                     <div class="col-md-3">
                         <label class="condensed">Contato</label>
-                        <input formControlName="contato" type="text" autocomplete="off"
+                        <input formControlName="txtContato" type="text" autocomplete="off"
                             class="form-control form-control-sm condensed"
-                            [ngClass]="formulario.controls['contato'].touched ? formulario.value.contato == ''?'is-invalid':'is-valid' : 'is-touched'" />
+                            [ngClass]="formulario.controls['txtContato'].touched ? formulario.value.txtContato == ''?'is-invalid':'is-valid' : 'is-touched'" />
                         <div class="invalid-feedback ">
                             Favor Digitar um nome para Contato.
                         </div>
                     </div>
                     <div class="col-md-3">
                         <label class="condensed">Técnico Responsável</label>
-                        <input formControlName="tecnicoResponsavel" type="text"
+                        <input formControlName="txtTecnicoResponsavel" type="text"
                             class="form-control form-control-sm condensed" readonly />
                     </div>
                     <div class="col-md-2">
                         <label class="condensed">Distribuidor</label>
-                        <input formControlName="distribuidor" type="text" class="form-control form-control-sm condensed"
+                        <input formControlName="txtParceiro" type="text" class="form-control form-control-sm condensed"
                             readonly />
                     </div>
                     <div class="col-md-2">
                         <label class="condensed">Classificação</label>
-                        <input formControlName="classificacao" type="text"
+                        <input formControlName="txtClassificacao" type="text"
                             class="form-control form-control-sm condensed" readonly />
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-5">
                         <label class="condensed">Produto(s)</label>
-                        <input formControlName="produtos" type="text" class="form-control form-control-sm condensed"
+                        <input formControlName="txtProdutos" type="text" class="form-control form-control-sm condensed"
                             readonly />
                     </div>
                     <div class="col-md-4">
                         <label class="condensed">Distribuidor 2</label>
-                        <input type="text" class="form-control form-control-sm condensed" readonly />
+                        <input type="text" class="form-control form-control-sm condensed" fromControlName="txtParceiro2" readonly />
                     </div>
                     <div class="col-md-3 ">
                         <label class="col-12 condensed-alinhado text-white"></label>
                         <label class="condensed-alinhado">Distribuidor</label>
-                        <input type="checkbox" formGroupName="contatoParceiro" class="condensed-alinhado"
-                            (change)="this.contatoParceiro === 'N'? this.contatoParceiro = 'S': this.contatoParceiro = 'N'">
+                        <input type="checkbox" formGroupName="ckParceiro" class="condensed-alinhado"
+                            (change)="this.ckParceiro === 'N'? this.ckParceiro = 'S': this.ckParceiro = 'N'">
                     </div>
                 </div>
-                <div class="row mt-2" [hidden]="this.listaHistorico==undefined" style="overflow-x: auto;">
+                <!-- <div class="row mt-2" [hidden]="this.listaHistorico==undefined" style="overflow-x: auto;">
                     <div class="col-md-12">
                         <label>Último Atendimento Realizado:</label>
                     </div>
@@ -160,69 +160,70 @@
                         <small class="col-12" *ngIf="this.listaHistorico!=undefined">
                             {{this.listaHistorico.horaInicio}}</small>
                     </div>
-                </div>
+                </div> -->
                 <div class="row mt-2 col border-bottom">
                     <h4>Técnico:</h4>
                 </div>
                 <div class="row">
                     <div class="col-md-3">
                         <label class="condensed">Técnico</label>
-                        <ng-select formControlName="tecnico" class="form-control-sm condensed-select"
-                            [(ngModel)]="this.tecnicoSelecionado" [items]="this.listaTecnicosSelectOptions"
+                        <ng-select formControlName="cmbTecnico" class="form-control-sm condensed-select"
+                            [(ngModel)]="this.tecnicoSelecionado" [items]="this.cmbTecnico"
                             placeholder="Selecione o Técnico" [appendTo]="'div'" bindLabel="label" bindValue="value">
                         </ng-select>
                     </div>
                     <div class="col-md-3">
                         <label class="condensed">Categoria</label>
-                        <ng-select formControlName="categoria" class="form-control-sm condensed-select"
-                            [items]="this.listaCategoriasOption" placeholder="Selecione a Categoria" [appendTo]="'div'"
+                        <ng-select formControlName="cmbCategoria" class="form-control-sm condensed-select"
+                            [items]="this.cmbCategoria" placeholder="Selecione a Categoria" [appendTo]="'div'"
                             (ngModelChange)="this.mudarCategoriaComMotivo($event)" bindLabel="label" bindValue="value">
                         </ng-select>
                     </div>
                     <div class="col-md-3">
                         <label class="condensed">Tipo Atendimento</label>
-                        <ng-select formControlName="tipoAtendimento" class="form-control-sm condensed-select"
+                        <ng-select formControlName="cmbTipoAtendimento" class="form-control-sm condensed-select"
                             [items]="this.tipoDeAtendimento" placeholder="Selecione um Atendimento"
-                            (ngModelChange)="this.mudarTipoAtendimento($event)" [appendTo]="'div'" bindLabel="label" bindValue="value">
+                            (ngModelChange)="this.verificaTipoAtendimento($event)" [appendTo]="'div'" bindLabel="label" bindValue="value">
                         </ng-select>
                     </div>
                     <div class="col-md-3">
                         <label class="col-12 condensed-alinhado text-white"></label>
                         <label class="condensed-alinhado">O.S. de Reclamação</label>
-                        <input type="checkbox" formControlName="osReclamacao" class="condensed-alinhado">
+                        <input type="checkbox" formControlName="chkOSReclamacao" class="condensed-alinhado">
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
                         <label class="condensed">Descrição da O.S.</label>
-                        <input formControlName="descricaoOS" type="text" autocomplete="off"
+                        <input formControlName="txtDescricao" type="text" autocomplete="off"
                             class="form-control form-control-sm condensed" />
                     </div>
                 </div>
                 <div class="row" *ngIf="this.tipoAtendimentoRetornoProgramado == true">
                     <div class="col-md-4">
                         <label class="col-md-4 condensed">Data</label>
-                        <input formControlName="tecData" type="datetime-local"
+                        <input formControlName="dtDataRetorno" type="datetime-local"
                             class="form-control form-control-sm condensed" (change)="onDateChange()"
-                            [ngClass]="formulario.controls['tecData'].touched ? formulario.value.tecData < this.dataAtual?'is-invalid':'is-valid' : 'is-touched'" />
+                            [ngClass]="formulario.controls['dtDataRetorno'].touched ? formulario.value.dtDataRetorno < this.dataAtual?'is-invalid':'is-valid' : 'is-touched'" />
                     </div>
+                    //txtHorarioRetorno
                     <div class="col-md-8">
                         <label class="col-md-8 condensed">Observação</label>
-                        <input formControlName="tecObservacao" type="text"
+                        <input formControlName="txtObservacao" type="text"
                             class="form-control form-control-sm condensed" />
                     </div>
                 </div>
                 <div class="row" *ngIf="this.categoriaComMotivo == true">
                     <div class="col-md-12">
                         <label class="condensed">Motivo da Alteração</label>
-                        <input formControlName="motivoAlteracao" type="text"
+                        <input formControlName="txtAlteracao" type="text"
                             class="form-control form-control-sm condensed" />
                     </div>
                 </div>
                 <div class="row" *ngIf="this.categoriaComMotivo == true">
                     <div class="col-md-12">
                         <label class="condensed">Resultado da Alteração</label>
-                        <input formControlName="resultadoAlteracao" type="text"
+                        <input formControlName="txtResultado" type="text"
                             class="form-control form-control-sm condensed" />
                     </div>
                 </div>
