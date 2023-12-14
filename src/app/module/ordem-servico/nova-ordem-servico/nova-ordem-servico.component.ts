@@ -77,6 +77,7 @@ export class NovaOrdemServicoComponent {
     visible: boolean = false;
     permiteListarClienteLigacao: boolean = false;
     isMonitorOperacoes: boolean = false;
+    hbxObsDadosRetorno: boolean = false;
 
     constructor(private _notificationService: NotificationService,
         private _usuarioStorage: UsuarioStorageService,
@@ -137,7 +138,37 @@ export class NovaOrdemServicoComponent {
     }
 
     async verificaTipoAtendimento(){
-        //parou aqui
+        if(this.formulario.controls['cmbTipoAtendimento'].value){
+            if(this.formulario.controls['cmbTipoAtendimento'].value == TipoAtendimento.VALOR_RETORNO){
+                if(this.formulario.controls['txtDescricao'].value){
+                    this.formulario.controls['txtDescricao'].setValue("RETORNAR LIGACAO - ");
+                }else{
+                    let textoRetorno = this.formulario.controls['txtDescricao'].value;
+                    if(textoRetorno.substring(0, 19) != "RETORNAR LIGACAO - "){
+                        this.formulario.controls['txtDescricao'].setValue("RETORNAR LIGACAO - " + textoRetorno.substring(0, this.formulario.controls['txtDescricao'].value.length - 19));
+                    }
+                }
+                this.hbxObsDadosRetorno = false;
+
+            }else if(this.formulario.controls['cmbTipoAtendimento'].value == TipoAtendimento.VALOR_RETORNOPROGRAMADO){
+                if(this.formulario.controls['txtDescricao'].value){
+                    this.formulario.controls['txtDescricao'].setValue("RETORNAR LIGACAO - ");
+                }else{
+                    let textoProgramado = this.formulario.controls['txtDescricao'].value;
+                    if(textoProgramado.substring(0, 19) != "RETORNAR LIGACAO - "){
+                        this.formulario.controls['txtDescricao'].setValue("RETORNAR LIGACAO - " + textoProgramado.substring(0, this.formulario.controls['txtDescricao'].value.length - 19));
+                    }
+                }
+                this.hbxObsDadosRetorno = true;
+            }else{
+                let textoProcurado = this.formulario.controls['txtDescricao'].value;
+                if(textoProcurado.substring(0, 19) == "RETORNAR LIGACAO - "){
+                    this.formulario.controls['txtDescricao'].setValue(textoProcurado.substring(19, textoProcurado.length));
+                }
+                this.hbxObsDadosRetorno = false
+            }
+            this.formulario.controls['txtDescricao'].markAsTouched();
+        }
     }
 
     async tecnico(){
