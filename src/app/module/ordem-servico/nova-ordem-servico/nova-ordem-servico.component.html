@@ -39,7 +39,8 @@
             <form class="col-md-8" [formGroup]="this.formulario"
                 (keydown.enter)="$event.preventDefault()">
                 <div class="row mt-2 col border-bottom">
-                    <h4>Cliente:</h4>
+                    <label for="">{{txtClientePendencia}}</label>
+                    <h4>Selecione o Cliente:</h4>
                 </div>
                 <div class="row">
                     <div class="col-md-2">
@@ -120,47 +121,50 @@
                             (change)="this.ckParceiro === 'N'? this.ckParceiro = 'S': this.ckParceiro = 'N'">
                     </div>
                 </div>
-                <!-- <div class="row mt-2" [hidden]="this.listaHistorico==undefined" style="overflow-x: auto;">
-                    <div class="col-md-12">
+                <div class="row mt-2" style="overflow-x: auto;">
+                    <div class="col-md-12" [hidden]="labelUltimoAtendimento">
                         <label>Último Atendimento Realizado:</label>
                     </div>
-                    <div class="col">
+                    <div class="col-md-12" [hidden]="mensagemUltimoAtendimento">
+                        <label>Não há último atendimento</label>
+                    </div>
+                    <div class="col" *ngIf="camposUltimoAtendimento">
                         <label class="col-12">O.S.:</label><br>
-                        <button class="col-12" *ngIf="this.listaHistorico!=undefined" type="text"
+                        <button class="col-12" *ngIf="btnOrdemdeServico" type="text"
                             (click)="this.carregarOS(this.listaHistorico.fkIdCodord); $event.preventDefault();"
                             (change)="this.ultimaOSAberta = -1" class="btn btn-block historico"
                             style="background-color: rgb(245, 245, 245) !important;">
-                            <i class="fa fa-folder-open-o" aria-hidden="true"></i> {{this.listaHistorico.fkIdCodord}}
+                            <i class="fa fa-folder-open-o" aria-hidden="true"></i> {{btnOrdemdeServicoLabel}}
                         </button>
                     </div>
-                    <div class="col">
+                    <div class="col" *ngIf="camposUltimoAtendimento">
                         <label class="col-12 fw-bolder">Código</label>
                         <small class="col-12" *ngIf="this.listaHistorico!=undefined">
-                            {{this.listaHistorico.fkIdVendedor}}</small>
+                            {{txtCodTecnicoUltimoAtendimento}}</small>
                     </div>
-                    <div class="col">
+                    <div class="col" *ngIf="camposUltimoAtendimento">
                         <label class="col-12 fw-bolder">Técnico</label>
                         <small class="col-12" *ngIf="this.listaHistorico!=undefined">
-                            {{this.listaHistorico.nomeTecnico}}
+                            {{txtTecnicoUltimoAtendimento}}
                         </small>
                     </div>
-                    <div class="col">
+                    <div class="col" *ngIf="camposUltimoAtendimento">
                         <label class="col-12 fw-bolder">Tipo Atendimento</label>
                         <small class="col-12" *ngIf="this.listaHistorico!=undefined">
-                            {{this.listaHistorico.tipoAtendimento | uppercase}}
+                            {{txtTipoAtendimentoUltimoAtendimento}}
                         </small>
                     </div>
-                    <div class="col">
+                    <div class="col" *ngIf="camposUltimoAtendimento">
                         <label class="col-12 fw-bolder">Data</label>
                         <small class="col-12" *ngIf="this.listaHistorico!=undefined">
-                            {{this.listaHistorico.dataInicio}}</small>
+                            {{lblDataUltimoAtendimento}}</small>
                     </div>
-                    <div class="col">
+                    <div class="col" *ngIf="camposUltimoAtendimento">
                         <label class="col-12 fw-bolder">Hora</label>
                         <small class="col-12" *ngIf="this.listaHistorico!=undefined">
-                            {{this.listaHistorico.horaInicio}}</small>
+                            {{lblHoraUltimoAtendimento}}</small>
                     </div>
-                </div> -->
+                </div>
                 <div class="row mt-2 col border-bottom">
                     <h4>Técnico:</h4>
                 </div>

@@ -38,6 +38,7 @@ import { ClienteLigacao } from 'src/app/model/web/cliente-ligacao';
 import { UsuarioFiltro } from 'src/app/model/web/usuario-filtro';
 import { UsuarioFiltroService } from 'src/app/service/web/usuario-filtro.service';
 import { ModalidadeAtendimentoService } from 'src/app/service/sgps/modalidade-atendimento.service';
+import { ModalidadeAtendimento } from 'src/app/model/sgps/modalidade-atendimento';
 
 @Component({
     selector: 'app-nova-ordem-servico',
@@ -54,13 +55,15 @@ export class NovaOrdemServicoComponent {
     _usuario = new Usuario;
     _usuarioAcao: UsuarioAcao[] = [];
     dataAtual = new Date();
+    cliente: Cliente = new Cliente();
+    clienteLigacaoClicado: ClienteLigacao = new ClienteLigacao();
 
 
     cmbCategoria = new Array();
     modalidadeAtendimento = new Array();
     cmbTecnico = new Array();
     
-    tipoDeAtendimento: Option[] = [
+    tipoDeAtendimento = [
         { value: "nenhum", label: "Nenhum" },
         { value: "telefone", label: "Telefone" },
         { value: "webChat", label: "WebChat" },
@@ -73,11 +76,27 @@ export class NovaOrdemServicoComponent {
     
 
     titulo: string = "";
+    txtClientePendencia: string = "";
+    btnOrdemdeServicoLabel: string = "";
+    txtCodTecnicoUltimoAtendimento: string = "";
+    txtTecnicoUltimoAtendimento: string = "";
+    txtTipoAtendimentoUltimoAtendimento: string = "";
+    lblDataUltimoAtendimento: string = "";
+    lblHoraUltimoAtendimento: string = "";
 
     visible: boolean = false;
     permiteListarClienteLigacao: boolean = false;
     isMonitorOperacoes: boolean = false;
     hbxObsDadosRetorno: boolean = false;
+    lblTecnicoAgendamentoExterno: boolean = false;
+    lblTecnicoAgendamentoAusente: boolean = false;
+    lblTecnicoAgendamentoInterno: boolean = false;
+    lblTecnicoAgendamentoDisponivel: boolean = false;
+    lblClienteInativo: boolean = false;
+    labelUltimoAtendimento: boolean = false;
+    camposUltimoAtendimento: boolean = false;
+    mensagemUltimoAtendimento: boolean = false;
+    btnOrdemdeServico: boolean = false;
 
     constructor(private _notificationService: NotificationService,
         private _usuarioStorage: UsuarioStorageService,
@@ -86,7 +105,7 @@ export class NovaOrdemServicoComponent {
         private _clienteService: ClienteService,
         private _tabVenService: TabVenService,
         private _listarCategorias: ListarSGPSService,
-        private _ticketHistorico: TicketHistoricoService,
+        private _ticketHistoricoService: TicketHistoricoService,
         private _utilitarioService: UtilitarioService,
         private _alertService: AlertService,
         private _motivoResultadoAlteracaoOSService: MotivoResultadoAlteracaoOSService,
@@ -135,9 +154,135 @@ export class NovaOrdemServicoComponent {
 
         this.tecnico();
         this.verificaTipoAtendimento();
+
+        if(this.cliente) {
+            this.listaInformacao(this.cliente); //parou aqui 
+            this.verificarModalidadeAtendimento();
+        }
     }
 
-    async verificaTipoAtendimento(){
+    private listaInformacao(cliente: Cliente){
+        if(this.cliente != null && this.cliente.cadcli.codcli10 != cliente.cadcli.codcli10){
+            if(this.clienteLigacaoClicado != null){
+                this.clienteLigacaoClicado.corLinha = false;
+            }
+            this.clienteLigacaoClicado = new ClienteLigacao();
+        }
+
+        this.cliente = cliente;
+        if( (cliente.sgscli.nomeempr.indexOf("- ADM") >= 0) && (cliente.sgscli.nomeempr != null) ){
+            this.txtClientePendencia = "Entrar em Contato com Administrativo";
+        } else {
+            this.txtClientePendencia = "";
+        }
+
+        this.formulario.controls['txtNome'].setValue(cliente.cadcli.nomefan10);
+        this.formulario.controls['txtRazao'].setValue(cliente.cadcli.razsoc10);
+        this.formulario.controls['txtCPF'].setValue(cliente.cadcli.cgccpf10);
+        this.formulario.controls['txtTecnicoResponsavel'].setValue(cliente.nomeResponsavel);
+        this.formulario.controls['txtParceiro'].setValue(cliente.parceiro);
+        this.formulario.controls['txtClassificacao'].setValue(cliente.classificacao);
+        this.formulario.controls['txtCodigoClienteSgsCli'].setValue(cliente.sgscli.empresa);
+        this.formulario.controls['txtCodigoClienteCadCli'].setValue(cliente.cadcli.codcli10);
+        this.formulario.controls['txtProdutos'].setValue(cliente.sgscli.produtos);
+        this.formulario.controls['txtParceiro2'].setValue(cliente.parceiro2);
+        this.formulario.controls['txtContato'].markAsTouched();
+
+        if ( cliente.situacao == "Inativo" ){	
+            this._alertService.questionYesNo(AlertConst.TITLE_WARNING,"Esse cliente esta com situação Inativa! Deseja abrir ordem de serviço?",() => this.clienteInativoCloseHandler("s"), () => this.clienteInativoCloseHandler("n")) 
+        } else {
+            this.lblClienteInativo = false; 
+        }
+
+        this.carregarDadosUltimoAtendimento();
+
+    }
+
+    private async carregarDadosUltimoAtendimento(){
+        try {
+            let res = await this._ticketHistoricoService.localizarUltimoHistoricoCliente(this.cliente.cadcli.codcli10)
+            let ultimoTicketHistorico: TicketHistorico = Object.assign(new TicketHistorico(), res.data.body);
+            this.labelUltimoAtendimento = true;
+            this.camposUltimoAtendimento = false;
+            this.mensagemUltimoAtendimento = true;
+            if(AmfUtil.validarResponse(res)){
+                this.labelUltimoAtendimento = true;
+                this.camposUltimoAtendimento = true;
+                if(!ultimoTicketHistorico){
+                    this.limparDadosUltimoAtendimento();
+                    return;
+                }
+                if(ultimoTicketHistorico.fkIdCodord > 0){
+                    this.btnOrdemdeServico = true;
+                    this.btnOrdemdeServicoLabel = ultimoTicketHistorico.fkIdCodord.toString();
+                }
+
+                this.txtCodTecnicoUltimoAtendimento = ultimoTicketHistorico.fkIdVendedor.toString();
+                this.txtTecnicoUltimoAtendimento = ultimoTicketHistorico.nomeTecnico;
+
+                for (let index = 0; index < this.tipoDeAtendimento.length; index++) {
+                    if (ultimoTicketHistorico.tipoAtendimento == this.tipoDeAtendimento[index].value) {
+                        this.txtTipoAtendimentoUltimoAtendimento = this.tipoDeAtendimento[index].label;
+                        break;
+                    }
+                }
+                this.lblDataUltimoAtendimento = DateField.dateFormat("DD/MM/YY",ultimoTicketHistorico.dataInicio);
+                this.lblHoraUltimoAtendimento = ultimoTicketHistorico.horaInicio;
+            }
+        } catch (error: any) {
+            console.error(error)
+            this._notificationService.error(AlertConst.TITLE_DEFAULT,error.message); 
+        }
+    }
+
+    private limparDadosUltimoAtendimento(){
+        this.txtCodTecnicoUltimoAtendimento = "";
+        this.txtTecnicoUltimoAtendimento = "";
+        this.txtTipoAtendimentoUltimoAtendimento = "";
+        this.lblDataUltimoAtendimento = "";
+        this.lblHoraUltimoAtendimento = "";
+    }
+
+    private clienteInativoCloseHandler(opcao: string){
+        if (opcao == "s"){
+            this.lblTecnicoAgendamentoExterno = false;
+            this.lblTecnicoAgendamentoAusente = false;
+            this.lblTecnicoAgendamentoInterno = false;
+            this.lblTecnicoAgendamentoDisponivel = false;
+            this.lblClienteInativo = true;
+        }
+        else
+        {
+            this.cliente = new Cliente;
+            this.formulario.controls['txtNome'].setValue(this.cliente.cadcli.nomefan10);
+            this.formulario.controls['txtRazao'].setValue(this.cliente.cadcli.razsoc10);
+            this.formulario.controls['txtCPF'].setValue(this.cliente.cadcli.cgccpf10);
+            this.formulario.controls['txtTecnicoResponsavel'].setValue(this.cliente.nomeResponsavel);
+            this.formulario.controls['txtParceiro'].setValue(this.cliente.parceiro);
+            this.formulario.controls['txtClassificacao'].setValue(this.cliente.classificacao);
+            this.formulario.controls['txtCodigoClienteSgsCli'].setValue('');
+            this.formulario.controls['txtCodigoClienteCadCli'].setValue('');
+            this.formulario.controls['txtProdutos'].setValue(this.cliente.sgscli.produtos);
+            this.formulario.controls['txtParceiro2'].setValue(this.cliente.parceiro2);
+            this.formulario.controls['txtNome'].markAsTouched();
+            this.lblClienteInativo = false;
+        }
+    }
+
+    private verificarModalidadeAtendimento(){
+        for (let index = 0; index < this.modalidadeAtendimento.length; index++) {
+            let modalidade = this.modalidadeAtendimento[index]
+            if(modalidade.codigo == this.cliente.sgscli.tipatend && (modalidade.atendimento == "C" || modalidade.atendimento == "R")){
+                this.abrirAviso(this.cliente.sgscli.empresa, this.cliente.cadcli.codcli10, modalidade)
+            }
+        }
+    }
+
+    private abrirAviso(mpresa: Number, cadcli: Number, modalidade: ModalidadeAtendimento){
+        // parou aqui
+    }
+
+    private async verificaTipoAtendimento(){
         if(this.formulario.controls['cmbTipoAtendimento'].value){
             if(this.formulario.controls['cmbTipoAtendimento'].value == TipoAtendimento.VALOR_RETORNO){
                 if(this.formulario.controls['txtDescricao'].value){
@@ -171,7 +316,7 @@ export class NovaOrdemServicoComponent {
         }
     }
 
-    async tecnico(){
+    private async tecnico(){
         try {
             let filtros = new Array();
             filtros.push(new Filtro( FiltroConst.TABVEN_DATA_SITUACAO, "null" ));
@@ -186,7 +331,7 @@ export class NovaOrdemServicoComponent {
         }
     }
 
-    async listarAgregado(){
+    private async listarAgregado(){
         try {
             let res = await this._ordemServicoService.listarAgregado();
             if(AmfUtil.validarResponse(res)){
@@ -201,7 +346,7 @@ export class NovaOrdemServicoComponent {
     }
 
 
-    async listarModalidadeAtendimentoCliente(){
+    private async listarModalidadeAtendimentoCliente(){
         try {
             let res = await this._modalidadeAtendimentoService.listar()
             if(AmfUtil.validarResponse(res)){
@@ -213,7 +358,7 @@ export class NovaOrdemServicoComponent {
         }
     }
 
-    async formularioBuilder() {
+    private async formularioBuilder() {
         let data = await (await this._utilitarioService.dataAtual('YYYY-MM-DD')).data.body;
         this.dataAtual = data;
         this.formulario = new FormGroup({
