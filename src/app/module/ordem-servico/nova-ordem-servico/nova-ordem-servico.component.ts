@@ -39,6 +39,9 @@ import { UsuarioFiltro } from 'src/app/model/web/usuario-filtro';
 import { UsuarioFiltroService } from 'src/app/service/web/usuario-filtro.service';
 import { ModalidadeAtendimentoService } from 'src/app/service/sgps/modalidade-atendimento.service';
 import { ModalidadeAtendimento } from 'src/app/model/sgps/modalidade-atendimento';
+import { Parametro } from 'src/app/model/web/parametro';
+import { ParametroStorageService } from 'src/app/storage/web/parametro-storage.service';
+import { ParametroConst } from 'src/app/const/parametro-const';
 
 @Component({
     selector: 'app-nova-ordem-servico',
@@ -57,11 +60,13 @@ export class NovaOrdemServicoComponent {
     dataAtual = new Date();
     cliente: Cliente = new Cliente();
     clienteLigacaoClicado: ClienteLigacao = new ClienteLigacao();
+    _parametro: Parametro[] = [];
 
 
     cmbCategoria = new Array();
     modalidadeAtendimento = new Array();
     cmbTecnico = new Array();
+    gdDados = new Array();
     
     tipoDeAtendimento = [
         { value: "nenhum", label: "Nenhum" },
@@ -83,6 +88,7 @@ export class NovaOrdemServicoComponent {
     txtTipoAtendimentoUltimoAtendimento: string = "";
     lblDataUltimoAtendimento: string = "";
     lblHoraUltimoAtendimento: string = "";
+    btnMostraOcultaListagem: string = "";
 
     visible: boolean = false;
     permiteListarClienteLigacao: boolean = false;
@@ -97,6 +103,7 @@ export class NovaOrdemServicoComponent {
     camposUltimoAtendimento: boolean = false;
     mensagemUltimoAtendimento: boolean = false;
     btnOrdemdeServico: boolean = false;
+    hbLigacaoCliente: boolean = false;
 
     constructor(private _notificationService: NotificationService,
         private _usuarioStorage: UsuarioStorageService,
@@ -112,10 +119,12 @@ export class NovaOrdemServicoComponent {
         private _homeComponent: HomeComponent,
         private _usuarioAcaoStorageService: UsuarioAcaoStorageService,
         private _usuarioFiltroService: UsuarioFiltroService,
-        private _modalidadeAtendimentoService: ModalidadeAtendimentoService) {
+        private _modalidadeAtendimentoService: ModalidadeAtendimentoService,
+        private _parametroStorageService: ParametroStorageService) {
         this.formularioBuilder();
         this._usuario = Object.assign(new Usuario(), this._usuarioStorage.get());
         this._usuarioAcao = Object.assign(new Array(), this._usuarioAcaoStorageService.get());
+        this._parametro = Object.assign(new Parametro(), this._parametroStorageService.get());
     }
 
     async open() {
@@ -156,8 +165,65 @@ export class NovaOrdemServicoComponent {
         this.verificaTipoAtendimento();
 
         if(this.cliente) {
-            this.listaInformacao(this.cliente); //parou aqui 
+            this.listaInformacao(this.cliente);
             this.verificarModalidadeAtendimento();
+        }
+
+        let parametro = this._parametro.find((parametro) => parametro.nomeParametro == ParametroConst.PARAMETRO_TEMPO_ATUALIZACAO_LISTAGEM_TELEFONE) || new Parametro;
+        let tempoAtualizacaoListagemTelefone: any = parametro.valorParametro;
+
+        if(this.permiteListarClienteLigacao){
+            if ( tempoAtualizacaoListagemTelefone == "0") {
+                this.permiteListarClienteLigacao = false;
+                this._alertService.message("Parâmetro não definido!", "O parâmetro de Tempo para atualizar listagem de telefones não foi definido!");
+            } else {
+                setTimeout(() => {
+                    this.listarClienteLigacao();
+                },tempoAtualizacaoListagemTelefone * 1000);
+                
+                this.ocultarVisualizarLigacaoCliente();
+            }
+        }
+    }
+
+    private ocultarVisualizarLigacaoCliente(){
+        if( this.hbLigacaoCliente ) {
+            this.hbLigacaoCliente = false;
+            timerDesliga();
+            btnMostraOcultaListagem.label = "Mostrar Listagem";
+            this.width = 940;
+        }else{
+            hbLigacaoCliente.visible = true;
+            hbLigacaoCliente.includeInLayout = true;
+            timerLiga();
+            btnMostraOcultaListagem.label = "Ocultar Listagem";
+            this.width = 1200;
+        }
+    }
+
+    private async listarClienteLigacao(){
+        try {
+            let res = await this._clienteLigacaoService.listar([]);
+            if(AmfUtil.validarResponse(res)){
+                if(this.clienteLigacaoClicado == null){
+                    this.gdDados = Object.assign(new Array(), res.data.body) 
+                }else{
+                    this.gdDados = new Array();
+                    this.gdDados.push(this.clienteLigacaoClicado);
+                    
+                    let dadosTemp  =  Object.assign(new Array(), res.data.body) 
+                    for(let i:number = 0; i < dadosTemp.length; i++){
+                        if(new ClienteLigacao(dadosTemp[i]).telefone == this.clienteLigacaoClicado.telefone){
+                            dadosTemp.splice(i, 1)
+                        }
+                    }
+                    
+                    this.gdDados.push(dadosTemp)
+                }
+            }
+        } catch (error: any) {
+            console.error(error)
+            this._notificationService.error(AlertConst.TITLE_DEFAULT,error.message); 
         }
     }
 

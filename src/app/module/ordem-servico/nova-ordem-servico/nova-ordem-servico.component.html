@@ -26,7 +26,7 @@
                             <th> CPF\CNPJ</th>
                         </thead>
                         <tbody >
-                            <tr *ngFor="let row of clienteLigacao; let i = index" (dblclick)="onActivate(row)">
+                            <tr *ngFor="let row of gdDados; let i = index" (dblclick)="onActivate(row)">
                                 <td class="ellipsisText" ><small title="{{ row.telefone | telefoneMascara }}">{{ row.telefone | telefoneMascara }}</small></td>
                                 <td class="ellipsisText"><small title="{{ row.nomeFantasia }}">{{ row.nomeFantasia }}</small></td>
                                 <td class="ellipsisText"><small title="{{ row.cpfCnpj | cpfMascara}}">{{ row.cpfCnpj | cpfMascara}}</small></td>
@@ -255,6 +255,9 @@
                 <button class="btn btn-danger condensed-alinhado col-md-3" type="button" value="Salvar"
                     (click)="closed()">
                     <i class="icofont icofont-close-circled"></i> Cancelar</button>
+                <button class="btn btn-primary condensed-alinhado col-md-3" type="button" value="ocultar"
+                    (click)="ocultarVisualizarLigacaoCliente()">
+                    <i class="icofont icofont-arrow-right" style="color: green;"></i> {{btnMostraOcultaListagem}}</button>
             </div>
     </div>
 </app-card>
