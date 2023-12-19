@@ -61,6 +61,7 @@ export class NovaOrdemServicoComponent {
     cliente: Cliente = new Cliente();
     clienteLigacaoClicado: ClienteLigacao = new ClienteLigacao();
     _parametro: Parametro[] = [];
+    
 
 
     cmbCategoria = new Array();
@@ -104,6 +105,9 @@ export class NovaOrdemServicoComponent {
     mensagemUltimoAtendimento: boolean = false;
     btnOrdemdeServico: boolean = false;
     hbLigacaoCliente: boolean = false;
+
+    timerAtualizarListagem: any;
+    tempoAtualizacaoListagemTelefone: string = "";
 
     constructor(private _notificationService: NotificationService,
         private _usuarioStorage: UsuarioStorageService,
@@ -170,34 +174,76 @@ export class NovaOrdemServicoComponent {
         }
 
         let parametro = this._parametro.find((parametro) => parametro.nomeParametro == ParametroConst.PARAMETRO_TEMPO_ATUALIZACAO_LISTAGEM_TELEFONE) || new Parametro;
-        let tempoAtualizacaoListagemTelefone: any = parametro.valorParametro;
+        this.tempoAtualizacaoListagemTelefone = parametro.valorParametro;
 
         if(this.permiteListarClienteLigacao){
-            if ( tempoAtualizacaoListagemTelefone == "0") {
+            if ( this.tempoAtualizacaoListagemTelefone == "0") {
                 this.permiteListarClienteLigacao = false;
                 this._alertService.message("Parâmetro não definido!", "O parâmetro de Tempo para atualizar listagem de telefones não foi definido!");
             } else {
-                setTimeout(() => {
-                    this.listarClienteLigacao();
-                },tempoAtualizacaoListagemTelefone * 1000);
-                
+                this.iniciarIterval();                
                 this.ocultarVisualizarLigacaoCliente();
             }
         }
     }
 
+    private async buscarDataHoraServidor(){
+        try {
+            let res = await this._utilitarioService.dataHoraAtual()
+            if(AmfUtil.validarResponse(res)){
+                this.dataAtual = res.data.body;
+            }
+
+            this.listarAgendamentosAtuais();
+        } catch (error: any) {
+            console.error(error)
+            this._notificationService.error(AlertConst.TITLE_DEFAULT,error.message); 
+        }
+    }
+
+    private listarAgendamentosAtuais(){
+        // parou aqui
+    }
+
+    private resultadoBuscaCliente(cliente: Cliente): boolean{
+        this.listaInformacao(cliente)
+        this.verificarModalidadeAtendimento()
+        this.formulario.controls['txtContato'].markAsTouched()
+        return true;
+    }
+
+    private iniciarIterval(){
+        this.timerAtualizarListagem = setInterval(() => {
+            this.listarClienteLigacao();
+        },Number(this.tempoAtualizacaoListagemTelefone) * 1000);
+    }
+
     private ocultarVisualizarLigacaoCliente(){
         if( this.hbLigacaoCliente ) {
             this.hbLigacaoCliente = false;
-            timerDesliga();
-            btnMostraOcultaListagem.label = "Mostrar Listagem";
-            this.width = 940;
+            this.timerDesliga();
+            this.btnMostraOcultaListagem = "Mostrar Listagem";
         }else{
-            hbLigacaoCliente.visible = true;
-            hbLigacaoCliente.includeInLayout = true;
-            timerLiga();
-            btnMostraOcultaListagem.label = "Ocultar Listagem";
-            this.width = 1200;
+            this.hbLigacaoCliente = true;
+            this.timerDesliga();
+            this.btnMostraOcultaListagem = "Ocultar Listagem";
+        }
+    }
+
+    private fechar(){
+        this.timerDesliga()
+    }
+
+    private timerLigado(){
+        if (this.timerAtualizarListagem) {
+            this.listarClienteLigacao();
+            this.iniciarIterval();
+        }
+    }
+
+    private timerDesliga(){
+        if(this.timerAtualizarListagem){
+            clearInterval(this.timerAtualizarListagem);
         }
     }
 
