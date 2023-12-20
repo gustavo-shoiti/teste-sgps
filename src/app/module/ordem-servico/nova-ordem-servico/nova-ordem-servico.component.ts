@@ -42,6 +42,8 @@ import { ModalidadeAtendimento } from 'src/app/model/sgps/modalidade-atendimento
 import { Parametro } from 'src/app/model/web/parametro';
 import { ParametroStorageService } from 'src/app/storage/web/parametro-storage.service';
 import { ParametroConst } from 'src/app/const/parametro-const';
+import { AgendamentoGeralSuporteService } from 'src/app/service/web/agendamento-geral-suporte.service';
+import { AtividadeGeral } from 'src/app/model/web/atividade-geral';
 
 @Component({
     selector: 'app-nova-ordem-servico',
@@ -61,8 +63,6 @@ export class NovaOrdemServicoComponent {
     cliente: Cliente = new Cliente();
     clienteLigacaoClicado: ClienteLigacao = new ClienteLigacao();
     _parametro: Parametro[] = [];
-    
-
 
     cmbCategoria = new Array();
     modalidadeAtendimento = new Array();
@@ -80,7 +80,6 @@ export class NovaOrdemServicoComponent {
 
     ];
     
-
     titulo: string = "";
     txtClientePendencia: string = "";
     btnOrdemdeServicoLabel: string = "";
@@ -90,6 +89,8 @@ export class NovaOrdemServicoComponent {
     lblDataUltimoAtendimento: string = "";
     lblHoraUltimoAtendimento: string = "";
     btnMostraOcultaListagem: string = "";
+    cmbTecnicoModel: string = "";
+    horaFimAtualServidor: string = "";
 
     visible: boolean = false;
     permiteListarClienteLigacao: boolean = false;
@@ -107,7 +108,11 @@ export class NovaOrdemServicoComponent {
     hbLigacaoCliente: boolean = false;
 
     timerAtualizarListagem: any;
+    
+    //parametros
     tempoAtualizacaoListagemTelefone: string = "";
+    idAgendamentoAtendimento: string = "";
+    idAgendamentoPlantao: string = "";
 
     constructor(private _notificationService: NotificationService,
         private _usuarioStorage: UsuarioStorageService,
@@ -124,7 +129,8 @@ export class NovaOrdemServicoComponent {
         private _usuarioAcaoStorageService: UsuarioAcaoStorageService,
         private _usuarioFiltroService: UsuarioFiltroService,
         private _modalidadeAtendimentoService: ModalidadeAtendimentoService,
-        private _parametroStorageService: ParametroStorageService) {
+        private _parametroStorageService: ParametroStorageService,
+        private _agendamentoGeralSuporteService: AgendamentoGeralSuporteService) {
         this.formularioBuilder();
         this._usuario = Object.assign(new Usuario(), this._usuarioStorage.get());
         this._usuarioAcao = Object.assign(new Array(), this._usuarioAcaoStorageService.get());
@@ -187,6 +193,10 @@ export class NovaOrdemServicoComponent {
         }
     }
 
+    private async salvar(){
+        
+    }
+
     private async buscarDataHoraServidor(){
         try {
             let res = await this._utilitarioService.dataHoraAtual()
@@ -201,8 +211,98 @@ export class NovaOrdemServicoComponent {
         }
     }
 
-    private listarAgendamentosAtuais(){
-        // parou aqui
+    private async listarAgendamentosAtuais(){
+        let filtroTecnico = new Filtro(FiltroConst.AGENDAMENTO_TECNICO_FK_ID_TECNICO, this.formulario.controls['cmbTecnico'].value )
+        let filtroIntervalo = new Array()
+        filtroIntervalo.push( this.dataAtual )
+        filtroIntervalo.push( this.dataAtual )
+        filtroIntervalo.push( this.dataAtual )
+        filtroIntervalo.push( this.dataAtual )
+        let filtroDataIntervalo = new Filtro(FiltroConst.AGENDAMENTO_TECNICO_INTERVALO, filtroIntervalo.toString().replace( /,/gi, FiltroConst.SEPARADOR_VALORES_FILTRO ));
+        
+        let filtros = new Array();
+        filtros.push(filtroTecnico);
+        filtros.push(filtroDataIntervalo);
+
+        let tecnico = this.cmbTecnico.find(t => t.codigo == this.formulario.controls['cmbTecnico'].value);
+
+        try {
+            let res = await this._agendamentoGeralSuporteService.listar(filtros);
+            if(AmfUtil.validarResponse(res)){
+                let agendamentos = Object.assign(new Array(), res.data.body);
+                if(agendamentos.length > 0){
+                    if(agendamentos[0].tipoAgendamentoTecnico.notificacaoTransfAbertura == "S"){
+                        this._alertService.questionYesNo(AlertConst.TITLE_WARNING, "O usuário " + tecnico.nome + " está com agendamento " + agendamentos.getItemAt( 0 ).atividadeGeral.nome + ". Deseja transferir/abrir O.S ?", this, () => {
+                            this.formulario.controls['cmbTecnico'].setValue(""); 
+                            this.formulario.controls['cmbTecnico'].markAsTouched();
+                        })
+                    }
+                    let parametroidAgendamentoAtendimento = this._parametro.find((parametro) => parametro.nomeParametro == ParametroConst.PARAMETRO_AGENDAMENTO_ATENDIMENTO) || new Parametro;
+                    this.idAgendamentoAtendimento = parametroidAgendamentoAtendimento.valorParametro;
+                    
+                    let parametroidAgendamentoPlantao = this._parametro.find((parametro) => parametro.nomeParametro == ParametroConst.PARAMETRO_AGENDAMENTO_PLANTAO) || new Parametro;
+                    this.idAgendamentoPlantao = parametroidAgendamentoPlantao.valorParametro;
+
+                    if( agendamentos[0].atividadeGeral.id.toString() == this.idAgendamentoAtendimento || agendamentos.getItemAt( 0 ).atividadeGeral.id.toString() == this.idAgendamentoPlantao ) {
+                        this.lblTecnicoAgendamentoExterno = false;
+                        this.lblTecnicoAgendamentoAusente = false;
+                        this.lblTecnicoAgendamentoInterno = false;
+                        this.lblTecnicoAgendamentoDisponivel = true;
+                        this.lblClienteInativo = false;
+                        return;
+                    }
+
+                    switch( agendamentos.getItemAt( 0 ).atividadeGeral.tipoAgendamento ) {
+							
+                        case AtividadeGeral.INTERNO:
+                            this.lblTecnicoAgendamentoExterno = false;
+                            this.lblTecnicoAgendamentoAusente = false;
+                            this.lblTecnicoAgendamentoDisponivel = false;
+                            this.lblTecnicoAgendamentoInterno = true;
+                            this.lblClienteInativo = false;
+                            break;
+                        
+                        case AtividadeGeral.EXTERNO:
+                            this.lblTecnicoAgendamentoAusente = false;
+                            this.lblTecnicoAgendamentoInterno = false;
+                            this.lblTecnicoAgendamentoDisponivel = false;
+                            this.lblTecnicoAgendamentoExterno = true;
+                            this.lblClienteInativo = false;
+                            break;
+                        
+                        case AtividadeGeral.AUSENTE:
+                            this.lblTecnicoAgendamentoExterno = false;
+                            this.lblTecnicoAgendamentoInterno = false;
+                            this.lblTecnicoAgendamentoDisponivel = false;
+                            this.lblTecnicoAgendamentoAusente = true;
+                            this.lblClienteInativo = false;
+                            break;
+                    }
+                } else {
+                    this.lblTecnicoAgendamentoExterno = false;
+                    this.lblTecnicoAgendamentoInterno = false;
+                    this.lblTecnicoAgendamentoAusente = false;
+                    this.lblTecnicoAgendamentoDisponivel = false;
+                }
+
+                this.horaAtualServidor();
+            }
+        } catch (error: any) {
+            console.error(error)
+            this._notificationService.error(AlertConst.TITLE_DEFAULT,error.message); 
+        }
+    }
+
+    private async horaAtualServidor(){
+        try {
+            let res = await this._utilitarioService.horarioAtual("HHMM");
+            if(AmfUtil.validarResponse(res)){
+                this.horaFimAtualServidor = res.data.body;
+            }
+        } catch (error: any) {
+            console.error(error)
+            this._notificationService.error(AlertConst.TITLE_DEFAULT,error.message); 
+        }
     }
 
     private resultadoBuscaCliente(cliente: Cliente): boolean{
