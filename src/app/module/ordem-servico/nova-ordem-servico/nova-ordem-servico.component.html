@@ -117,7 +117,7 @@
                     <div class="col-md-3 ">
                         <label class="col-12 condensed-alinhado text-white"></label>
                         <label class="condensed-alinhado">Distribuidor</label>
-                        <input type="checkbox" formGroupName="ckParceiro" class="condensed-alinhado"
+                        <input type="checkbox" formControlName="ckParceiro" class="condensed-alinhado"
                             (change)="this.ckParceiro === 'N'? this.ckParceiro = 'S': this.ckParceiro = 'N'">
                     </div>
                 </div>
@@ -217,14 +217,14 @@
                             class="form-control form-control-sm condensed" />
                     </div>
                 </div>
-                <div class="row" *ngIf="this.categoriaComMotivo == true">
+                <div class="row" *ngIf="hbxMotivoAlteracao">
                     <div class="col-md-12">
                         <label class="condensed">Motivo da Alteração</label>
                         <input formControlName="txtAlteracao" type="text"
                             class="form-control form-control-sm condensed" />
                     </div>
                 </div>
-                <div class="row" *ngIf="this.categoriaComMotivo == true">
+                <div class="row" *ngIf="hbxResultadoAlteracao">
                     <div class="col-md-12">
                         <label class="condensed">Resultado da Alteração</label>
                         <input formControlName="txtResultado" type="text"
@@ -236,9 +236,9 @@
     </div>
     <div class="app-card-footer row">
             <div class="col-md-6 row">
-                <button class="col-auto border-0" type="text" (click)="this.carregarOS(ultimaOSAberta)"
+                <button *ngif="lnkBtnTicket" class="col-auto border-0" type="text" (click)="this.carregarOS(ultimaOSAberta)"
                     style="background-color: transparent;">
-                    O.S: {{this.ultimaOSAberta}}
+                    {{lnkBtnTicketText}}
                 </button>
                 <label class="col-auto condensed-alinhado" [ngClass]="this.situacao?
                 this.situacao=='Inativo'?'text-danger':'text-primary':'text-white'" *ngIf="situacao!=''">
@@ -246,7 +246,7 @@
                 </label>
             </div>
             <div class="col-md-6 row justify-content-end">
-                <button *ngIf="this.formulario" class="btn btn-primary condensed-alinhado col-md-3" type="button"
+                <button *ngIf="btnSalvar" class="btn btn-primary condensed-alinhado col-md-3" type="button"
                     value="Abrir O.S"
                     [disabled]="!this.formulario.valid || (this.tipoAtendimentoRetornoProgramado == true && this.dataAtual > this.formulario.controls['tecData'].value)"
                     [ngClass]="this.formulario.invalid ? 'disabled' : ''" (click)="salvar()">

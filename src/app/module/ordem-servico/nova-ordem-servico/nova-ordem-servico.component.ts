@@ -44,6 +44,9 @@ import { ParametroStorageService } from 'src/app/storage/web/parametro-storage.s
 import { ParametroConst } from 'src/app/const/parametro-const';
 import { AgendamentoGeralSuporteService } from 'src/app/service/web/agendamento-geral-suporte.service';
 import { AtividadeGeral } from 'src/app/model/web/atividade-geral';
+import { ResponseAmf } from 'src/app/model/shared/response-amf';
+import { NotificacaoGlobo } from 'src/app/model/web/notificacao-globo';
+import { NotificacaoGloboService } from 'src/app/service/web/notificacao-globo.service';
 
 @Component({
     selector: 'app-nova-ordem-servico',
@@ -61,8 +64,13 @@ export class NovaOrdemServicoComponent {
     _usuarioAcao: UsuarioAcao[] = [];
     dataAtual = new Date();
     cliente: Cliente = new Cliente();
-    clienteLigacaoClicado: ClienteLigacao = new ClienteLigacao();
+    clienteLigacaoClicado: ClienteLigacao | null = null;
     _parametro: Parametro[] = [];
+    ordemServico: OrdemServico = new OrdemServico();
+    suptec: Suptec = new Suptec();
+    protec: Protec = new Protec();
+    motivoResultadoAlteracaoOS : MotivoResultadoAlteracaoOS = new MotivoResultadoAlteracaoOS();
+    notificacaoGlobo : NotificacaoGlobo = new NotificacaoGlobo();
 
     cmbCategoria = new Array();
     modalidadeAtendimento = new Array();
@@ -91,6 +99,7 @@ export class NovaOrdemServicoComponent {
     btnMostraOcultaListagem: string = "";
     cmbTecnicoModel: string = "";
     horaFimAtualServidor: string = "";
+    lnkBtnTicketText: string = "";
 
     visible: boolean = false;
     permiteListarClienteLigacao: boolean = false;
@@ -106,6 +115,12 @@ export class NovaOrdemServicoComponent {
     mensagemUltimoAtendimento: boolean = false;
     btnOrdemdeServico: boolean = false;
     hbLigacaoCliente: boolean = false;
+    lnkBtnTicket: boolean = false;
+    btnSalvar: boolean = false;
+    hbxMotivoAlteracao: boolean = false;
+    hbxResultadoAlteracao: boolean = false;
+
+    codigoUltimaOSAberta: number = 0;
 
     timerAtualizarListagem: any;
     
@@ -115,6 +130,7 @@ export class NovaOrdemServicoComponent {
     idAgendamentoPlantao: string = "";
 
     constructor(private _notificationService: NotificationService,
+        private _notificacaoGloboService: NotificacaoGloboService,
         private _usuarioStorage: UsuarioStorageService,
         private _ordemServicoService: OrdemServicoService,
         private _clienteLigacaoService: ClienteLigacaoService,
@@ -194,7 +210,282 @@ export class NovaOrdemServicoComponent {
     }
 
     private async salvar(){
+
+        this.formulario.controls['txtNome'].markAsTouched();
+        if(this.formulario.controls['cmbTipoAtendimento'].value){
+            this.ordemServico.tipoAtendimento = this.formulario.controls['cmbTipoAtendimento'].value;
+        }else{
+            this.ordemServico.tipoAtendimento = TipoAtendimento.VALOR_NENHUM;
+        }
+
+        if(!this.validarCampo()){
+            return;
+        }
+
+        if( this.ordemServico.tipoAtendimento == TipoAtendimento.VALOR_RETORNOPROGRAMADO) {
+            if(!this.formulario.controls['dtDataRetorno'].value) {
+                this._notificationService.error(AlertConst.TITLE_DEFAULT, "Existem campos inválidos!")
+                this.formulario.controls['dtDataRetorno'].markAsTouched()
+                return;
+            } else if(!this.formulario.controls['txtHorarioRetorno'].value) {
+                this._notificationService.error(AlertConst.TITLE_DEFAULT, "Existem campos inválidos!")
+                this.formulario.controls['txtHorarioRetorno'].markAsTouched()
+                return;
+            } 
+        }
+
+        let dataRetorno: Date;
+        let dataHoje: Date;
+        dataRetorno = new Date(this.formulario.controls['dtDataRetorno'].value);
+        dataHoje = this.dataAtual;
+        if( dataRetorno <= dataHoje) {
+            this._notificationService.error(AlertConst.TITLE_DEFAULT, "Digite um horário de retorno posterior ao atual.");
+            this.formulario.controls['dtDataRetorno'].markAsTouched()
+            return;
+        }
+
+        this.formulario.controls['cmbTecnico'].markAsTouched()
+
+        if(!FunctionsUtil.verificarAcaoUsuarioComplemento(this.formulario.controls['cmbTecnico'].value, UsuarioAcaoConst.USUARIO_PASSAR_OS, this._usuario, this._usuarioAcao)){
+            this._notificationService.error(AlertConst.TITLE_DEFAULT, "Sem permissão de transferir O.S para usuario");
+            return;
+        }
+
+        if ( this.cliente == null || this.formulario.controls['txtCodigoClienteCadCli'].value != this.cliente.cadcli.codcli10.toString() ) {
+            this._notificationService.error(AlertConst.TITLE_DEFAULT, "O cliente digitado no campo Cód. Cadcli é diferente do cliente carregado. Faça a pesquisa novamente!");
+            return;
+        }
+
+        this.btnSalvar = false;        
+        this.suptec.codcli = Number( this.formulario.controls['txtCodigoClienteCadCli'].value );
+        this.suptec.contato = this.formulario.controls['txtContato'].value;
+        this.suptec.usuaber = this._usuario.login.toUpperCase().substring( 0, 10 );
         
+        if (this.formulario.controls['chkOSReclamacao'].value) {
+            this.suptec.codcat = 6;
+        }
+        
+        if ( this.formulario.controls['cmbCategoria'].value ) {
+            this.suptec.codcat = Number( this.formulario.controls['cmbCategoria'].value  );
+        }
+        
+        this.protec.tecnico = Number( this.formulario.controls['cmbTecnico'].value );
+        
+        
+        if( this.ordemServico.tipoAtendimento == TipoAtendimento.VALOR_RETORNO || this.ordemServico.tipoAtendimento == TipoAtendimento.VALOR_RETORNOPROGRAMADO ) {
+            this.suptec.codsitant = 9;
+        } else {
+            this.suptec.codsitant = 0;
+        }
+        
+        if( this.hbxMotivoAlteracao ){
+            
+            if ( !this.formulario.controls['txtAlteracao'].value ) {
+                this._alertService.message(AlertConst.TITLE_WARNING, "Motivo da Alteração é obrigatório para essa categoria")
+                this.formulario.controls['txtAlteracao'].markAsTouched();
+                return;
+            } else {
+                this.motivoResultadoAlteracaoOS.motivo = this.formulario.controls['txtAlteracao'].value;
+            }
+            
+            if ( !this.formulario.controls['txtResultado'].value ) {
+                this._alertService.message(AlertConst.TITLE_WARNING, "Resultado da Alteração é obrigatório para essa categoria")
+                this.formulario.controls['txtResultado'].markAsTouched();
+                return;
+            } else {
+                this.motivoResultadoAlteracaoOS.resultado = this.formulario.controls['txtResultado'].value;
+            }
+        }
+        
+        this.suptec.descricao1 = this.formulario.controls['txtDescricao'].value;
+        this.ordemServico.suptec = this.suptec;
+        this.ordemServico.protec = this.protec;
+        this.ordemServico.usuarioLogado = this._usuario.id;
+        this.ordemServico.contatoParceiro = this.formulario.controls['ckParceiro'].value ?? "N";
+        this.ordemServico.ultimoHistorico.dataRetornoProgramado = this.formulario.controls['dtDataRetorno'].value;
+        this.ordemServico.ultimoHistorico.horaRetornoProgramado = this.formulario.controls['txtHorarioRetorno'].value + ":00";
+        this.ordemServico.ultimoHistorico.observacao = this.formulario.controls['txtObservacao'].value;
+        this.ordemServico.salvoAutomatico = " TELA DE CADASTRO ";
+
+        try {
+            let res: any;
+            if(this.clienteLigacaoClicado){
+                res = await this._ordemServicoService.salvarComTelefone(this.ordemServico, this.clienteLigacaoClicado)
+                return;
+            }
+            res = await this._ordemServicoService.salvar(this.ordemServico)
+
+            this.onResultSalvar(res)
+
+        } catch (error: any) {
+            console.error(error)
+            this._notificationService.error(AlertConst.TITLE_DEFAULT,error.message); 
+        }
+    }
+
+    private async onResultSalvar(res: any){
+        this.clienteLigacaoClicado = null;
+        await this.salvarFiltro();
+
+        // if( telaAnterior != null ) {
+        //     this.fechar();
+            
+        //     if( telaAnterior is TelaCadastroPesquisaControleVisita ) {
+        //         var janelaControleVisita: TelaCadastroPesquisaControleVisita = telaAnterior as TelaCadastroPesquisaControleVisita;
+        //         janelaControleVisita.txtOS.text = event.result.id;
+        //     } else if( telaAnterior is TelaCadastroPesquisaSatisfacaoCliente ) {
+        //         var janelaSatisfacao: TelaCadastroPesquisaSatisfacaoCliente = telaAnterior as TelaCadastroPesquisaSatisfacaoCliente;
+        //         janelaSatisfacao.txtOrdemServico.text = event.result.id;
+        //         janelaSatisfacao.txtQuestao5.text = "O.S. sem descrição.";
+        //     } else if( telaAnterior is TelaCadastroPesquisaAtendimentoTelefonico ) {
+        //         var janelaAtendimentoTelefonico: TelaCadastroPesquisaAtendimentoTelefonico = telaAnterior as TelaCadastroPesquisaAtendimentoTelefonico;
+        //         janelaAtendimentoTelefonico.txtOrdemServicoPendencia.text = event.result.id;
+        //     } else if( telaAnterior is TelaCadastroControleVisita ){
+        //         var telaCadastroControleVisita: TelaCadastroControleVisita = telaAnterior as TelaCadastroControleVisita;
+        //         telaCadastroControleVisita.txtOrdemServico.text = event.result.id;
+        //     } else if( telaAnterior is TelaCadastroListagemChecklistProduto ) {
+        //         var telaCadastroListagemChecklistProduto: TelaCadastroListagemChecklistProduto  = telaAnterior as TelaCadastroListagemChecklistProduto;
+        //         telaCadastroListagemChecklistProduto.setOSRecemAberta = event.result as OrdemServico;
+        //     }
+            
+        //     return;
+        // }
+
+        this.lnkBtnTicket = true;
+        this.lnkBtnTicketText = "O.S: " + (res.data.body).id;
+        this.codigoUltimaOSAberta = (res.data.body).id;
+        
+        this.btnSalvar = true;
+        this.formulario.controls['txtNome'].markAsTouched();
+        
+        if( this.hbxMotivoAlteracao ){
+            this.motivoResultadoAlteracaoOS.fkIdOrdemServico = Number( (res.data.body).id );
+            await this.motivoResultadoOsAlterada()
+        }
+        
+        if (this.formulario.controls['cmbTipoAtendimento'].value == TipoAtendimento.VALOR_TELEFONE || this.formulario.controls['cmbTipoAtendimento'].value == TipoAtendimento.VALOR_WEBCHAT || this.formulario.controls['cmbTipoAtendimento'].value == TipoAtendimento.VALOR_SUPORTEREMOTO){
+                this.agendarTecnico();
+        }
+        
+        if (this._usuario.fkIdVendedor != this.formulario.controls['cmbTecnico'].value){
+            this.notificacaoGlobo.fkIdTecnicoOrigem = this._usuario.fkIdVendedor;
+            this.notificacaoGlobo.fkIdTecnicoDestino = this.formulario.controls['cmbTecnico'].value;
+            this.notificacaoGlobo.fkIdOrdemServico = (res.data.body).id;
+            
+            await this.salvarNotificacaoGlobo();
+        }
+        this.limparCampos();
+    }
+
+    private async salvarNotificacaoGlobo(){
+        try {
+            await this._notificacaoGloboService.novaNotificacao(this.notificacaoGlobo);
+         } catch (error: any) {
+            console.error(error)
+            this._notificationService.error(AlertConst.TITLE_DEFAULT,error.message); 
+        }
+
+    }
+
+    private async agendarTecnico(){
+        //parou aqui
+    }
+
+    private async motivoResultadoOsAlterada(){
+        try {
+            let res = await this._motivoResultadoAlteracaoOSService.salvar(this.motivoResultadoAlteracaoOS)
+            if(AmfUtil.validarResponse(res)){
+                this.limparCampos()
+            }
+        } catch (error: any) {
+            console.error(error)
+            this._notificationService.error(AlertConst.TITLE_DEFAULT,error.message); 
+        }
+    }
+
+    limparCampos() {
+        this.ordemServico = new OrdemServico();
+        this.suptec = new Suptec();
+        this.protec = new Protec();
+
+        this.formulario.reset();
+        this.hbxMotivoAlteracao = false
+        this.hbxResultadoAlteracao = false;
+
+        if( this.formulario.controls['cmbTipoAtendimento'].value && ( this.formulario.controls['cmbTipoAtendimento'].value == TipoAtendimento.VALOR_RETORNO || this.formulario.controls['cmbTipoAtendimento'].value == TipoAtendimento.VALOR_RETORNOPROGRAMADO )) {
+            this.formulario.controls['txtDescricao'].setValue("RETORNAR LIGACAO - ")
+        } else {
+            this.formulario.controls['txtDescricao'].setValue("")
+        }
+
+        this.lblTecnicoAgendamentoExterno = false;
+        this.lblTecnicoAgendamentoInterno = false;
+        this.lblTecnicoAgendamentoAusente = false;
+        this.lblClienteInativo = false;
+        
+        this.limparDadosUltimoAtendimento();
+    }
+
+    private async salvarFiltro(){
+        let usuarioFiltro: UsuarioFiltro = new UsuarioFiltro();
+        usuarioFiltro.fkIdWebUsuario = this._usuario.id;
+        usuarioFiltro.nomeTela = UsuarioFiltro.TELA_CADASTRO_ORDEM_SERVICO;
+        usuarioFiltro.nomeFiltro = UsuarioFiltro.TIPO_DE_ATENDIMENTO;
+        usuarioFiltro.valorFiltro =  this.formulario.controls['cmbTipoAtendimento'].value;
+
+        try {
+            let res = await this._usuarioFiltroService.salvar(usuarioFiltro);
+
+            if(AmfUtil.validarResponse(res)){
+                let filtros = new Array();
+                filtros.push(new Filtro( FiltroConst.USUARIO_FILTRO_ID_USUARIO, this._usuario.id.toString()));
+                this.listarFiltro(filtros)
+            }
+        } catch (error: any) {
+            console.error(error)
+            this._notificationService.error(AlertConst.TITLE_DEFAULT,error.message); 
+        }
+    }
+
+    private async listarFiltro(filtros: any[]){
+        try {
+            let res = await this._usuarioFiltroService.listar(filtros)
+            if(AmfUtil.validarResponse(res)){
+                this._usuario.filtros = Object.assign(new Array(), res.data.body)
+            }
+        } catch (error: any) {
+            console.error(error)
+            this._notificationService.error(AlertConst.TITLE_DEFAULT,error.message); 
+        }
+    }
+
+    private validarCampo(): boolean{
+        let formValue = this.formulario.value;
+        if(!formValue.txtCodigoClienteSgsCli.value || !formValue.txtCodigoClienteCadCli){
+            this._notificationService.warning(AlertConst.TITLE_WARNING, "Código do Cliente é campo Obrigatório.");
+            return false;
+        } else if(!formValue.txtNome){
+            this._notificationService.warning(AlertConst.TITLE_WARNING, "Nome Fantasia Inválido");
+            this.formulario.controls['txtNome'].markAsTouched()
+            return false;
+        }else if(!formValue.txtRazao){
+            this._notificationService.warning(AlertConst.TITLE_WARNING, "Razão Inválido");
+            this.formulario.controls['txtRazao'].markAsTouched()
+            return false;
+        }else if(!formValue.txtContato){
+            this._notificationService.warning(AlertConst.TITLE_WARNING, "Contato Inválido");
+            this.formulario.controls['txtContato'].markAsTouched()
+            return false;
+        }else if(!formValue.cmbTipoAtendimento){
+            this._notificationService.warning(AlertConst.TITLE_WARNING, "Tipo de Atendimento é campo Obrigatório");
+            this.formulario.controls['cmbTipoAtendimento'].markAsTouched()
+            return false;
+        }else if(!formValue.cmbTecnico){
+            this._notificationService.warning(AlertConst.TITLE_WARNING, "Técnico é um campo Obrigatorio");
+            this.formulario.controls['cmbTecnico'].markAsTouched()
+            return false;
+        }
+        return true;
     }
 
     private async buscarDataHoraServidor(){
