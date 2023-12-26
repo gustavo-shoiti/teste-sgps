@@ -118,7 +118,37 @@ export class MenuComponent {
             rotina: "MonitorDeOperacoes",
             item: "listar",
           },
-        }
+        },
+        {
+          state: "controle-visita",
+          short_label: "C",
+          name: "Controle de visita",
+          type: "sub",
+          children: [
+            {
+              state: "novo-controle-visita",
+              name: "Novo Controle de Visita",
+              type: "link",
+              permission: {
+                rotina: "ControleDeVisita",
+                item: "inserir",
+              },
+            },
+            // {
+            //   state: "controle-visitas",
+            //   name: "Controle de Visitas",
+            //   type: "link",
+            //   permission: {
+            //     rotina: "ControleDeVisita",
+            //     item: "listar",
+            //   },
+            // },
+          ],
+          permission: {
+            rotina: "",
+            item: "",
+          },
+        },
       ],
       permission: {
         rotina: "",
@@ -282,7 +312,7 @@ export class MenuComponent {
           },
         },
         {
-          state:"relatorios",
+          state: "relatorios",
           name: "Relatórios",
           type: "link",
           children: [],
@@ -337,100 +367,100 @@ export class MenuComponent {
       },
     },
     {
-    state: "sistema",
-    short_label: "S",
-    name: "Sistema",
-    type: "sub",
-    icon: "icofont icofont-world",
-    children: [
-      {
-        state: "versao-sgpsweb",
-        short_label: "VS",
-        name: "Sobre",
-        type: "link",
-        children: [],
-        permission: {
-          rotina: "",
-          item: "",
+      state: "sistema",
+      short_label: "S",
+      name: "Sistema",
+      type: "sub",
+      icon: "icofont icofont-world",
+      children: [
+        {
+          state: "versao-sgpsweb",
+          short_label: "VS",
+          name: "Sobre",
+          type: "link",
+          children: [],
+          permission: {
+            rotina: "",
+            item: "",
+          },
         },
-      },
-      {
-        state: "cadastro-parametro",
-        short_label: "CP",
-        name: "Parâmetros",
-        type: "link",
-        children: [],
-        permission: {
-          rotina: "Parametro",
-          item: "listar",
+        {
+          state: "cadastro-parametro",
+          short_label: "CP",
+          name: "Parâmetros",
+          type: "link",
+          children: [],
+          permission: {
+            rotina: "Parametro",
+            item: "listar",
+          },
         },
+        // {
+        //   state: "cadastro-parametro",
+        //   short_label: "CP",
+        //   name: "Parâmetros",
+        //   type: "link",
+        //   permission: {
+        //     rotina: "Parametro",
+        //     item: "listar",
+        //   },
+        // },
+        // {
+        //   state: "log-operacoes",
+        //   short_label: "LO",
+        //   name: "Log de Operações",
+        //   type: "link",
+        //   permission: {
+        //     rotina: "LogOperacoes",
+        //     item: "listar",
+        //   },
+        // },
+        // {
+        //   state: "trocar-equipe",
+        //   short_label: "VS",
+        //   name: "Trocar equipe",
+        //   type: "link",
+        //   permission: {
+        //     rotina: "",
+        //     item: "",
+        //   },
+        // },
+      ],
+      permission: {
+        rotina: "",
+        item: "",
       },
-      // {
-      //   state: "cadastro-parametro",
-      //   short_label: "CP",
-      //   name: "Parâmetros",
-      //   type: "link",
-      //   permission: {
-      //     rotina: "Parametro",
-      //     item: "listar",
-      //   },
-      // },
-      // {
-      //   state: "log-operacoes",
-      //   short_label: "LO",
-      //   name: "Log de Operações",
-      //   type: "link",
-      //   permission: {
-      //     rotina: "LogOperacoes",
-      //     item: "listar",
-      //   },
-      // },
-      // {
-      //   state: "trocar-equipe",
-      //   short_label: "VS",
-      //   name: "Trocar equipe",
-      //   type: "link",
-      //   permission: {
-      //     rotina: "",
-      //     item: "",
-      //   },
-      // },
-    ],
-    permission: {
-      rotina: "",
-      item: "",
     },
-  },
 
-];
+  ];
 
   _tokenCookie: TokenCookieService;
   usuario: Usuario = new Usuario;
-  childrens =  new Array();
+  childrens = new Array();
   permissoes = new Array<UsuarioPermissao>();
 
   _cad = new CardComponent;
 
   constructor(private home: HomeComponent,
-              private authService: AuthService,
-              private usuarioStorageService: UsuarioStorageService,
-              private _cookieService: CookieService){
+    private authService: AuthService,
+    private usuarioStorageService: UsuarioStorageService,
+    private _cookieService: CookieService) {
     this._tokenCookie = new TokenCookieService(this._cookieService);
     this.usuario = usuarioStorageService.get();
     this.permissoes = this.usuarioStorageService.get().permissoes;
     this.getPermissao();
   }
 
-  getMenu(): any[]{
+  getMenu(): any[] {
     return this.MENUITEMS;
   }
 
-  getIndexItemMenu(comp: any){
+  getIndexItemMenu(comp: any) {
     return this.MENUITEMS.indexOf(comp);
   }
 
-  open(tab: any, link: boolean = false){
-    if (link){
+  open(tab: any, link: boolean = false) {
+    if (link) {
       switch (tab.state) {
         case 'versao-sistema':
           this.home.versao.open()
@@ -455,58 +485,61 @@ export class MenuComponent {
           break;
         case 'lista-participantes-ata':
           this.home.listaParticipantesAta.open()
-        break;
+          break;
         case 'listar-projetos':
           this.home.listaProjetos.open()
-        break;
+          break;
         case 'novo-apontamento':
           this.home.apontamentoHoras.open()
-        break;
+          break;
         case 'novo-projeto':
           this.home.novoProjeto.open()
-        break;
+          break;
         case 'gerar-plano-projeto':
           this.home.gerarPlanoProjeto.open()
-        break;
+          break;
         case 'compilar-versao-harbour-melhorada':
           this.home.compilarVersaoHarbourMelhoradaComponent.open()
-        break;
+          break;
         case 'release-notes':
           this.home.releaseNotesComponent.open()
-        break;
+          break;
         case 'monitor-operacoes':
           this.home.monitorOperacoes.open()
-        break;
+          break;
         case 'relatorios':
           this.home.relatorioDesenvolvimento.open()
-        break;
+          break;
         case 'listagem-ordem-servico':
           this.home.listagemOrdemServico.open()
-        break;
+          break;
         case 'listar-ticket':
           this.home.listarTicket.open()
-        break;
+          break;
         case 'listagem-apontamento-falta':
           this.home.listarApontamentoFalta.open()
-        break;
+          break;
         case 'versao-sgpsweb':
           this.home.versaoSGPSWeb.open()
-         break;
+          break;
         case 'acao':
           this.home.acao.open()
-        break;
+          break;
         case 'tela-filtro-apontamento-projeto':
           this.home.filtroApontamentoProjeto.open()
-        break;
+          break;
         case 'cadastro-parametro':
           this.home.cadastroParametro.open()
-        break;
+          break;
         case 'filtro-abrir-os-projeto':
           this.home.telaFiltroAbrirOsProjeto.open()
-        break;
+          break;
         case 'alterar-senha':
           this.home.alterarSenha.open()
-        break;
+          break;
+        case 'novo-controle-visita':
+          this.home.openControleVisita()
+          break;
         default:
           break;
       }
@@ -530,12 +563,12 @@ export class MenuComponent {
         MENUITEMSPermissao.splice(i, 1);
       }
 
-      if(MENUITEMSPermissao[i].children.lenght == 0){
+      if (MENUITEMSPermissao[i].children.lenght == 0) {
         MENUITEMSPermissao[i].children.splice(i, 1);
 
       }
     });
-    this.MENUITEMS =  MENUITEMSPermissao
+    this.MENUITEMS = MENUITEMSPermissao
   }
 
   validaMenu(rotina: string, item: string) {
@@ -557,7 +590,7 @@ export class MenuComponent {
     }
   }
 
-  logOff(){
+  logOff() {
     this.authService.logOff()
   }
 }

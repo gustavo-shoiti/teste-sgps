@@ -17,15 +17,14 @@ import { Option } from 'src/app/model/shared/option';
 import { TableUtil } from 'src/app/util/table-util';
 import { Usuario } from 'src/app/model/web/usuario';
 import { Ticket } from 'src/app/model/trac/ticket';
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component } from '@angular/core';
 import { AmfUtil } from 'src/app/util/amf-util';
 import { Projeto } from 'src/app/model/web/projeto';
-import { Router } from '@angular/router';
-import { CardComponent } from 'src/app/shared/card/card.component';
 import { TicketChange } from 'src/app/model/trac/ticket-change';
 import { TracService } from 'src/app/service/web/trac.service';
 import { TicketService } from 'src/app/service/web/ticket.service';
 import { OrdemServicoService } from 'src/app/service/web/ordem-servico.service';
+import { AlertConst } from 'src/app/const/alert-const';
 
 @Component({
   selector: 'app-ata-sp1-sp2',
@@ -67,7 +66,7 @@ export class AtaSp1Sp2Component {
   ticketsComprometidosSp2 = new Array();
   totalDeOrdensDeServico: number = 0;
   totalDePontos: number = 0;
-  //ALTERAR!!!
+
   exibeComponenteEquipeQualidade: boolean = false;
   status: string = "";
   dataAtual: string = "";
@@ -450,6 +449,13 @@ export class AtaSp1Sp2Component {
     texto = texto + "\n\n";
     texto = texto + " * Critérios de Aceite:\n" + this.txtCriterioAceite + "\n\n";
     let urlItens: String = this._cmbMilestone.find(milestone => milestone.name == formulario.cmbMilestone).projeto.urlItensConfiguracao;
+    let equipe = this._cmbEquipe.find(equipe => equipe.id == formulario.cmbEquipe);
+
+    if(!equipe){
+      this._notificationService.error(AlertConst.TITLE_DEFAULT, "Equipe não selecionada");
+      return;
+    }
+
     if (formulario.cmbMilestone != null && formulario.cmbMilestone != "" && formulario.cmbEquipe != null && formulario.cmbEquipe != "") {
       let QUANT_CHARS_REVISAO_GIT: number = 40;
       let queryString: string = "@";
@@ -459,13 +465,13 @@ export class AtaSp1Sp2Component {
       if (formulario.cmbEquipe == 1 || formulario.cmbEquipe == 10 || formulario.cmbEquipe == 15 || formulario.cmbEquipe == 16) {
         switch (formulario.cmbSprint.toString()) {
           case "1":
-            texto = texto + " * Revisão do Escopo do Projeto: [" + urlItens + "/blob/" + formulario.txtRevisaoDoEscopo + "/Escopo" + formulario.cmbEquipe.descricao + ".html" + " Escopo de Projeto Revisado]\n\n";
+            texto = texto + " * Revisão do Escopo do Projeto: [" + urlItens + "/blob/" + formulario.txtRevisaoDoEscopo + "/Escopo" + equipe.descricao + ".html" + " Escopo de Projeto Revisado]\n\n";
             break;
         }
       } else {
         switch (formulario.cmbSprint.toString()) {
           case "1":
-            texto = texto + " * Revisão do Escopo do Projeto: [" + urlItens + "/Escopo" + formulario.cmbEquipe.descricao + ".html" + queryString + formulario.txtRevisaoDoEscopo + " Escopo de Projeto Revisado]\n\n"
+            texto = texto + " * Revisão do Escopo do Projeto: [" + urlItens + "/Escopo" + equipe.descricao + ".html" + queryString + formulario.txtRevisaoDoEscopo + " Escopo de Projeto Revisado]\n\n"
             break;
         }
       }

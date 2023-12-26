@@ -85,6 +85,9 @@ import { TelaListagemAbrirOsProjetoComponent } from '../module/desenvolvimento/p
 import { AlterarSenhaComponent } from '../module/geral/usuarios/alterar-senha/alterar-senha.component';
 import { OpcoesMonitorComponent } from '../module/suporte/monitor-operacoes/opcoes-monitor/opcoes-monitor.component';
 import { AgendamentoTecnicoComponent } from '../module/suporte/agendamento/agendamento-tecnico/agendamento-tecnico.component';
+import { NovoControleVisitaComponent } from '../module/suporte/controle-visita/novo-controle-visita/novo-controle-visita.component';
+import { ModalListagemSimplesClienteComponent } from '../module/suporte/controle-visita/novo-controle-visita/modal-listagem-simples-cliente/modal-listagem-simples-cliente.component';
+import { CpfCnpjMaskDirective } from './diretiva/cpf-cnpj-mask-directive';
 
 
 @NgModule({
@@ -166,7 +169,10 @@ import { AgendamentoTecnicoComponent } from '../module/suporte/agendamento/agend
     TelaListagemAbrirOsProjetoComponent,
     AlterarSenhaComponent,
     OpcoesMonitorComponent,
-    AgendamentoTecnicoComponent
+    AgendamentoTecnicoComponent,
+    NovoControleVisitaComponent,
+    ModalListagemSimplesClienteComponent,
+    CpfCnpjMaskDirective
   ],
   imports: [
     CommonModule,
