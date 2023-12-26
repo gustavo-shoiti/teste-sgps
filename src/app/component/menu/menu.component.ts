@@ -134,15 +134,15 @@ export class MenuComponent {
                 item: "inserir",
               },
             },
-            // {
-            //   state: "controle-visitas",
-            //   name: "Controle de Visitas",
-            //   type: "link",
-            //   permission: {
-            //     rotina: "ControleDeVisita",
-            //     item: "listar",
-            //   },
-            // },
+            {
+              state: "controle-visitas",
+              name: "Controle de Visitas",
+              type: "link",
+              permission: {
+                rotina: "ControleDeVisita",
+                item: "listar",
+              },
+            },
           ],
           permission: {
             rotina: "",
@@ -539,6 +539,9 @@ export class MenuComponent {
           break;
         case 'novo-controle-visita':
           this.home.openControleVisita()
+          break;
+        case 'controle-visitas':
+          this.home.controleVisitas.open()
           break;
         default:
           break;
