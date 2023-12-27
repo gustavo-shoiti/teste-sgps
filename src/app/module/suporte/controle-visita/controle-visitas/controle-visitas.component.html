@@ -1,0 +1,104 @@
+<app-card *ngIf="visible" [dialogClass]="'w-100'">
+  <div class="app-card-header col row">
+    <div class="col">
+      <button class="btnImages col-auto" style="background-color: transparent; border: none; color: green;"
+        title="Novo controle de visita" (click)="novaPesquisaControleVisita()"><i class="icofont icofont-plus-circle"></i>
+      </button>
+      <label class="col ms-2">Listagem de Controle de Visita</label>
+    </div>
+    <div class="col-auto align-content-end">
+      <button type="button" aria-hidden="true" class="col border-0" style="width: 20px; background-color: transparent;"
+        (click)="closed()">
+        <i class="icofont icofont-error"></i>
+      </button>
+    </div>
+  </div>
+  <div class="app-card-body">
+    <div class="row">
+      <div class="col-md-4 row">
+        <label class="col-auto condensed-alinhado">Filtrar por:</label>
+        <ng-select class="form-control-sm condensed-select col" [items]="_cmbFiltrarPor" [(ngModel)]="cmbFiltrarPor"
+          bindLabel="label" bindValue="value">
+        </ng-select>
+        <input class="col form-control form-control-sm condensed-alinhado" type="text" [(ngModel)]="txtProcurarPor" (keyup.enter)="listar()">
+      </div>
+      <div class="col-md-2 row">
+        <label class="col-auto condensed-alinhado">De:</label>
+        <input type="date" class="form-control form-control-sm condensed col" [(ngModel)]="dtDataDe">
+      </div>
+      <div class="col-md-2 row">
+        <label class="col-auto condensed-alinhado">Até:</label>
+        <input type="date" class="form-control form-control-sm condensed col" [(ngModel)]="dtDataAte">
+      </div>
+      <div class="col-md-2 row">
+        <button id="btnSalvar" class="btn btn-primary condensed-alinhado col-md-12" type="button" value="Salvar"
+          (click)="listar()">
+          <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true" *ngIf="this.carregando"
+            style="margin-right: 10px;"></span>
+          <i class="icofont icofont-search" *ngIf="!this.carregando"></i> Procurar</button>
+      </div>
+      <div class="col row justify-content-end">
+        <button class="btnImages col-auto" style="background-color: transparent; border: none; color: green;"
+          (click)="exportarListagemParaXLS()"><i class="icofont icofont-file-excel"></i>
+        </button>
+        <button type="button" class="btnImages col-auto" style="background-color: transparent; border: none;"
+          title="Imprimir Varios Controles de Visita" (click)="this.imprimeControleVisitaSelecionadas()">
+          <i class="icofont icofont-print"></i>
+        </button>
+        <button class="btnImages col-auto" style="background-color: transparent; border: none;"
+          (click)="image1_click()"><i class="icofont icofont-gears"></i>
+        </button>
+      </div>
+    </div>
+    <div class="row col-12 mt-2" *ngIf="expandirConfigColuna" style="border: solid 1px ;">
+      <div *ngFor="let coluna of colunas" class="col-auto text-left mt-1">
+        <input type="checkbox" [checked]="coluna.visivel" (change)="setVisivel(coluna.id)" />
+        <label>&nbsp;{{ coluna.header }}</label>
+      </div>
+    </div>
+    <div class="col-3 mt-3 row">
+      <input type="checkbox" [checked]="marcarTodos" (change)="marcarTodosCheck()"
+        class="form-control-sm col-auto condensed-alinhado">
+      <label class="col-auto condensed-alinhado"> Marcar todos</label>
+    </div>  
+    <div class="col-md-12 mt-3" style="height: calc(100vh - 330px); overflow: auto;">
+      <table class="table table-hover table-ligh  ">
+        <thead>
+          <tr>
+            <td></td>
+            <ng-container *ngFor="let coluna of colunas">
+              <td *ngIf="coluna.visivel" style="font-weight: bold;" class="ellipsisText">{{coluna.header}}</td>
+            </ng-container>
+            <td style="font-weight: bold;">Opções</td>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of _gdControleVisita; let i = index" (dblclick)="visualizaRegistro(row)">
+            <td><input type="checkbox" [checked]="row.impresaoCheck" (change)="chkMarcar_change(row)"></td>
+            <ng-container *ngFor="let coluna of colunas">
+              <td *ngIf="coluna.visivel && coluna.tipo != 'data'" class="ellipsisText" title="{{getValue(row, coluna.field)}}">{{ getValue(row, coluna.field)}}</td>
+              <td *ngIf="coluna.visivel && coluna.dataHora">{{ getValue(row, coluna.field) | date: 'dd/MM/yyyy HH:mm:ss'}}</td>
+              <td *ngIf="coluna.visivel && coluna.data">{{ getValue(row, coluna.field) | date: 'dd/MM/yyyy'}}</td>
+
+            </ng-container>
+            <td class="ellipsisText">
+              <button class="btnImages border-0" title="Imprimir" (click)="imprimirRegistro(row)">
+                <i class="icofont icofont-printer border-0"></i>
+              </button>
+              <button class="btnImages border-0" title="Visualizar pesquisa" (click)="visualizaRegistro(row)">
+                <i class="icofont icofont-eye-alt border-0"></i>
+              </button>
+              <button class="btnImages border-0" title="Editar" (click)="alterarRegistro(row)">
+                <i class="icofont icofont-ui-edit border-0"></i>
+              </button>
+              <button class="btnImages border-0" title="Excluir" style="color: red;" (click)="excluirRegistro(row)">
+                <i class="icofont icofont-ui-delete border-0"></i>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <label *ngIf="_gdControleVisita.length <= 0">Nenhum Registro Encontrado</label>
+    </div>
+  </div>
+</app-card>

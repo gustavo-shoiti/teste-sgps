@@ -133,7 +133,7 @@ export class Usuario {
     this.consideraMonitorOperacoes = consideraMonitorOperacoes || '';
     this.consideraLoginZeus = consideraLoginZeus || '';
     this.agendamentoAberto = agendamentoAberto || new AgendamentoGeral();
-    this.filtros = filtros || new Array<UsuarioFiltro>();
+    this.filtros = filtros || new Array<UsuarioFiltro>() || null;
     this.tempoMinimoAgendamento = tempoMinimoAgendamento || 0;
     this.check = check || false;
     this.checkSp1 = checkSp1 || false;

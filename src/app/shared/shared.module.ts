@@ -88,6 +88,7 @@ import { AgendamentoTecnicoComponent } from '../module/suporte/agendamento/agend
 import { NovoControleVisitaComponent } from '../module/suporte/controle-visita/novo-controle-visita/novo-controle-visita.component';
 import { ModalListagemSimplesClienteComponent } from '../module/suporte/controle-visita/novo-controle-visita/modal-listagem-simples-cliente/modal-listagem-simples-cliente.component';
 import { CpfCnpjMaskDirective } from './diretiva/cpf-cnpj-mask-directive';
+import { ControleVisitasComponent } from '../module/suporte/controle-visita/controle-visitas/controle-visitas.component';
 
 
 @NgModule({
@@ -172,7 +173,8 @@ import { CpfCnpjMaskDirective } from './diretiva/cpf-cnpj-mask-directive';
     AgendamentoTecnicoComponent,
     NovoControleVisitaComponent,
     ModalListagemSimplesClienteComponent,
-    CpfCnpjMaskDirective
+    CpfCnpjMaskDirective,
+    ControleVisitasComponent
   ],
   imports: [
     CommonModule,
