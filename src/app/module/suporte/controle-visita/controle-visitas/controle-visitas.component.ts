@@ -1,26 +1,19 @@
-import { Router } from '@angular/router';
 import { Usuario } from 'src/app/model/web/usuario';
 import { ControleVisitaService } from 'src/app/service/web/controle-visita.service';
 import { ControleVisita } from 'src/app/model/web/controle-visita';
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component } from '@angular/core';
 import { UsuarioStorageService } from 'src/app/storage/web/usuario-storage.service';
 import { FiltroConst } from 'src/app/const/filtro-const';
 import { Filtro } from 'src/app/model/filtro/filtro';
-import { TableUtil } from 'src/app/util/table-util';
-import { NovoControleVisitaComponent } from '../novo-controle-visita/novo-controle-visita.component';
-import { NotificationConst } from 'src/app/const/notification-const';
 import { AlertService } from 'src/app/service/shared/alert.service';
 import { NotificationService } from 'src/app/service/shared/notification.service';
-import { HttpClient } from '@angular/common/http';
 import { ExportaGrid } from 'src/app/util/exporta-gid';
-import { environment } from 'src/environments/environment';
 import { DateField } from 'src/app/util/date-field-util';
 import { AlertConst } from 'src/app/const/alert-const';
 import { AmfUtil } from 'src/app/util/amf-util';
 import { UsuarioFiltro } from 'src/app/model/web/usuario-filtro';
 import { UsuarioFiltroService } from 'src/app/service/web/usuario-filtro.service';
 import { RedirectRelatorio } from 'src/app/service/util/redirect-relatorio';
-import { visitAll } from '@angular/compiler';
 import { HomeComponent } from 'src/app/component/home/home.component';
 
 @Component({
@@ -62,14 +55,8 @@ export class ControleVisitasComponent {
     { value: FiltroConst.CONTROLE_VISITA_NOME_TIPO, label: 'Tipo' },
     { value: FiltroConst.CONTROLE_VISITA_NOME_USUARIO, label: 'Usuário' }];
 
-  filtros: any[] = [];
   _gdControleVisita = new Array<ControleVisita>();
   filtrosListagem = new Array();
-
-  FILTRO_1 = 0;
-  FILTRO_2 = 1;
-  FILTRO_DE = 2;
-  FILTRO_ATE = 3;
 
   usuario = new Usuario;
 
@@ -81,8 +68,6 @@ export class ControleVisitasComponent {
 
   controleVisitaExcluirOutros = false;
   controleVisitaListarOutros = false;
-
-
 
   cmbFiltrarPor = "";
   dtDataDe = "";
@@ -103,13 +88,6 @@ export class ControleVisitasComponent {
 
   open() {
     this.visible = true;
-    this.filtros = [
-      { field: '', value: '' },
-      { field: '', value: '' },
-      { field: FiltroConst.CONTROLE_VISITA_DATA_DE, value: '' },
-      { field: FiltroConst.CONTROLE_VISITA_DATA_ATE, value: '' }
-    ]
-
     this.usuario.permissoes.forEach(usuarioPermissao => {
       if (usuarioPermissao.permissao.rotina == "ControleDeVisita") {
         if (usuarioPermissao.excluirOutros == "S") {
