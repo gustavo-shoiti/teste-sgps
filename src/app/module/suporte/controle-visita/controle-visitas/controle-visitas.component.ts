@@ -77,7 +77,7 @@ export class ControleVisitasComponent {
   carregando = false;
   visible = false;
   marcarTodos = false;
-  salvarFiltroSelecionado = false;
+  salvarFiltroSelecionado = true;
 
   controleVisitaExcluirOutros = false;
   controleVisitaListarOutros = false;
@@ -199,7 +199,7 @@ export class ControleVisitasComponent {
 
   }
 
-  private async salvarFiltro(usuarioFiltro: UsuarioFiltro) {
+  private async salvarFiltro(usuarioFiltro: UsuarioFiltro) {    
     try {
       let res = await this._usuarioFiltroService.salvar(usuarioFiltro);
 
@@ -219,7 +219,8 @@ export class ControleVisitasComponent {
     try {
       let res = await this._usuarioFiltroService.listar(filtros);
       if (AmfUtil.validarResponse(res)) {
-        this.usuario.filtros = Object.assign(new Array(), res.data.body);
+        this.usuario.filtros = res.data.body;
+        this._usuarioStorageService.set(this.usuario);        
       }
     } catch (error: any) {
       console.error(error);
@@ -242,17 +243,10 @@ export class ControleVisitasComponent {
 
   private selecionarFiltroDoUsuario() {
 
-    //parou aqui. não esta carregando os filtros/ não esta salvando para ser carregado
-    console.log('this.filtrosListagem', this.filtrosListagem);
-    
+    //parou aqui. não esta carregando os filtros/ não esta salvando para ser carregado    
     this.filtrosListagem.forEach(usuarioFiltro => {
-      if (usuarioFiltro.nomeTela == UsuarioFiltro.TELA_LISTAGEM_CONTROLE_VISITA) {
-        console.log('usuarioFiltro.nomeTela ', usuarioFiltro.nomeTela);
-        
+      if (usuarioFiltro.nomeTela == UsuarioFiltro.TELA_LISTAGEM_CONTROLE_VISITA) {        
         if (usuarioFiltro.nomeFiltro == UsuarioFiltro.FILTRAR_POR) {
-          console.log(usuarioFiltro);
-          console.log(usuarioFiltro);
-
           this.cmbFiltrarPor = usuarioFiltro.valorSelecionado;
           this.txtProcurarPor = usuarioFiltro.valorFiltro;
         }
@@ -278,7 +272,7 @@ export class ControleVisitasComponent {
   }
 
   novaPesquisaControleVisita() {
-
+    this._homeComponet.openControleVisita();
   }
 
   image1_click() {
