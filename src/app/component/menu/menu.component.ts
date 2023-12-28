@@ -184,6 +184,15 @@ export class MenuComponent {
                 item: 'listar'
               }
             },
+            {
+              state: "listagem-ticket-nao-testados",
+              name: "Tickets não Testados",
+              type: "link",
+              permission: {
+                rotina: 'Ticket',
+                item: 'listar'
+              }
+            }
           ],
           permission: {
             rotina: "",
@@ -543,6 +552,10 @@ export class MenuComponent {
         case 'controle-visitas':
           this.home.controleVisitas.open()
           break;
+        case 'listagem-ticket-nao-testados':
+          this.home.listagemTicketNaoTestado.open()
+          break;
+
         default:
           break;
       }
