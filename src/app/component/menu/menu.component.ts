@@ -192,7 +192,16 @@ export class MenuComponent {
                 rotina: 'Ticket',
                 item: 'listar'
               }
-            }
+            },
+            {
+              state: "alterar-mensagem-revisao",
+              name: "Alterar Revisão",
+              type: "link",
+              permission: {
+                rotina: "AlterarRevisao",
+                item: "alterar",
+              },
+            },
           ],
           permission: {
             rotina: "",
@@ -555,7 +564,9 @@ export class MenuComponent {
         case 'listagem-ticket-nao-testados':
           this.home.listagemTicketNaoTestado.open()
           break;
-
+        case 'alterar-mensagem-revisao':
+          this.home.alterarMensagemRevisao.open()
+          break;
         default:
           break;
       }

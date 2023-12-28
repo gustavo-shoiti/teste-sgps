@@ -37,6 +37,7 @@ import { AlertConst } from 'src/app/const/alert-const';
 import { NovoControleVisitaComponent } from 'src/app/module/suporte/controle-visita/novo-controle-visita/novo-controle-visita.component';
 import { ControleVisitasComponent } from 'src/app/module/suporte/controle-visita/controle-visitas/controle-visitas.component';
 import { ListagemTicketNaoTestadosComponent } from 'src/app/module/desenvolvimento/ticket/listagem-ticket-nao-testados/listagem-ticket-nao-testados.component';
+import { AlterarMensagemRevisaoComponent } from 'src/app/module/desenvolvimento/ticket/alterar-mensagem-revisao/alterar-mensagem-revisao.component';
 
 @Component({
   selector: 'app-home',
@@ -74,7 +75,8 @@ export class HomeComponent {
   @ViewChild('novoControleVisita',{ read: ViewContainerRef, static: false }) novoControleVisita!: ViewContainerRef;
   @ViewChild('controleVisitas',{static: false }) controleVisitas!: ControleVisitasComponent;
   @ViewChild('listagemTicketNaoTestado', {static: false}) listagemTicketNaoTestado!: ListagemTicketNaoTestadosComponent
-
+  @ViewChild('alterarMensagemRevisao', {static: false}) alterarMensagemRevisao!: AlterarMensagemRevisaoComponent
+  
   public consideraMonitorOperacoes: boolean = false;
   usuario = new Usuario;
   parametro: Parametro[] = [];

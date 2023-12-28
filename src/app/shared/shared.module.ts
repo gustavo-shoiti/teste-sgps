@@ -90,6 +90,7 @@ import { ModalListagemSimplesClienteComponent } from '../module/suporte/controle
 import { CpfCnpjMaskDirective } from './diretiva/cpf-cnpj-mask-directive';
 import { ControleVisitasComponent } from '../module/suporte/controle-visita/controle-visitas/controle-visitas.component';
 import { ListagemTicketNaoTestadosComponent } from '../module/desenvolvimento/ticket/listagem-ticket-nao-testados/listagem-ticket-nao-testados.component';
+import { AlterarMensagemRevisaoComponent } from '../module/desenvolvimento/ticket/alterar-mensagem-revisao/alterar-mensagem-revisao.component';
 
 
 @NgModule({
@@ -176,7 +177,8 @@ import { ListagemTicketNaoTestadosComponent } from '../module/desenvolvimento/ti
     ModalListagemSimplesClienteComponent,
     CpfCnpjMaskDirective,
     ControleVisitasComponent,
-    ListagemTicketNaoTestadosComponent
+    ListagemTicketNaoTestadosComponent,
+    AlterarMensagemRevisaoComponent
   ],
   imports: [
     CommonModule,
