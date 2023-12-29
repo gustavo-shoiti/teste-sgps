@@ -47,6 +47,8 @@ import { AtividadeGeral } from 'src/app/model/web/atividade-geral';
 import { ResponseAmf } from 'src/app/model/shared/response-amf';
 import { NotificacaoGlobo } from 'src/app/model/web/notificacao-globo';
 import { NotificacaoGloboService } from 'src/app/service/web/notificacao-globo.service';
+import { AgendamentoGeral } from 'src/app/model/web/agendamento-geral';
+import { RedirectRelatorio } from 'src/app/service/util/redirect-relatorio';
 
 @Component({
     selector: 'app-nova-ordem-servico',
@@ -71,6 +73,7 @@ export class NovaOrdemServicoComponent {
     protec: Protec = new Protec();
     motivoResultadoAlteracaoOS : MotivoResultadoAlteracaoOS = new MotivoResultadoAlteracaoOS();
     notificacaoGlobo : NotificacaoGlobo = new NotificacaoGlobo();
+    agendamentoGeral: AgendamentoGeral = new AgendamentoGeral();
 
     cmbCategoria = new Array();
     modalidadeAtendimento = new Array();
@@ -206,6 +209,111 @@ export class NovaOrdemServicoComponent {
                 this.iniciarIterval();                
                 this.ocultarVisualizarLigacaoCliente();
             }
+        }
+    }
+
+    salvar_KeyDown(){
+        this.salvar(); 
+    }
+
+    txtSubstituiCaracteresInvalidos_change(){
+        
+    }
+
+    abrirTelaOrdemServico(){
+        this._homeComponent.openOrdemServico(Number(this.btnOrdemdeServicoLabel),true,false)
+    }
+
+    pesquisar(){
+        // TelaListagemClientePesquisa //parou  aqui
+    }
+
+    keyDownListagemClientePesqusa(value: string){ //parou aqui
+        switch (value) {
+            case "clineteSgsCli":
+                // TelaListagemClientePesquisa
+            break;
+            case "clienteCadCli":
+            
+            break;
+            case "razaoCliente":
+            
+            break;
+            case "fantasiaCliente":
+            
+            break;
+            case "cpfCliente":
+            
+            break;
+        }
+    }
+
+    cmbTecnico_change(){
+        if( this.formulario.controls['cmbTecnico'].value ) {		
+            if( this.formulario.controls['cmbTecnico'].value == "160" ) {
+                this.formulario.controls['cmbTecnico'].setValue(TipoAtendimento.VALOR_RETORNO)
+            }
+            this.buscarDataHoraServidor();
+        }
+    }
+
+    cmbTecnico_KeyDown(){
+        if( this.formulario.controls['cmbTecnico'].value == "160" ) {
+            this.formulario.controls['cmbTecnico'].setValue(TipoAtendimento.VALOR_RETORNO)
+        }
+    }
+
+    txtDescricao_KeyDown(){
+        if(!this.hbxMotivoAlteracao){
+            this.salvar()
+        }
+    }
+
+    lnkBtnTicket_clickHandler(){
+        if( this.codigoUltimaOSAberta > 0 ) {
+            // var pnlTelaOrdemServico: TelaOrdemServico = new TelaOrdemServico();
+            // PopUpManager.addPopUp( pnlTelaOrdemServico, Application.application as SGPSWeb, false );
+            // pnlTelaOrdemServico.apenasVisualizar = false;
+            // pnlTelaOrdemServico.situacaoGeraOutroProcedimento = true;
+            // pnlTelaOrdemServico.alterarRegistro( codigoUltimaOSAberta );
+            // PopUpManager.centerPopUp( pnlTelaOrdemServico );
+        }
+    }
+
+    private async carregaClienteTelefone(clienteLigacao: ClienteLigacao){
+        let tmpclienteLigacaoClicado: ClienteLigacao | null = this.clienteLigacaoClicado;
+				
+        if(this.clienteLigacaoClicado != null){
+            this.clienteLigacaoClicado.corLinha = false;
+        }
+        this.clienteLigacaoClicado = null;
+        
+        if(clienteLigacao.nomeFantasia != null){
+            // pnlTelaListagemClientePesquisa = new TelaListagemClientePesquisa();
+            // pnlTelaListagemClientePesquisa.filtro = FiltroConstants.CLIENTE_PESQUISA_TELEFONE;
+            // pnlTelaListagemClientePesquisa.valor = clienteLigacao.telefone;
+            // pnlTelaListagemClientePesquisa.telaAnterior = this;
+            // PopUpManager.addPopUp( pnlTelaListagemClientePesquisa, Application.application as SGPSWeb, true );
+            // PopUpManager.centerPopUp( pnlTelaListagemClientePesquisa );
+            // pnlTelaListagemClientePesquisa.gdDados.setFocus();
+            this.atualizaSituacao(clienteLigacao);
+        }else if(tmpclienteLigacaoClicado != clienteLigacao){
+            this.clienteLigacaoClicado = clienteLigacao;
+            this.clienteLigacaoClicado.corLinha = true;
+            this.atualizaSituacao(clienteLigacao);
+        }
+    }
+
+    private async atualizaSituacao(clienteLigacao: ClienteLigacao){
+        try {
+            let res = await this._clienteLigacaoService.salvar(clienteLigacao)
+            
+            if(AmfUtil.validarResponse(res)){
+                this.listarClienteLigacao()
+            }
+        } catch (error: any) {
+            console.error(error)
+            this._notificationService.error(AlertConst.TITLE_DEFAULT,error.message); 
         }
     }
 
@@ -388,7 +496,33 @@ export class NovaOrdemServicoComponent {
     }
 
     private async agendarTecnico(){
-        //parou aqui
+        this.agendamentoGeral.dataInicio = DateField.dateToString( new Date(), "DD/MM/YYYY") + " " + new Date().getHours() + ":" + new Date().getMinutes() + ":01";
+        this.agendamentoGeral.horaInicio = new Date().getHours() + ":" + new Date().getMinutes() + ":01";
+        this.agendamentoGeral.ticket = this.codigoUltimaOSAberta;
+        this.agendamentoGeral.tipo = "R";
+        this.agendamentoGeral.descricao = this.tipoDeAtendimento.find(atendimento => atendimento.label == this.formulario.controls['cmbTipoAtendimento'].value)?.label || "";
+        this.agendamentoGeral.fkCodcliCadcli = this.cliente.cadcli.codcli10;
+        this.agendamentoGeral.dataFim = DateField.dateToString( new Date(), "DD/MM/YYYY") + " " + "00:00:00";
+        this.agendamentoGeral.horaFim = "00:00:00";
+
+        if (RedirectRelatorio.getEmpresa() == "rjk"){
+            this.agendamentoGeral.fkIdWebAtividadeGeral = 22;
+        }else{
+            this.agendamentoGeral.fkIdWebAtividadeGeral = 56;				
+        }
+
+        this.agendamentoGeral.fkIdTecnico = this.formulario.controls['cmbTecnico'].value;
+		this.agendamentoGeral.agendadoPor = this._usuario.tabven.nome;
+
+        try {
+            let res = await this._agendamentoGeralSuporteService.salvarRapido(this.agendamentoGeral, this.agendamentoGeral.fkIdWebAtividadeGeral);
+            if(AmfUtil.validarResponse(res)){
+                this._notificationService.success(AlertConst.TITLE_ATENCAO, "Agendamento gravado");
+            }
+        } catch (error: any) {
+            console.error(error)
+            this._notificationService.error(AlertConst.TITLE_DEFAULT,error.message); 
+        }
     }
 
     private async motivoResultadoOsAlterada(){
@@ -892,41 +1026,6 @@ export class NovaOrdemServicoComponent {
     }
 
 
-    // async onActivate(row: any) {
-    //     if (row.telefone) {
-    //         this.foneClick = row.telefone.replaceAll('-', '').replaceAll('(', '').replaceAll(')', '');
-    //         await this.loadBuscarPorTelefone();
-    //         this.open(this.buscarPorTelefone[0]);
-    //     }
-        
-    // }
-
-    // async executarModar() {
-    //     // this.OS.telaPrincipal = false;
-    //     this._usuario = await this._usuarioStorage.get();
-    //     this.titulo = "Nova Ordem de Serviço";
-    //     // this.modal.show();
-    //     this.loadClienteLigacao();
-    //     this.loadTecnicos();
-    //     this.loadCategorias();
-    // }
-
-
-    // onCloseModal() {
-    //     this.resultadoPesquisa(this.modalListagem.afterBuscar);
-    // }
-
-    // carregarOS(os: number) {
-    //     this.closed();
-    //     this._homeComponent.openOrdemServico(os)
-    // }
-
-
-    // onBuscar() {
-    //     // this.modalListagem.open();
-    // }
-
-
 
     // resultadoPesquisa(buscar: any){
     //     if (buscar) {
@@ -957,397 +1056,6 @@ export class NovaOrdemServicoComponent {
     //     }
     //     this.formulario.controls['tipoAtendimento'].value != '' ? null : this.formulario.controls['tipoAtendimento'].setValue('nenhum');
 
-    // }
-
-    // async salvar(){
-    //     if(this.formulario.controls['tipoAtendimento'].value){
-    //         this.ordemServico.tipoAtendimento = this.formulario.controls['tipoAtendimento'].value;
-    //     }else {
-    //         this.ordemServico.tipoAtendimento = TipoAtendimento.VALOR_NENHUM;
-    //     }
-
-    //     if(this.ordemServico.tipoAtendimento == TipoAtendimento.VALOR_RETORNOPROGRAMADO){
-    //         if(!this.formulario.controls['tecData'].value){
-    //             this._alertService.message(AlertConst.TITLE_WARNING, "Existe campo invalidos!");
-    //             this.formulario.controls['tecData'].invalid;
-    //             return;
-    //         }
-    //     }
-
-
-
-    //     let dataRetorno = new Date()
-	// 	let dataHoje = new Date()
-
-    //     dataRetorno = new Date(this.formulario.controls['tecData'].value);
-    //     dataHoje = this.dataAtual;
-
-    //     if(dataHoje > dataRetorno){
-    //         this._alertService.message(AlertConst.TITLE_WARNING, "Digite um horário de retorno posterior ao atual!");
-    //         this.formulario.controls['tecData'].invalid;
-    //         return;
-    //     }
-
-    //     this.formulario.controls['tecnico'].invalid;
-
-    //     if(!FunctionsUtil.verificarAcaoUsuarioComplemento(Number(this.formulario.controls['tecnico'].value), UsuarioAcaoConst.USUARIO_PASSAR_OS, this._usuario, this._usuarioAcao )){
-    //         this._alertService.message(AlertConst.TITLE_WARNING, "Sem permissão de transferir O.S para usuario");
-    //         return;
-    //     }
-
-    //     if(!this._cliente || this.formulario.controls['cadCli'].value != this._cliente.cadcli.codcli10.toString()){
-    //         this._alertService.message( AlertConst.TITLE_WARNING, "O cliente digitado no campo Cód. Cadcli é diferente do cliente carregado. Faça a pesquisa novamente!");
-    //         return;
-    //     }
-
-    //     this.suptec.codcli = this.formulario.controls['cadCli'].value;
-    //     this.suptec.contato = this.formulario.controls['contato'].value;
-    //     this.suptec.usuaber = this._usuario.login.toUpperCase().substring( 0, 10 );
-
-    //     if(this.formulario.controls['osReclamacao'].value){
-    //         this.suptec.codcat = 6
-    //     }
-
-    //     if (this.formulario.controls['categoria'].value) {
-    //         this.suptec.codcat = this.formulario.controls['categoria'].value;
-    //     }
-        
-    //     this.protec.tecnico = this.formulario.controls['tecnico'].value;
-
-    //     if( this.ordemServico.tipoAtendimento == TipoAtendimento.VALOR_RETORNO || this.ordemServico.tipoAtendimento == TipoAtendimento.VALOR_RETORNOPROGRAMADO ) {
-    //         this.suptec.codsitant = 9;
-    //     } else {
-    //         this.suptec.codsitant = 0;
-    //     }
-
-    //     if( this.categoriaComMotivo){
-					
-    //         if (!this.formulario.controls['motivoAlteracao'].value) {
-    //             this._notificationService.warning(AlertConst.TITLE_WARNING,"Motivo da Alteração é obrigatório para essa categoria");
-    //             // txtAlteracao.setFocus();
-    //             return;
-    //         } else {
-    //             this.motivoResultadoAlteracaoOS.motivo = this.formulario.controls['motivoAlteracao'].value;
-    //         }
-            
-    //         if (!this.formulario.controls['resultadoAlteracao'].value ) {
-    //             this._notificationService.warning(AlertConst.TITLE_WARNING,"Resultado da Alteração é obrigatório para essa categoria");
-    //             // txtResultado.setFocus();
-    //             return;
-    //         } else {
-    //             this.motivoResultadoAlteracaoOS.resultado = this.formulario.controls['resultadoAlteracao'].value;
-    //         }
-    //     }
-        
-    //     this.suptec.descricao1 = this.formulario.controls['descricaoOS'].value;
-    //     this.ordemServico.suptec = this.suptec;
-    //     this.ordemServico.protec = this.protec;
-    //     this.ordemServico.usuarioLogado = this._usuario.id;
-    //     this.ordemServico.contatoParceiro = this.formulario.controls['contatoParceiro'].value ? "S" : "N";
-    //     let dataHora = this.formulario.controls['tecData'].value.split();
-    //     this.ordemServico.ultimoHistorico.dataRetornoProgramado = dataHora[0];
-    //     this.ordemServico.ultimoHistorico.horaRetornoProgramado = dataHora[1] + ":00";
-    //     this.ordemServico.ultimoHistorico.observacao = this.formulario.controls['tecObservacao'].value;
-    //     this.ordemServico.salvoAutomatico = " TELA DE CADASTRO ";
-
-
-    //     try {
-    //         let res: any;
-    //         if(this.clienteLigacao){
-    //             res = await this._ordemServicoService.salvarComTelefone(this.ordemServico, this.clienteLigacao)
-    //         }else {
-    //             res = await this._ordemServicoService.salvar(this.ordemServico)
-    //         }
-
-    //         if(AmfUtil.validarResponse(res)){
-    //             if(this.clienteLigacao != null){
-	// 				this.clienteLigacao.corLinha = false;
-	// 			}
-    //             this.clienteLigacao = new ClienteLigacao();
-	// 			var usuarioFiltro: UsuarioFiltro = new UsuarioFiltro();
-	// 			usuarioFiltro.fkIdWebUsuario = this._usuario.id;
-	// 			usuarioFiltro.nomeTela = UsuarioFiltro.TELA_CADASTRO_ORDEM_SERVICO;
-	// 			usuarioFiltro.nomeFiltro = UsuarioFiltro.TIPO_DE_ATENDIMENTO;
-	// 			usuarioFiltro.valorFiltro = this.formulario.controls['tipoAtendimento'].value;
-
-    //             this.salvarUsuarioFiltro(usuarioFiltro)
-
-
-    //             // if( telaAnterior != null ) {
-	// 			// 	this.fechar();
-					
-	// 			// 	if( telaAnterior is TelaCadastroPesquisaControleVisita ) {
-	// 			// 		var janelaControleVisita: TelaCadastroPesquisaControleVisita = telaAnterior as TelaCadastroPesquisaControleVisita;
-	// 			// 		janelaControleVisita.txtOS.text = event.result.id;
-	// 			// 	} else if( telaAnterior is TelaCadastroPesquisaSatisfacaoCliente ) {
-	// 			// 		var janelaSatisfacao: TelaCadastroPesquisaSatisfacaoCliente = telaAnterior as TelaCadastroPesquisaSatisfacaoCliente;
-	// 			// 		janelaSatisfacao.txtOrdemServico.text = event.result.id;
-	// 			// 		janelaSatisfacao.txtQuestao5.text = "O.S. sem descrição.";
-	// 			// 	} else if( telaAnterior is TelaCadastroPesquisaAtendimentoTelefonico ) {
-	// 			// 		var janelaAtendimentoTelefonico: TelaCadastroPesquisaAtendimentoTelefonico = telaAnterior as TelaCadastroPesquisaAtendimentoTelefonico;
-	// 			// 		janelaAtendimentoTelefonico.txtOrdemServicoPendencia.text = event.result.id;
-	// 			// 	} else if( telaAnterior is TelaCadastroControleVisita ){
-	// 			// 		var telaCadastroControleVisita: TelaCadastroControleVisita = telaAnterior as TelaCadastroControleVisita;
-	// 			// 		telaCadastroControleVisita.txtOrdemServico.text = event.result.id;
-	// 			// 	} else if( telaAnterior is TelaCadastroListagemChecklistProduto ) {
-	// 			// 		var telaCadastroListagemChecklistProduto: TelaCadastroListagemChecklistProduto  = telaAnterior as TelaCadastroListagemChecklistProduto;
-	// 			// 		telaCadastroListagemChecklistProduto.setOSRecemAberta = event.result as OrdemServico;
-	// 			// 	}
-					
-	// 			// 	return;
-	// 			// }
-
-    //             this.ultimaOSAberta = "O.S: " + res.data.body;
-
-    //             if( this.categoriaComMotivo){
-	// 				this.motivoResultadoAlteracaoOS.fkIdOrdemServico = res.data.body;
-
-    //                 try {
-    //                     let res = await this._motivoResultadoAlteracaoOSService.salvar(this.motivoResultadoAlteracaoOS)
-    //                     if(AmfUtil.validarResponse(res)){
-    //                         this.limparCampos();
-    //                     }
-    //                 } catch (error: any) {
-    //                     console.error(error)
-    //                     this._notificationService.error(AlertConst.TITLE_DEFAULT,error.message);
-    //                 }
-	// 			}
-
-    //             if (this.formulario.controls['tipoAtendimento'].value == TipoAtendimento.LABEL_TELEFONE ||this.formulario.controls['tipoAtendimento'].value == TipoAtendimento.LABEL_WEBCHAT ||this.formulario.controls['tipoAtendimento'].value == TipoAtendimento.LABEL_SUPORTEREMOTO){
-	// 				this.agendarTecnico();
-	// 			}
-				
-	// 			if (this._usuario.fkIdVendedor != this.formulario.controls['tecnico'].value){
-	// 				// NotificacaoGlobo.fkIdTecnicoOrigem = this._usuario.fkIdVendedor;
-	// 				// notificacaoGlobo.fkIdTecnicoDestino = this.formulario.controls['tecnico'].value;
-	// 				// notificacaoGlobo.fkIdOrdemServico = res.data.body;
-					
-	// 				// salvarNotificacaoGlobo(notificacaoGlobo);
-	// 			}
-				
-				
-	// 			this.limparCampos();
-
-    //         }
-    //     } catch (error: any) {
-    //         console.error(error)
-    //         this._notificationService.error(AlertConst.TITLE_DEFAULT,error.message);
-    //     }
-    // }
-
-    // agendarTecnico(): void {
-				
-    //     // agendamentoGeral.dataInicio = DateField.dateToString( SGPSWeb.dataHoraServidor, "DD/MM/YYYY") + " " + SGPSWeb.dataHoraServidor.getHours() + ":" + SGPSWeb.dataHoraServidor.getMinutes() + ":01";
-    //     // agendamentoGeral.horaInicio = SGPSWeb.dataHoraServidor.getHours() + ":" + SGPSWeb.dataHoraServidor.getMinutes() + ":01";
-    //     // agendamentoGeral.ticket = codigoUltimaOSAberta;
-    //     // agendamentoGeral.tipo = "R";
-    //     // agendamentoGeral.descricao = cmbTipoAtendimento.selectedLabel;
-    //     // agendamentoGeral.fkCodcliCadcli = cliente.cadcli.codcli10;
-    //     // agendamentoGeral.dataFim = DateField.dateToString( SGPSWeb.dataHoraServidor, "DD/MM/YYYY") + " " + "00:00:00";
-    //     // agendamentoGeral.horaFim = "00:00:00";
-        
-    //     // if (Functions.getEmpresa() == "rjk"){
-    //     //     agendamentoGeral.fkIdWebAtividadeGeral = 22;
-    //     // }else{
-    //     //     agendamentoGeral.fkIdWebAtividadeGeral = 56;				
-    //     // }
-        
-    //     // agendamentoGeral.fkIdTecnico = cmbTecnico.selectedItem.codigo;
-    //     // agendamentoGeral.agendadoPor = SGPSWeb.usuario.tabven.nome;
-        
-        
-    //     // objetoRemoto = new ObjetoRemoto( onResultSalvarAgendamento, Service.AGENDAMENTO_GERAL_SUPORTE, true );
-    //     // objetoRemoto.getOperation("salvarRapido").send( agendamentoGeral, agendamentoGeral.fkIdWebAtividadeGeral);
-        
-    // }
-
-    // limparCampos() {
-    //     this.ordemServico = new OrdemServico();
-    //     this.suptec = new Suptec();
-    //     this.protec = new Protec();
-
-    //     this.formulario.reset();
-    //     this.categoriaComMotivo = false
-    //     // hbxResultadoAlteracao.visible = false;
-    //     // hbxResultadoAlteracao.includeInLayout = false;
-        
-    // }
-   
-
-    // async salvarUsuarioFiltro(usuarioFiltro: UsuarioFiltro){
-    //     try {
-    //         let res = await this._usuarioFiltroService.salvar(usuarioFiltro)
-    //         if(AmfUtil.validarResponse(res)){
-    //             let filtros = new Array();
-    //             filtros.push( new Filtro( FiltroConst.USUARIO_FILTRO_ID_USUARIO, this._usuario.id.toString()));
-
-    //             try {
-    //                 let res = await this._usuarioFiltroService.listar(filtros) 
-    //                 if(AmfUtil.validarResponse(res)){
-    //                     this._usuario.filtros = res.data.body;
-    //                     this._usuarioStorage.set(this._usuario);
-    //                 }
-    //             } catch (error: any) {
-    //                 console.error(error)
-    //                 this._notificationService.error(AlertConst.TITLE_DEFAULT,error.message);
-    //             }
-    //         }
-    //     } catch (error: any) {
-    //         console.error(error)
-    //         this._notificationService.error(AlertConst.TITLE_DEFAULT,error.message);
-    //     }
-    // }
-
-    // async loadClienteLigacao() {
-    //     this.cleanForm();
-    //     try {
-    //         let res = await this._clienteLigacaoService.listar([]);
-    //         if (AmfUtil.validarResponse(res)) {
-    //             this.clienteLigacao = res.data.body;
-    //         }
-    //     } catch (e: any) {
-    //         this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
-    //     }
-    // }
-
-    // cleanForm() {
-    //     this.ultimaOSAberta = 0;
-    //     this.situacao = "";
-    //     this.formularioBuilder();
-    //     this.historicoOs = "";
-    //     this.listaHistorico = null;
-    // }
-
-    // closed() {
-    //     this.visible = false;
-    // }
-
-    // async loadBuscarPorTelefone() {
-    //     this.situacao = "";
-    //     try {
-    //         this.clickLoad = false;
-    //         let filtroRow = [];
-    //         filtroRow.push(new Filtro(FiltroConst.CLIENTE_PESQUISA_TELEFONE, this.foneClick.toString()));
-    //         console.log('filtroRow', filtroRow);
-            
-    //         let res = await this._clienteService.listar(filtroRow);
-    //         if (AmfUtil.validarResponse(res)) {
-    //             this.buscarPorTelefone = res.data.body;
-    //             console.log('this.buscarPorTelefone', this.buscarPorTelefone);
-                
-    //             this.clickLoad = true;
-    //         }
-    //     } catch (e: any) {
-    //         console.error(e);
-    //         this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
-            
-    //     }
-    // }
-
-    // async loadTecnicos() {
-    //     try {
-    //         let filtroTecnico = [new Filtro(FiltroConst.TABVEN_DATA_SITUACAO, '')]
-    //         let res = await this._tabVen.listarAtivo(filtroTecnico);
-    //         if (AmfUtil.validarResponse(res)) {
-    //             this.listaTecnicos = res.data.body;
-    //             this.listaTecnicosSelectOptions = this.listaTecnicos.map(tecnico => new Option(`${tecnico.codigo} - ${tecnico.nome}`, tecnico.codigo));
-    //         }
-    //     } catch (e: any) {
-    //         this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
-    //     }
-    // }
-
-    // async loadCategorias() {
-    //     try {
-    //         let res = await this._listarCategorias.listar_categorias();
-    //         if (AmfUtil.validarResponse(res)) {
-    //             this.listaCategorias = res.data.body.DADOS;
-    //             this.listaCategoriasOption = this.listaCategorias.map(categoria => new Option(`${categoria.codigo} - ${categoria.descricao}`, categoria.codigo));
-    //         }
-    //     } catch (e: any) {
-    //         this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
-    //     }
-    // }
-
-    // async loadHistoricoOrdemServico(id: number) {
-    //     this.historicoOs = "";
-    //     this.listaHistorico = null;
-    //     try {
-    //         let res = await this._ticketHistorico.localizarHistorico(id);
-    //         if (AmfUtil.validarResponse(res)) {
-    //             this.listaHistorico = res.data.body;
-    //             this.historicoOs = this.listaHistorico?.fkIdCodord.toString() || "";
-    //         }
-    //     } catch (e: any) {
-    //         this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
-    //     }
-    // }
-
-    // filtroCampo(campo: string) {
-    //     console.log('campo', campo);
-        
-    //     this.cleanForm();
-    //     switch (true) {
-    //         case campo == 'clienteSgs': {
-    //             this.modalListagem.filtroSelecionado = FiltroConst.CLIENTE_PESQUISA_CODIGO_SGS;
-    //             this.modalListagem.textoFiltro = this.formulario.controls['clienteSgs'].value;
-    //             break;
-    //         }
-    //         case campo == 'cadCli': {
-    //             // this.modalListagem.filtroSelecionado = FiltroConst.CLIENTE_PESQUISA_CODIGO;
-    //             // this.modalListagem.textoFiltro = this.formulario.controls.cadCli.value;
-    //             break;
-    //         }
-    //         case campo == 'fantasia': {
-    //             this.modalListagem.filtroSelecionado = FiltroConst.CLIENTE_PESQUISA_NOME_FANTASIA;
-    //             this.modalListagem.textoFiltro = this.formulario.controls['fantasia'].value;
-    //             break;
-    //         }
-    //         case campo == 'nome': {
-    //             // this.modalListagem.filtroSelecionado = FiltroConst.CLIENTE_PESQUISA_RAZAO_SOCIAL;
-    //             // this.modalListagem.textoFiltro = this.formulario.controls.nome.value;
-    //             break;
-    //         }
-    //         case campo == 'cnpjClienteSG': {
-    //             // this.modalListagem.filtroSelecionado = FiltroConst.CLIENTE_PESQUISA_CNPJ_CPF;
-    //             // this.modalListagem.textoFiltro = this.formulario.controls.cnpjClienteSG.value.replaceAll('/', '').replaceAll('-', '').replaceAll('.', '');
-    //             break;
-    //         }
-    //     }
-    //     this.modalListagem.loadClienteService();
-    //     this.modalListagem.open();
-    // }
-
-    // mudarCategoriaComMotivo(event: any) {
-    //     let compararCategoria = Number(event);
-    //     if (compararCategoria == 3 || compararCategoria == 4 ||
-    //         compararCategoria == 27 || compararCategoria == 29) {
-    //         this.categoriaComMotivo = true;
-    //     } else {
-    //         this.categoriaComMotivo = false;
-    //     }
-    // }
-
-    // mudarTipoAtendimento(event: any) {
-    //     if (event == this.tipoDeAtendimento[5].value) {
-    //         this.tipoAtendimentoRetornoProgramado = true;
-    //     } else {
-    //         this.tipoAtendimentoRetornoProgramado = false;
-    //     }
-
-    //     if (event == this.tipoDeAtendimento[4].value || event == this.tipoDeAtendimento[5].value) {
-    //         this.formulario.controls['descricaoOS'].setValue('RETORNAR LIGACAO -');
-    //     } else {
-    //         this.formulario.controls['descricaoOS'].setValue('');
-    //     }
-    // }
-
-    // onDateChange() {
-    //     if (this.formulario.controls['tecData'].value < this.dataAtual) {
-    //         this.formulario.controls['tecData'].setValue('');
-    //         this._alertService.messageV2('Data Inválida',
-    //             'Data de retorno menor que a data atual', 'warning', 'ok')
-    //     }
     // }
 
 }

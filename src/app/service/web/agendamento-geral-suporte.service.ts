@@ -45,4 +45,8 @@ export class AgendamentoGeralSuporteService extends AmfAbstractService<ResponseA
   editarAgendamento(codTecnico: number, ordemServico: number, tipoAtendimento: any){
     super.invoke('editarAgendamento', [codTecnico, ordemServico, tipoAtendimento]);
   }
+
+  salvarRapido(agendamentoGeral: AgendamentoGeral, fkIdWebAtividadeGeral: number){
+    super.invoke('salvarRapido', [agendamentoGeral, fkIdWebAtividadeGeral]);
+  }
 }
