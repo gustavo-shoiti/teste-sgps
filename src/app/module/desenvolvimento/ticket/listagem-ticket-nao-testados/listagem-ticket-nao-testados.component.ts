@@ -183,7 +183,7 @@ export class ListagemTicketNaoTestadosComponent {
         this._cmbMilestone = res.data.body.map((milestone: any) => ({"label":milestone.name, "value":milestone.name}));
       
 
-        this.cmbSprint = this._utilitarioService.getSprint(new Date("2023-10-20"), this.usuario.equipeSelecionada.equipe.projetoAtivo);
+        this.cmbSprint = this._utilitarioService.getSprint(new Date(), this.usuario.equipeSelecionada.equipe.projetoAtivo);
       }
     } catch (Error: any) {
       console.error(Error);

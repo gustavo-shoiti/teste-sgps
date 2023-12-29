@@ -53,9 +53,6 @@ export class AlterarMensagemRevisaoComponent {
         return;
       }
       
-      // this.revisao = Object.assign(new Revision(), res.data.body);
-      console.log('localizar',res.data.body);
-
       this.revisao = res.data.body;
       this.btnSalvar = false;
       this.textComentario = this.revisao.message;
@@ -74,8 +71,6 @@ export class AlterarMensagemRevisaoComponent {
     this.revisao.message = this.textComentario;
     
     try { 
-      console.log('salvar',this.revisao);
-
       await this._revisionService.salvar(this.revisao);
     
     } catch (error: any) {
