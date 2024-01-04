@@ -26,4 +26,8 @@ export class ListarSGPSService extends AmfAbstractService<ResponseAmf> {
     return super.invoke('listar_situacoes', []);
   }
 
+  listar_modulos() {
+    return super.invoke('listar_modulos', []);
+  }
+
 }

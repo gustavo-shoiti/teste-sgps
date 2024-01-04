@@ -89,6 +89,7 @@ import { NovoControleVisitaComponent } from '../module/suporte/controle-visita/n
 import { ModalListagemSimplesClienteComponent } from '../module/suporte/controle-visita/novo-controle-visita/modal-listagem-simples-cliente/modal-listagem-simples-cliente.component';
 import { CpfCnpjMaskDirective } from './diretiva/cpf-cnpj-mask-directive';
 import { ControleVisitasComponent } from '../module/suporte/controle-visita/controle-visitas/controle-visitas.component';
+import { ModulosProdutoComponent } from '../module/ordem-servico/cadastro-tabelas/modulos-produto/modulos-produto.component';
 import { ListagemTicketNaoTestadosComponent } from '../module/desenvolvimento/ticket/listagem-ticket-nao-testados/listagem-ticket-nao-testados.component';
 import { AlterarMensagemRevisaoComponent } from '../module/desenvolvimento/ticket/alterar-mensagem-revisao/alterar-mensagem-revisao.component';
 
@@ -177,6 +178,7 @@ import { AlterarMensagemRevisaoComponent } from '../module/desenvolvimento/ticke
     ModalListagemSimplesClienteComponent,
     CpfCnpjMaskDirective,
     ControleVisitasComponent,
+    ModulosProdutoComponent
     ListagemTicketNaoTestadosComponent,
     AlterarMensagemRevisaoComponent
   ],
