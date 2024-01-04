@@ -1,0 +1,73 @@
+<app-card *ngIf="visible" [dialogClass]="'w-100'">
+    <div class="app-card-header col row">
+      <div class="col">
+        <label class="col ms-2">Tickets Não Testados</label>
+      </div>
+      <div class="col-auto align-content-end">
+        <button type="button" aria-hidden="true" class="col border-0" style="width: 20px; background-color: transparent;"
+          (click)="closed()">
+          <i class="icofont icofont-error"></i>
+        </button>
+      </div>
+    </div>
+    <div class="app-card-body">
+      <div class="row">
+        <div class="col-md-3 row">
+          <label class="col-auto condensed-alinhado">Equipe:</label>
+          <ng-select class="form-control-sm condensed-select col" [items]="_cmbEquipe" [(ngModel)]="cmbEquipe" (ngModelChange)="listarMilestone()"
+            bindLabel="label" bindValue="value">
+          </ng-select>
+        </div>
+        <div class="col-md-3 row">
+            <label class="col-auto condensed-alinhado">Projeto:</label>
+            <ng-select class="form-control-sm condensed-select col" [items]="_cmbMilestone" [(ngModel)]="cmbMilestone"
+              bindLabel="label" bindValue="value">
+            </ng-select>
+          </div>
+          <div class="col-md-3 row">
+            <label class="col-auto condensed-alinhado">Sprint:</label>
+            <ng-select class="form-control-sm condensed-select col" [items]="_cmbSprint" [(ngModel)]="cmbSprint"
+              bindLabel="label" bindValue="value">
+            </ng-select>
+          </div>
+        <div class="col-md-3 row">
+          <button id="btnSalvar" class="btn btn-primary condensed-alinhado col-md-12" type="button" value="Salvar"
+            (click)="listarTicket()">
+            <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true" *ngIf="this.carregando"
+              style="margin-right: 10px;"></span>
+            <i class="icofont icofont-search" *ngIf="!this.carregando"></i> Procurar</button>
+        </div>
+        <div class="col row justify-content-end">
+          <button class="btnImages col-auto" style="background-color: transparent; border: none; color: green;"
+            (click)="exportarListagemParaXLS()"><i class="icofont icofont-file-excel"></i>
+          </button>
+        </div>
+      </div>
+      <div class="col-md-12 mt-3" style="height: calc(100vh - 290px); overflow: auto;">
+        <table class="table table-hover table-ligh  ">
+          <thead>
+            <tr>
+              <ng-container *ngFor="let coluna of colunas">
+                <td style="font-weight: bold;" class="ellipsisText">{{coluna.header}}</td>
+              </ng-container>
+              <td style="font-weight: bold;">Opções</td>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of _gdTicket; let i = index">
+              <ng-container *ngFor="let coluna of colunas">
+                <td class="ellipsisText" title="{{getValue(row, coluna.field)}}">{{ getValue(row, coluna.field)}}</td>
+                
+              </ng-container>
+              <td class="ellipsisText">
+                <button class="btnImages border-0" title="Editar" (click)="alterarTicket(row)">
+                  <i class="icofont icofont-ui-edit border-0"></i>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <label *ngIf="_gdTicket.length <= 0">Nenhum Registro Encontrado</label>
+      </div>
+    </div>
+  </app-card>

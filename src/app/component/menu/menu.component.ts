@@ -184,6 +184,24 @@ export class MenuComponent {
                 item: 'listar'
               }
             },
+            {
+              state: "listagem-ticket-nao-testados",
+              name: "Tickets não Testados",
+              type: "link",
+              permission: {
+                rotina: 'Ticket',
+                item: 'listar'
+              }
+            },
+            {
+              state: "alterar-mensagem-revisao",
+              name: "Alterar Revisão",
+              type: "link",
+              permission: {
+                rotina: "AlterarRevisao",
+                item: "alterar",
+              },
+            },
           ],
           permission: {
             rotina: "",
@@ -542,6 +560,12 @@ export class MenuComponent {
           break;
         case 'controle-visitas':
           this.home.controleVisitas.open()
+          break;
+        case 'listagem-ticket-nao-testados':
+          this.home.listagemTicketNaoTestado.open()
+          break;
+        case 'alterar-mensagem-revisao':
+          this.home.alterarMensagemRevisao.open()
           break;
         default:
           break;

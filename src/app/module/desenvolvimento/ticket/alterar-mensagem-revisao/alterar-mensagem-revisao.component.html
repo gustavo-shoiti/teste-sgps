@@ -1,0 +1,29 @@
+<app-modal-basic #modal [dialogClass]="'modal-lg'">
+    <div class="app-modal-header  col row">
+      <div class="col">
+        <label class="col">Alterar Revisão</label>
+      </div>
+      <div class="col-auto align-content-end">
+        <button type="button" aria-hidden="true" class="col border-0" style="width: 20px; background-color: transparent;"
+          (click)="closed()">
+          <i class="icofont icofont-error"></i>
+        </button>
+      </div>
+    </div>
+    <div class="app-modal-body">
+        <div class="input-group flex-nowrap">
+            <span class="input-group-text" id="addon-wrapping">Revisão</span>
+            <input type="text" class="form-control"  aria-describedby="addon-wrapping" [(ngModel)]="textRevisao" (keyup.enter)="this.localizar()">
+          </div>
+        <div class="mb-3" style="margin-top: 5%;">
+            <textarea class="form-control" style="height: 200px" [(ngModel)]="textComentario"></textarea>
+        </div>
+    </div>
+    <div class="app-modal-footer">
+      <div class="d-grid gap-2 d-md-flex justify-content-md-en">
+        <button class="btn btn-success" type="button" [disabled]="btnSalvar" (click)="salvar()">Salvar</button>
+        <button class="btn btn-danger" type="button" (click)="closed()">Cancelar</button>
+      </div>
+    </div>
+  </app-modal-basic>
+  

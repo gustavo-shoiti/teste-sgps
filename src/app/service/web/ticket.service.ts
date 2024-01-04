@@ -105,4 +105,8 @@ export class TicketService extends AmfAbstractService<ResponseAmf>{
   localizarComentarios(numeroOuFkIdOs: number): Promise<ResponseAmf> {
     return super.invoke('localizarComentarios', [numeroOuFkIdOs]);
   }
+
+  localizarTicketsNaoTestado(filter: Filtro[]): Promise<ResponseAmf> {
+    return super.invoke('localizarTicketsNaoTestados', [filter]);
+  }
 }
