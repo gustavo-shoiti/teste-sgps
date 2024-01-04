@@ -36,6 +36,7 @@ import { AlertService } from 'src/app/service/shared/alert.service';
 import { AlertConst } from 'src/app/const/alert-const';
 import { NovoControleVisitaComponent } from 'src/app/module/suporte/controle-visita/novo-controle-visita/novo-controle-visita.component';
 import { ControleVisitasComponent } from 'src/app/module/suporte/controle-visita/controle-visitas/controle-visitas.component';
+import { ModulosProdutoComponent } from 'src/app/module/ordem-servico/cadastro-tabelas/modulos-produto/modulos-produto.component';
 
 @Component({
   selector: 'app-home',
@@ -72,7 +73,8 @@ export class HomeComponent {
   @ViewChild('alterarSenha', {static: false}) alterarSenha!: AlterarSenhaComponent;
   @ViewChild('novoControleVisita',{ read: ViewContainerRef, static: false }) novoControleVisita!: ViewContainerRef;
   @ViewChild('controleVisitas',{static: false }) controleVisitas!: ControleVisitasComponent;
-
+  @ViewChild('modulosProduto', {static: false}) modulosProduto!: ModulosProdutoComponent;
+  
   public consideraMonitorOperacoes: boolean = false;
   usuario = new Usuario;
   parametro: Parametro[] = [];

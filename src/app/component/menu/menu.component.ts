@@ -97,6 +97,27 @@ export class MenuComponent {
             item: "listar",
           },
         },
+        {
+          state: "cadastro-tabelas",
+          name: "Cadastro de tabelas",
+          type: "sub",
+          children: [
+            {
+              state: "modulos-produto",
+              name: "Modulos de Produto",
+              type: "link",
+              children: [],
+              permission: {
+                rotina: "ModuloProduto",
+                item: "listar",
+              },
+            },
+          ],
+          permission: {
+            rotina: "OrdemDeServico",
+            item: "",
+          },
+        },
       ],
       permission: {
         rotina: "",
@@ -542,6 +563,9 @@ export class MenuComponent {
           break;
         case 'controle-visitas':
           this.home.controleVisitas.open()
+          break;
+        case 'modulos-produto':
+          this.home.modulosProduto.open()
           break;
         default:
           break;
