@@ -14,14 +14,12 @@ import { ClienteService } from '../../../service/web/cliente.service';
 import { AmfUtil } from '../../../util/amf-util';
 import { OrdemServico } from '../../../model/web/ordem-servico';
 import { NotificationService } from '../../../service/shared/notification.service';
-import { NotificationConst } from '../../../const/notification-const';
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { Usuario } from '../../../model/web/usuario';
 import { UsuarioStorageService } from '../../../storage/web/usuario-storage.service';
 import { FormGroup, Validators } from '@angular/forms';
 import { OrdemServicoService } from '../../../service/web/ordem-servico.service';
 import { ClienteLigacaoService } from '../../../service/web/cliente-ligacao.service';
-import { Option } from '../../../model/shared/option';
 import { ListarSGPSService } from '../../../service/sgps/listar-sgps.service';
 import { ModalListagemClientePesquisaComponent } from 'src/app/component/modal-listagem-cliente-pesquisa/modal-listagem-cliente-pesquisa.component';
 import { HomeComponent } from 'src/app/component/home/home.component';
@@ -44,7 +42,6 @@ import { ParametroStorageService } from 'src/app/storage/web/parametro-storage.s
 import { ParametroConst } from 'src/app/const/parametro-const';
 import { AgendamentoGeralSuporteService } from 'src/app/service/web/agendamento-geral-suporte.service';
 import { AtividadeGeral } from 'src/app/model/web/atividade-geral';
-import { ResponseAmf } from 'src/app/model/shared/response-amf';
 import { NotificacaoGlobo } from 'src/app/model/web/notificacao-globo';
 import { NotificacaoGloboService } from 'src/app/service/web/notificacao-globo.service';
 import { AgendamentoGeral } from 'src/app/model/web/agendamento-geral';
@@ -139,9 +136,7 @@ export class NovaOrdemServicoComponent {
         private _usuarioStorage: UsuarioStorageService,
         private _ordemServicoService: OrdemServicoService,
         private _clienteLigacaoService: ClienteLigacaoService,
-        private _clienteService: ClienteService,
         private _tabVenService: TabVenService,
-        private _listarCategorias: ListarSGPSService,
         private _ticketHistoricoService: TicketHistoricoService,
         private _utilitarioService: UtilitarioService,
         private _alertService: AlertService,
@@ -927,7 +922,7 @@ export class NovaOrdemServicoComponent {
                 if (ultimoTicketHistorico.fkIdCodord > 0) {
                     this.btnOrdemdeServico = true;
                     this.btnOrdemdeServicoLabel = ultimoTicketHistorico.fkIdCodord.toString();
-                }
+                }                
 
                 this.txtCodTecnicoUltimoAtendimento = ultimoTicketHistorico.fkIdVendedor.toString();
                 this.txtTecnicoUltimoAtendimento = ultimoTicketHistorico.nomeTecnico;
@@ -953,6 +948,7 @@ export class NovaOrdemServicoComponent {
         this.txtTipoAtendimentoUltimoAtendimento = "";
         this.lblDataUltimoAtendimento = "";
         this.lblHoraUltimoAtendimento = "";
+        this.btnOrdemdeServicoLabel = "";
         this.formularioBuilder()
 
     }
@@ -994,6 +990,7 @@ export class NovaOrdemServicoComponent {
 
     private abrirAviso(mpresa: Number, cadcli: Number, modalidade: ModalidadeAtendimento) {
         // parou aqui
+        this._alertService.message("tela aviso", "tela aviso");
     }
 
     async verificaTipoAtendimento() {

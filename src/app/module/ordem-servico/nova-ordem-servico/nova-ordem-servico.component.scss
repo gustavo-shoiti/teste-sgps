@@ -6,3 +6,15 @@
 .ellipsisText {
    max-width: 20vh !important;
 }
+
+.btnImages{
+   transition: all 0.5s;
+   cursor: pointer;
+   margin-left: 10px;
+   background-color: transparent;
+ }
+ 
+ .btnImages:hover{
+   -webkit-transform: scale(1.5);
+   transform: scale(1.5);
+ }
