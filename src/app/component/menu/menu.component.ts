@@ -45,7 +45,6 @@ export class MenuComponent {
         },
         {
           state: "usuarios",
-          short_label: "N",
           name: "Usuários",
           type: "sub",
           children: [
@@ -88,7 +87,6 @@ export class MenuComponent {
         },
         {
           state: "nova-ordem-servico",
-          short_label: "N",
           name: "Nova ordem de serviço",
           type: "link",
           children: [],
@@ -99,13 +97,22 @@ export class MenuComponent {
         },
         {
           state: "listagem-ordem-servico",
-          short_label: "L",
           name: "List. ordem de serviço",
           type: "link",
           children: [],
           permission: {
             rotina: "OrdemDeServico",
             item: "listar",
+          },
+        },
+        {
+          state: "reabrir-ordem-servico",
+          name: "Reabrir Ordem de Serviço",
+          type: "link",
+          children: [],
+          permission: {
+            rotina: "ReabrirOrdemDeServico",
+            item: "alterar",
           },
         },
       ],
@@ -122,7 +129,6 @@ export class MenuComponent {
       children: [
         {
           state: "agendamento",
-          short_label: "C",
           name: "Agendamento",
           type: "sub",
           children: [
@@ -322,7 +328,6 @@ export class MenuComponent {
         },
         {
           state: "apontamento-horas",
-          short_label: "A",
           name: "Apontamento Desenvolv.",
           type: "sub",
           children: [
@@ -367,14 +372,12 @@ export class MenuComponent {
     },
     {
       state: "sistema",
-      short_label: "S",
       name: "Sistema",
       type: "sub",
       icon: "icofont icofont-world",
       children: [
         {
           state: "versao-sgpsweb",
-          short_label: "VS",
           name: "Sobre",
           type: "link",
           children: [],
@@ -385,7 +388,6 @@ export class MenuComponent {
         },
         {
           state: "cadastro-parametro",
-          short_label: "CP",
           name: "Parâmetros",
           type: "link",
           children: [],
@@ -396,7 +398,6 @@ export class MenuComponent {
         },
         // {
         //   state: "cadastro-parametro",
-        //   short_label: "CP",
         //   name: "Parâmetros",
         //   type: "link",
         //   permission: {
@@ -406,7 +407,6 @@ export class MenuComponent {
         // },
         // {
         //   state: "log-operacoes",
-        //   short_label: "LO",
         //   name: "Log de Operações",
         //   type: "link",
         //   permission: {
@@ -416,7 +416,6 @@ export class MenuComponent {
         // },
         // {
         //   state: "trocar-equipe",
-        //   short_label: "VS",
         //   name: "Trocar equipe",
         //   type: "link",
         //   permission: {
@@ -541,6 +540,9 @@ export class MenuComponent {
           break;
         case 'nova-ordem-servico':
           this.home.novaOrdemServico.open()
+          break;
+        case 'reabrir-ordem-servico':
+          this.home.openReabrirOs()
           break;
         default:
           break;

@@ -98,6 +98,14 @@ export class HomeComponent {
 
   }
 
+  openReabrirOs(){    
+    const ordemServicoRef = this.ordemServico.createComponent(OrdemServicoComponent);
+    ordemServicoRef.instance.reabrirOS = true;
+    ordemServicoRef.instance.buscarOrdemServico('0')
+    ordemServicoRef.instance.tituloOS = "Reabrir O.S:"
+
+  }
+
   loadUsuario() {
     this.usuario = Object.assign(new Usuario(), this._usuarioStorage.get());
     this.parametro = this._parametroStorage.get()
