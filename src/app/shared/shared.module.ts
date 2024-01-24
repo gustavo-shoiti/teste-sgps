@@ -178,7 +178,7 @@ import { AlterarMensagemRevisaoComponent } from '../module/desenvolvimento/ticke
     ModalListagemSimplesClienteComponent,
     CpfCnpjMaskDirective,
     ControleVisitasComponent,
-    ModulosProdutoComponent
+    ModulosProdutoComponent,
     ListagemTicketNaoTestadosComponent,
     AlterarMensagemRevisaoComponent
   ],
