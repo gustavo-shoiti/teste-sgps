@@ -39,6 +39,7 @@ import { ControleVisitasComponent } from 'src/app/module/suporte/controle-visita
 import { ModulosProdutoComponent } from 'src/app/module/ordem-servico/cadastro-tabelas/modulos-produto/modulos-produto.component';
 import { ListagemTicketNaoTestadosComponent } from 'src/app/module/desenvolvimento/ticket/listagem-ticket-nao-testados/listagem-ticket-nao-testados.component';
 import { AlterarMensagemRevisaoComponent } from 'src/app/module/desenvolvimento/ticket/alterar-mensagem-revisao/alterar-mensagem-revisao.component';
+import { RelatoriosSuporteComponent } from 'src/app/module/suporte/relatorios/relatorios-suporte.component';
 
 @Component({
   selector: 'app-home',
@@ -78,7 +79,7 @@ export class HomeComponent {
   @ViewChild('modulosProduto', {static: false}) modulosProduto!: ModulosProdutoComponent;
   @ViewChild('listagemTicketNaoTestado', {static: false}) listagemTicketNaoTestado!: ListagemTicketNaoTestadosComponent
   @ViewChild('alterarMensagemRevisao', {static: false}) alterarMensagemRevisao!: AlterarMensagemRevisaoComponent
-  
+  @ViewChild('relatorioSuporte', {static: false}) relatorioSuporte!: RelatoriosSuporteComponent 
   public consideraMonitorOperacoes: boolean = false;
   usuario = new Usuario;
   parametro: Parametro[] = [];

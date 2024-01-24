@@ -92,6 +92,22 @@ import { ControleVisitasComponent } from '../module/suporte/controle-visita/cont
 import { ModulosProdutoComponent } from '../module/ordem-servico/cadastro-tabelas/modulos-produto/modulos-produto.component';
 import { ListagemTicketNaoTestadosComponent } from '../module/desenvolvimento/ticket/listagem-ticket-nao-testados/listagem-ticket-nao-testados.component';
 import { AlterarMensagemRevisaoComponent } from '../module/desenvolvimento/ticket/alterar-mensagem-revisao/alterar-mensagem-revisao.component';
+import { RelatoriosSuporteComponent } from '../module/suporte/relatorios/relatorios-suporte.component';
+import { RelatorioIndicadoresAtendimentoComponent } from '../module/suporte/relatorios/relatorio-indicadores-atendimento/relatorio-indicadores-atendimento.component';
+import { RelatorioAtendimentoFaixaHorarioComponent } from '../module/suporte/relatorios/relatorio-atendimento-faixa-horario/relatorio-atendimento-faixa-horario.component';
+import { RelatorioTecnicoNaoDisponivelRetornosComponent } from '../module/suporte/relatorios/relatorio-tecnico-nao-disponivel-retornos/relatorio-tecnico-nao-disponivel-retornos.component';
+import { RelatorioResumoOrdemServicoComponent } from '../module/suporte/relatorios/relatorio-resumo-ordem-servico/relatorio-resumo-ordem-servico.component';
+import { RelatorioComparativoOsvrxDesenvolvimentoComponent } from '../module/suporte/relatorios/relatorio-comparativo-osvrx-desenvolvimento/relatorio-comparativo-osvrx-desenvolvimento.component';
+import { RelatorioTempoEntregaOsComponent } from '../module/suporte/relatorios/relatorio-tempo-entrega-os/relatorio-tempo-entrega-os.component';
+import { RelatorioOrdemServicoTipoClienteComponent } from '../module/suporte/relatorios/relatorio-ordem-servico-tipo-cliente/relatorio-ordem-servico-tipo-cliente.component';
+import { RelatorioOrdemServicoAbertoClienteComponent } from '../module/suporte/relatorios/relatorio-ordem-servico-aberto-cliente/relatorio-ordem-servico-aberto-cliente.component';
+import { RelatorioAgendamentosRealizadosComponent } from '../module/suporte/relatorios/relatorio-agendamentos-realizados/relatorio-agendamentos-realizados.component';
+import { RelatorioAgendamentoTecnicoPlanejadoRealizadoComponent } from '../module/suporte/relatorios/relatorio-agendamento-tecnico-planejado-realizado/relatorio-agendamento-tecnico-planejado-realizado.component';
+import { RelatorioRealizadosTecnicoDetalhadoComponent } from '../module/suporte/relatorios/relatorio-realizados-tecnico-detalhado/relatorio-realizados-tecnico-detalhado.component';
+import { RelatorioAcompanhamentoAgendamentosComponent } from '../module/suporte/relatorios/relatorio-acompanhamento-agendamentos/relatorio-acompanhamento-agendamentos.component';
+import { RelatorioTempoPreenchimentoOsComponent } from '../module/suporte/relatorios/relatorio-tempo-preenchimento-os/relatorio-tempo-preenchimento-os.component';
+import { RelatorioAtendimentoGrupoCategoriaComponent } from '../module/suporte/relatorios/relatorio-atendimento-grupo-categoria/relatorio-atendimento-grupo-categoria.component';
+import { RelatorioRankVisitasComponent } from '../module/suporte/relatorios/relatorio-rank-visitas/relatorio-rank-visitas.component';
 
 
 @NgModule({
@@ -178,9 +194,25 @@ import { AlterarMensagemRevisaoComponent } from '../module/desenvolvimento/ticke
     ModalListagemSimplesClienteComponent,
     CpfCnpjMaskDirective,
     ControleVisitasComponent,
-    ModulosProdutoComponent
+    ModulosProdutoComponent,
     ListagemTicketNaoTestadosComponent,
-    AlterarMensagemRevisaoComponent
+    AlterarMensagemRevisaoComponent,
+    RelatoriosSuporteComponent,
+    RelatorioIndicadoresAtendimentoComponent,
+    RelatorioAtendimentoFaixaHorarioComponent,
+    RelatorioTecnicoNaoDisponivelRetornosComponent,
+    RelatorioResumoOrdemServicoComponent,
+    RelatorioComparativoOsvrxDesenvolvimentoComponent,
+    RelatorioTempoEntregaOsComponent,
+    RelatorioOrdemServicoTipoClienteComponent,
+    RelatorioOrdemServicoAbertoClienteComponent,
+    RelatorioAgendamentosRealizadosComponent,
+    RelatorioRealizadosTecnicoDetalhadoComponent,
+    RelatorioAcompanhamentoAgendamentosComponent,
+    RelatorioAgendamentoTecnicoPlanejadoRealizadoComponent,
+    RelatorioTempoPreenchimentoOsComponent,
+    RelatorioAtendimentoGrupoCategoriaComponent,
+    RelatorioRankVisitasComponent
   ],
   imports: [
     CommonModule,
@@ -193,9 +225,10 @@ import { AlterarMensagemRevisaoComponent } from '../module/desenvolvimento/ticke
     AngularEditorModule,
     NgSelectModule,
     FormsModule,
-    HttpClientModule
+    HttpClientModule,
+    CommonModule
   ],
-  exports:[
+  exports: [
     LoginComponent,
     HomeComponent,
     VersaoSistemaComponent,
@@ -209,7 +242,7 @@ import { AlterarMensagemRevisaoComponent } from '../module/desenvolvimento/ticke
     OrdemServicoComponent,
     SgListagemComponent
   ],
-  providers:[
+  providers: [
 
   ]
 })

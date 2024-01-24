@@ -1,0 +1,66 @@
+<app-card *ngIf="visible" [dialogClass]="'w-75'">
+    <div class="app-card-header col row">
+        <div class="col">
+            <label class="col">Modulos de Produto</label>
+        </div>
+        <div class="col-auto align-content-end">
+            <button type="button" aria-hidden="true" class="col border-0"
+                style="width: 20px; background-color: transparent;" (click)="onClose()">
+                <i class="icofont icofont-error"></i>
+            </button>
+        </div>
+    </div>
+    <div class="app-card-body">
+        <div class="row">
+            <div class="col-sm-1">
+                <label class="col-form-label">Produto:</label>
+            </div>
+            <div class="col-sm-2">
+                <ng-select class="form-control form-control-sm condensed-select"></ng-select>
+            </div>
+            <div class="col-sm-2">
+                <div class="d-flex align-items-center">
+                    <label class="col-auto condensed-alinhado" style="text-align: end;">De:</label>
+                    <input type="date" class="form-control form-control-sm condensed col" [(ngModel)]="dtDataDe">
+                </div>
+            </div>
+            <div class="col-sm-2">
+                <div class="d-flex align-items-center">
+                    <label class="col-auto condensed-alinhado" style="text-align: end;">Até:</label>
+                    <input type="date" class="form-control form-control-sm condensed col" [(ngModel)]="dtDataAte">
+                </div>
+            </div>
+            <div class="col-md-1">
+                <label class="col-form-label">Qtde:</label>
+            </div>
+            <div class="col-md-2">
+                <input class="form-control form-control-sm condensed-select" type="number">
+            </div>
+
+            <div class="col-sm-2">
+                <button type="button" class="btn btn-primary">Pesquisar</button>
+            </div>
+        </div>
+    <div class="col mt-3" style="height: calc(90vh - 450px)">
+        <table class="table table-hover table-ligh">
+            <thead>
+                <tr>
+                    <th>Código Módulo</th>
+                    <th>Descrição</th>
+                    <th>Nome do Sistema</th>
+                    <th>Opções</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let produto of _cmbDepartamento;">
+                    <td>{{produto.codigo}}</td>
+                    <td>{{produto.descricao}}</td>
+                    <td>{{produto.nomeProduto}}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+    <div class="app-card-footer">
+    </div>
+</app-card>

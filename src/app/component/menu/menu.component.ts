@@ -170,6 +170,16 @@ export class MenuComponent {
             item: "",
           },
         },
+        {
+          state: "relatorios-suporte",
+          name: "Relatórios",
+          type: "link",
+          children: [],
+          permission: {
+            rotina: "",
+            item: "",
+          },
+        },
       ],
       permission: {
         rotina: "",
@@ -590,6 +600,9 @@ export class MenuComponent {
           break;
         case 'alterar-mensagem-revisao':
           this.home.alterarMensagemRevisao.open()
+          break;
+        case 'relatorios-suporte':
+          this.home.relatorioSuporte.open()
           break;
         default:
           break;

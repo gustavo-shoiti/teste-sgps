@@ -1,0 +1,43 @@
+<app-card [dialogClass]="'w-75'" *ngIf="visible">
+    <div class="app-card-header col row">
+      <div class="col">
+        <label class="col">Relatórios Desenvolvimento</label>
+      </div>
+      <div class="col-auto align-content-end">
+        <button type="button" aria-hidden="true" class="col border-0" style="width: 20px; background-color: transparent;"
+          (click)="closed()">
+          <i class="icofont icofont-error"></i>
+        </button>
+      </div>
+    </div>
+    <div class="app-card-body">
+        <div class="col">
+            <div class="col-md-12 row">
+                <Label class="col-auto condensed-alinhado">Filtro:</Label>
+                <input type="text" class="form-control form-control-sm condensed-alinhado col" [(ngModel)]="filtro"
+                    (ngModelChange)="filtrar()">
+            </div>
+            <div class="col-12 row" style="margin-top: 1%;">
+                <div class="col-md-6" *ngFor="let relatorio of _relatoriosFiltro">
+                    <button class="btn btn-primary condensed col-12"
+                        (click)="abrirRelatorio(relatorio.rotina)">{{relatorio.label}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</app-card>
+<app-relatorio-indicadores-atendimento #filtroRelatorioIndicadoresAtendimento></app-relatorio-indicadores-atendimento>
+<app-relatorio-atendimento-faixa-horario #filtroAtendimentoFaixaHorario></app-relatorio-atendimento-faixa-horario>
+<app-relatorio-tecnico-nao-disponivel-retornos #filtroTecnicoNaoDisponivelRetornos></app-relatorio-tecnico-nao-disponivel-retornos>
+<app-relatorio-resumo-ordem-servico #filtroResumoOrdemDeServico></app-relatorio-resumo-ordem-servico>
+<app-relatorio-comparativo-osvrx-desenvolvimento #filtroComparativoOsvrxDesenvolvimento></app-relatorio-comparativo-osvrx-desenvolvimento>
+<app-relatorio-tempo-entrega-os #filtroTempoDeEntregaOS></app-relatorio-tempo-entrega-os>
+<app-relatorio-ordem-servico-tipo-cliente #filtroOrdemServicoPorTipoCliente></app-relatorio-ordem-servico-tipo-cliente>
+<app-relatorio-ordem-servico-aberto-cliente #filtroOrdemServicoAbertoPorCliente></app-relatorio-ordem-servico-aberto-cliente>
+<app-relatorio-agendamentos-realizados #filtroAgendamentosRealizados></app-relatorio-agendamentos-realizados>
+<app-relatorio-realizados-tecnico-detalhado #filtroAgendamentoRealizadoPorTecnicoDetalhado></app-relatorio-realizados-tecnico-detalhado>
+<app-relatorio-acompanhamento-agendamentos #filtroAcompanhamentoAgendamentos></app-relatorio-acompanhamento-agendamentos>
+<app-relatorio-agendamento-tecnico-planejado-realizado #filtroAgendamentoTecnicoPlanejadoXRealizado></app-relatorio-agendamento-tecnico-planejado-realizado>
+<app-relatorio-tempo-preenchimento-os #filtroTempoPreenchimentoOS></app-relatorio-tempo-preenchimento-os>
+<app-relatorio-atendimento-grupo-categoria #filtroAtendimentoGrupoCategoria></app-relatorio-atendimento-grupo-categoria>
+<app-relatorio-rank-visitas #filtroRankVisitas></app-relatorio-rank-visitas>
