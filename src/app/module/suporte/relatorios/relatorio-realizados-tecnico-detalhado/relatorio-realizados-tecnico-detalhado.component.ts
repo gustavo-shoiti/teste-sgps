@@ -17,7 +17,7 @@ export class RelatorioRealizadosTecnicoDetalhadoComponent {
 
   @ViewChild('modal') modal!: ModalBasicComponent;
 
-  _cmbDepartamento: HTMLOptionElement[] = [];
+  _cmbDepartamento: Option[] = [];
   cmbDepartamento: string = '';
   _cmbUsuarios: WithCheck<Option>[] = [];
   cmbUsuario: string = '';

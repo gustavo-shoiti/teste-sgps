@@ -1,11 +1,13 @@
+import { TecnicoHandler } from './../../../../handler/tecnico-handler';
 import { Component, ViewChild } from '@angular/core';
 import { AlertConst } from 'src/app/const/alert-const';
 import { FiltroConst } from 'src/app/const/filtro-const';
 import { Filtro } from 'src/app/model/filtro/filtro';
 import { AlertService } from 'src/app/service/shared/alert.service';
 import { ModalBasicComponent } from 'src/app/shared/modal-basic/modal-basic.component';
-import { environment } from 'src/environments/environment';
-import { RelatorioSuporteService } from '../shared/relatorio-suporte.service';
+import { DateField } from 'src/app/util/date-field-util';
+import { gerarUrlRelatorio } from 'src/app/util/url-utils';
+import { Option } from 'src/app/model/shared/option';
 
 @Component({
   selector: 'app-relatorio-comparativo-osvrx-desenvolvimento',
@@ -18,13 +20,14 @@ export class RelatorioComparativoOsvrxDesenvolvimentoComponent {
   
   dtDataAte: string = '';
   dtDataDe: string = '';
-  _cmbTecnicos: any[] = [];
+  _cmbTecnicos: Option[] = [];
   tecnicos: string = '';
   tecnicoDev: string = '';
   tecnicosSelecionados: string = '';
   
+  private tecnicoHandler = new TecnicoHandler();
+
   constructor(
-    private _relatorioSuporteService: RelatorioSuporteService,
     private _alertService: AlertService
   )  {}
 
@@ -40,7 +43,7 @@ export class RelatorioComparativoOsvrxDesenvolvimentoComponent {
   private async carregarTecnicos() {
     const filtro = new Array();
     filtro.push(new Filtro(FiltroConst.TABVEN_DATA_SITUACAO, 'null'));
-    const tecnicos = await this._relatorioSuporteService.listarTecnicos(filtro);
+    const tecnicos = await this.tecnicoHandler.listarTecnicos(filtro);
 
     // Transformar os dados para o formato desejado: "código - nome"
     this._cmbTecnicos = tecnicos.map(item => ({
@@ -61,20 +64,26 @@ export class RelatorioComparativoOsvrxDesenvolvimentoComponent {
   }
   
   gerarRelatorio() {
-    const datas = this._relatorioSuporteService.obterDatasDoInput(this.dtDataDe, this.dtDataAte);
+    const datas = DateField.obterDatasDoInput(this.dtDataDe, this.dtDataAte);
     
-    if (datas === null || !this.tecnicoDev) {
-      this._alertService.message(AlertConst.TITLE_ATENCAO, "Defina as datas e um técico de desenvolvimento");
-      return;
-    }
-
-    if (!this._relatorioSuporteService.verificarDiferencaDatas(datas.dataDe, datas.dataAte)) {
+    if (datas === null || !DateField.verificarDiferencaDatas(datas.dataDe, datas.dataAte)) {
       this._alertService.message(AlertConst.TITLE_ATENCAO, "Data inicial deve ser menor que a final");
       return;
     }
+
+    if (!this.tecnicoDev) {
+      this._alertService.message(AlertConst.TITLE_ATENCAO, "Defina um Técnico de Desenvolvimento");
+      return;
+    }
      
-    const link: String = `/relatorio/RelatorioOrdemServicoVR.php?dataDe=${datas.dataDeFormatada}&dataAte=${datas.dataAteFormatada}&tecnicoVR=${this.tecnicosSelecionados}&tecnicoDev=${this.tecnicoDev}`;
-    const relatorioS = environment.urlHost + link;
-    window.open(relatorioS, "_blank");
+    const urlRelatorio = gerarUrlRelatorio(
+      "/relatorio/relatorioOrdemServicoVR.php",
+      ['dataDe', datas.dataDeFormatada],
+      ['dataAte', datas.dataAteFormatada],
+      ['tecnicoVR', this.tecnicosSelecionados],
+      ['tecnicoDev', this.tecnicoDev]
+    );
+
+    window.open(urlRelatorio, "_blank");
   }
 }

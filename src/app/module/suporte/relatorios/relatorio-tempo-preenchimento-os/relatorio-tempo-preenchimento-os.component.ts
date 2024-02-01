@@ -22,7 +22,7 @@ export class RelatorioTempoPreenchimentoOsComponent {
     { label: "Ordem de Serviço", value: 'ordemServico' }
   ];
   cmbFiltro: string = 'departamento';
-  _cmbDepartamento: HTMLOptionElement[] = [];
+  _cmbDepartamento: Option[] = [];
   cmbDepartamento: string = '';
   _cmbUsuarios: WithCheck<Option>[] = [];
   dtDataDe: string = '';

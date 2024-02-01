@@ -37,5 +37,8 @@ export class StringUtil {
         }
     }
 
+    public static atribuirStringVaziaSeNulo(...valores: string[]): string[] {
+        return valores.map(valor => (valor === null ? '' : valor));
+      }
 
 }

@@ -3,9 +3,14 @@ import { ModalBasicComponent } from 'src/app/shared/modal-basic/modal-basic.comp
 import { FiltroConst } from 'src/app/const/filtro-const';
 import { AlertService } from 'src/app/service/shared/alert.service';
 import { AlertConst } from 'src/app/const/alert-const';
-import { environment } from 'src/environments/environment';
-import { RelatorioSuporteService } from '../shared/relatorio-suporte.service';
 import { Filtro } from 'src/app/model/filtro/filtro';
+import { Option } from 'src/app/model/shared/option';
+import { CategoriaProdutoHandler } from 'src/app/handler/categoria-produto-handler';
+
+import { DateField } from 'src/app/util/date-field-util';
+import { StringUtil } from 'src/app/util/string-util';
+import { ModuloHandler } from 'src/app/handler/modulo-handler';
+import { gerarUrlRelatorio } from 'src/app/util/url-utils';
 
 @Component({
   selector: 'app-relatorio-indicadores-atendimento',
@@ -23,8 +28,8 @@ export class RelatorioIndicadoresAtendimentoComponent {
     { value: "5", label: "Resumo com Tipo de Atendimento" }
   ];
 
-  _cmbProduto: HTMLOptionElement[] = [];
-  _cmbModulos: HTMLOptionElement[] = [];
+  _cmbProduto: Option[] = [];
+  _cmbModulos: Option[] = [];
 
   cmbTipoEmissao: string = '';
   cmbProduto: string = '';
@@ -32,10 +37,10 @@ export class RelatorioIndicadoresAtendimentoComponent {
   dtDataDe: string = '';
   dtDataAte: string = '';
 
-  constructor(
-    private _relatorioSuporteService: RelatorioSuporteService,
-    private _alertService: AlertService
-  ) { }
+  produtoHandler = new CategoriaProdutoHandler();
+  moduloHandler = new ModuloHandler();
+
+  constructor( private _alertService: AlertService ) {}
 
   open() {
     this.modal.show();
@@ -47,36 +52,45 @@ export class RelatorioIndicadoresAtendimentoComponent {
   }
 
   private async carregarProdutos() {
-    this._cmbProduto = await this._relatorioSuporteService.listarProdutos();
+    this._cmbProduto = await this.produtoHandler.listarProdutos();
   }
 
   private async carregarModulos() {
     const filtro = new Array();
     filtro.push(new Filtro(FiltroConst.PRODUTO_MODULO_CODIGO_PRODUTO, this.cmbProduto));
-    this._cmbModulos = await this._relatorioSuporteService.listarModulos(filtro);
+    this._cmbModulos = await this.moduloHandler.listarModulos(filtro);
   }
-  
-  cmbProdutoChange() {
+
+  public cmbProdutoChange() {
     this.cmbModulo = '';
-    this._relatorioSuporteService.recarregaListaDeModulos(this.cmbProduto,() => this.carregarModulos())
+    this._cmbModulos = [];
+    this.moduloHandler.atualizaSelectModulosSeProdutoAlterado(this.cmbProduto, () => this.carregarModulos());
   }
 
   gerarRelatorio() {
-    const datas = this._relatorioSuporteService.obterDatasDoInput(this.dtDataDe, this.dtDataAte);
-    const valoresTratados = this._relatorioSuporteService.atribuirStringVaziaSeNulo(this.cmbProduto, this.cmbModulo);
+    const datas = DateField.obterDatasDoInput(this.dtDataDe, this.dtDataAte);
+    const [cmbProduto, cmbModulo] = StringUtil.atribuirStringVaziaSeNulo(this.cmbProduto, this.cmbModulo);
 
     if (datas === null || !this.cmbTipoEmissao) {
       this._alertService.message(AlertConst.TITLE_ATENCAO, "Preencha os campos de data e Emissão");
       return;
     }
 
-    if (!this._relatorioSuporteService.verificarDiferencaDatas(datas.dataDe, datas.dataAte)) {
+    if (!DateField.verificarDiferencaDatas(datas.dataDe, datas.dataAte)) {
       this._alertService.message(AlertConst.TITLE_ATENCAO, "Data inicial deve ser menor que a final");
       return;
     }
 
-    const link: String = `/relatorio/RelatorioIndicadoresAtendimento.php?produto=${valoresTratados[0]}&modulo=${valoresTratados[1]}dataDe=${datas.dataDeFormatada}&dataAte=${datas.dataAteFormatada}&tipoEmissao=${this.cmbTipoEmissao}`;
-    const relatorioS = environment.urlHost + link;
-    window.open(relatorioS, "_blank");
+    const urlRelatorio = gerarUrlRelatorio(
+      '/relatorio/RelatorioIndicadoresAtendimento.php',
+      ['produto', cmbProduto],
+      ['modulo', cmbModulo],
+      ['dataDe', datas.dataDeFormatada],
+      ['dataAte', datas.dataAteFormatada],
+      ['tipoEmissao', this.cmbTipoEmissao]
+    );
+
+    window.open(urlRelatorio, "_blank");
   }
+
 }

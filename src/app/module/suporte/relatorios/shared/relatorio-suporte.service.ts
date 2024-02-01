@@ -175,6 +175,10 @@ export class RelatorioSuporteService {
     }
   }
 
+  public listarTipoVisitas() {
+    return []
+  }
+
   public async listarParametros(filtro: Filtro[]) {
     try {
       const res = await this._parametroService.listarPorDepartamento(filtro);

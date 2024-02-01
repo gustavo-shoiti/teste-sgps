@@ -4,9 +4,15 @@ import { FiltroConst } from 'src/app/const/filtro-const';
 import { Filtro } from 'src/app/model/filtro/filtro';
 import { AlertService } from 'src/app/service/shared/alert.service';
 import { ModalBasicComponent } from 'src/app/shared/modal-basic/modal-basic.component';
-import { environment } from 'src/environments/environment';
-import { RelatorioSuporteService, WithCheck } from '../shared/relatorio-suporte.service';
 import { Option } from 'src/app/model/shared/option';
+import { CategoriaProdutoHandler } from 'src/app/handler/categoria-produto-handler';
+import { ModuloHandler } from 'src/app/handler/modulo-handler';
+import { TipoCliente } from 'src/app/handler/tipo-cliente';
+import { OptionWithCheck } from 'src/app/model/shared/OptionWithCheck';
+import { converterOptionsParaOptionsWithCheck } from 'src/app/util/optionConverter-utils';
+import { DateField } from 'src/app/util/date-field-util';
+import { StringUtil } from 'src/app/util/string-util';
+import { gerarUrlRelatorio } from 'src/app/util/url-utils';
 
 @Component({
   selector: 'app-relatorio-ordem-servico-tipo-cliente',
@@ -17,17 +23,17 @@ export class RelatorioOrdemServicoTipoClienteComponent {
 
   @ViewChild('modal') modal!: ModalBasicComponent;
 
-  _cmbProdutos: HTMLOptionElement[] = [];
-  _cmbModulos: HTMLOptionElement[] = [];
-  _cmbCategorias: HTMLOptionElement[] = [];
+  _cmbProdutos: Option[] = [];
+  _cmbModulos: Option[] = [];
+  _cmbCategorias: Option[] = [];
   _cmbSituacao = [
-    { value: "aberta", label: "aberta" }, 
-    { value: "fechada", label: "Fechada" }, 
+    { value: "aberta", label: "aberta" },
+    { value: "fechada", label: "Fechada" },
     { value: "programacao", label: "Programação" }
   ];
 
   cmbSituacao: string = '';
-  _cmbTipoCliente: WithCheck<Option>[] = [];
+  _cmbTipoCliente: OptionWithCheck[] = [];
   cmbTipoCliente: string = '';
   cmbCategoria: string = '';
   cmbModulo: string = '';
@@ -37,12 +43,13 @@ export class RelatorioOrdemServicoTipoClienteComponent {
   selectedOption: string | null = '';
 
   constructor(
-    private _relatorioSuporteService: RelatorioSuporteService,
     private _alertService: AlertService,
-    ) {
-
-    }
+  ) { }
   
+  private categoriaProdutoHandler = new CategoriaProdutoHandler();
+  private moduloHandler = new ModuloHandler();
+  private tipoCliente = new TipoCliente();
+
   open() {
     this.modal.show();
     this.carregarProdutos();
@@ -55,34 +62,27 @@ export class RelatorioOrdemServicoTipoClienteComponent {
   }
 
   private async carregarProdutos() {
-    this._cmbProdutos = await this._relatorioSuporteService.listarProdutos();
+    this._cmbProdutos = await this.categoriaProdutoHandler.listarProdutos();
   }
 
   private async carregarModulos() {
     const filtro = new Array();
     filtro.push(new Filtro(FiltroConst.PRODUTO_MODULO_CODIGO_PRODUTO, this.cmbProduto));
 
-    this._cmbModulos = await this._relatorioSuporteService.listarModulos(filtro); 
+    this._cmbModulos = await this.moduloHandler.listarModulos(filtro);
   }
 
   private async carregarCategoria() {
-    this._cmbCategorias = await this._relatorioSuporteService.listarCategorias();
+    this._cmbCategorias = await this.categoriaProdutoHandler.listarCategorias();
   }
 
   private async listaTipoCliente() {
-
-    const tipoClientes = await this._relatorioSuporteService.listarTipoCliente();
-    
-    this._cmbTipoCliente = tipoClientes.map(item => {
-      const option = new Option(item.label, item.value) as WithCheck<Option> 
-      option.check = false;
-      return option;
-    });
+    const tipoClientes = await this.tipoCliente.listarTipoCliente();
+    this._cmbTipoCliente = converterOptionsParaOptionsWithCheck(tipoClientes, false);
   }
 
-  
   checkUsuarios(id: any) {
-    this._relatorioSuporteService.alternarStatusCheckUsuario(id, this._cmbTipoCliente);
+    this._cmbTipoCliente.forEach(obj => obj.alternarStatusCheckPorId(id));
     //Garente a atualização do ngModel do select para null. 
     setTimeout(() => {
       this.selectedOption = null;
@@ -91,27 +91,31 @@ export class RelatorioOrdemServicoTipoClienteComponent {
 
   cmbProdutoChange() {
     this.cmbModulo = '';
-    this._relatorioSuporteService.recarregaListaDeModulos(this.cmbProduto, () => this.carregarModulos());
+    this._cmbModulos = [];
+    this.moduloHandler.atualizaSelectModulosSeProdutoAlterado(this.cmbProduto, () => this.carregarModulos());
   }
 
   gerarRelatorio() {
-    const datas = this._relatorioSuporteService.obterDatasDoInput(this.dtDataDe, this.dtDataAte);
-    const valoresTratados = this._relatorioSuporteService.atribuirStringVaziaSeNulo(this.cmbProduto, this.cmbModulo, this.cmbCategoria, this.cmbSituacao);
-    
-    if (datas === null) {
-      this._alertService.message(AlertConst.TITLE_ATENCAO, "Preencha os campos de data");
-      return;
-    }
+    const datas = DateField.obterDatasDoInput(this.dtDataDe, this.dtDataAte);
+    const [cmbProduto, cmbModulo, cmbCategoria, cmbSituacao] = StringUtil.atribuirStringVaziaSeNulo(this.cmbProduto, this.cmbModulo, this.cmbCategoria, this.cmbSituacao);
 
-    if (!this._relatorioSuporteService.verificarDiferencaDatas(datas.dataDe, datas.dataAte)) {
-      this._alertService.message(AlertConst.TITLE_ATENCAO, "Data inicial deve ser menor que a final");
-      return;
-    }
-    
-    const clientesSelecionados = this._relatorioSuporteService.obterDadosSelecionadosFormatados(this._cmbTipoCliente);
-    
-    const link: String = `/relatorio/RelatorioOrdemServicoTipoCliente.php?produto=${valoresTratados[0]}&modulo=${valoresTratados[1]}&categoria=${valoresTratados[2]}&situacao=${valoresTratados[3]}&tipoCliente=${clientesSelecionados}&dataDe=${this.dtDataDe}&dataAte=${this.dtDataAte}&cadcli=&sgscli=`;
-    const relatorioS = environment.urlHost + link;
-    window.open(relatorioS, "_blank");
+    // if (datas === null || !DateField.verificarDiferencaDatas(datas.dataDe, datas.dataAte)) {
+    //   this._alertService.message(AlertConst.TITLE_ATENCAO, "Data inicial deve ser menor que a final");
+    //   return;
+    // }
+
+    const clientesSelecionados = this._cmbTipoCliente.filter(obj => obj.obterSelecionado() !== undefined);
+    const clientesSelecionadosFormatado = clientesSelecionados.map(obj => obj.value);
+    console.log(clientesSelecionadosFormatado.toString());
+    const urlRelatorio = gerarUrlRelatorio(
+      "relatorio/RelatorioOrdemServicoTipoCliente.php",
+      ['produto', cmbProduto],
+      ['modulo', cmbModulo],
+      ['categoria', cmbCategoria],
+      ['situacao', cmbSituacao],
+      ['tipoCliente', clientesSelecionadosFormatado.toString()],
+    );
+  
+    // window.open(urlRelatorio, "_blank");
   }
 }
