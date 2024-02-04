@@ -1,0 +1,66 @@
+<app-card *ngIf="!visible" [dialogClass]="'w-50'">
+    <div class="app-card-header col row">
+        <div class="col">
+            <label class="col">Agendamentos Rapidos</label>
+        </div>
+        <div class="col-auto align-content-end">
+            <button type="button" aria-hidden="true" class="col border-0"
+                style="width: 20px; background-color: transparent;" (click)="onClose()">
+                <span class="btn-close" aria-label="Close"></span>
+            </button>
+        </div>
+    </div>
+    <div class="app-card-body">
+        <div class="row">
+            <div class="col row">
+                <label class="col-auto condensed">Filtro:</label>
+                <ng-select class="condensed condensed-select col" [(ngModel)]="this.filtro" [items]="this.filtros"
+                    bindLabel="label" bindValue="value" placeholder="Selecione o Filtro">
+                </ng-select>
+            </div>
+            <div class="col row">
+                <label class="col-auto condensed">Texto:</label>
+                <input class="form-control form-control-sm condensed col" type="text" [(ngModel)]="this.texto">
+            </div>
+            <div class="col-md-3 row">
+                <button class="btn btn-success condensed-alinhado col" type="button"><i class="icofont icofont-plus-circle"></i> Novo Agendamento</button>
+            </div>
+        </div>
+        <div class="col-md-12 mt-3" style="height: calc(90vh - 250px); overflow: auto;">
+            <table class="table table-hover table-ligh">
+                <thead>
+                    <tr>
+                        <td >Código</td>
+                        <td >Atividade</td>
+                        <td >Letra</td>
+                        <td style="font-weight: bold;">Opções</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let row of rows; let i = index ">
+                        <td> {{row.codigo}} </td>
+                        <td> {{row.atividade}} </td>
+                        <td> {{row.letra}} </td>
+                        <td class="col ellipsisText">
+                            <button type="button" class="btnImages border-0 col" title="Alterar" style="color: #0d6efd"
+                                (click)="alterar(row)">
+                                <i class="icofont icofont-ui-edit border-0"></i>
+                            </button>
+                            <button type="button" style="color: red" class="btnImages border-0 col" title="Excluir"
+                                (click)="excluir(row)">
+                                <i class="icofont icofont-trash border-0"></i>
+                            </button>
+                        </td>
+                        <label *ngIf="rows.length <= 0">Nenhum Registro Encontrado</label>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="app-card-footer col row justify-content-end">
+        <div class="col-auto row">
+            <button type="button" class="btn btn-danger condensed-alinhado col " (click)="onClose()">
+              <i class="icofont icofont-minus-circle"></i> Cancelar</button>
+          </div>
+    </div>
+</app-card>

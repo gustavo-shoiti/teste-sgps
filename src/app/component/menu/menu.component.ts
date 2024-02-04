@@ -57,6 +57,15 @@ export class MenuComponent {
                 item: "listar",
               },
             },
+            {
+              state: "agendamentos-rapidos",
+              name: "Agendamentos Rápidos",
+              type: "link",
+              permission: {
+                rotina: "",
+                item: "",
+              },
+            },
           ],
           permission: {
             rotina: "",
@@ -543,6 +552,9 @@ export class MenuComponent {
           break;
         case 'reabrir-ordem-servico':
           this.home.openReabrirOs()
+          break;
+        case 'agendamentos-rapidos':
+          this.home.agendamentosRapidos.open();
           break;
         default:
           break;

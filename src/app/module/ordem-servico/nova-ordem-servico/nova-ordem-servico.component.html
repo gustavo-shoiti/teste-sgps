@@ -234,7 +234,7 @@
         </div>
     </div>
     <div class="app-card-footer row">
-            <div class="col-md-6 row">
+            <div class="col row">
                 <button *ngIf="lnkBtnTicket" class="col-auto border-0 btnImages" type="button" (click)="this.lnkBtnTicket_clickHandler()"
                     style="background-color: transparent;">
                     {{lnkBtnTicketText}}
@@ -243,21 +243,20 @@
                     Cliente {{this.situacao}}!
                 </label>
             </div>
-            <div class="col-md-6 row justify-content-end">
-                <button *ngIf="btnSalvar" class="btn btn-primary condensed-alinhado col-md-3" type="button"
+            <div class="col row justify-content-end">
+                <button *ngIf="btnSalvar" class="btn btn-primary condensed-alinhado col-auto" type="button"
                     value="Abrir O.S"
                     [disabled]="!this.formulario.valid"
                     [ngClass]="this.formulario.invalid ? 'disabled' : ''" (click)="salvar()">
                     <i class="icofont icofont-check-circled" [ngClass]="this.formulario.invalid ? 'false' : 'true'"></i>
                     Abrir O.S</button>
-                <button class="btn btn-danger condensed-alinhado col-md-3" type="button" value="Salvar"
+                <button class="btn btn-danger condensed-alinhado col-auto" type="button" value="Salvar"
                     (click)="closed()">
                     <i class="icofont icofont-close-circled"></i> Cancelar</button>
-                <button class="btn btn-primary condensed-alinhado col-md-3" type="button" value="ocultar"
+                <button class="btn btn-primary condensed-alinhado col-auto" type="button" value="ocultar"
                     (click)="ocultarVisualizarLigacaoCliente()" *ngIf="permiteListarClienteLigacao">
                     <i class="icofont icofont-arrow-right" style="color: green;"></i> {{btnMostraOcultaListagem}}</button>
             </div>
     </div>
 </app-card>
 <app-modal-listagem-cliente-pesquisa #modalListagem (close)="this.onCloseModal()"></app-modal-listagem-cliente-pesquisa>
-<!-- <app-ordem-servico [abrirModal]="N" #OS></app-ordem-servico>  -->
