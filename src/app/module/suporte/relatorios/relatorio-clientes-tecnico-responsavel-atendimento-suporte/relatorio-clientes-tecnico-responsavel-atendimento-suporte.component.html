@@ -1,1 +1,65 @@
-<p>relatorio-clientes-tecnico-responsavel-atendimento-suporte works!</p>
+<app-modal-basic #modal [dialogClass]="'modal-md'" [title]="'Relatório de Clientes de Técnico Responsável Atendidos pelo Suporte'">
+    <div class="app-modal-header col row">
+        <div class="col">
+            <label class="col">Relatório de Clientes de Técnico Responsável Atendidos pelo Suporte</label>
+        </div>
+        <div class="col-auto align-content-end">
+            <button type="button" aria-hidden="true" class="col border-0"
+                style="width: 20px; background-color: transparent;" (click)="this.closed()">
+                <i class="icofont icofont-error"></i>
+            </button>
+        </div>
+    </div>
+    <div class="app-modal-body">
+        <div class="row mt-2">
+            <div class="col-md-3">
+                <label class="col-form-label">Produto:</label>
+            </div>
+            <div class="col-md-9">
+                <ng-select class="form-control form-control-sm condensed-select" [(ngModel)]="cmbProduto"
+                    [items]="_cmbProduto" bindLabel="label" bindValue="value">
+                </ng-select>
+            </div>
+        </div>
+        <div class="row mt-2">
+            <div class="col-md-3">
+                <label class="col-form-label">Situação:</label>
+            </div>
+            <div class="col-md-9">
+                <ng-select class="form-control form-control-sm condensed-select" [(ngModel)]="cmbSituacao"
+                    [items]="_cmbSituacao" bindLabel="label" bindValue="value">
+                </ng-select>
+            </div>
+        </div>
+        <div class="row mt-2">
+            <div class="col-md-5">
+                <label class="col-form-label">Técnico Responsável:</label>
+            </div>
+            <div class="col-md-7">
+                <ng-select class="form-control form-control-sm condensed-select" [(ngModel)]="cmbTecnicoResponsavel"
+                    [items]="_cmbTecnicoResponsavel" bindLabel="label" bindValue="value">
+                </ng-select>
+            </div>
+        </div>
+        <div class="row col mt-2">
+            <label class="col-auto condensed-alinhado" style="text-align: end;">De:</label>
+            <input type="date" class="form-control form-control-sm condensed col" [(ngModel)]="dtDataDe">
+
+            <label class="col-auto condensed-alinhado" style="text-align: end;">Até:</label>
+            <input type="date" class="form-control form-control-sm condensed col" [(ngModel)]="dtDataAte">
+        </div>
+    </div>
+    <div class="app-modal-footer col">
+        <div class="row">
+            <div class="col">
+                <button class="btn btn-primary btn-sm condensed" type="button" (click)="this.gerarRelatorio()"
+                    title="Gerar Relatório PDF">
+                    <span>
+                        <i class="icofont icofont-file-pdf"></i>
+                        <span class="text-center" style="margin-left: 5px;">Gerar Relatório</span>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </div>
+</app-modal-basic>

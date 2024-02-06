@@ -7,7 +7,7 @@ import { ModalBasicComponent } from 'src/app/shared/modal-basic/modal-basic.comp
 import { Option } from 'src/app/model/shared/option';
 import { CategoriaProdutoHandler } from 'src/app/handler/categoria-produto-handler';
 import { ModuloHandler } from 'src/app/handler/modulo-handler';
-import { TipoCliente } from 'src/app/handler/tipo-cliente';
+import { TipoClienteHandler } from 'src/app/handler/tipo-cliente-handler';
 import { OptionWithCheck } from 'src/app/model/shared/OptionWithCheck';
 import { converterOptionsParaOptionsWithCheck } from 'src/app/util/optionConverter-utils';
 import { DateField } from 'src/app/util/date-field-util';
@@ -48,7 +48,7 @@ export class RelatorioOrdemServicoTipoClienteComponent {
 
   private categoriaProdutoHandler = new CategoriaProdutoHandler();
   private moduloHandler = new ModuloHandler();
-  private tipoCliente = new TipoCliente();
+  private tipoClienteHandler = new TipoClienteHandler();
 
   open() {
     this.modal.show();
@@ -77,7 +77,7 @@ export class RelatorioOrdemServicoTipoClienteComponent {
   }
 
   private async listaTipoCliente() {
-    const tipoClientes = await this.tipoCliente.listarTipoCliente();
+    const tipoClientes = await this.tipoClienteHandler.listarTipoCliente();
     this._cmbTipoCliente = converterOptionsParaOptionsWithCheck(tipoClientes, false);
   }
 

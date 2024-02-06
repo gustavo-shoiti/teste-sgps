@@ -3,7 +3,7 @@ import { Option } from "../model/shared/option";
 import { TipCliService } from "../service/sgps/tipcli.service";
 import { ResponseUtils } from "../util/response-utils";
 
-export class TipoCliente {
+export class TipoClienteHandler {
 
     private _tipCliente = inject(TipCliService);
     private responseUtils = new ResponseUtils();

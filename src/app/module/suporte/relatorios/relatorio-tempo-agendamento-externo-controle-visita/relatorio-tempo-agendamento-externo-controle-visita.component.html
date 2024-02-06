@@ -1,1 +1,104 @@
-<p>relatorio-tempo-agendamento-externo-controle-visita works!</p>
+<!-- <app-modal-basic #modal [dialogClass]="'modal-md'" [title]="'Relatório de Ordem de Serviço por Tipo de Cliente'">
+    <div class="app-modal-header col row">
+        <div class="col">
+            <label class="col">Relatório de Ordem de Serviço por Tipo de Cliente</label>
+        </div>
+        <div class="col-auto align-content-end">
+            <button type="button" aria-hidden="true" class="col border-0"
+                style="width: 20px; background-color: transparent;" (click)="this.closed()">
+                <i class="icofont icofont-error"></i>
+            </button>
+        </div>
+    </div>
+    <div class="app-modal-body">
+        <div class="row mt-2">
+            <div class="col-md-2">
+                <label class="col-form-label">Departamento:</label>
+            </div>
+            <div class="col-md-10">
+                <ng-select class="form-control form-control-sm condensed-select" [(ngModel)]="cmbDepartamento"
+                    [items]="_cmbDepartamento" bindLabel="label" bindValue="value">
+                </ng-select>
+            </div>
+        </div>
+        <div class="row mt-2">
+            <div class="col-md-3">
+                <label class="col-form-label">Tipo Agendamento:</label>
+            </div>
+            <div class="col-md-9">
+                <ng-select class="form-control form-control-sm condensed-select" [(ngModel)]="cmbTipoAgendamento"
+                    [items]="_cmbTipoAgendamento" bindLabel="label" bindValue="value">
+                </ng-select>
+            </div>
+        </div>
+        <div class="row mt-2">
+            <div class="col-md-5">
+                <label class="col-form-label">Tipo Controle Visita:</label>
+            </div>
+            <div class="col-md-7">
+                <ng-select class="form-control form-control-sm condensed-select" [(ngModel)]="cmbTipoControleVisita"
+                    [items]="_cmbTipoControleVisita" bindLabel="label" bindValue="value">
+                </ng-select>
+            </div>
+        </div>
+        <div class="row col mt-3">
+            <label class="col-auto condensed-alinhado" style="text-align: end;">De:</label>
+            <input type="date" class="form-control form-control-sm condensed col" [(ngModel)]="dtDataDe">
+
+            <label class="col-auto condensed-alinhado" style="text-align: end;">Até:</label>
+            <input type="date" class="form-control form-control-sm condensed col" [(ngModel)]="dtDataAte">
+        </div>
+        <div class="row mt-2">
+            <div class="col-md-4">
+                <label class="col-form-label">Técnico:</label>
+            </div>
+            <div class="col-md-8">
+                <ng-select 
+                class="form-control form-control-sm condensed-select"
+                [(ngModel)]="selectedOption"
+                [items]="_cmbTipoCliente"
+                bindLabel="label"
+                bindValue="value"
+                (ngModelChange)="checkUsuarios(selectedOption)"
+                >
+                </ng-select>
+            </div>
+        </div>
+
+        <div class="col mt-3" style="height: 40vh; overflow-y: auto;">
+            <div class="col mt-3" style="height: 35vh;">
+              <table class="table table-hover">
+                <thead>
+                  <tr>
+                    <th></th>
+                    <th>Descrição</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let row of _cmbTipoCliente; let i = index">
+                    <td> <input type="checkbox" [checked]="row.check" (change)="checkUsuarios(row.value)"></td>
+                    <td>{{row.label}}</td>
+                  </tr>
+                  <tr *ngIf="_cmbTipoCliente.length <= 0">
+                    <td colspan="2">Nenhum Registro Encontrado</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          
+    </div>
+    <div class="app-modal-footer col">
+        <div class="row">
+            <div class="col">
+                <button class="btn btn-primary btn-sm condensed" type="button" (click)="this.gerarRelatorio()"
+                    title="Gerar Relatório PDF">
+                    <span>
+                        <i class="icofont icofont-file-pdf"></i>
+                        <span class="text-center" style="margin-left: 5px;">Gerar Relatório</span>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </div>
+</app-modal-basic> -->

@@ -39,4 +39,9 @@ export class StringUtil {
         return valores.map(valor => (valor === null ? '' : valor));
     }
 
+    public static setCheckBox(checkbox: boolean) {
+        const resultado = checkbox ? "S" : "N";
+        return resultado;
+    }
+
 }

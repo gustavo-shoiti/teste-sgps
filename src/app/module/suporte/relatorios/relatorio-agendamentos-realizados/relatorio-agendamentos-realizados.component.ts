@@ -65,7 +65,7 @@ export class RelatorioAgendamentosRealizadosComponent {
     const filtro = new Array();
     filtro.push(new Filtro(FiltroConst.TABVEN_DEPARTAMENTO_ID, this.cmbDepartamento));
     filtro.push(new Filtro(FiltroConst.TABVEN_DATA_SITUACAO, 'null'));
-    const usuarios = await this.tecnicoHandler.listarTecnicos(filtro);
+    const usuarios = await this.tecnicoHandler.listarTecnicosAtivo(filtro);
     this._cmbUsuarios = converterOptionsParaOptionsWithCheck(usuarios, true);
   }
 

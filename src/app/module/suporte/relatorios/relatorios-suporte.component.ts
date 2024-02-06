@@ -16,6 +16,9 @@ import { RelatorioAtendimentoGrupoCategoriaComponent } from './relatorio-atendim
 import { RelatorioRankVisitasComponent } from './relatorio-rank-visitas/relatorio-rank-visitas.component';
 import { RelatorioClientesUfMunicipiosComponent } from './relatorio-clientes-uf-municipios/relatorio-clientes-uf-municipios.component';
 import { RelatorioSgbiUltimoLoginComponent } from './relatorio-sgbi-ultimo-login/relatorio-sgbi-ultimo-login.component';
+import { RelatorioClientesDistribuidorAtentimentosSuporteComponent } from './relatorio-clientes-distribuidor-atentimentos-suporte/relatorio-clientes-distribuidor-atentimentos-suporte.component';
+import { RelatorioClientesTecnicoResponsavelAtendimentoSuporteComponent } from './relatorio-clientes-tecnico-responsavel-atendimento-suporte/relatorio-clientes-tecnico-responsavel-atendimento-suporte.component';
+import { RelatorioTempoAgendamentoExternoControleVisitaComponent } from './relatorio-tempo-agendamento-externo-controle-visita/relatorio-tempo-agendamento-externo-controle-visita.component';
 
 @Component({
   selector: 'app-relatorios-suporte',
@@ -41,7 +44,9 @@ export class RelatoriosSuporteComponent {
   @ViewChild('filtroRankVisitas') filtroRankVisitas!: RelatorioRankVisitasComponent
   @ViewChild('filtroClientesPorUfMunicipios') filtroClientesPorUfMunicipios!: RelatorioClientesUfMunicipiosComponent
   @ViewChild('filtroSgbiUltimoLogin') filtroSgbiUltimoLogin!: RelatorioSgbiUltimoLoginComponent
-
+  @ViewChild('filtroClientesDistribuidorAtendimentosSuporte') filtroClientesDistribuidorAtendimentosSuporte!: RelatorioClientesDistribuidorAtentimentosSuporteComponent
+  @ViewChild('filtroClientesDeTecnicoResponsavelAtendimentosPeloSuporte') filtroClientesDeTecnicoResponsavelAtendimentosPeloSuporte!: RelatorioClientesTecnicoResponsavelAtendimentoSuporteComponent
+  @ViewChild('filtroTempoAgendamentoExternoControleVisita') filtroTempoAgendamentoExternoControleVisita!: RelatorioTempoAgendamentoExternoControleVisitaComponent
   _relatorios = [
     { rotina: "indicadoresAtendimento", tela: "TelaFiltroIndicadoresAtendimento", label: "Indicadores de Atendimento" },
     { rotina: "atendimentoFaixaHorario", tela: "TelaFiltroAtendimentoFaixaHorario", label: "Atendimento por Faixa de Horário" },
@@ -140,6 +145,15 @@ export class RelatoriosSuporteComponent {
         break;
       case "sgbiUltimoLogin":
         this.filtroSgbiUltimoLogin.open();
+        break;
+      case "clientesDistribuidorAtendimentosPeloSuporte":
+        this.filtroClientesDistribuidorAtendimentosSuporte.open();
+        break;
+      case "clientesDeTecnicoResponsavelAtendimentosPeloSuporte":
+        this.filtroClientesDeTecnicoResponsavelAtendimentosPeloSuporte.open();
+        break;
+      case "tempoAgendamentoExternoControleVisita":
+        this.filtroTempoAgendamentoExternoControleVisita.open();
         break;
       default:
         break;

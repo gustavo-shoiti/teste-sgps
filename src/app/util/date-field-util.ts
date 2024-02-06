@@ -225,4 +225,17 @@ export class DateField {
     }
 
 
+  public static verificaDataMenor(dataString: string, data: string): boolean {
+    const data1: Date = new Date(dataString);
+    const data2: Date = new Date(data);
+
+    // Comparação de datas
+    if (data1 < data2) {
+        return true;  // dataString é menor que data
+    } else {
+        return false; // dataString não é menor que data
+    }
+}
+
+
 }

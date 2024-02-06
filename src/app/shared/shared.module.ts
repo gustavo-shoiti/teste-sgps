@@ -110,6 +110,9 @@ import { RelatorioAtendimentoGrupoCategoriaComponent } from '../module/suporte/r
 import { RelatorioRankVisitasComponent } from '../module/suporte/relatorios/relatorio-rank-visitas/relatorio-rank-visitas.component';
 import { RelatorioClientesUfMunicipiosComponent } from '../module/suporte/relatorios/relatorio-clientes-uf-municipios/relatorio-clientes-uf-municipios.component';
 import { RelatorioSgbiUltimoLoginComponent } from '../module/suporte/relatorios/relatorio-sgbi-ultimo-login/relatorio-sgbi-ultimo-login.component';
+import { RelatorioClientesDistribuidorAtentimentosSuporteComponent } from '../module/suporte/relatorios/relatorio-clientes-distribuidor-atentimentos-suporte/relatorio-clientes-distribuidor-atentimentos-suporte.component';
+import { RelatorioClientesTecnicoResponsavelAtendimentoSuporteComponent } from '../module/suporte/relatorios/relatorio-clientes-tecnico-responsavel-atendimento-suporte/relatorio-clientes-tecnico-responsavel-atendimento-suporte.component';
+import { RelatorioTempoAgendamentoExternoControleVisitaComponent } from '../module/suporte/relatorios/relatorio-tempo-agendamento-externo-controle-visita/relatorio-tempo-agendamento-externo-controle-visita.component';
 
 
 @NgModule({
@@ -216,7 +219,10 @@ import { RelatorioSgbiUltimoLoginComponent } from '../module/suporte/relatorios/
     RelatorioAtendimentoGrupoCategoriaComponent,
     RelatorioRankVisitasComponent,
     RelatorioClientesUfMunicipiosComponent,
-    RelatorioSgbiUltimoLoginComponent
+    RelatorioSgbiUltimoLoginComponent,
+    RelatorioClientesDistribuidorAtentimentosSuporteComponent,
+    RelatorioClientesTecnicoResponsavelAtendimentoSuporteComponent,
+    RelatorioTempoAgendamentoExternoControleVisitaComponent
   ],
   imports: [
     CommonModule,

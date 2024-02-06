@@ -9,7 +9,7 @@ export class TecnicoHandler {
     private _tabvenService = inject(TabVenService);
     private responseUtils = new ResponseUtils();
 
-    public async listarTecnicos(filtro: Filtro[]): Promise<Option[]> {
+    public async listarTecnicosAtivo(filtro: Filtro[]): Promise<Option[]> {
         try {
             const res = await this._tabvenService.listarAtivo(filtro);
             const tecnicos = this.responseUtils.processarResposta(res, 'nome');
@@ -19,4 +19,16 @@ export class TecnicoHandler {
             throw error;
         }
     }
+
+    public async listarTecnicosCliente(filtro: Filtro[]): Promise<Option[]> {
+        try {
+            const res = await this._tabvenService.listarTecnicosCliente(filtro);
+            const tecnicos = this.responseUtils.processarResposta(res, 'nome');
+            return tecnicos
+        } catch (error) {
+            this.responseUtils.handleError(error);
+            throw error;
+        }
+    }
+
 }

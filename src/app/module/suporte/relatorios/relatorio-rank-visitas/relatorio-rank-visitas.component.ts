@@ -96,9 +96,7 @@ export class RelatorioRankVisitasComponent {
     const dataDe = this.dtDataDe ? this.dtDataDe : "1901-01-01";
     const dataAte = this.dtDataAte ? this.dtDataAte : "2099-12-31";
 
-    console.log(dataDe);
-
-    if (!this.verificaDiaMenor(dataDe, dataAte)) {
+    if (!DateField.verificaDataMenor(dataDe, dataAte)) {
       this._alertService.message(AlertConst.TITLE_ATENCAO, "A data inicial deve ser maior que a final");
       return;
     }
@@ -117,16 +115,4 @@ export class RelatorioRankVisitasComponent {
 
     window.open(urlRelatorio, "_blank");
   }
-
-  private verificaDiaMenor(dataString: string, data: string): boolean {
-    const data1: Date = new Date(dataString);
-    const data2: Date = new Date(data);
-
-    // Comparação de datas
-    if (data1 < data2) {
-        return true;  // dataString é menor que data
-    } else {
-        return false; // dataString não é menor que data
-    }
-}
 }

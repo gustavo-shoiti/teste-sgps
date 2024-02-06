@@ -43,7 +43,7 @@ export class RelatorioComparativoOsvrxDesenvolvimentoComponent {
   private async carregarTecnicos() {
     const filtro = new Array();
     filtro.push(new Filtro(FiltroConst.TABVEN_DATA_SITUACAO, 'null'));
-    const tecnicos = await this.tecnicoHandler.listarTecnicos(filtro);
+    const tecnicos = await this.tecnicoHandler.listarTecnicosAtivo(filtro);
 
     // Transformar os dados para o formato desejado: "código - nome"
     this._cmbTecnicos = tecnicos.map(item => ({
