@@ -14,6 +14,8 @@ import { RelatorioAgendamentoTecnicoPlanejadoRealizadoComponent } from './relato
 import { RelatorioTempoPreenchimentoOsComponent } from './relatorio-tempo-preenchimento-os/relatorio-tempo-preenchimento-os.component';
 import { RelatorioAtendimentoGrupoCategoriaComponent } from './relatorio-atendimento-grupo-categoria/relatorio-atendimento-grupo-categoria.component';
 import { RelatorioRankVisitasComponent } from './relatorio-rank-visitas/relatorio-rank-visitas.component';
+import { RelatorioClientesUfMunicipiosComponent } from './relatorio-clientes-uf-municipios/relatorio-clientes-uf-municipios.component';
+import { RelatorioSgbiUltimoLoginComponent } from './relatorio-sgbi-ultimo-login/relatorio-sgbi-ultimo-login.component';
 
 @Component({
   selector: 'app-relatorios-suporte',
@@ -37,34 +39,37 @@ export class RelatoriosSuporteComponent {
   @ViewChild('filtroTempoPreenchimentoOS') filtroTempoPreenchimentoOS!: RelatorioTempoPreenchimentoOsComponent
   @ViewChild('filtroAtendimentoGrupoCategoria') filtroAtendimentoGrupoCategoria!: RelatorioAtendimentoGrupoCategoriaComponent
   @ViewChild('filtroRankVisitas') filtroRankVisitas!: RelatorioRankVisitasComponent
-  
+  @ViewChild('filtroClientesPorUfMunicipios') filtroClientesPorUfMunicipios!: RelatorioClientesUfMunicipiosComponent
+  @ViewChild('filtroSgbiUltimoLogin') filtroSgbiUltimoLogin!: RelatorioSgbiUltimoLoginComponent
+
   _relatorios = [
     { rotina: "indicadoresAtendimento", tela: "TelaFiltroIndicadoresAtendimento", label: "Indicadores de Atendimento" },
     { rotina: "atendimentoFaixaHorario", tela: "TelaFiltroAtendimentoFaixaHorario", label: "Atendimento por Faixa de Horário" },
-    { rotina: "tecnicoNaoDisponivelRetornos", tela: "TelaFiltroTecnicoNaoDisponivelRetornos", label: "Técnico Não Disponível (Retornos)"},
-    { rotina: "resumoDeOrdemServico", tela: "TelaFiltroResumoDeOrdemServico", label: "Resumo de Ordem de Serviço"},
-    { rotina: "comparativoOsvrxDesenvolvimento", tela: "TelaFiltroComparativoOsvrxDesenvolvimento", label: "O.S.V.R.X Desenvolvimento"},
-    { rotina: "tempoEntregaOS", tela: "TelaFiltroTempoEntegaOS", label: "Tempo de Entrega da O.S"},
-    { rotina: "ordemServicoPorTipoCliente", tela: "TelaFiltroOrdemServicoPorTipoCliente", label: "Ordem de Serviço por Tipo de Cliente"},
-    { rotina: "ordemServicoEmAbertoPorCliente", tela: "TelaFiltroOrdemServicoEmAbertoPorCliente", label: "Ordem de Serviço Aberto por Cliente"},
-    { rotina: "agendamentosRealizados", tela: "TelaFiltroAgendamentosRealizados", label: "Agendamentos realizados"},
-    { rotina: "agendamentoRealizadosPorTenicoDetalhado", tela: "TelaFiltroAgendamentoRealizadosPorTecnicosDetalhado", label: "Agendamentos Realizados por Técnico (Detalhado)"},
-    { rotina: "acompanhamentoAgendamentos", tela: "TelaFiltroAcompanhamentoAgendamentos", label: "Acompanhamento de Agendamentos"},
-    { rotina: "agendamentoTecnicoPlanejadoXRealizado", tela: "TelaFiltroAgendamentoTecnicoPlanejadoXRealizado", label: "Técnico de Planejamento X Realizado"},
-    { rotina: "tempoPreenchimentoOS", tela: "TelaFiltroTempoPreenchimentoOS", label: "Tempo de Preenchimento de O.S"},
-    { rotina: "atendimentoPorGrupoCategoria", tela: "TelaFiltroAtendimentoPorGrupoCategoria", label: "Atendimento Por Grupo Categoria"},
-    { rotina: "rankVisitas", tela: "TelaFiltroRankVisitas", label: "Rank Visitas"},
-    { rotina: "clientesPorUfMunicipios", tela: "TelaFiltroClientesPorUfMunicipio", label: "Clientes por UF/Munícipio"},
-    { rotina: "sgbiUltimoLogin", tela: "TelaFiltroSgbiUltimoLogin", label: "SGBI - Último Login"},
-    { rotina: "clientesDistribuidorAtendimentosPeloSuporte", tela: "TelaFiltroClientesistribuidorAtendimentosPeloSuporte",  label: "Clientes de Distribuidor Atendidos pelo Sistema"},
-    { rotina: "clientesDeTecnicoResponsavelAtendimentosPeloSuporte", tela: "TelaFiltroClientesDeTecnicoResponsabelAtendimentosPeloSuporte", label: "Técnico Responsável Atendidos pelo Suporte"},
-    { rotina: "tempoAgendamentoExternoControleVisita", tela: "TelaFiltroTempoAgendamentoExternoControleVisita", label: "Tempo Agendamento Externo X Controle Visita"},
-    { rotina: "resumoGeral", tela: "TelaFiltroResumoGeral", label: " de Resumo Geral"},
-    { rotina: "participacaoResultadosPorEquipe", tela: "TelaFiltroParticipacaoResultadosPorEquipe", label: "Participação de Resultados por Equipe"},
-    { rotina: "indicadorEntregaSla", tela: "TelaFiltroIndicadorEntregaSla", label: "Entrega - SLA"},
-    { rotina: "produtividadeTecnicos", tela: "TelaFIltroProdutividadeTenicos", label: "Produtividade Técnicos"},
-    ];
-  
+    { rotina: "tecnicoNaoDisponivelRetornos", tela: "TelaFiltroTecnicoNaoDisponivelRetornos", label: "Técnico Não Disponível (Retornos)" },
+    { rotina: "resumoDeOrdemServico", tela: "TelaFiltroResumoDeOrdemServico", label: "Resumo de Ordem de Serviço" },
+    { rotina: "comparativoOsvrxDesenvolvimento", tela: "TelaFiltroComparativoOsvrxDesenvolvimento", label: "O.S.V.R.X Desenvolvimento" },
+    { rotina: "tempoEntregaOS", tela: "TelaFiltroTempoEntegaOS", label: "Tempo de Entrega da O.S" },
+    { rotina: "ordemServicoPorTipoCliente", tela: "TelaFiltroOrdemServicoPorTipoCliente", label: "Ordem de Serviço por Tipo de Cliente" },
+    { rotina: "ordemServicoEmAbertoPorCliente", tela: "TelaFiltroOrdemServicoEmAbertoPorCliente", label: "Ordem de Serviço Aberto por Cliente" },
+    { rotina: "agendamentosRealizados", tela: "TelaFiltroAgendamentosRealizados", label: "Agendamentos realizados" },
+    { rotina: "agendamentoRealizadosPorTenicoDetalhado", tela: "TelaFiltroAgendamentoRealizadosPorTecnicosDetalhado", label: "Agendamentos Realizados por Técnico (Detalhado)" },
+    { rotina: "acompanhamentoAgendamentos", tela: "TelaFiltroAcompanhamentoAgendamentos", label: "Acompanhamento de Agendamentos" },
+    { rotina: "agendamentoTecnicoPlanejadoXRealizado", tela: "TelaFiltroAgendamentoTecnicoPlanejadoXRealizado", label: "Técnico de Planejamento X Realizado" },
+    { rotina: "tempoPreenchimentoOS", tela: "TelaFiltroTempoPreenchimentoOS", label: "Tempo de Preenchimento de O.S" },
+    { rotina: "atendimentoPorGrupoCategoria", tela: "TelaFiltroAtendimentoPorGrupoCategoria", label: "Atendimento Por Grupo Categoria" },
+    { rotina: "rankVisitas", tela: "TelaFiltroRankVisitas", label: "Rank Visitas" },
+    { rotina: "clientesPorUfMunicipios", tela: "TelaFiltroClientesPorUfMunicipio", label: "Clientes por UF/Munícipio" },
+    { rotina: "sgbiUsabilidadeDosClientes", tela: "TelaFiltroUsabilidadeDosClientes", label: "SGBI - Usabilidade dos Clientes" },
+    { rotina: "sgbiUltimoLogin", tela: "TelaFiltroSgbiUltimoLogin", label: "SGBI - Último Login" },
+    { rotina: "clientesDistribuidorAtendimentosPeloSuporte", tela: "TelaFiltroClientesistribuidorAtendimentosPeloSuporte", label: "Clientes de Distribuidor Atendidos pelo Sistema" },
+    { rotina: "clientesDeTecnicoResponsavelAtendimentosPeloSuporte", tela: "TelaFiltroClientesDeTecnicoResponsabelAtendimentosPeloSuporte", label: "Técnico Responsável Atendidos pelo Suporte" },
+    { rotina: "tempoAgendamentoExternoControleVisita", tela: "TelaFiltroTempoAgendamentoExternoControleVisita", label: "Tempo Agendamento Externo X Controle Visita" },
+    { rotina: "resumoGeral", tela: "TelaFiltroResumoGeral", label: " de Resumo Geral" },
+    { rotina: "participacaoResultadosPorEquipe", tela: "TelaFiltroParticipacaoResultadosPorEquipe", label: "Participação de Resultados por Equipe" },
+    { rotina: "indicadorEntregaSla", tela: "TelaFiltroIndicadorEntregaSla", label: "Entrega - SLA" },
+    { rotina: "produtividadeTecnicos", tela: "TelaFIltroProdutividadeTenicos", label: "Produtividade Técnicos" },
+  ];
+
   visible: boolean = false;
   filtro: string = "";
   _relatoriosFiltro = new Array();
@@ -81,8 +86,8 @@ export class RelatoriosSuporteComponent {
   filtrar() {
     this._relatoriosFiltro = this._relatorios.filter(r => r.label.toLowerCase().indexOf(this.filtro.toLowerCase()) >= 0)
   }
-  
-  
+
+
   abrirRelatorio(rotina: string) {
     switch (rotina) {
       case "indicadoresAtendimento":
@@ -129,6 +134,12 @@ export class RelatoriosSuporteComponent {
         break;
       case "rankVisitas":
         this.filtroRankVisitas.open();
+        break;
+      case "clientesPorUfMunicipios":
+        this.filtroClientesPorUfMunicipios.open();
+        break;
+      case "sgbiUltimoLogin":
+        this.filtroSgbiUltimoLogin.open();
         break;
       default:
         break;

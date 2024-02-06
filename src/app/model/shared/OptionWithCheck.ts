@@ -20,9 +20,7 @@ export class OptionWithCheck extends Option {
         }
     }
 
-    public alterarStatusCheckParaTodos(status: boolean, array: OptionWithCheck[]): void {
-        array.forEach(item =>{
-          item.check = status;
-        });
+    public alterarStatusCheckParaTodos(status: boolean): void {
+        this.check = status;
     }
 }

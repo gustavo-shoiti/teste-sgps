@@ -2,6 +2,7 @@ import { Component, ViewChild } from '@angular/core';
 import { AlertConst } from 'src/app/const/alert-const';
 import { AlertService } from 'src/app/service/shared/alert.service';
 import { ModalBasicComponent } from 'src/app/shared/modal-basic/modal-basic.component';
+import { gerarUrlRelatorio } from 'src/app/util/url-utils';
 import { environment } from 'src/environments/environment';
 
 @Component({
@@ -67,9 +68,9 @@ export class RelatorioOrdemServicoAbertoClienteComponent {
       }
     }
 
-    let link: String = `/relatorio/RelatorioOrdemServicoTipoCliente.php?` + parametros;
-    let relatorioS = environment.urlHost + link;
-    window.open(relatorioS, "_blank");
+    let link: String = `relatorio/RelatorioOrdemServicoTipoCliente.php?` + parametros;
+    let urlRelatorio = environment.urlHost + link;
+    window.open(urlRelatorio, "_blank");
 
 
   }

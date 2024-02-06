@@ -148,11 +148,11 @@ export class RelatorioIndicadorProdutividadeTicketComponent implements OnInit {
     }
 
     if (equipe.semProjeto == true) {
-      let link: String = `/relatorio/RelatorioIndicadorProdutividadeTicket.php?equipe=${equipe.descricao.toString()}&dDataDe=${dataDe.toString()}&dDataAte=${dataAte.toString()}`;
+      let link: String = `relatorio/RelatorioIndicadorProdutividadeTicket.php?equipe=${equipe.descricao.toString()}&dDataDe=${dataDe.toString()}&dDataAte=${dataAte.toString()}`;
       let relatorioN = environment.urlHost + link;
       window.open(relatorioN, "_blank");
     } else {
-      let link: String = `/relatorio/RelatorioIndicadorProdutividadeTicket.php?equipe=${equipe.descricao.toString()}&milestone=${this.projetoSelecionado}&sprint=${this.sprintSelecionada}`;
+      let link: String = `relatorio/RelatorioIndicadorProdutividadeTicket.php?equipe=${equipe.descricao.toString()}&milestone=${this.projetoSelecionado}&sprint=${this.sprintSelecionada}`;
       let relatorioS = environment.urlHost + link;
       window.open(relatorioS, "_blank");
     }

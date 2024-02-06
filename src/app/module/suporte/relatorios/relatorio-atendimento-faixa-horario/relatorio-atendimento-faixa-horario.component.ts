@@ -1,12 +1,9 @@
 import { Component, ViewChild } from '@angular/core';
 import { AlertConst } from 'src/app/const/alert-const';
 import { FiltroConst } from 'src/app/const/filtro-const';
-import { NotificationConst } from 'src/app/const/notification-const';
 import { Filtro } from 'src/app/model/filtro/filtro';
 import { AlertService } from 'src/app/service/shared/alert.service';
 import { ModalBasicComponent } from 'src/app/shared/modal-basic/modal-basic.component';
-import { environment } from 'src/environments/environment';
-import { RelatorioSuporteService } from '../shared/relatorio-suporte.service';
 import { Option } from 'src/app/model/shared/option';
 import { CategoriaProdutoHandler } from 'src/app/handler/categoria-produto-handler';
 import { ModuloHandler } from 'src/app/handler/modulo-handler';
@@ -80,7 +77,7 @@ export class RelatorioAtendimentoFaixaHorarioComponent {
     }
 
     const urlRelatorio = gerarUrlRelatorio(
-      '/relatorio/relatorioAtendimentoPorFaixaDeHorario.php',
+      'relatorio/RelatorioAtendimentoPorFaixaDeHorario.php',
       ['produto', cmbProduto],
       ['modulo', cmbModulo],
       ['dataDe', datas.dataDeFormatada],

@@ -1,7 +1,7 @@
 import { Filtro } from 'src/app/model/filtro/filtro';
-import { RelatorioSuporteService } from './../shared/relatorio-suporte.service';
 import { Component } from '@angular/core';
 import { FiltroConst } from 'src/app/const/filtro-const';
+import { DepartamentoHandler } from 'src/app/handler/departamento-handler';
 
 @Component({
   selector: 'app-relatorio-acompanhamento-agendamentos',
@@ -15,8 +15,9 @@ export class RelatorioAcompanhamentoAgendamentosComponent {
   cmbDepartamento: string = '';
   dtDataDe: string = '';
   dtDataAte: string = '';
+  
+  private departamentoHandler = new DepartamentoHandler();
   constructor(
-    private _relatorioSuporteService: RelatorioSuporteService
   ) {
 
   }
@@ -31,7 +32,7 @@ export class RelatorioAcompanhamentoAgendamentosComponent {
   }
 
   async carregarDepartamentos() {
-    this._cmbDepartamento = await this._relatorioSuporteService.listarDepartamentos('nome', 'id');
+    this._cmbDepartamento = await this.departamentoHandler.listarDepartamentos('nome', 'id');
   }
 
   listar() {

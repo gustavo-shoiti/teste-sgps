@@ -1,17 +1,17 @@
 export class StringUtil {
 
-  static capitalizeFirstLetter(str: string): string {
-    return str.charAt(0).toUpperCase() + str.slice(1);
-  }
+    static capitalizeFirstLetter(str: string): string {
+        return str.charAt(0).toUpperCase() + str.slice(1);
+    }
 
-  static trim(str:String){
+    static trim(str: String) {
         if (str == null) return '';
 
-        var startIndex:number = 0;
+        var startIndex: number = 0;
         while (this.isWhitespace(str.charAt(startIndex)))
             ++startIndex;
 
-        var endIndex:number = str.length - 1;
+        var endIndex: number = str.length - 1;
         while (this.isWhitespace(str.charAt(endIndex)))
             --endIndex;
 
@@ -21,10 +21,8 @@ export class StringUtil {
             return "";
     }
 
-    static isWhitespace(character:String)
-    {
-        switch (character)
-        {
+    static isWhitespace(character: String) {
+        switch (character) {
             case " ":
             case "\t":
             case "\r":
@@ -39,6 +37,6 @@ export class StringUtil {
 
     public static atribuirStringVaziaSeNulo(...valores: string[]): string[] {
         return valores.map(valor => (valor === null ? '' : valor));
-      }
+    }
 
 }

@@ -45,7 +45,7 @@ export class RelatorioOrdemServicoTipoClienteComponent {
   constructor(
     private _alertService: AlertService,
   ) { }
-  
+
   private categoriaProdutoHandler = new CategoriaProdutoHandler();
   private moduloHandler = new ModuloHandler();
   private tipoCliente = new TipoCliente();
@@ -99,23 +99,23 @@ export class RelatorioOrdemServicoTipoClienteComponent {
     const datas = DateField.obterDatasDoInput(this.dtDataDe, this.dtDataAte);
     const [cmbProduto, cmbModulo, cmbCategoria, cmbSituacao] = StringUtil.atribuirStringVaziaSeNulo(this.cmbProduto, this.cmbModulo, this.cmbCategoria, this.cmbSituacao);
 
-    // if (datas === null || !DateField.verificarDiferencaDatas(datas.dataDe, datas.dataAte)) {
-    //   this._alertService.message(AlertConst.TITLE_ATENCAO, "Data inicial deve ser menor que a final");
-    //   return;
-    // }
+    if (datas === null || !DateField.verificarDiferencaDatas(datas.dataDe, datas.dataAte)) {
+      this._alertService.message(AlertConst.TITLE_ATENCAO, "Data inicial deve ser menor que a final");
+      return;
+    }
 
-    const clientesSelecionados = this._cmbTipoCliente.filter(obj => obj.obterSelecionado() !== undefined);
-    const clientesSelecionadosFormatado = clientesSelecionados.map(obj => obj.value);
-    console.log(clientesSelecionadosFormatado.toString());
+    const clientesSelecionados = this._cmbTipoCliente.filter(obj => obj.obterSelecionado() !== undefined); //coleta os objetos selecionados
+    const clientesSelecionadosFormatado = clientesSelecionados.map(obj => obj.value).toString(); //coleta a propriedade values desses objetos
+
     const urlRelatorio = gerarUrlRelatorio(
       "relatorio/RelatorioOrdemServicoTipoCliente.php",
       ['produto', cmbProduto],
       ['modulo', cmbModulo],
       ['categoria', cmbCategoria],
       ['situacao', cmbSituacao],
-      ['tipoCliente', clientesSelecionadosFormatado.toString()],
+      ['tipoCliente', clientesSelecionadosFormatado]
     );
-  
-    // window.open(urlRelatorio, "_blank");
+    
+    window.open(urlRelatorio, "_blank");
   }
 }

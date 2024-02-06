@@ -6,7 +6,6 @@ import { AlertConst } from 'src/app/const/alert-const';
 import { Filtro } from 'src/app/model/filtro/filtro';
 import { Option } from 'src/app/model/shared/option';
 import { CategoriaProdutoHandler } from 'src/app/handler/categoria-produto-handler';
-
 import { DateField } from 'src/app/util/date-field-util';
 import { StringUtil } from 'src/app/util/string-util';
 import { ModuloHandler } from 'src/app/handler/modulo-handler';
@@ -71,18 +70,18 @@ export class RelatorioIndicadoresAtendimentoComponent {
     const datas = DateField.obterDatasDoInput(this.dtDataDe, this.dtDataAte);
     const [cmbProduto, cmbModulo] = StringUtil.atribuirStringVaziaSeNulo(this.cmbProduto, this.cmbModulo);
 
-    if (datas === null || !this.cmbTipoEmissao) {
-      this._alertService.message(AlertConst.TITLE_ATENCAO, "Preencha os campos de data e Emissão");
-      return;
-    }
-
-    if (!DateField.verificarDiferencaDatas(datas.dataDe, datas.dataAte)) {
+    if (datas === null || !DateField.verificarDiferencaDatas(datas.dataDe, datas.dataAte)) {
       this._alertService.message(AlertConst.TITLE_ATENCAO, "Data inicial deve ser menor que a final");
       return;
     }
 
+    if (!this.cmbTipoEmissao) {
+      this._alertService.message(AlertConst.TITLE_ATENCAO, "Preencha o campo de Emissão");
+      return;
+    }
+
     const urlRelatorio = gerarUrlRelatorio(
-      '/relatorio/RelatorioIndicadoresAtendimento.php',
+      'relatorio/RelatorioIndicadoresAtendimento.php',
       ['produto', cmbProduto],
       ['modulo', cmbModulo],
       ['dataDe', datas.dataDeFormatada],

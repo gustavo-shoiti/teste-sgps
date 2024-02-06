@@ -17,8 +17,6 @@
           class="form-control-sm condensed-select col-md-8"
           [(ngModel)]="cmbDepartamento"
           [items]="_cmbDepartamento"
-          bindLabel="label"
-          bindValue="value"
           (ngModelChange)="cmbDepartamentoChange()"
           >
         </ng-select>
@@ -29,8 +27,6 @@
           class="form-control-sm condensed-select col-md-8"
           [(ngModel)]="cmbOrdenacao"
           [items]="_cmbOrdecao"
-          bindLabel="texto"
-          bindValue="value"
           >
         </ng-select>
       </div>

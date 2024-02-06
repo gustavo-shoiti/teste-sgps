@@ -71,7 +71,7 @@ export class RelatorioResumoOrdemServicoComponent {
     }
 
     const urlRelatorio = gerarUrlRelatorio(
-      "/relatorio/relatorioResumoOrdemServico.php",
+      "relatorio/RelatorioResumoOrdemServico.php",
       ['produto', cmbProduto],
       ['modulo', cmbModulo],
       ['dataDe', datas.dataDeFormatada],

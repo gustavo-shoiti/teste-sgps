@@ -116,7 +116,7 @@ export class RelatorioTicketPontoAlteradoComponent implements OnInit {
   }
 
   gerarRelatorio() {
-    let link: String = `/relatorio/RelatorioTicketPontoAlterado.php?projeto=${this.projetoSelecionado}&sprint=${this.sprintSelecionada}`;
+    let link: String = `relatorio/RelatorioTicketPontoAlterado.php?projeto=${this.projetoSelecionado}&sprint=${this.sprintSelecionada}`;
     let relatorioS = environment.urlHost + link;
     window.open(relatorioS, "_blank");
   }

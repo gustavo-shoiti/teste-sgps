@@ -77,7 +77,7 @@ export class RelatorioComparativoOsvrxDesenvolvimentoComponent {
     }
      
     const urlRelatorio = gerarUrlRelatorio(
-      "/relatorio/relatorioOrdemServicoVR.php",
+      "relatorio/RelatorioOrdemServicoVR.php",
       ['dataDe', datas.dataDeFormatada],
       ['dataAte', datas.dataAteFormatada],
       ['tecnicoVR', this.tecnicosSelecionados],

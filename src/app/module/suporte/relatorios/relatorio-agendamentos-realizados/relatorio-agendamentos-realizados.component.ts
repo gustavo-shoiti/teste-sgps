@@ -1,12 +1,21 @@
+import { TecnicoHandler } from './../../../../handler/tecnico-handler';
 import { Component, ViewChild } from '@angular/core';
 import { FiltroConst } from 'src/app/const/filtro-const';
 import { Filtro } from 'src/app/model/filtro/filtro';
 import { Option } from 'src/app/model/shared/option';
 import { ModalBasicComponent } from 'src/app/shared/modal-basic/modal-basic.component';
-import { RelatorioSuporteService, WithCheck } from '../shared/relatorio-suporte.service';
 import { AlertService } from 'src/app/service/shared/alert.service';
+import { DepartamentoHandler } from 'src/app/handler/departamento-handler';
+import { OptionWithCheck } from 'src/app/model/shared/OptionWithCheck';
+import { converterOptionsParaOptionsWithCheck } from 'src/app/util/optionConverter-utils';
+import { DateField } from 'src/app/util/date-field-util';
+import { StringUtil } from 'src/app/util/string-util';
 import { AlertConst } from 'src/app/const/alert-const';
-import { environment } from 'src/environments/environment';
+import { gerarUrlRelatorio } from 'src/app/util/url-utils';
+import { ParametroStorageService } from 'src/app/storage/web/parametro-storage.service';
+import { Parametro } from 'src/app/model/web/parametro';
+import { ParametroConst } from 'src/app/const/parametro-const';
+import { ParametroUtil } from 'src/app/util/parametro-util';
 
 @Component({
   selector: 'app-relatorio-agendamentos-realizados',
@@ -19,18 +28,20 @@ export class RelatorioAgendamentosRealizadosComponent {
 
   _cmbDepartamento: Option[] = [];
   cmbDepartamento: string = '';
-  _cmbUsuarios: WithCheck<Option>[] = [];
+  _cmbUsuarios: OptionWithCheck[] = [];
   dtDataAte: string = '';
   dtDataDe: string = '';
   cmbTecnico: string = '';
   ckbMostrarAgendamentoDetalhado: boolean = false;
   marcarTodos: boolean = true;
+  usuario: Parametro[];
+  private departamentoHandler = new DepartamentoHandler();
+  private tecnicoHandler = new TecnicoHandler();
 
-
-  constructor(
-    private _relatorioSuporteService: RelatorioSuporteService,
-    private _alertService: AlertService
-  ) {}
+  constructor(private _alertService: AlertService,
+    private _parametroStorageService: ParametroStorageService) {
+    this.usuario = _parametroStorageService.get();
+  }
 
   open() {
     this.modal.show();
@@ -42,7 +53,7 @@ export class RelatorioAgendamentosRealizadosComponent {
   }
 
   private async carregarDepartamentos() {
-    this._cmbDepartamento = await this._relatorioSuporteService.listarDepartamentos('nome', 'id');
+    this._cmbDepartamento = await this.departamentoHandler.listarDepartamentos('nome', 'id');
   }
 
   public async carregarUsuarios() {
@@ -50,22 +61,17 @@ export class RelatorioAgendamentosRealizadosComponent {
       this._cmbUsuarios = [];
       return;
     }
-  
+    this.marcarTodos = true;
     const filtro = new Array();
     filtro.push(new Filtro(FiltroConst.TABVEN_DEPARTAMENTO_ID, this.cmbDepartamento));
     filtro.push(new Filtro(FiltroConst.TABVEN_DATA_SITUACAO, 'null'));
-    const usuarios = await this._relatorioSuporteService.listarTecnicos(filtro);
-
-    this._cmbUsuarios = usuarios.map(item => {
-      const option = new Option(item.label, item.value) as WithCheck<Option>
-      option.check = true;
-      return option;
-    });
+    const usuarios = await this.tecnicoHandler.listarTecnicos(filtro);
+    this._cmbUsuarios = converterOptionsParaOptionsWithCheck(usuarios, true);
   }
 
   checkUsuarios(id: any) {
-    this._relatorioSuporteService.alternarStatusCheckUsuario(id, this._cmbUsuarios);
-    
+    this._cmbUsuarios.forEach((obj: OptionWithCheck) => obj.alternarStatusCheckPorId(id))
+
     //Garente a atualização do ngModel do select para null. 
     setTimeout(() => {
       this.cmbTecnico = '';
@@ -73,31 +79,47 @@ export class RelatorioAgendamentosRealizadosComponent {
   }
 
   checkTodosUsuarios() {
-    this._relatorioSuporteService.alternarTodosStatusCheckUsuario(this.marcarTodos, this._cmbUsuarios);
+    this._cmbUsuarios.forEach((obj: OptionWithCheck) => obj.alterarStatusCheckParaTodos(this.marcarTodos));
   }
-  
+
   gerarRelatorio() {
-    const datas = this._relatorioSuporteService.obterDatasDoInput(this.dtDataDe, this.dtDataAte);
-    const valoresTratados = this._relatorioSuporteService.atribuirStringVaziaSeNulo(this.cmbDepartamento, this.cmbTecnico);
-    
-    if (datas === null) {
+    const datas = DateField.obterDatasDoInput(this.dtDataDe, this.dtDataAte);
+    const cmbDepartamento = StringUtil.atribuirStringVaziaSeNulo(this.cmbDepartamento);
+
+    if (datas === null || !DateField.verificarDiferencaDatas(datas.dataDe, datas.dataAte)) {
       this._alertService.message(AlertConst.TITLE_ATENCAO, "Preencha os campos de data");
       return;
     }
 
-    if (!this._relatorioSuporteService.verificarDiferencaDatas(datas.dataDe, datas.dataAte)) {
-      this._alertService.message(AlertConst.TITLE_ATENCAO, "Data inicial deve ser menor que a final");
-      return;
-    }
+    const agendamentoDetalhado = this.ckbMostrarAgendamentoDetalhado ? 'S' : 'N';
+    const usuariosSelecionados = this._cmbUsuarios.filter((obj: OptionWithCheck) => obj.obterSelecionado() !== undefined);
+    const usuariosSelecionadosFormatados = usuariosSelecionados.map((obj: OptionWithCheck) => obj.value).toString()
+
+    const parametroAgendamento = ParametroUtil.findObjetosPorNomesParametros(this._parametroStorageService,
+      ParametroConst.PARAMETRO_AGENDAMENTO_ATENDIMENTO,
+      ParametroConst.PARAMETRO_AGENDAMENTO_PLANTAO,
+      ParametroConst.PARAMETRO_AGENDAMENTO_ATUALIZACAO,
+      ParametroConst.PARAMETRO_AGENDAMENTO_AJUDA_SUPORTE
+    );
     
-    const agendamentoDetalhado = this.ckbMostrarAgendamentoDetalhado ? 'S' : 'N';   
-    const usuariosSelecionados = this._relatorioSuporteService.obterDadosSelecionadosFormatados(this._cmbUsuarios);
+    const idAgendamento = [
+    parametroAgendamento.get("idAgendamentoAtendimento")!.valorParametro, 
+    parametroAgendamento.get("idAgendamentoAjudaSuporte")!.valorParametro, 
+    parametroAgendamento.get("idAgendamentoAtualizacao")!.valorParametro
+    ];
+
+    const urlRelatorio = gerarUrlRelatorio(
+      "relatorio/RelatorioAgendamentoRealizadoTecnico.php",
+      ['departamento', cmbDepartamento.toString()],
+      ['dataDe', datas.dataDeFormatada],
+      ['dataAte', datas.dataAteFormatada],
+      ['visualizarAgendamentoDetalhado', agendamentoDetalhado],
+      ['idAgendamentoSuporte', parametroAgendamento.get("idAgendamentoAtendimento")!.valorParametro],
+      ['idAgendamentoPlantao', parametroAgendamento.get("idAgendamentoPlantao")!.valorParametro],
+      ['idAgendamentoAtendimento', idAgendamento.toString()],
+      ['usuarioSelecionado', usuariosSelecionadosFormatados]
+    );
     
-    const link: String = `/relatorio/RelatorioIndicadoresAtendimento.php?departamento=${valoresTratados[0]}&dataDe=${datas.dataDeFormatada}&dataAte=${datas.dataAteFormatada}&visualizarAgendamentoDetalhado=${agendamentoDetalhado}&idAgendamentoSuporte=${-1}&idAgendamentoPlantao=${-1}&idAgendamentoAtendimento=${-1}usuarioSelecionado=${usuariosSelecionados}`;
-    const relatorioS = environment.urlHost + link;
-    window.open(relatorioS, "_blank");
-    
-    //Verificar referente a idAgendamento...
-    // http://sgps.sgsistemas.com.br/SGPSWeb/relatorio/RelatorioAgendamentoRealizado.php?departamento=1&dataDe=18/01/2024&dataAte=19/01/2024&visualizarAgendamentoDetalhado=N&idAgendamentoSuporte=-1&idAgendamentoPlantao=-1&idAgendamentoAtendimento=%20-1,%2  0-1,%20-1%20&usuarioSelecionado=646,142    
+    window.open(urlRelatorio, "_blank");
   }
 }

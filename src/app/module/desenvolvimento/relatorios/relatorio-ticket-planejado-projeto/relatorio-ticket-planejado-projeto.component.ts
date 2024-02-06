@@ -106,7 +106,7 @@ export class RelatorioTicketPlanejadoProjetoComponent implements OnInit {
   }
 
   gerarRelatorio() {
-    let link: String = `/relatorio/RelatorioTicketPlanejadoProjeto.php?milestone=${this.projetoSelecionado}`;
+    let link: String = `relatorio/RelatorioTicketPlanejadoProjeto.php?milestone=${this.projetoSelecionado}`;
     let relatorioS = environment.urlHost + link;
     window.open(relatorioS, "_blank");
   }

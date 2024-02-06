@@ -52,7 +52,7 @@ export class RelatorioTecnicoNaoDisponivelRetornosComponent {
     const departamento = StringUtil.atribuirStringVaziaSeNulo(this.cmbDepartamento);
 
     if (datas === null || !DateField.verificarDiferencaDatas(datas.dataDe, datas.dataAte)) {
-      this._alertService.message(AlertConst.TITLE_ATENCAO, "A data de inicio deve ser menor que a data final e você deve selecionar um status");
+      this._alertService.message(AlertConst.TITLE_ATENCAO, "A data de inicio deve ser menor que a data final");
       return;
     }
 
@@ -62,7 +62,7 @@ export class RelatorioTecnicoNaoDisponivelRetornosComponent {
     }
 
     const urlRelatorio = gerarUrlRelatorio(
-      "/relatorio/RelatorioTecnicoNaoDisponivel.php",
+      "relatorio/RelatorioTecnicoNaoDisponivel.php",
       ['dataDe', datas.dataDeFormatada],
       ['dataAte', datas.dataAteFormatada],
       ['status', this.cmbStatus],

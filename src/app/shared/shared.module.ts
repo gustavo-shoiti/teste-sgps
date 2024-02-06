@@ -108,6 +108,8 @@ import { RelatorioAcompanhamentoAgendamentosComponent } from '../module/suporte/
 import { RelatorioTempoPreenchimentoOsComponent } from '../module/suporte/relatorios/relatorio-tempo-preenchimento-os/relatorio-tempo-preenchimento-os.component';
 import { RelatorioAtendimentoGrupoCategoriaComponent } from '../module/suporte/relatorios/relatorio-atendimento-grupo-categoria/relatorio-atendimento-grupo-categoria.component';
 import { RelatorioRankVisitasComponent } from '../module/suporte/relatorios/relatorio-rank-visitas/relatorio-rank-visitas.component';
+import { RelatorioClientesUfMunicipiosComponent } from '../module/suporte/relatorios/relatorio-clientes-uf-municipios/relatorio-clientes-uf-municipios.component';
+import { RelatorioSgbiUltimoLoginComponent } from '../module/suporte/relatorios/relatorio-sgbi-ultimo-login/relatorio-sgbi-ultimo-login.component';
 
 
 @NgModule({
@@ -212,7 +214,9 @@ import { RelatorioRankVisitasComponent } from '../module/suporte/relatorios/rela
     RelatorioAgendamentoTecnicoPlanejadoRealizadoComponent,
     RelatorioTempoPreenchimentoOsComponent,
     RelatorioAtendimentoGrupoCategoriaComponent,
-    RelatorioRankVisitasComponent
+    RelatorioRankVisitasComponent,
+    RelatorioClientesUfMunicipiosComponent,
+    RelatorioSgbiUltimoLoginComponent
   ],
   imports: [
     CommonModule,

@@ -173,11 +173,11 @@ export class RelatorioApontamentoCleanCodeComponent implements OnInit {
     }
 
     if (equipe.semProjeto == true) {
-      let link: String = `/relatorio/RelatorioApontamentoCleanCode.php?idTipoCleanCode=${idTipoCleanCode.toString()}&idUsuario=${this.usuarioSelecionado == null ? "" : this.usuarioSelecionado.toString()}&idEquipe=${this.equipeSelecionada.toString()}&dDataDe=${dataDe.toString()}&dDataAte=${dataAte.toString()}&cExisteProjeto=N`;
+      let link: String = `relatorio/RelatorioApontamentoCleanCode.php?idTipoCleanCode=${idTipoCleanCode.toString()}&idUsuario=${this.usuarioSelecionado == null ? "" : this.usuarioSelecionado.toString()}&idEquipe=${this.equipeSelecionada.toString()}&dDataDe=${dataDe.toString()}&dDataAte=${dataAte.toString()}&cExisteProjeto=N`;
       let relatorioN = environment.urlHost + link;
       window.open(relatorioN, "_blank");
     } else {
-      let link: String = `/relatorio/RelatorioApontamentoCleanCode.php?idTipoCleanCode=${idTipoCleanCode.toString()}&idUsuario=${this.usuarioSelecionado == null ? "" : this.usuarioSelecionado.toString()}&idEquipe=${this.equipeSelecionada.toString()}&idProjeto=${this.projetoSelecionado}&cSprint=${this.sprintSelecionada == null || "" ? "" : this.sprintSelecionada}&dDataDe=&dDataAte=&cExisteProjeto=S`;
+      let link: String = `relatorio/RelatorioApontamentoCleanCode.php?idTipoCleanCode=${idTipoCleanCode.toString()}&idUsuario=${this.usuarioSelecionado == null ? "" : this.usuarioSelecionado.toString()}&idEquipe=${this.equipeSelecionada.toString()}&idProjeto=${this.projetoSelecionado}&cSprint=${this.sprintSelecionada == null || "" ? "" : this.sprintSelecionada}&dDataDe=&dDataAte=&cExisteProjeto=S`;
       let relatorioS = environment.urlHost + link;
       window.open(relatorioS, "_blank");
     }

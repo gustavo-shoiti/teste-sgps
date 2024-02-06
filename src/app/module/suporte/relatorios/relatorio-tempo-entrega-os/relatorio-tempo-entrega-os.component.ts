@@ -82,7 +82,7 @@ export class RelatorioTempoEntregaOsComponent {
     this.visualizaOSAcimaTempo = this.visualizaOSAcimaTempo ? 'S' : 'N';
 
     const urlRelatorio = gerarUrlRelatorio(
-     "/relatorio/RelatorioTempoEntregaOrdemServico.php",
+     "relatorio/RelatorioTempoEntregaOrdemServico.php",
      ['produto', cmbProduto],
      ['modulo', cmbModulo],
      ['categoria', cmbCategoria],

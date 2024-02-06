@@ -1,10 +1,17 @@
 import { Component, ViewChild } from '@angular/core';
 import { ModalBasicComponent } from 'src/app/shared/modal-basic/modal-basic.component';
-import { RelatorioSuporteService } from '../shared/relatorio-suporte.service';
 import { AlertService } from 'src/app/service/shared/alert.service';
 import { Filtro } from 'src/app/model/filtro/filtro';
 import { FiltroConst } from 'src/app/const/filtro-const';
-import { environment } from 'src/environments/environment';
+import { DepartamentoHandler } from 'src/app/handler/departamento-handler';
+import { ParametroHandler } from 'src/app/handler/parametro-handler';
+import { OptionWithCheck } from 'src/app/model/shared/OptionWithCheck';
+import { Option } from 'src/app/model/shared/option';
+import { DateField } from 'src/app/util/date-field-util';
+import { AlertConst } from 'src/app/const/alert-const';
+import { gerarUrlRelatorio } from 'src/app/util/url-utils';
+import { ParametroStorageService } from 'src/app/storage/web/parametro-storage.service';
+
 
 @Component({
   selector: 'app-relatorio-atendimento-grupo-categoria',
@@ -13,30 +20,32 @@ import { environment } from 'src/environments/environment';
 })
 export class RelatorioAtendimentoGrupoCategoriaComponent {
   @ViewChild('modal') modal!: ModalBasicComponent;
-  
+
   _cmbOrdecao = [
-    { value: 'tecnico asc', texto: 'Tecnico' },
-    { value: 'codord desc', texto: 'N° de O.S' },
-    { value: 'atendimento desc', texto: 'Atendimento' },
-    { value: 'telefone desc', texto: 'Telefone' },
-    { value: 'webChat desc', texto: 'Webchat' },
-    { value: 'suporteRemoto desc', texto: 'Suporte Remoto' },
-    { value: 'retorno desc', texto: 'Retorno' },
-    { value: 'retornoProgramado desc', texto: 'Retorno Programado' }
+    { value: 'tecnico asc', label: 'Tecnico' },
+    { value: 'codord desc', label: 'N° de O.S' },
+    { value: 'atendimento desc', label: 'Atendimento' },
+    { value: 'telefone desc', label: 'Telefone' },
+    { value: 'webChat desc', label: 'Webchat' },
+    { value: 'suporteRemoto desc', label: 'Suporte Remoto' },
+    { value: 'retorno desc', label: 'Retorno' },
+    { value: 'retornoProgramado desc', label: 'Retorno Programado' }
   ];
 
-  cmbOrdenacao: string = '';
+  cmbOrdenacao = { value: '', label: '' };
   dtDataDe: string = '';
   dtDataAte: string = '';
-  _cmbUsuario: any[] = [];
-  _cmbDepartamento: any[] = [];
-  cmbDepartamento: string = '';
-  _parametroDepartamento: any[] = []; 
+  _cmbUsuario: OptionWithCheck[] = [];
+  _cmbDepartamento: Option[] = [];
+  cmbDepartamento: Option = new Option("", "");
+  _parametroDepartamento: Option[] = [];
   idAgendamentos: string = '';
+
+  private departamentoHandler = new DepartamentoHandler();
+  private parametroHandler = new ParametroHandler();
   constructor(
-    private _relatorioSuporteService: RelatorioSuporteService,
-    private _alertService: AlertService
-  ) {}
+    private _alertService: AlertService,
+  ) { }
 
   open() {
     this.modal.show();
@@ -49,14 +58,12 @@ export class RelatorioAtendimentoGrupoCategoriaComponent {
   }
 
   private async carregarDepartamentos() {
-    this._cmbDepartamento = await this._relatorioSuporteService.listarDepartamentos('nome', 'id');
+    this._cmbDepartamento = await this.departamentoHandler.listarDepartamentos('nome', 'id');
   }
 
   public async carregarParametros() {
-    const filtro = new Array(new Filtro(FiltroConst.PARAMETRO_DEPARTAMENTO_FK_ID_DEPARTAMENTO, this.cmbDepartamento));
-    console.log(this.cmbDepartamento);
-    this._parametroDepartamento = await this._relatorioSuporteService.listarParametros(filtro);
-    console.log('valor', this._parametroDepartamento)
+    const filtro = new Array(new Filtro(FiltroConst.PARAMETRO_DEPARTAMENTO_FK_ID_DEPARTAMENTO, this.cmbDepartamento.value));
+    this._parametroDepartamento = await this.parametroHandler.listarParametros(filtro);
   }
 
   public async cmbDepartamentoChange() {
@@ -64,28 +71,51 @@ export class RelatorioAtendimentoGrupoCategoriaComponent {
       return;
     }
     await this.carregarParametros();
-    console.log('passou')
-    const arrayAgendamentos: string[] = [];
-    this._parametroDepartamento.forEach( 
-      (item: HTMLOptionElement) => {
-      if (
-        item.label == "idAgendamentoAtendimento" || 
-        item.label == "idAgendamentoAjudaSuporte" || 
-        item.label == "idAgendamentoAtualizacao"
-      ) {
-        console.log('itemValor', item.value)
-        arrayAgendamentos.push(item.value);
-  }});
 
-    this.idAgendamentos = arrayAgendamentos ? arrayAgendamentos.join(",") : "";
+    const agendamentos = this._parametroDepartamento.filter(
+      item => (
+        item.label == "idAgendamentoAtendimento" ||
+        item.label == "idAgendamentoAjudaSuporte" ||
+        item.label == "idAgendamentoAtualizacao"
+      ))
+      .map(item => item.value);
+
+    if (!agendamentos.length) {
+      this._alertService.message(AlertConst.TITLE_ATENCAO, `O departamento ${this.cmbDepartamento.label} não possui parâmetros`);
+      return;
+    }
+    this.idAgendamentos = agendamentos.join(",");
     console.log(this.idAgendamentos);
   }
 
-  gerarRelatorio() { 
-    const datas = this._relatorioSuporteService.obterDatasDoInput(this.dtDataDe, this.dtDataAte)
-    const link: String = `/relatorio/RelatorioAtendimentoPorGrupoDeCategoria.php?departamento=${this.cmbDepartamento}&ordenacaoValue=${this.cmbOrdenacao}&OrdenacaoTexto=Tecnico&dataDe=${datas?.dataDeFormatada}&dataAte=${datas?.dataAteFormatada}&idAgendamentoAtendimento=${this.idAgendamentos}`;
-    const relatorioS = environment.urlHost + link;
-    window.open(relatorioS, "_blank");
+  gerarRelatorio() {
+    const datas = DateField.obterDatasDoInput(this.dtDataDe, this.dtDataAte)
+
+    if (!this.idAgendamentos) {
+      this._alertService.message(AlertConst.TITLE_ATENCAO, `O departamento ${this.cmbDepartamento.label} não possui parâmetros`);
+      return;
+    }
+
+    if (!this.cmbOrdenacao) {
+      this._alertService.message(AlertConst.TITLE_ATENCAO, `Selecione uma ordenação`);
+      return;
+    }
     
+    if (datas === null || !DateField.verificarDiferencaDatas(datas.dataDe, datas.dataAte)) {
+      this._alertService.message(AlertConst.TITLE_ATENCAO, "A data inicial deve ser maior que a final");
+      return;
+    }
+
+    const urlRelatorio = gerarUrlRelatorio(
+      "relatorio/RelatorioAtendimentoPorGrupoDeCategoria.php",
+      ['departamento', this.cmbDepartamento.value],
+      ['ordenacaoValue', this.cmbOrdenacao.value],
+      ['ordenacaoTexto', this.cmbOrdenacao.label],
+      ['dataDe', datas.dataDeFormatada],
+      ['dataAte', datas.dataAteFormatada],
+      ['idAgendamentoAtendimento', this.idAgendamentos]
+    );
+
+    window.open(urlRelatorio, "_blank");
   }
 }
