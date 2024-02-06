@@ -29,6 +29,7 @@ export class ModulosProdutoComponent {
   txtProduto: string = '';
   txtDescricaoModulo: string = '';
   _gdDados: any[] = [];
+  rc_recno = 0;
 
   constructor(
     private _listarSgpsService: ListarSGPSService,
@@ -103,8 +104,10 @@ export class ModulosProdutoComponent {
     modatp.codigo = Number(this.txtCodigo);
     modatp.descricao = this.txtDescricaoModulo;
     modatp.codpro = Number(this.txtProduto);
+    modatp.sr_recno = Number(this.rc_recno);
     
     try {
+      console.log(modatp);
       await this._modatpService.salvar(modatp);
       this.mostraCadastro = false;
       this.limpar();
@@ -121,9 +124,10 @@ export class ModulosProdutoComponent {
     this.txtCodigo = produto.codigo.toString();
     this.txtDescricaoModulo = produto.descricao;
     this.txtProduto = produto.codpro.toString();
+    this.rc_recno = produto.sr_recno;
   }
 
-  exluir(produto: Modatp) {
+  excluir(produto: Modatp) {
     this._alertService.questionYesNo(AlertConst.TITLE_ATENCAO, 
       `Deseja realmente excluir o Modulo ${produto.moduloProduto}`, () => this.excluirConfirmado(produto),  // Utilize uma função anônima para evitar a execução imediata
       () => {});
@@ -141,7 +145,8 @@ export class ModulosProdutoComponent {
 
   limpar() {
     this.txtCodigo = '0';
-    this.txtDescricaoModulo = '';  
+    this.txtDescricaoModulo = '';
+    this.lista();  
   }
 
 }
