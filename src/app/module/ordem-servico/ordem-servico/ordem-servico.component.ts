@@ -2530,8 +2530,8 @@ export class OrdemServicoComponent {
 
       this.ordemServico.codigoTecnico = this.formularioProduto.controls['cmbTecnicos'].value;
       this.ordemServico.nomeTecnico = tecnico.nome;
-      this.ordemServico.detalhesAtendimento = this.txtDetalhesDoAtendimento.toString() ?? '';
-      this.ordemServico.detalhesCliente = this.txtDetalhesDoCliente.toString() ?? '';
+      this.ordemServico.detalhesAtendimento = this.txtDetalhesDoAtendimento ? this.txtDetalhesDoAtendimento.toString() : '';
+      this.ordemServico.detalhesCliente = this.txtDetalhesDoCliente ? this.txtDetalhesDoCliente.toString() : '';
 
       this.atribuirModoSalvar(automatico, eventoF3, logDeOndeEstaSalvando);
 
