@@ -6,7 +6,7 @@ import { Filtro } from 'src/app/model/filtro/filtro';
 import { FiltroConst } from 'src/app/const/filtro-const';
 import { Option } from 'src/app/model/shared/option';
 import { OptionWithCheck } from 'src/app/model/shared/OptionWithCheck';
-import { TipoVisitaHandler } from 'src/app/handler/tipo-visita';
+import { TipoVisitaHandler } from 'src/app/handler/tipo-visita-handler';
 import { DepartamentoHandler } from 'src/app/handler/departamento-handler';
 import { UsuarioHandler } from 'src/app/handler/usuario-handler';
 import { converterOptionsParaOptionsWithCheck } from 'src/app/util/optionConverter-utils';
@@ -79,7 +79,7 @@ export class RelatorioRankVisitasComponent {
   checkUsuarios(id: any) {
     this._cmbUsuarios.forEach(obj => obj.alternarStatusCheckPorId(id));
 
-    //Garente a atualização do ngModel do select para null. 
+    //Garente a atualização do ngModel do select para null.
     setTimeout(() => {
       this.cmbTecnico = '';
     });
