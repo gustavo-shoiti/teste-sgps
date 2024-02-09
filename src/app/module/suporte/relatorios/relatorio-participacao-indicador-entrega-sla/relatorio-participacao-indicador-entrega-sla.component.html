@@ -1,1 +1,101 @@
-<p>relatorio-participacao-indicador-entrega-sla works!</p>
+<app-modal-basic #modal [dialogClass]="'modal-lg'" [title]="'Relatório participação nos resultados por equipe'">
+    <div class="app-modal-header col row">
+        <div class="col">
+            <label class="col">Relatório participação nos resultados por equipe</label>
+        </div>
+        <div class="col-auto align-content-end">
+            <button type="button" aria-hidden="true" class="col border-0"
+                style="width: 20px; background-color: transparent;" (click)="this.closed()">
+                <i class="icofont icofont-error"></i>
+            </button>
+        </div>
+    </div>
+    <div class="app-modal-body">
+        <div class="row">
+            <div class="col-auto">
+                <label class="col-form-label">Filtrar por:</label>
+            </div>
+            <div class="col-sm-5">
+                <ng-select class="form-control form-control-sm condensed-select" [items]="_cmbfiltro"
+                    [(ngModel)]="cmbFiltro">
+                </ng-select>
+            </div>
+        </div>
+        <ng-template [ngIf]="cmbFiltro.value === '01'">
+            <div class="row">
+                <label class="col-auto condensed-alinhado" style="text-align: end;">De:</label>
+                <input type="date" class="form-control form-control-sm condensed col" [(ngModel)]="dtDataDe">
+
+                <label class="col-auto condensed-alinhado" style="text-align: end;">Até:</label>
+                <input type="date" class="form-control form-control-sm condensed col" [(ngModel)]="dtDataAte">
+            </div>
+        </ng-template>
+
+        <ng-template [ngIf]="cmbFiltro.value === '02'">
+            <div class="row mt-2">
+                <div class="col-auto">
+                    <label class="col-form-label">De:</label>
+                </div>
+                <div class="col">
+                    <ng-select class="form-control form-control-sm condensed-select" [items]="_cmbMes" [(ngModel)]="cmbMesInicial" bindLabel="label" bindValue="value"> 
+                    </ng-select>
+                </div>
+                <div class="col-auto">
+                    <label class="col-form-label">/</label>
+                </div>
+                <div class="col-md-2">
+                    <ng-select class="form-control form-control-sm condensed-select" [items]="_cmbAno"
+                        [(ngModel)]="dtAnoInicial">
+                    </ng-select>
+                </div>
+                <div class="col-auto">
+                    <label class="col-form-label">Até:</label>
+                </div>
+                <div class="col">
+                    <ng-select class="form-control form-control-sm condensed-select" [items]="_cmbMes" [(ngModel)]="cmbMesFinal">
+                    </ng-select>
+                </div>
+                <div class="col-auto">
+                    <label class="col-form-label">/</label>
+                </div>
+                <div class="col-md-2">
+                    <ng-select class="form-control form-control-sm condensed-select" [items]="_cmbAno" [(ngModel)]="dtAnoFinal">
+                    </ng-select>
+                </div>
+            </div>
+        </ng-template>
+        <ng-template [ngIf]="cmbFiltro.value === '03'">
+            <div class="row mt-2">
+                <div class="col-auto">
+                    <label class="col-form-label">De:</label>
+                </div>
+                <div class="col-md-2">
+                    <ng-select class="form-control form-control-sm condensed-select" [items]="_cmbAno"
+                        [(ngModel)]="dtAnoInicial">
+                    </ng-select>
+                </div>
+                <div class="col-auto">
+                    <label class="col-form-label">Até:</label>
+                </div>
+                <div class="col-md-2">
+                    <ng-select class="form-control form-control-sm condensed-select" [items]="_cmbAno"
+                        [(ngModel)]="dtAnoFinal">
+                    </ng-select>
+                </div>
+            </div>
+        </ng-template>
+    </div>
+    <div class="app-modal-footer col">
+        <div class="row">
+            <div class="col">
+                <button class="btn btn-primary btn-sm condensed" type="button" (click)="gerarRelatorio()"
+                    title="Gerar Relatório PDF">
+                    <span>
+                        <i class="icofont icofont-file-pdf"></i>
+                        <span class="text-center" style="margin-left: 5px;">Gerar Relatório</span>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </div>
+</app-modal-basic>

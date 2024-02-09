@@ -1,3 +1,5 @@
+import { RelatorioParticipacaoIndicadorEntregaSlaComponent } from './relatorio-participacao-indicador-entrega-sla/relatorio-participacao-indicador-entrega-sla.component';
+import { RelatorioParticipacaoResultadosEquipeComponent } from './relatorio-participacao-resultados-equipe/relatorio-participacao-resultados-equipe.component';
 import { Component, ViewChild } from '@angular/core';
 import { RelatorioIndicadoresAtendimentoComponent } from './relatorio-indicadores-atendimento/relatorio-indicadores-atendimento.component';
 import { RelatorioAtendimentoFaixaHorarioComponent } from './relatorio-atendimento-faixa-horario/relatorio-atendimento-faixa-horario.component';
@@ -19,6 +21,7 @@ import { RelatorioSgbiUltimoLoginComponent } from './relatorio-sgbi-ultimo-login
 import { RelatorioClientesDistribuidorAtentimentosSuporteComponent } from './relatorio-clientes-distribuidor-atentimentos-suporte/relatorio-clientes-distribuidor-atentimentos-suporte.component';
 import { RelatorioClientesTecnicoResponsavelAtendimentoSuporteComponent } from './relatorio-clientes-tecnico-responsavel-atendimento-suporte/relatorio-clientes-tecnico-responsavel-atendimento-suporte.component';
 import { RelatorioTempoAgendamentoExternoControleVisitaComponent } from './relatorio-tempo-agendamento-externo-controle-visita/relatorio-tempo-agendamento-externo-controle-visita.component';
+import { RelatorioResumoGeralComponent } from './relatorio-resumo-geral/relatorio-resumo-geral.component';
 
 @Component({
   selector: 'app-relatorios-suporte',
@@ -47,6 +50,10 @@ export class RelatoriosSuporteComponent {
   @ViewChild('filtroClientesDistribuidorAtendimentosSuporte') filtroClientesDistribuidorAtendimentosSuporte!: RelatorioClientesDistribuidorAtentimentosSuporteComponent
   @ViewChild('filtroClientesDeTecnicoResponsavelAtendimentosPeloSuporte') filtroClientesDeTecnicoResponsavelAtendimentosPeloSuporte!: RelatorioClientesTecnicoResponsavelAtendimentoSuporteComponent
   @ViewChild('filtroTempoAgendamentoExternoControleVisita') filtroTempoAgendamentoExternoControleVisita!: RelatorioTempoAgendamentoExternoControleVisitaComponent
+  @ViewChild('filtroResumoGeral') filtroResumoGeral!: RelatorioResumoGeralComponent
+  @ViewChild('filtroRelatorioParticipacaoResultadoPorEquipe') filtroRelatorioParticipacaoResultadoPorEquipe!: RelatorioParticipacaoResultadosEquipeComponent
+  @ViewChild('filtroIndicadorEntregaSla') filtroIndicadorEntregaSla!: RelatorioParticipacaoIndicadorEntregaSlaComponent
+
   _relatorios = [
     { rotina: "indicadoresAtendimento", tela: "TelaFiltroIndicadoresAtendimento", label: "Indicadores de Atendimento" },
     { rotina: "atendimentoFaixaHorario", tela: "TelaFiltroAtendimentoFaixaHorario", label: "Atendimento por Faixa de Horário" },
@@ -69,7 +76,7 @@ export class RelatoriosSuporteComponent {
     { rotina: "clientesDistribuidorAtendimentosPeloSuporte", tela: "TelaFiltroClientesistribuidorAtendimentosPeloSuporte", label: "Clientes de Distribuidor Atendidos pelo Sistema" },
     { rotina: "clientesDeTecnicoResponsavelAtendimentosPeloSuporte", tela: "TelaFiltroClientesDeTecnicoResponsabelAtendimentosPeloSuporte", label: "Técnico Responsável Atendidos pelo Suporte" },
     { rotina: "tempoAgendamentoExternoControleVisita", tela: "TelaFiltroTempoAgendamentoExternoControleVisita", label: "Tempo Agendamento Externo X Controle Visita" },
-    { rotina: "resumoGeral", tela: "TelaFiltroResumoGeral", label: " de Resumo Geral" },
+    { rotina: "resumoGeral", tela: "TelaFiltroResumoGeral", label: "Resumo Geral" },
     { rotina: "participacaoResultadosPorEquipe", tela: "TelaFiltroParticipacaoResultadosPorEquipe", label: "Participação de Resultados por Equipe" },
     { rotina: "indicadorEntregaSla", tela: "TelaFiltroIndicadorEntregaSla", label: "Entrega - SLA" },
     { rotina: "produtividadeTecnicos", tela: "TelaFIltroProdutividadeTenicos", label: "Produtividade Técnicos" },
@@ -154,6 +161,15 @@ export class RelatoriosSuporteComponent {
         break;
       case "tempoAgendamentoExternoControleVisita":
         this.filtroTempoAgendamentoExternoControleVisita.open();
+        break;
+      case "resumoGeral":
+        this.filtroResumoGeral.open();
+        break;
+      case "participacaoResultadosPorEquipe":
+        this.filtroRelatorioParticipacaoResultadoPorEquipe.open();
+        break;
+      case "indicadorEntregaSla":
+        this.filtroIndicadorEntregaSla.open();
         break;
       default:
         break;

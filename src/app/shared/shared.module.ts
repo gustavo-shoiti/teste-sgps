@@ -1,3 +1,4 @@
+import { RelatorioParticipacaoIndicadorEntregaSlaComponent } from './../module/suporte/relatorios/relatorio-participacao-indicador-entrega-sla/relatorio-participacao-indicador-entrega-sla.component';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HomeComponent } from 'src/app/component/home/home.component';
@@ -113,6 +114,8 @@ import { RelatorioSgbiUltimoLoginComponent } from '../module/suporte/relatorios/
 import { RelatorioClientesDistribuidorAtentimentosSuporteComponent } from '../module/suporte/relatorios/relatorio-clientes-distribuidor-atentimentos-suporte/relatorio-clientes-distribuidor-atentimentos-suporte.component';
 import { RelatorioClientesTecnicoResponsavelAtendimentoSuporteComponent } from '../module/suporte/relatorios/relatorio-clientes-tecnico-responsavel-atendimento-suporte/relatorio-clientes-tecnico-responsavel-atendimento-suporte.component';
 import { RelatorioTempoAgendamentoExternoControleVisitaComponent } from '../module/suporte/relatorios/relatorio-tempo-agendamento-externo-controle-visita/relatorio-tempo-agendamento-externo-controle-visita.component';
+import { RelatorioResumoGeralComponent } from '../module/suporte/relatorios/relatorio-resumo-geral/relatorio-resumo-geral.component';
+import { RelatorioParticipacaoResultadosEquipeComponent } from '../module/suporte/relatorios/relatorio-participacao-resultados-equipe/relatorio-participacao-resultados-equipe.component';
 
 
 @NgModule({
@@ -222,7 +225,10 @@ import { RelatorioTempoAgendamentoExternoControleVisitaComponent } from '../modu
     RelatorioSgbiUltimoLoginComponent,
     RelatorioClientesDistribuidorAtentimentosSuporteComponent,
     RelatorioClientesTecnicoResponsavelAtendimentoSuporteComponent,
-    RelatorioTempoAgendamentoExternoControleVisitaComponent
+    RelatorioTempoAgendamentoExternoControleVisitaComponent,
+    RelatorioResumoGeralComponent,
+    RelatorioParticipacaoResultadosEquipeComponent,
+    RelatorioParticipacaoIndicadorEntregaSlaComponent,
   ],
   imports: [
     CommonModule,

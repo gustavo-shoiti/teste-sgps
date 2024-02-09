@@ -237,5 +237,15 @@ export class DateField {
     }
 }
 
+ public static criarListaAnos(anoInicial: number, anoFinal: number) {
+    const anos = [];
+
+    for (let ano: number = anoFinal; ano >= anoInicial; ano--) {
+        anos.push(ano);
+    }
+
+    return anos;
+}
+
 
 }
