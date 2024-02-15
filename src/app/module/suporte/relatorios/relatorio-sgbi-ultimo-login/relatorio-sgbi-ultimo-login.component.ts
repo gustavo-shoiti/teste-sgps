@@ -36,7 +36,6 @@ export class RelatorioSgbiUltimoLoginComponent {
   }
 
   public listar_keyDown() {
-    console.log('aaaa')
     this.isLoading = true;
     this.listar();
   }

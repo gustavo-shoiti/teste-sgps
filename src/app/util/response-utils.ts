@@ -12,7 +12,6 @@ export class ResponseUtils {
         if (!AmfUtil.validarResponse(res)) {
           throw new Error('Responsta inválida do servidor');
         }
-        
         const dados = res.data.body.DADOS || res.data.body;
         return dados.map((item: any) =>
           new Option(item[nome], item[codigo])
