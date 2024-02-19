@@ -45,7 +45,6 @@ export class MenuComponent {
         },
         {
           state: "usuarios",
-          short_label: "N",
           name: "Usuários",
           type: "sub",
           children: [
@@ -56,6 +55,15 @@ export class MenuComponent {
               permission: {
                 rotina: "UsuarioAcao",
                 item: "listar",
+              },
+            },
+            {
+              state: "agendamentos-rapidos",
+              name: "Agendamentos Rápidos",
+              type: "link",
+              permission: {
+                rotina: "",
+                item: "",
               },
             },
           ],
@@ -87,8 +95,17 @@ export class MenuComponent {
           },
         },
         {
+          state: "nova-ordem-servico",
+          name: "Nova ordem de serviço",
+          type: "link",
+          children: [],
+          permission: {
+            rotina: "OrdemDeServico",
+            item: "inserir",
+          },
+        },
+        {
           state: "listagem-ordem-servico",
-          short_label: "L",
           name: "List. ordem de serviço",
           type: "link",
           children: [],
@@ -96,6 +113,16 @@ export class MenuComponent {
             rotina: "OrdemDeServico",
             item: "listar",
           },
+        },
+        {
+          state: "reabrir-ordem-servico",
+          name: "Reabrir Ordem de Serviço",
+          type: "link",
+          children: [],
+          permission: {
+            rotina: "ReabrirOrdemDeServico",
+            item: "alterar",
+          }
         },
         {
           state: "cadastro-tabelas",
@@ -130,6 +157,23 @@ export class MenuComponent {
       type: "sub",
       icon: "icofont icofont-chart-histogram",
       children: [
+        {
+          state: "agendamento",
+          name: "Agendamento",
+          type: "sub",
+          children: [
+            {
+              state: "agendar-tecnico",
+              name: "Agendar Técnico",
+              type: "link",
+              children: [],
+              permission: {
+                rotina: "AgendamentoDeTecnico",
+                item: "inserir",
+              },
+            },
+          ]
+        },
         {
           state: "monitor-operacoes",
           name: "Monitor de operações",
@@ -362,7 +406,6 @@ export class MenuComponent {
         },
         {
           state: "apontamento-horas",
-          short_label: "A",
           name: "Apontamento Desenvolv.",
           type: "sub",
           children: [
@@ -590,6 +633,18 @@ export class MenuComponent {
           break;
         case 'alterar-mensagem-revisao':
           this.home.alterarMensagemRevisao.open()
+          break;
+        case 'agendar-tecnico':
+          this.home.agendamentoTecnico.open()
+          break;
+        case 'nova-ordem-servico':
+          this.home.novaOrdemServico.open()
+          break;
+        case 'reabrir-ordem-servico':
+          this.home.openReabrirOs()
+          break;
+        case 'agendamentos-rapidos':
+          this.home.agendamentosRapidos.open();
           break;
         default:
           break;

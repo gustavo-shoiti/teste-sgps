@@ -37,4 +37,8 @@ export class TicketHistoricoService extends AmfAbstractService<ResponseAmf> {
     return super.invoke('listarOrdemServicoComAtendimentoHoje', [filtros]);
   }
 
+  localizarUltimoHistoricoCliente(codCli: number):Promise<ResponseAmf>{
+    return super.invoke('localizarUltimoHistoricoCliente', [codCli]);
+  }
+
 }

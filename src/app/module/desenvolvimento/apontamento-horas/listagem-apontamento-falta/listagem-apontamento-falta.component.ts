@@ -119,7 +119,7 @@ export class ListagemApontamentoFaltaComponent{
     if(this.dataAte != ""){
       filtros.push( new Filtro( FiltroConst.APONTAMENTO_DIA_ATE, DateField.dateFormat("yyyy-mm-dd",this.dataAte)));
     }else{
-      this.dataAte = DateField.dateToString2(new Date(), "yyyy-mm-dd");
+      this.dataAte = DateField.dateToString(new Date(), "yyyy-mm-dd");
       filtros.push( new Filtro( FiltroConst.APONTAMENTO_DIA_ATE,this.dataAte));
     }
 

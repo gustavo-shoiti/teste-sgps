@@ -6,7 +6,7 @@
       </div>
       <div class="row col-md-11" *ngIf="!this.carregando" style="text-align: start;">
         <label style="font-weight:bold; margin-top: auto;margin-bottom: auto;"
-          [ngStyle]="{'color': msgFinalizado ? 'red': ''}" class="col-auto">O.S.: </label>
+          [ngStyle]="{'color': msgFinalizado ? 'red': ''}" class="col-auto">{{tituloOS}} </label>
         <input autofocus #txtReabrirOSHTML class="col-md-1"
           style="border-radius: 8px; border: solid 1px; outline: #0d6efd; margin-right: 10px;" type="number"
           (keyup.enter)="buscarOrdemServico(txtReabrirOS)" [(ngModel)]="txtReabrirOS" [disabled]="txtReabrirOSDisabled"
@@ -1050,4 +1050,6 @@
 <app-tela-motivo-os-nao-aceita #telaMotivoOSNaoAceita></app-tela-motivo-os-nao-aceita>
 <app-tela-ordem-servico-informacoes-trac #telaOrdemServicoInformacaoTrac></app-tela-ordem-servico-informacoes-trac>
 <app-tela-senha-suporte #modalSenhaSuporte></app-tela-senha-suporte>
+<app-modal-listagem-cliente-pesquisa #modalListagem (close)="this.onCloseModal()"></app-modal-listagem-cliente-pesquisa>
+
 <app-tela-sla #modalTelaSLA></app-tela-sla>

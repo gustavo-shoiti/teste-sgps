@@ -39,6 +39,9 @@ import { ControleVisitasComponent } from 'src/app/module/suporte/controle-visita
 import { ModulosProdutoComponent } from 'src/app/module/ordem-servico/cadastro-tabelas/modulos-produto/modulos-produto.component';
 import { ListagemTicketNaoTestadosComponent } from 'src/app/module/desenvolvimento/ticket/listagem-ticket-nao-testados/listagem-ticket-nao-testados.component';
 import { AlterarMensagemRevisaoComponent } from 'src/app/module/desenvolvimento/ticket/alterar-mensagem-revisao/alterar-mensagem-revisao.component';
+import { AgendarTecnicoComponent } from 'src/app/module/suporte/agendamento/agendar-tecnico/agendar-tecnico.component';
+import { NovaOrdemServicoComponent } from 'src/app/module/ordem-servico/nova-ordem-servico/nova-ordem-servico.component';
+import { AgendamentosRapidosComponent } from 'src/app/module/geral/usuarios/agendamentos-rapidos/agendamentos-rapidos.component';
 
 @Component({
   selector: 'app-home',
@@ -78,7 +81,9 @@ export class HomeComponent {
   @ViewChild('modulosProduto', {static: false}) modulosProduto!: ModulosProdutoComponent;
   @ViewChild('listagemTicketNaoTestado', {static: false}) listagemTicketNaoTestado!: ListagemTicketNaoTestadosComponent
   @ViewChild('alterarMensagemRevisao', {static: false}) alterarMensagemRevisao!: AlterarMensagemRevisaoComponent
-  
+  @ViewChild('agendamentoTecnico', {static: false}) agendamentoTecnico!: AgendarTecnicoComponent;
+  @ViewChild('novaOrdemServico', {static: false}) novaOrdemServico!: NovaOrdemServicoComponent;
+  @ViewChild('agendamentosRapidos', {static: false}) agendamentosRapidos!: AgendamentosRapidosComponent;
   public consideraMonitorOperacoes: boolean = false;
   usuario = new Usuario;
   parametro: Parametro[] = [];
@@ -101,6 +106,14 @@ export class HomeComponent {
       ordemServicoRef.instance.alterarOS = alterarOS;
       ordemServicoRef.instance.atualizaCamposTela = atualizaCamposTela;
       ordemServicoRef.instance.situacaoGeraOutroProcedimento = situacaoGeraOutroProcedimento;
+
+  }
+
+  openReabrirOs(){    
+    const ordemServicoRef = this.ordemServico.createComponent(OrdemServicoComponent);
+    ordemServicoRef.instance.reabrirOS = true;
+    ordemServicoRef.instance.buscarOrdemServico('0')
+    ordemServicoRef.instance.tituloOS = "Reabrir O.S:"
 
   }
 
@@ -135,8 +148,8 @@ export class HomeComponent {
           this.listagemOrdemServico.cmbFiltrarPor1 = FiltroConst.ORDEM_SERVICO_CODIGO_TECNICO;
           await this.listagemOrdemServico.filtroPorFiltroChange(1);
           this.listagemOrdemServico.selectValueFiltro1 = _idTecnico.toString();
-          this.listagemOrdemServico.dtDataDe = DateField.dateToString2(new Date(), "yyyy-mm-dd");
-          this.listagemOrdemServico.dtDataAte = DateField.dateToString2(new Date(), "yyyy-mm-dd");
+          this.listagemOrdemServico.dtDataDe = DateField.dateToString(new Date(), "yyyy-mm-dd");
+          this.listagemOrdemServico.dtDataAte = DateField.dateToString(new Date(), "yyyy-mm-dd");
           this.listagemOrdemServico.listar();
           break;
         case "ordemServicoAberta":
@@ -146,7 +159,7 @@ export class HomeComponent {
           this.listagemOrdemServico.selectValueFiltro1 = _idTecnico.toString();
           let dataAtual = new Date();
           let data6MesesAtras = new Date(dataAtual.getFullYear(), dataAtual.getMonth() - 6, dataAtual.getDate());
-          this.listagemOrdemServico.dtDataDe = DateField.dateToString2(data6MesesAtras, "yyyy-mm-dd");
+          this.listagemOrdemServico.dtDataDe = DateField.dateToString(data6MesesAtras, "yyyy-mm-dd");
           this.listagemOrdemServico.listar();
           break;
         case "ordemServicoAcompanhamentoAgendamento":
@@ -159,8 +172,8 @@ export class HomeComponent {
           this.listagemOrdemServico.cmbFiltrarPor1 = FiltroConst.ORDEM_SERVICO_CODIGO_TECNICO;
           await this.listagemOrdemServico.filtroPorFiltroChange(1);
           this.listagemOrdemServico.selectValueFiltro1 = _idTecnico.toString();
-          this.listagemOrdemServico.dtDataDe = DateField.dateToString2(new Date(), "yyyy-mm-dd");
-          this.listagemOrdemServico.dtDataAte = DateField.dateToString2(new Date(), "yyyy-mm-dd")
+          this.listagemOrdemServico.dtDataDe = DateField.dateToString(new Date(), "yyyy-mm-dd");
+          this.listagemOrdemServico.dtDataAte = DateField.dateToString(new Date(), "yyyy-mm-dd")
           this.listagemOrdemServico.listarOrdemServicoComAtendimentoDeHoje();
           break;
         default:

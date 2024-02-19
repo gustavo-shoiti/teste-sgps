@@ -8,6 +8,7 @@ import { Cliente } from 'src/app/model/sgps/cliente';
 import { OSTestadaObservacao } from 'src/app/model/web/ostestada-observacao';
 import { CookieService } from 'ngx-cookie-service';
 import { TokenCookieService } from 'src/app/cookie/token-cookie.service';
+import { ClienteLigacao } from 'src/app/model/web/cliente-ligacao';
 
 @Injectable({
   providedIn: 'root'
@@ -97,6 +98,10 @@ export class OrdemServicoService extends AmfAbstractService<ResponseAmf> {
 
   finalizaOSPaisEFilhas(ordemServico: OrdemServico):  Promise<ResponseAmf>{
     return super.invoke('finalizaOSPaisEFilhas', [ordemServico])
+  }
+
+  salvarComTelefone(ordemservico: OrdemServico, clienteLigacao: ClienteLigacao):Promise<ResponseAmf>{
+    return super.invoke('salvarComTelefone', [ordemservico, clienteLigacao])
   }
 
 }

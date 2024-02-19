@@ -354,8 +354,8 @@ export class ApontamentoHorasComponent {
     apontamento.descricao = this.formulario.controls['txtObservacao'].value;
     apontamento.tempo = await this.calculaDiferencaEmMinutos(this.formulario.controls['txtHorarioInicio'].value, this.formulario.controls['txtHorarioFim'].value);
 
-    apontamento.dataInicio = await DateField.dateToString2(new Date(this.formulario.controls['dtData'].value + " 00:00:00"), "YYYY-MM-DD") + " " + this.formulario.controls['txtHorarioInicio'].value + ":01";
-    apontamento.dataFim = await DateField.dateToString2(new Date(this.formulario.controls['dtData'].value + " 00:00:00"), "YYYY-MM-DD") + " " + this.formulario.controls['txtHorarioFim'].value;
+    apontamento.dataInicio = await DateField.dateToString(new Date(this.formulario.controls['dtData'].value + " 00:00:00"), "YYYY-MM-DD") + " " + this.formulario.controls['txtHorarioInicio'].value + ":01";
+    apontamento.dataFim = await DateField.dateToString(new Date(this.formulario.controls['dtData'].value + " 00:00:00"), "YYYY-MM-DD") + " " + this.formulario.controls['txtHorarioFim'].value;
 
     let consideraIndicadores = this._usuario.equipeSelecionada.id != 0 ? this._usuario.equipeSelecionada.consideraIndicadores : this._usuario.equipes[0].consideraIndicadores;
     let equipeId = this._usuario.equipeSelecionada.id != 0 ? this._usuario.equipeSelecionada.equipe : this._usuario.equipes[0].equipe;
@@ -525,7 +525,7 @@ export class ApontamentoHorasComponent {
 
   novoAgendamento() {
     this.txtCodigoApontamentoDesenvolvimento = 0;
-    this.formulario.controls['dtData'].setValue(DateField.dateToString2(this.dataAtual, "yyyy-mm-dd"));
+    this.formulario.controls['dtData'].setValue(DateField.dateToString(this.dataAtual, "yyyy-mm-dd"));
     this.visualizarIcones = true;
     this.formulario.controls['cmbUsuario'].setValue(this._usuario.id);
     this.iniciarApontamento();
@@ -536,7 +536,7 @@ export class ApontamentoHorasComponent {
     let dtDataMenosUm = new Date(this.formulario.controls['dtData'].value + " 00:00:00");
     dtDataMenosUm.setDate(dtDate.getDate() - 1)
 
-    this.formulario.controls['dtData'].setValue(DateField.dateToString2(dtDataMenosUm, "yyyy-mm-dd"));
+    this.formulario.controls['dtData'].setValue(DateField.dateToString(dtDataMenosUm, "yyyy-mm-dd"));
     this.dtData_change();
   }
 
@@ -544,7 +544,7 @@ export class ApontamentoHorasComponent {
     let dtDate = new Date(this.formulario.controls['dtData'].value + " 00:00:00");
     let dtDataMaisUm = new Date(this.formulario.controls['dtData'].value + " 00:00:00");
     dtDataMaisUm.setDate(dtDate.getDate() + 1)
-    this.formulario.controls['dtData'].setValue(DateField.dateToString2(dtDataMaisUm, "yyyy-mm-dd"));
+    this.formulario.controls['dtData'].setValue(DateField.dateToString(dtDataMaisUm, "yyyy-mm-dd"));
     this.dtData_change()
   }
 
@@ -773,7 +773,7 @@ export class ApontamentoHorasComponent {
   }
 
   private async horaInicialDoUltimoApontamento() {
-    let hoje = DateField.dateToString2(new Date(), "YYYY-MM-DD")
+    let hoje = DateField.dateToString(new Date(), "YYYY-MM-DD")
     let dtData = this.formulario.controls['dtData'].value.toString();
 
     if (dtData == hoje) {
@@ -882,7 +882,7 @@ export class ApontamentoHorasComponent {
 
     if (new Date(this.formulario.controls['dtData'].value + " 00:00:00") > this.dataAtual) {
       this._alertService.message(NotificationConst.TITLE_ATENCAO, "Data digitada não pode ser maior que hoje!");
-      this.formulario.controls['dtData'].setValue(DateField.dateToString2(this.dataAtual, "yyyy-mm-dd"));
+      this.formulario.controls['dtData'].setValue(DateField.dateToString(this.dataAtual, "yyyy-mm-dd"));
       return;
     } else if (this.formulario.controls['dtData'].value && this.doisDiasAtras != null && new Date(this.formulario.controls['dtData'].value + " 00:00:00") < this.doisDiasAtras && !FunctionsUtil.verificarAcaoUsuario(UsuarioAcaoConst.APONTAMENTO_PASSADO, this._usuarioAcao, this._usuario.id)) {
       this.apenasVisualizar = true;
@@ -1080,8 +1080,8 @@ export class ApontamentoHorasComponent {
   private async carregartickets() {
     try {
       let filtros = new Array<Filtro>();
-      filtros.push(new Filtro(FiltroConst.TICKET_INTERVALO_INICIO, DateField.dateToString2(this.dataAtual, "YYYY-MM-DD") + " 00:00"));
-      filtros.push(new Filtro(FiltroConst.TICKET_INTERVALO_FIM, DateField.dateToString2(this.dataAtual, "YYYY-MM-DD") + " 23:59"));
+      filtros.push(new Filtro(FiltroConst.TICKET_INTERVALO_INICIO, DateField.dateToString(this.dataAtual, "YYYY-MM-DD") + " 00:00"));
+      filtros.push(new Filtro(FiltroConst.TICKET_INTERVALO_FIM, DateField.dateToString(this.dataAtual, "YYYY-MM-DD") + " 23:59"));
       filtros.push(new Filtro(FiltroConst.TICKET_USUARIO, this._usuario.login));
       let res = await this._ticketService.listarTicketUsuario(filtros);
       if (AmfUtil.validarResponse(res)) {

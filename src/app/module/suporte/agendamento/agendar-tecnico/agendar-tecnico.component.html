@@ -1,0 +1,150 @@
+<app-card #card [hidden]="!visible" [dialogClass]="'w-75'">
+  <div class="app-card-header col row">
+    <div class="col">
+      <label class="col">Agendamento Técnico</label>
+    </div>
+    <div class="col-auto align-content-end">
+      <button type="button" aria-hidden="true" class="col border-0"
+        style="width: 20px; background-color: transparent;" (click)="closed()">
+        <span class="btn-close" aria-label="Close"></span>
+      </button>
+    </div>
+  </div>
+  <div class="app-card-body">
+    <form [formGroup]="formulario">
+      <div class="row m-t-20">
+        <div class="col-md-6">
+          <label for="tecnico">Técnico:</label>
+          <ng-select [items]="tecnicosSelectOptions" formControlName="fkIdTecnico" bindLabel="label" bindValue="value" 
+            (ngModelChange)="this.tecnico_change()" class="form-control-sm condensed-select"
+            [appendTo]="'div'"></ng-select>
+
+        </div>
+        <div class="col-md-6">
+          <label for="atividadeGeral">Tipo:</label>
+          <ng-select (ngModelChange)="this.atividade_change($event)" bindLabel="label" bindValue="value" 
+            [items]="atividadesSelectOptions" formControlName="atividadeGeral" class="form-control-sm condensed-select"
+            [appendTo]="'div'">
+          </ng-select>
+        </div>
+      </div>
+      <div class="col row mt-2">
+        <div class="col row">
+          <div class="col-auto">
+            <label for="dataInicio">Data Início:</label>
+            <input id="dataInicio" type="date" class="form-control form-control-sm" formControlName="dataInicio"
+              (blur)="this.loadAgendamentoDoDiaChange($event)" />
+          </div>
+          <div class="col-auto">
+            <label for="dataFim">Data Fim:</label>
+            <input id="dataFim" type="date" class="form-control form-control-sm" formControlName="dataFim" />
+          </div>
+        </div>
+        <div class="col row">
+          <div class="col-auto">
+            <label for="horaInicio">Hora Início:</label>
+            <input id="horaInicio" type="time" class="form-control form-control-sm" formControlName="horaInicio" />
+          </div>
+          <div class="col-auto">
+            <label for="horaIni">Intervalo Início:</label>
+            <input id="intervaloInicio" type="time" class="form-control form-control-sm"
+              formControlName="intervaloInicio" />
+          </div>
+          <div class="col-auto">
+            <label for="intervaloFim">Intervalo Fim:</label>
+            <input id="intervaloFim" type="time" class="form-control form-control-sm" formControlName="intervaloFim" />
+          </div>
+          <div class="col-auto">
+            <label for="horaFim">Hora Fim:</label>
+            <input id="horaFim" type="time" class="form-control form-control-sm" formControlName="horaFim" />
+          </div>
+        </div>
+      </div>
+      <div class="col-auto mt-2">
+        <input type="checkbox" formControlName="tipo" class="col-auto" />
+        <label class="col-auto" style="margin-left: 10px ;"> Planejado:</label>
+
+        <input type="checkbox" (click)="verificaDiaSemana()" formControlName="diasSemana" class="col-auto "
+          style="margin-left: 10px ;" />
+        <label class="col-auto" style="margin-left: 10px ;"> Todos os dias:</label><br>
+
+        <span class="col-auto" style="font-size: 10px;">{{lblDias}}</span>
+      </div>
+      <div class="row mt-2">
+        <div class="col-md-2">
+          <label for="ticket">Ticket:</label>
+          <input id="ticket" type="text" class="form-control form-control-sm" formControlName="ticket" />
+        </div>
+        <div class="col-md-10">
+          <label for="descricao">Descrição:</label>
+          <textarea id="descricao" type="text" class="form-control" formControlName="descricao"></textarea>
+        </div>
+      </div>
+    </form>
+
+
+    <div class="col-md-12 mt-3" style="overflow: auto; width: 100%; height: 300px;">
+      <table class="table table-hover table-ligh">
+        <thead>
+          <tr>
+            <th> Tipo</th>
+            <th> Origem</th>
+            <th> Data Início</th>
+            <th> Hora Início</th>
+            <th> Data Fim</th>
+            <th> Hora Fim</th>
+            <th> Ticket</th>
+            <th> Descrição</th>
+            <th> Cliente</th>
+            <th> Cidade Estado</th>
+            <th> Opções</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of agendamentoDia">
+            <td>{{row.atividadeGeral.nome}}</td>
+            <td>{{row.tipo}}</td>
+            <td>{{row.dataInicio}}</td>
+            <td>{{row.horaInicio}}</td>
+            <td>{{row.dataFim}}</td>
+            <td>{{row.horaFim}}</td>
+            <td>{{row.ticket}}</td>
+            <td>{{row.descricao}}</td>
+            <td>{{row.cliente}}</td>
+            <td>{{row.cidadeEstado}}</td>
+            <td>
+              <button type="button" *ngIf="row.ticket > 0" class="btnImages border-0" title="Visualizar O.S" (click)="this.abrirOS(row)">
+                <i class="icofont icofont-listine-dots border-0"></i>
+              </button>
+              <button type="button" class="btnImages border-0" title="Editar" (click)="this.editaAgendamento(row)">
+                <i class="icofont icofont-ui-edit border-0"></i>
+              </button>
+              <button type="button" class="btnImages border-0" title="Deletar" style="color: red"
+                (click)="this.onExcluir(row)">
+                <i class="icofont icofont-trash border-0"></i>
+              </button>
+            </td>
+          </tr>
+          <label *ngIf="agendamentoDia.length <= 0">Nenhum Registro Encontrado</label>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="app-card-footer col row justify-content-end">
+    <div class="col-6 row">
+      <button type="button" class="btn btn-primary condensed-alinhado col" (click)="this.limpar( true )">
+        <i class="icofont icofont-check"></i>Novo
+      </button>
+      <button type="button" class="btn btn-success condensed-alinhado col" (click)="this.validarSalvar()">
+        <i class="icofont icofont-check-circled"></i> Salvar
+      </button>
+      <button type="button" class="btn btn-primary condensed-alinhado col" (click)="this.finalizar()">
+        Finalizar 
+      </button>
+      <button type="button" class="btn btn-danger condensed-alinhado col" (click)="this.closed()">
+        <i class="icofont icofont-error"></i>Cancelar
+      </button>
+    </div>
+  </div>
+</app-card>
+<app-modal-dias #modalDias></app-modal-dias>

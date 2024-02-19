@@ -62,41 +62,6 @@ export class DateField {
         return novaData;
     }
 
-    static dateToString(data: Date, formato: String, dataString: String): string {
-
-        let ano = data.getFullYear();
-        let mes = ((data.getMonth() + 1) > 9 ? data.getMonth() + 1 : '0' + (data.getMonth() + 1));
-        let dia = (data.getDate() > 9 ? data.getDate() : '0' + data.getDate());
-        let format = formato.toLocaleLowerCase();
-        let diaString;
-        let result;
-
-        let separador: string;
-        let novaData: string;
-
-        if (format.indexOf("/") > 0) {
-            separador = "/";
-        } else if (format.indexOf("-") > 0) {
-            separador = "-";
-        } else {
-            return '';
-        }
-
-        if (format.indexOf("y") == 0) {
-            diaString = dataString.slice(8, 10);
-            result = this.verificaDiaMenor(diaString, dia.toString());
-            novaData = ano + separador + mes + separador + (result ? ((Number(dia) + 1) > 9 ? Number(dia) + 1 : "0" + (Number(dia) + 1)) : diaString);
-        } else if (format.indexOf("y") == 6) {
-            diaString = dataString.slice(0, 2);
-            result = this.verificaDiaMenor(diaString, dia.toString());
-            novaData = (result ? ((Number(dia) + 1) > 9 ? Number(dia) + 1 : "0" + (Number(dia) + 1)) : diaString) + separador + mes + separador + ano;
-        } else {
-            return '';
-        }
-
-        return novaData;
-    }
-
     public static verificaDiaMenor(dataString: String, data: String): Boolean {
 
         if (dataString > data) {
@@ -112,34 +77,6 @@ export class DateField {
       return datePipe.transform(date, format) || '';
     }
 
-    static dateToString2(data: Date, formato: String): string {
-
-        let ano = data.getFullYear();
-        let mes = ((data.getMonth() + 1) > 9 ? data.getMonth() + 1 : '0' + (data.getMonth() + 1));
-        let dia = (data.getDate() > 9 ? data.getDate() : '0' + data.getDate());
-        let format = formato.toLocaleLowerCase();
-        let separador: string = '';
-        let novaData: string = '';
-
-        if (format.indexOf("/") > 0) {
-            separador = "/";
-        } else if (format.indexOf("-") > 0) {
-            separador = "-";
-        } else {
-            separador = '';
-        }
-
-        if (format.indexOf("y") == 0) {
-            novaData = ano + separador + mes + separador + dia;
-        } else if (format.indexOf("y") == 6) {
-            novaData = dia + separador + mes + separador + ano;
-        } else {
-            return '';
-        }
-
-        return novaData;
-    }
-
     static getMysqlDateFormat(data: Date): string {
       let ano: number = data.getFullYear();
       let mes: number = data.getMonth() + 1;
@@ -147,7 +84,7 @@ export class DateField {
       return ano + "-" + (mes < 10 ? "0" + mes : mes) + "-" + (dia < 10 ? "0" + dia : dia);
     }
 
-    static dateToString3(data: Date, formato: String) {
+    static dateToString(data: Date, formato: String) {
 
       let ano = data.getFullYear();
       let mes = ((data.getMonth() + 1) > 9 ? data.getMonth() + 1 : '0' + (data.getMonth() + 1));

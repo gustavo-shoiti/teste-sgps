@@ -3,13 +3,13 @@ import { AtividadeGeral } from './atividade-geral';
 export class AgendamentoRapido {
 
   _explicitType: string = 'web.AgendamentoRapido';
-  
+
   id: number;
   fkIdUsuario: number;
   fkIdWebAtividadeGeral: number;
   cor: string;
   letra: string;
-  fkIdDepartamento: number;
+  fkidDepartamento: number;
   atividadeGeral: AtividadeGeral;
 
   constructor(id?: number,
@@ -17,7 +17,7 @@ export class AgendamentoRapido {
     fkIdWebAtividadeGeral?: number,
     cor?: string,
     letra?: string,
-    fkIdDepartamento?: number,
+    fkidDepartamento?: number,
     atividadeGeral?: AtividadeGeral
   ) {
     this.id = id || 0;
@@ -25,7 +25,7 @@ export class AgendamentoRapido {
     this.fkIdWebAtividadeGeral = fkIdWebAtividadeGeral || 0;
     this.cor = cor || '';
     this.letra = letra || '';
-    this.fkIdDepartamento = fkIdDepartamento || 0;
+    this.fkidDepartamento = fkidDepartamento || 0;
     this.atividadeGeral = atividadeGeral || new AtividadeGeral;
   }
 

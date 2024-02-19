@@ -421,7 +421,7 @@ export class AtaSp1Sp2Component {
     if (formulario.txtPausaSp1 != "" && formulario.txtRetomadaSp1 != "" && formulario.txtInicioSp1 != "" && formulario.txtTerminoSp1 != "") {
       pausaHorarios = "(com pausa entre " + formulario.txtPausaSp1 + " e " + formulario.txtRetomadaSp1 + ")";
     }
-    texto = " * ''' Sprint Planning 1 '''\n\n" + "* Data: " + DateField.dateToString3(new Date(formulario.dtData), "DD/MM/YYYY") + " " + this.obterDiaDaSemana3Carac(formulario.dtData) + " Início: " + formulario.txtInicioSp1 + "h Término: " + formulario.txtTerminoSp1 + "h " + pausaHorarios + "\n";
+    texto = " * ''' Sprint Planning 1 '''\n\n" + "* Data: " + DateField.dateToString(new Date(formulario.dtData), "DD/MM/YYYY") + " " + this.obterDiaDaSemana3Carac(formulario.dtData) + " Início: " + formulario.txtInicioSp1 + "h Término: " + formulario.txtTerminoSp1 + "h " + pausaHorarios + "\n";
     texto = texto + " * Local: " + formulario.txtLocal + "\n\n";
 
     //Participantes
@@ -496,7 +496,7 @@ export class AtaSp1Sp2Component {
     if (formulario.txtPausaSp2 != "" && formulario.txtRetomadaSp2 != "" && formulario.txtInicioSp2 != "" && formulario.txtTerminoSp2 != "") {
       pausaHorarios = "(com pausa entre " + formulario.txtPausaSp2 + " e " + formulario.txtRetomadaSp2 + ")";
     }
-    texto = texto + " * ''' Sprint Planning 2 '''\n\n" + "* Data: " + DateField.dateToString3(new Date(formulario.dtData), "DD/MM/YYYY") + " " + this.obterDiaDaSemana3Carac(formulario.dtData) + " Início: " + formulario.txtInicioSp2 + "h Término: " + formulario.txtTerminoSp2 + "h " + pausaHorarios + "\n";
+    texto = texto + " * ''' Sprint Planning 2 '''\n\n" + "* Data: " + DateField.dateToString(new Date(formulario.dtData), "DD/MM/YYYY") + " " + this.obterDiaDaSemana3Carac(formulario.dtData) + " Início: " + formulario.txtInicioSp2 + "h Término: " + formulario.txtTerminoSp2 + "h " + pausaHorarios + "\n";
     texto = texto + " * Local: " + formulario.txtLocal + "\n\n";
 
     //Participantes

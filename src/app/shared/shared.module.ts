@@ -84,7 +84,6 @@ import { TelaFiltroAbrirOsProjetoComponent } from '../module/desenvolvimento/pro
 import { TelaListagemAbrirOsProjetoComponent } from '../module/desenvolvimento/projeto/tela-filtro-abrir-os-projeto/tela-listagem-abrir-os-projeto/tela-listagem-abrir-os-projeto.component';
 import { AlterarSenhaComponent } from '../module/geral/usuarios/alterar-senha/alterar-senha.component';
 import { OpcoesMonitorComponent } from '../module/suporte/monitor-operacoes/opcoes-monitor/opcoes-monitor.component';
-import { AgendamentoTecnicoComponent } from '../module/suporte/agendamento/agendamento-tecnico/agendamento-tecnico.component';
 import { NovoControleVisitaComponent } from '../module/suporte/controle-visita/novo-controle-visita/novo-controle-visita.component';
 import { ModalListagemSimplesClienteComponent } from '../module/suporte/controle-visita/novo-controle-visita/modal-listagem-simples-cliente/modal-listagem-simples-cliente.component';
 import { CpfCnpjMaskDirective } from './diretiva/cpf-cnpj-mask-directive';
@@ -92,6 +91,12 @@ import { ControleVisitasComponent } from '../module/suporte/controle-visita/cont
 import { ModulosProdutoComponent } from '../module/ordem-servico/cadastro-tabelas/modulos-produto/modulos-produto.component';
 import { ListagemTicketNaoTestadosComponent } from '../module/desenvolvimento/ticket/listagem-ticket-nao-testados/listagem-ticket-nao-testados.component';
 import { AlterarMensagemRevisaoComponent } from '../module/desenvolvimento/ticket/alterar-mensagem-revisao/alterar-mensagem-revisao.component';
+import { AgendarTecnicoComponent } from '../module/suporte/agendamento/agendar-tecnico/agendar-tecnico.component';
+import { ModalAgendamentoTecnicoComponent } from '../module/suporte/agendamento/agendar-tecnico/modal-agendamento-tecnico/modal-agendamento-tecnico.component';
+import { ModalDiasComponent } from '../module/suporte/agendamento/modal-dias/modal-dias.component';
+import { NovaOrdemServicoComponent } from '../module/ordem-servico/nova-ordem-servico/nova-ordem-servico.component';
+import { PipesModule } from '../component/pipes/pipes.module';
+import { AgendamentosRapidosComponent } from '../module/geral/usuarios/agendamentos-rapidos/agendamentos-rapidos.component';
 
 
 @NgModule({
@@ -173,20 +178,25 @@ import { AlterarMensagemRevisaoComponent } from '../module/desenvolvimento/ticke
     TelaListagemAbrirOsProjetoComponent,
     AlterarSenhaComponent,
     OpcoesMonitorComponent,
-    AgendamentoTecnicoComponent,
     NovoControleVisitaComponent,
     ModalListagemSimplesClienteComponent,
     CpfCnpjMaskDirective,
     ControleVisitasComponent,
     ModulosProdutoComponent,
     ListagemTicketNaoTestadosComponent,
-    AlterarMensagemRevisaoComponent
+    AlterarMensagemRevisaoComponent,
+    AgendarTecnicoComponent,
+    ModalAgendamentoTecnicoComponent,
+    ModalDiasComponent,
+    NovaOrdemServicoComponent,
+    AgendamentosRapidosComponent
   ],
   imports: [
     CommonModule,
     ReactiveFormsModule,
     BrowserAnimationsModule,
     BrowserModule,
+    PipesModule,
     ToastrModule.forRoot({
       positionClass: 'toast-top-right'
     }),

@@ -123,7 +123,7 @@ export class UtilitarioService extends AmfAbstractService<ResponseAmf>{
     }
 
     feriados.forEach((feriado: Feriado) => {
-      if (feriado.data == DateField.dateToString(doisDiasAtras, "YYYY/MM/DD", doisDiasAtras.toString())) {
+      if (feriado.data == DateField.dateToString(doisDiasAtras, "YYYY/MM/DD")) {
         this.adicionarDias(doisDiasAtras, -1);
       }
 
@@ -132,7 +132,7 @@ export class UtilitarioService extends AmfAbstractService<ResponseAmf>{
         this.adicionarDias(doisDiasAtras, -1);
       }
 
-      if (feriado.data <= DateField.dateToString(doisDiasAtras, "YYYY/MM/DD", doisDiasAtras.toString()) && doisDiasAtras.getDay() != 6 && doisDiasAtras.getDay() != 0) {
+      if (feriado.data <= DateField.dateToString(doisDiasAtras, "YYYY/MM/DD") && doisDiasAtras.getDay() != 6 && doisDiasAtras.getDay() != 0) {
         doisDiasAtras.setHours(0);
         return doisDiasAtras;
       }
