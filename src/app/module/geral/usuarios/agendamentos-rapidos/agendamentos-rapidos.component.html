@@ -1,4 +1,4 @@
-<app-card *ngIf="!visible" [dialogClass]="'w-50'">
+<app-card *ngIf="visible" [dialogClass]="'w-75'">
     <div class="app-card-header col row">
         <div class="col">
             <label class="col">Agendamentos Rapidos</label>
@@ -14,40 +14,87 @@
         <div class="row">
             <div class="col row">
                 <label class="col-auto condensed">Filtro:</label>
-                <ng-select class="condensed condensed-select col" [(ngModel)]="this.filtro" [items]="this.filtros"
-                    bindLabel="label" bindValue="value" placeholder="Selecione o Filtro">
+                <ng-select class="condensed-select col" [(ngModel)]="this.cmbFiltroAgendamentoRapido"
+                    [items]="this._cmbFiltroAgendamentoRapido" bindLabel="label" bindValue="value"
+                    placeholder="Selecione o Filtro" (ngModelChange)="cmbFiltroAgendamentoRapido_changeHandler()">
                 </ng-select>
             </div>
             <div class="col row">
                 <label class="col-auto condensed">Texto:</label>
-                <input class="form-control form-control-sm condensed col" type="text" [(ngModel)]="this.texto">
+                <input class="form-control form-control-sm condensed col" type="text"
+                    [(ngModel)]="this.txtFiltroDescricao" (keyup.enter)="listarAgendamentoRapido()">
             </div>
-            <div class="col-md-3 row">
-                <button class="btn btn-success condensed-alinhado col" type="button"><i class="icofont icofont-plus-circle"></i> Novo Agendamento</button>
+            <div class="col-auto row">
+                <button class="btn btn-success condensed-alinhado col" type="button"
+                    (click)="mostrarCamposCadastro()"><i class="icofont icofont-plus-circle"></i> Novo
+                    Agendamento</button>
             </div>
         </div>
-        <div class="col-md-12 mt-3" style="height: calc(90vh - 250px); overflow: auto;">
+        <div class="col p-2 m-3 row" style="border: 1px solid" *ngIf="vbNovoAgendamentoRapido">
+            <div class="col-12 row justify-content-end">
+                <button type="button" class="col-auto border-0" style="width: 20px; background-color: transparent;">
+                    <span class="btn-close" aria-label="Close" (click)="mostrarCamposCadastro()"></span>
+                </button>
+            </div>
+            <div class="col-12 row">
+                <div class="col-auto">
+                    <label>Código:</label>
+                    <input type="number" readonly class="col-auto form-control form-control-sm condensed"
+                        [(ngModel)]="txtCodigo">
+                </div>
+                <div class="col-auto">
+                    <label>Tipo de Agendamento:</label>
+                    <ng-select class="condensed-select col-auto" [(ngModel)]="this.cmbAtividadeGeral"
+                        [items]="this._cmbAtividadeGeral" bindLabel="label" bindValue="value"
+                        placeholder="Selecione o Filtro">
+                    </ng-select>
+                </div>
+                <div class="col-auto">
+                    <label>Cor:</label>
+                    <input type="color" [(ngModel)]="cpCor" #event
+                        class="col-auto form-control form-control-sm condensed"
+                        (ngModelChange)="mostrarHexaDecimalCor_changeHandler(event.value)">
+                </div>
+                <div class="col-auto">
+                    <label class="col-auto">Hex. da cor:</label>
+                    <input type="text" readonly [(ngModel)]="txtHexaCor"
+                        class="col-auto form-control form-control-sm condensed">
+                </div>
+                <div class="col-auto">
+                    <label>Letra(s):</label>
+                    <input type="text" [(ngModel)]="txtLetra" class="col-auto form-control form-control-sm condensed"
+                        maxlength="2" (keypress)="onInputKeyPress($event)">
+                </div>
+            </div>
+            <div class="row col justify-content-center mt-1">
+                <button type="button" class="btn btn-success condensed-alinhado col-auto"
+                    (click)="salvarAgendamentoRapido()">
+                    <i class="icofont icofont-check-circled"></i> Salvar
+                </button>
+            </div>
+        </div>
+        <div class="col-md-12 mt-3" [ngStyle]="{ 'height': alturaTabela }" style="overflow: auto;">
             <table class="table table-hover table-ligh">
                 <thead>
                     <tr>
-                        <td >Código</td>
-                        <td >Atividade</td>
-                        <td >Letra</td>
+                        <td>Código</td>
+                        <td>Atividade</td>
+                        <td>Letra</td>
                         <td style="font-weight: bold;">Opções</td>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr *ngFor="let row of rows; let i = index ">
-                        <td> {{row.codigo}} </td>
-                        <td> {{row.atividade}} </td>
+                    <tr *ngFor="let row of _gdAgendamentoRapido; let i = index ">
+                        <td> {{row.id}} </td>
+                        <td> {{row.atividadeGeral.nome}} </td>
                         <td> {{row.letra}} </td>
                         <td class="col ellipsisText">
                             <button type="button" class="btnImages border-0 col" title="Alterar" style="color: #0d6efd"
-                                (click)="alterar(row)">
+                                (click)="alterarAgendamentoRapido(row)">
                                 <i class="icofont icofont-ui-edit border-0"></i>
                             </button>
                             <button type="button" style="color: red" class="btnImages border-0 col" title="Excluir"
-                                (click)="excluir(row)">
+                                (click)="excluirAgendamentoRapido(row)">
                                 <i class="icofont icofont-trash border-0"></i>
                             </button>
                         </td>
@@ -60,7 +107,7 @@
     <div class="app-card-footer col row justify-content-end">
         <div class="col-auto row">
             <button type="button" class="btn btn-danger condensed-alinhado col " (click)="onClose()">
-              <i class="icofont icofont-minus-circle"></i> Cancelar</button>
-          </div>
+                <i class="icofont icofont-minus-circle"></i> Cancelar</button>
+        </div>
     </div>
 </app-card>
