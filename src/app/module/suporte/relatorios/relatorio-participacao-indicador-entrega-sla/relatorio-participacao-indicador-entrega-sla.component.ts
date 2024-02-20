@@ -43,7 +43,7 @@ export class RelatorioParticipacaoIndicadorEntregaSlaComponent {
 
   //Filtro por dia:
   dtDataDe = '';
-  dtDataAte = DateField.dateToString2(this.data, 'yyyy-mm-dd');
+  dtDataAte = DateField.dateToString(this.data, 'yyyy-mm-dd');
 
   //Filtro por mês:
   cmbMesInicial = '';

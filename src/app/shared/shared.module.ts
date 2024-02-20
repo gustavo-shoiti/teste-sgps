@@ -235,7 +235,7 @@ import { AgendamentosRapidosComponent } from '../module/geral/usuarios/agendamen
     RelatorioParticipacaoResultadosEquipeComponent,
     RelatorioParticipacaoIndicadorEntregaSlaComponent,
     RelatorioSgbiUsabilidadeClientesComponent,
-    RelatorioSuporteProdutividadeTecnicosComponent
+    RelatorioSuporteProdutividadeTecnicosComponent,
     AgendarTecnicoComponent,
     ModalAgendamentoTecnicoComponent,
     ModalDiasComponent,

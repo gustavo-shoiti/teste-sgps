@@ -64,7 +64,7 @@ export class RelatorioSgbiUsabilidadeClientesComponent {
     const dataFim = this.instanciarDatas(this.dtDataAte);
     this.datas = []
     while (dataIncio <= dataFim) {
-      this.datas.push(DateField.dateToString2((dataIncio), "dd/mm/yyyy"));
+      this.datas.push(DateField.dateToString((dataIncio), "dd/mm/yyyy"));
       dataIncio = new Date(dataIncio.setDate(dataIncio.getDate() + 1));
     }
 
