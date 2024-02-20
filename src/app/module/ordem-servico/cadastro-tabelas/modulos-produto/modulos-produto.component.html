@@ -53,7 +53,7 @@
         </div>
       </div>
     </div>
-    <div class="col mt-3   " style="height: calc(90vh - 450px)">
+    <div class="col mt-3" style="height: calc(90vh - 200px); overflow: auto;">
       <table class="table table-hover table-ligh">
         <thead>
           <tr>
@@ -69,7 +69,7 @@
             <td>{{produto.descricao}}</td>
             <td>{{produto.nomeProduto}}</td>
             <td><button type="button" style="color: red" class="btnImages border-0 col">
-                <i class="icofont icofont-trash border-0" title="Excluir" (click)="exluir(produto)"></i></button>
+                <i class="icofont icofont-trash border-0" title="Excluir" (click)="excluir(produto)"></i></button>
               <button type="button" class="btnImages border-0 col" title="Alterar" style="color: #0d6efd" (click)="alterar(produto)">
                 <i class="icofont icofont-ui-edit border-0"></i>
               </button>

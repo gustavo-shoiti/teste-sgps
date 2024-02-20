@@ -8,8 +8,8 @@ import { UsuarioService } from 'src/app/service/web/usuario.service';
 import { UsuarioStorageService } from 'src/app/storage/web/usuario-storage.service';
 import { AmfUtil } from 'src/app/util/amf-util';
 import { PermissionUtil } from 'src/app/util/permission-util';
-import { AgendamentoTecnicoComponent } from '../../agendamento/agendamento-tecnico/agendamento-tecnico.component';
 import { ModalAtendimentoOrdemServicoComponent } from '../modal-atendimento-ordem-servico/modal-atendimento-ordem-servico.component';
+import { AgendarTecnicoComponent } from '../../agendamento/agendar-tecnico/agendar-tecnico.component';
 
 @Component({
   selector: 'app-opcoes-monitor',
@@ -18,7 +18,7 @@ import { ModalAtendimentoOrdemServicoComponent } from '../modal-atendimento-orde
 })
 export class OpcoesMonitorComponent {
   @ViewChild('modalAtendimentoOS') modalAtendimentoOS !: ModalAtendimentoOrdemServicoComponent;
-  @ViewChild('agendamentoTecnico') agendamentoTecnico !: AgendamentoTecnicoComponent;
+  @ViewChild('agendamentoTecnico') agendamentoTecnico !: AgendarTecnicoComponent;
   @ViewChild('senhaSuporte') senhaSuporte!: TelaSenhaSuporteComponent;
 
   visible = false;

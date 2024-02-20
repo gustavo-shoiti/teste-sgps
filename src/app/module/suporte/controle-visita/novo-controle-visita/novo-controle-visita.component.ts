@@ -370,7 +370,7 @@ export class NovoControleVisitaComponent {
     this.controleVisita = new ControleVisita();
     this.controleVisita.cpfCnpj = formulario.cpf.toString();
     let dataVisita: Date = new Date(formulario.dataVisita);
-    let dataVisitaFormatada: string = DateField.dateToString(new Date(dataVisita), this.FORMATO_DATA_DDMMYYYY_BARRA, dataVisita.toLocaleDateString('pt-BR', { timeZone: 'UTC' }));
+    let dataVisitaFormatada: string = DateField.dateToString(new Date(dataVisita), this.FORMATO_DATA_DDMMYYYY_BARRA);
 
     this.controleVisita.id = Number(formulario.codigo);
     this.controleVisita.fkIdFilial = Number(formulario.filial);
@@ -572,7 +572,7 @@ export class NovoControleVisitaComponent {
       if (formulario.deslocamentoInicial != "" && formulario.horaInicialVisita != "") {
 
         let dataVisita: Date = new Date(formulario.dataVisita);
-        let dataVisitaFormatada: String = DateField.dateToString(new Date(dataVisita), this.FORMATO_DATA_DDMMYYYY_BARRA, dataVisita.toLocaleDateString('pt-BR', { timeZone: 'UTC' }));
+        let dataVisitaFormatada: String = DateField.dateToString(new Date(dataVisita), this.FORMATO_DATA_DDMMYYYY_BARRA);
 
         agendamentoTecnico = new AgendamentoGeral();
         agendamentoTecnico.fkIdTecnico = this.tecnicoSelecionado.fkIdVendedor;
@@ -609,7 +609,7 @@ export class NovoControleVisitaComponent {
       agendamentoTecnico = new AgendamentoGeral();
 
       let dataVisita: Date = new Date(formulario.dataVisita);
-      let dataVisitaFormatada: String = DateField.dateToString(new Date(dataVisita), this.FORMATO_DATA_DDMMYYYY_BARRA, dataVisita.toLocaleDateString('pt-BR', { timeZone: 'UTC' }));
+      let dataVisitaFormatada: String = DateField.dateToString(new Date(dataVisita), this.FORMATO_DATA_DDMMYYYY_BARRA);
 
       agendamentoTecnico.fkIdTecnico = this.tecnicoSelecionado.fkIdVendedor;
       agendamentoTecnico.dataInicio = dataVisitaFormatada + " " + formulario.horaInicialVisita + ":01";
@@ -648,7 +648,7 @@ export class NovoControleVisitaComponent {
       if (formulario.deslocamentoFinal != "" && formulario.horaFimlVisita != "") {
 
         let dataVisita: Date = new Date(formulario.dataVisita);
-        let dataVisitaFormatada: String = DateField.dateToString(new Date(dataVisita), this.FORMATO_DATA_DDMMYYYY_BARRA, dataVisita.toLocaleDateString('pt-BR', { timeZone: 'UTC' }));
+        let dataVisitaFormatada: String = DateField.dateToString(new Date(dataVisita), this.FORMATO_DATA_DDMMYYYY_BARRA);
 
         agendamentoTecnico = new AgendamentoGeral();
         agendamentoTecnico.fkIdTecnico = this.tecnicoSelecionado.fkIdVendedor;

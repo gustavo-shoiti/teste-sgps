@@ -214,7 +214,7 @@ export class ListagemOrdemServicoComponent {
     this.usuario = this._usuarioStorageService.get();
     this.status = 'null';
     let dataInicio = new Date(new Date().setMonth(new Date().getMonth() - 6))
-    this.dtDataDe = DateField.dateToString2(dataInicio, "yyyy-mm-dd");
+    this.dtDataDe = DateField.dateToString(dataInicio, "yyyy-mm-dd");
     this.selecionarFiltroPadraoDoUsuario();
   }
 

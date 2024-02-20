@@ -92,7 +92,7 @@ export class AgendamentoGeral {
               cliente?: string,
               fkIdWebProjeto?: number,
               nomeProjeto?: string,
-              atividadeGeral?: AtividadeGeral,
+              atividadeGeral?: AtividadeGeral | null,
               fkIdWebAtividadeGeral?: number,
               nomeAtividadeGeral?: string,
               tecnico?: string,

@@ -180,7 +180,7 @@ export class TelaCadastroListagemOrdemServicoPrevisaoComponent implements OnInit
   }
 
   private ehFeriado(data: Date) {
-    let dataConvertida = DateField.dateToString2(data, "YYYY/MM/DD");
+    let dataConvertida = DateField.dateToString(data, "YYYY/MM/DD");
     for (let i = 0; i < this.feriados.length; i++) {
       if (dataConvertida = this.feriados[i].data) {
         return true;
@@ -208,7 +208,7 @@ export class TelaCadastroListagemOrdemServicoPrevisaoComponent implements OnInit
     this.txtCodord = ordprev.codord.toString();
     this.txtUsuario = ordprev.usuario;
     this.txtJustificativa = ordprev.justificat;
-    this.dtPrevisao = DateField.dateToString2(new Date(ordprev.dataversao), "YYYY-MM-DD") || '';
+    this.dtPrevisao = DateField.dateToString(new Date(ordprev.dataversao), "YYYY-MM-DD") || '';
 
     this.criarNovo = false;
   }
@@ -232,7 +232,7 @@ export class TelaCadastroListagemOrdemServicoPrevisaoComponent implements OnInit
       this.lblAlertaDataPrevisao = "A data prevista é feriado";
     }
 
-    this.dtPrevisao = DateField.dateToString2(dataPrevisao, "DD/MM/YYYY") || '';
+    this.dtPrevisao = DateField.dateToString(dataPrevisao, "DD/MM/YYYY") || '';
   }
 
   onGetMessages(): any {

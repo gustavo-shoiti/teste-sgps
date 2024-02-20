@@ -617,7 +617,7 @@ export class AtaRetrospectivaComponent {
       analiseRisco.forEach(procurar => {
         let data: Date = new Date(procurar.dataIdentificacao);
         let dataAnaliseRisco: Date = data;
-        let dataAnaliseRisco2: string = DateField.dateToString(dataAnaliseRisco, "DD/MM/YYYY", dataAnaliseRisco.toLocaleDateString('pt-BR', { timeZone: 'UTC' }));
+        let dataAnaliseRisco2: string = DateField.dateToString(dataAnaliseRisco, "DD/MM/YYYY");
         texto = texto + "|| " + dataAnaliseRisco2 + " || " + procurar.risco + " || " + procurar.ocorrencia + " || " + procurar.analise + " ||\n";
 
       });
@@ -635,9 +635,9 @@ export class AtaRetrospectivaComponent {
 
       acaoCorretiva.forEach(verificar => {
         let dataAcao: Date = new Date(verificar.dataAcaoCorretiva);
-        let dataAcao2: String = DateField.dateToString(dataAcao, "DD/MM/YYYY", dataAcao.toLocaleDateString('pt-BR', { timeZone: 'UTC' }));
+        let dataAcao2: string = DateField.dateToString(dataAcao, "DD/MM/YYYY");
         let dataAcao3: Date = new Date(verificar.dataPrazo);
-        let dataAcao4: String = DateField.dateToString(dataAcao3, "DD/MM/YYYY", dataAcao3.toLocaleDateString('pt-BR', { timeZone: 'UTC' }));
+        let dataAcao4: string = DateField.dateToString(dataAcao3, "DD/MM/YYYY");
         texto = texto + "|| " + dataAcao2 + " || " + verificar.fonte + " || " + verificar.acao + " || " + verificar.ocorrencia + " || " + verificar.status + " || " + verificar.responsavel + " || " + dataAcao4 + " ||\n";
 
       });
@@ -657,9 +657,9 @@ export class AtaRetrospectivaComponent {
             this._notificationService.warning(NotificationConst.TITLE_ATENCAO, "Existem campos em branco que devem ser preenchidos !");
             return;
           }
-          let urlItens: String = this._milestone.find(milestone => milestone.fkIdWebProjeto == formulario.cmbMilestone).projeto.urlItensConfiguracao;
+          let urlItens: string = this._milestone.find(milestone => milestone.fkIdWebProjeto == formulario.cmbMilestone).projeto.urlItensConfiguracao;
           const QUANT_CHARS_REVISAO_GIT: number = 40;
-          let queryString: String = "@";
+          let queryString: string = "@";
           if (this.txtNumeroRevisao != "" && this.txtNumeroRevisao.length == QUANT_CHARS_REVISAO_GIT) {
             queryString = "?rev=";
           }
@@ -667,9 +667,9 @@ export class AtaRetrospectivaComponent {
           let equipeDescricao = equipe.descricao;
 
           if (formulario.cmbEquipe == 1 || formulario.cmbEquipe == 10 || formulario.cmbEquipe == 15 || formulario.cmbEquipe == 16) {
-            var indicadores: String = "[" + urlItens + "/blob/" + this.txtNumeroRevisao + "/Indicadores" + equipeDescricao + ".pdf" + " Indicadores]";
+            var indicadores: string = "[" + urlItens + "/blob/" + this.txtNumeroRevisao + "/Indicadores" + equipeDescricao + ".pdf" + " Indicadores]";
           } else {
-            var indicadores: String = "[" + urlItens + "/Indicadores" + equipeDescricao + ".pdf" + queryString + this.txtNumeroRevisao + " Indicadores]";
+            var indicadores: string = "[" + urlItens + "/Indicadores" + equipeDescricao + ".pdf" + queryString + this.txtNumeroRevisao + " Indicadores]";
           }
 
           texto = texto + "  * " + indicadores + "\n";
@@ -795,7 +795,7 @@ export class AtaRetrospectivaComponent {
     this.txtNumeroRevisao = this.txtNumeroRevisao.replace(/[^a-zA-Z 0-9]+/g, "");
   }
 
-  redirecionarLink(tipoRedirecionamento: String) {
+  redirecionarLink(tipoRedirecionamento: string) {
     if (!this.formulario.controls['cmbEquipe'].value || !this.formulario.controls['cmbMilestone'].value || this.txtNumeroRevisao == "") {
       this._notificationService.warning(NotificationConst.TITLE_ATENCAO, "")
     }
@@ -930,7 +930,7 @@ export class AtaRetrospectivaComponent {
     }
   }
 
-  salvaNoArray(row: any, coluna: string, value: String) {
+  salvaNoArray(row: any, coluna: string, value: string) {
     this._acaoCorretiva.forEach(acao => {
       if (row.idx == acao.idx) {
         switch (coluna) {
@@ -963,7 +963,7 @@ export class AtaRetrospectivaComponent {
     });
   }
 
-  salvaNoArrayRisco(row: any, coluna: string, value: String) {
+  salvaNoArrayRisco(row: any, coluna: string, value: string) {
     this._analiseRisco.forEach(analise => {
       if (row.idx == analise.idx) {
         switch (coluna) {

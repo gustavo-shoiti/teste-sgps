@@ -2,19 +2,19 @@ export class ClienteLigacao {
 
 	_explicitType: string = 'web.ClienteLigacao';
 
-	id: number;
-	telefone: string;
-	nomeFantasia: string;
-	cpfCnpj: string;
-	lido: string;
-	corLinha: boolean;
+	id?: number;
+	telefone?: string;
+	nomeFantasia?: string;
+	cpfCnpj?: string;
+	lido?: string;
+	corLinha?: boolean;
 
-	constructor(id: number,
-		telefone: string,
-		nomeFantasia: string,
-		cpfCnpj: string,
-		lido: string,
-		corLinha: boolean,
+	constructor(id?: number,
+		telefone?: string,
+		nomeFantasia?: string,
+		cpfCnpj?: string,
+		lido?: string,
+		corLinha?: boolean,
 	) {
 	this.id = id,
 	this.telefone = telefone,

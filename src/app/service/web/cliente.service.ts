@@ -17,7 +17,7 @@ export class ClienteService extends AmfAbstractService<ResponseAmf> {
     super(ClienteService.name, ServiceConst.CLIENTE, new TokenCookieService(_cookieService));
   }
 
-  listar(filtro: Filtro[], quantidade?: number): Promise<ResponseAmf> {
+  listar(filtro: Filtro[], quantidade:number = 100 ) : Promise<ResponseAmf> {    
     return super.invoke('listar', [filtro, quantidade]);
   }
 

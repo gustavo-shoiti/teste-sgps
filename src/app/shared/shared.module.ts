@@ -85,7 +85,6 @@ import { TelaFiltroAbrirOsProjetoComponent } from '../module/desenvolvimento/pro
 import { TelaListagemAbrirOsProjetoComponent } from '../module/desenvolvimento/projeto/tela-filtro-abrir-os-projeto/tela-listagem-abrir-os-projeto/tela-listagem-abrir-os-projeto.component';
 import { AlterarSenhaComponent } from '../module/geral/usuarios/alterar-senha/alterar-senha.component';
 import { OpcoesMonitorComponent } from '../module/suporte/monitor-operacoes/opcoes-monitor/opcoes-monitor.component';
-import { AgendamentoTecnicoComponent } from '../module/suporte/agendamento/agendamento-tecnico/agendamento-tecnico.component';
 import { NovoControleVisitaComponent } from '../module/suporte/controle-visita/novo-controle-visita/novo-controle-visita.component';
 import { ModalListagemSimplesClienteComponent } from '../module/suporte/controle-visita/novo-controle-visita/modal-listagem-simples-cliente/modal-listagem-simples-cliente.component';
 import { CpfCnpjMaskDirective } from './diretiva/cpf-cnpj-mask-directive';
@@ -118,6 +117,12 @@ import { RelatorioResumoGeralComponent } from '../module/suporte/relatorios/rela
 import { RelatorioParticipacaoResultadosEquipeComponent } from '../module/suporte/relatorios/relatorio-participacao-resultados-equipe/relatorio-participacao-resultados-equipe.component';
 import { RelatorioSgbiUsabilidadeClientesComponent } from '../module/suporte/relatorios/relatorio-sgbi-usabilidade-clientes/relatorio-sgbi-usabilidade-clientes.component';
 import { RelatorioSuporteProdutividadeTecnicosComponent } from '../module/suporte/relatorios/relatorio-suporte-produtividade-tecnicos/relatorio-suporte-produtividade-tecnicos.component';
+import { AgendarTecnicoComponent } from '../module/suporte/agendamento/agendar-tecnico/agendar-tecnico.component';
+import { ModalAgendamentoTecnicoComponent } from '../module/suporte/agendamento/agendar-tecnico/modal-agendamento-tecnico/modal-agendamento-tecnico.component';
+import { ModalDiasComponent } from '../module/suporte/agendamento/modal-dias/modal-dias.component';
+import { NovaOrdemServicoComponent } from '../module/ordem-servico/nova-ordem-servico/nova-ordem-servico.component';
+import { PipesModule } from '../component/pipes/pipes.module';
+import { AgendamentosRapidosComponent } from '../module/geral/usuarios/agendamentos-rapidos/agendamentos-rapidos.component';
 
 @NgModule({
   declarations: [
@@ -198,7 +203,6 @@ import { RelatorioSuporteProdutividadeTecnicosComponent } from '../module/suport
     TelaListagemAbrirOsProjetoComponent,
     AlterarSenhaComponent,
     OpcoesMonitorComponent,
-    AgendamentoTecnicoComponent,
     NovoControleVisitaComponent,
     ModalListagemSimplesClienteComponent,
     CpfCnpjMaskDirective,
@@ -232,12 +236,18 @@ import { RelatorioSuporteProdutividadeTecnicosComponent } from '../module/suport
     RelatorioParticipacaoIndicadorEntregaSlaComponent,
     RelatorioSgbiUsabilidadeClientesComponent,
     RelatorioSuporteProdutividadeTecnicosComponent
+    AgendarTecnicoComponent,
+    ModalAgendamentoTecnicoComponent,
+    ModalDiasComponent,
+    NovaOrdemServicoComponent,
+    AgendamentosRapidosComponent
   ],
   imports: [
     CommonModule,
     ReactiveFormsModule,
     BrowserAnimationsModule,
     BrowserModule,
+    PipesModule,
     ToastrModule.forRoot({
       positionClass: 'toast-top-right'
     }),

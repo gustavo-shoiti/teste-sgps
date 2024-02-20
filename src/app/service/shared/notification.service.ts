@@ -13,12 +13,6 @@ export class NotificationService {
     this.toastr.success('Hello world!', 'Toastr fun!');
   }
 
-  // private _toastOptions: ToastOptions;
-
-  // constructor(private _toastyService: ToastyService) {
-  //   this.initToastyConfig();
-  // }
-
   error(titulo: string, mensagem: string, timeout?: number) {
     this.toastr.error(mensagem, titulo, {
       timeOut: timeout || 5000

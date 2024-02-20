@@ -196,7 +196,10 @@ export class TelaFiltroAbrirOsProjetoComponent {
     if (this.isFeriado(dataInicial)) {
       dataInicial.setDate(dataInicial.getDate() - 1);
     }
-    baselinePlanejamento = DateField.dateToString3(dataInicial, this.FORMATO_DATA_YYYYMMDD) + "BP";
+    baselinePlanejamento = DateField.dateToString(new Date(dataInicial), this.FORMATO_DATA_YYYYMMDD) + "BP";
+
+    //Volta a dataInicial do projeto.
+    console.log('this.projeto.dtInicioProj ', this.projeto.dtInicioProj);
     dataInicial = new Date(this.projeto.dtInicioProj);
     let qtdeDiasEntreBaseline: number = 1;
 
@@ -233,11 +236,11 @@ export class TelaFiltroAbrirOsProjetoComponent {
     for (let d: number = 0; d < datasBaselineNaoRepetidas.length; d++) {
       let dataBaseline: Date = datasBaselineNaoRepetidas[d];
       if (dataBaseline.getDay() == diaGeracaoBaseline) {
-        let dataBaselineAux: string = DateField.dateToString3(dataBaseline, this.FORMATO_DATA_DDMMYYYY_BARRA);
+        let dataBaselineAux: string = DateField.dateToString(new Date(dataBaseline), this.FORMATO_DATA_DDMMYYYY_BARRA)?? ""
         if (this.isFeriado(dataBaseline)) {
           dataBaseline.setDate(dataBaseline.getDate() - 1);
         }
-        let baselineAtualAux: string = DateField.dateToString3(dataBaseline, this.FORMATO_DATA_YYYYMMDD);
+        let baselineAtualAux: string = DateField.dateToString(new Date(dataBaseline), this.FORMATO_DATA_YYYYMMDD)?? ""
         if (this.projeto.qtdeBaseline == 1) {
           baselineAtualAux += "BE";
         } else if (this.projeto.qtdeBaseline == 2) {
@@ -267,8 +270,8 @@ export class TelaFiltroAbrirOsProjetoComponent {
 
     while (FunctionsUtil.diasDeDiferenca(dataInicial, dataFinal) >= 0) {
       sprint = Number(ProjetoUtil.getSprint(dataInicial, this.projeto)) - 1;
-      dataBaselineString = DateField.dateToString3(datasBaseline[sprint], this.FORMATO_DATA_DDMMYYYY_BARRA);
-      dataAtual = DateField.dateToString3(dataInicial, this.FORMATO_DATA_DDMMYYYY_BARRA);
+      dataBaselineString = DateField.dateToString(datasBaseline[sprint], this.FORMATO_DATA_DDMMYYYY_BARRA);
+      dataAtual = DateField.dateToString(new Date(dataInicial), this.FORMATO_DATA_DDMMYYYY_BARRA)?? ""
 
       if (this.projeto.qtdeBaseline == 1) {
         numeroBaseline = "BE";
@@ -290,8 +293,11 @@ export class TelaFiltroAbrirOsProjetoComponent {
       if (this.isFeriado(dataBaselineAnterior)) {
         dataInicial.setDate(dataInicial.getDate() - 1);
       }
-      baselineAtual = DateField.dateToString3(dataBaselineAtual, this.FORMATO_DATA_YYYYMMDD) + numeroBaseline;
-      baselineAnterior = DateField.dateToString3(dataBaselineAnterior, this.FORMATO_DATA_YYYYMMDD) + numeroBaselineAnterior;
+
+      baselineAtual = DateField.dateToString(new Date(dataBaselineAtual), this.FORMATO_DATA_YYYYMMDD) + numeroBaseline;
+      baselineAnterior = DateField.dateToString(new Date(dataBaselineAnterior), this.FORMATO_DATA_YYYYMMDD) + numeroBaselineAnterior;
+
+      //SP1 criada para todas as Sprints
       if (dataInicial.getDay() == diaSp1) {
         arraySP12.push(this.criarOrdemServico(SprintAtual, FunctionsUtil.removeAcentos("SP1/2 - " + this.projeto.milestoneAtivo + " - BASELINE " + baselineAtual + " - " + dataAtual), dataBaselineString));
       }
@@ -345,11 +351,11 @@ export class TelaFiltroAbrirOsProjetoComponent {
       dataInicial.setDate(dataInicial.getDate() + 1);
     }
     dataFinal.setDate(dataFinal.getDate() + 7);
-    dataBaselineString = DateField.dateToString3(new Date(datasBaseline[datasBaseline.length - 1]), this.FORMATO_DATA_DDMMYYYY_BARRA);
+    dataBaselineString = DateField.dateToString(new Date(datasBaseline[datasBaseline.length - 1]), this.FORMATO_DATA_DDMMYYYY_BARRA);
+    dataBaselineString = DateField.dateToString(new Date(datasBaseline[datasBaseline.length - 1]), this.FORMATO_DATA_DDMMYYYY_BARRA);
 
-    while (FunctionsUtil.diasDeDiferenca(dataInicial, dataFinal) >= 0) {
-      dataAtual = DateField.dateToString3(dataInicial, this.FORMATO_DATA_DDMMYYYY_BARRA);
-
+    while (FunctionsUtil.diasDeDiferenca(new Date(dataInicial), new Date(dataFinal)) >= 0) {
+      dataAtual = (DateField.dateToString(new Date(dataInicial), this.FORMATO_DATA_YYYYMMDD_BARRA));
       if (dataInicial.getDay() == diaRetrospectiva) {
         arrayRetrospectiva.push(this.criarOrdemServico(SprintAtual, FunctionsUtil.removeAcentos("RETROSPECTIVA - " + this.projeto.milestoneAtivo + " - BASELINE " + baselineAtual + " - "), dataBaselineString, dataAtual));
         arrayAlteracaoTicket.push(this.criarOrdemServico(SprintAtual, FunctionsUtil.removeAcentos("ALTERACAO TICKET-" + this.projeto.milestoneAtivo + " - BASELINE " + baselineAtual + " - "), dataBaselineString, dataAtual));
@@ -418,8 +424,9 @@ export class TelaFiltroAbrirOsProjetoComponent {
     suptec.prioridade = this.projeto.prioridade;
     suptec.codcat = this.projeto.codCategoriaPadrao;
     let agora: Date = new Date();
+    suptec.data = DateField.dateToString(new Date(agora), this.FORMATO_DATA_YYYYMMDD_BARRA);
 
-    suptec.data = DateField.dateToString3(agora, this.FORMATO_DATA_YYYYMMDD_BARRA);
+    // Colocar 0 se for menos que 10
     suptec.hora = (agora.getHours() > 9 ? agora.getHours() : "0" + (agora.getHours())) + ":" + (agora.getMinutes() > 9 ? agora.getMinutes() : "0" + (agora.getMinutes()));
     agora = new Date("");
 
@@ -496,7 +503,7 @@ export class TelaFiltroAbrirOsProjetoComponent {
   }
 
   private isFeriado(data: Date): Boolean {
-    let dataConvertida: string = DateField.dateToString3(data, this.FORMATO_DATA_DDMMYYYY_BARRA);
+    let dataConvertida: string = DateField.dateToString(new Date(data), this.FORMATO_DATA_DDMMYYYY_BARRA);
     for (let i: number = 0; i < this.feriados.length; i++) {
       if (dataConvertida == this.feriados[i].data) {
         return true;

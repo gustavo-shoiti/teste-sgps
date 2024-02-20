@@ -242,7 +242,7 @@ export class TelaCadastroListagemOrdemServicoTestadoComponent implements OnInit 
     let segundos = data.getSeconds() > 9 ? data.getSeconds() : "0" + data.getSeconds().toString();
 
     osTestada.fkIdOrdemServico = Number (this.idOrdemServico);
-    osTestada.data = DateField.dateFormat("yyyy-mm-dd",DateField.dateToString2(data,"yyyy-mm-dd") || '');
+    osTestada.data = DateField.dateToString(data,"yyyy-mm-dd") || '';
     osTestada.hora = hora + ':' + minutos + ':' + segundos;
     osTestada.tamanho = tamanho;
     osTestada.fkIdUsuario = this._usuarioStorage.get().id;
@@ -353,7 +353,7 @@ export class TelaCadastroListagemOrdemServicoTestadoComponent implements OnInit 
     let minutos = dataAtual.getMinutes() > 9 ? dataAtual.getMinutes() : "0" + dataAtual.getHours().toString();
     let segundos = dataAtual.getSeconds() > 9 ? dataAtual.getSeconds() : "0" + dataAtual.getSeconds().toString();
 
-    let data = DateField.dateToString2(dataAtual,"yyyy-mm-dd") + " " + hora + ":" + minutos + ":" + segundos;
+    let data = DateField.dateToString(dataAtual,"yyyy-mm-dd") + " " + hora + ":" + minutos + ":" + segundos;
     let subirVersaoOs: SubirVersaoOs = new SubirVersaoOs();
     let cmbStatus = this._status.find(status => status.id == this.cmbStatus);
 
