@@ -22,6 +22,8 @@ import { RelatorioClientesDistribuidorAtentimentosSuporteComponent } from './rel
 import { RelatorioClientesTecnicoResponsavelAtendimentoSuporteComponent } from './relatorio-clientes-tecnico-responsavel-atendimento-suporte/relatorio-clientes-tecnico-responsavel-atendimento-suporte.component';
 import { RelatorioTempoAgendamentoExternoControleVisitaComponent } from './relatorio-tempo-agendamento-externo-controle-visita/relatorio-tempo-agendamento-externo-controle-visita.component';
 import { RelatorioResumoGeralComponent } from './relatorio-resumo-geral/relatorio-resumo-geral.component';
+import { RelatorioSgbiUsabilidadeClientesComponent } from './relatorio-sgbi-usabilidade-clientes/relatorio-sgbi-usabilidade-clientes.component';
+import { RelatorioSuporteProdutividadeTecnicosComponent } from './relatorio-suporte-produtividade-tecnicos/relatorio-suporte-produtividade-tecnicos.component';
 
 @Component({
   selector: 'app-relatorios-suporte',
@@ -53,7 +55,9 @@ export class RelatoriosSuporteComponent {
   @ViewChild('filtroResumoGeral') filtroResumoGeral!: RelatorioResumoGeralComponent
   @ViewChild('filtroRelatorioParticipacaoResultadoPorEquipe') filtroRelatorioParticipacaoResultadoPorEquipe!: RelatorioParticipacaoResultadosEquipeComponent
   @ViewChild('filtroIndicadorEntregaSla') filtroIndicadorEntregaSla!: RelatorioParticipacaoIndicadorEntregaSlaComponent
-
+  @ViewChild('filtroProdutividadeTecnicos') filtroProdutividadeTecnicos!: RelatorioSuporteProdutividadeTecnicosComponent
+  
+  // @ViewChild('filtroSgbiUsabilidadeClientes') filtroSgbiUsabilidadeClientes!: RelatorioSgbiUsabilidadeClientesComponent
   _relatorios = [
     { rotina: "indicadoresAtendimento", tela: "TelaFiltroIndicadoresAtendimento", label: "Indicadores de Atendimento" },
     { rotina: "atendimentoFaixaHorario", tela: "TelaFiltroAtendimentoFaixaHorario", label: "Atendimento por Faixa de Horário" },
@@ -71,7 +75,7 @@ export class RelatoriosSuporteComponent {
     { rotina: "atendimentoPorGrupoCategoria", tela: "TelaFiltroAtendimentoPorGrupoCategoria", label: "Atendimento Por Grupo Categoria" },
     { rotina: "rankVisitas", tela: "TelaFiltroRankVisitas", label: "Rank Visitas" },
     { rotina: "clientesPorUfMunicipios", tela: "TelaFiltroClientesPorUfMunicipio", label: "Clientes por UF/Munícipio" },
-    { rotina: "sgbiUsabilidadeDosClientes", tela: "TelaFiltroUsabilidadeDosClientes", label: "SGBI - Usabilidade dos Clientes" },
+    // { rotina: "sgbiUsabilidadeDosClientes", tela: "TelaFiltroUsabilidadeDosClientes", label: "SGBI - Usabilidade dos Clientes" },
     { rotina: "sgbiUltimoLogin", tela: "TelaFiltroSgbiUltimoLogin", label: "SGBI - Último Login" },
     { rotina: "clientesDistribuidorAtendimentosPeloSuporte", tela: "TelaFiltroClientesistribuidorAtendimentosPeloSuporte", label: "Clientes de Distribuidor Atendidos pelo Sistema" },
     { rotina: "clientesDeTecnicoResponsavelAtendimentosPeloSuporte", tela: "TelaFiltroClientesDeTecnicoResponsabelAtendimentosPeloSuporte", label: "Técnico Responsável Atendidos pelo Suporte" },
@@ -170,6 +174,9 @@ export class RelatoriosSuporteComponent {
         break;
       case "indicadorEntregaSla":
         this.filtroIndicadorEntregaSla.open();
+        break;
+      case 'produtividadeTecnicos':
+        this.filtroProdutividadeTecnicos.open();
         break;
       default:
         break;

@@ -71,8 +71,6 @@ export class RelatorioClientesDistribuidorAtentimentosSuporteComponent {
       ["dataAte", datas.dataAteFormatada],
       ["emitirResumoAnalitico", checkbox]
     );
-
-    console.log(urlRelatorio);
     window.open(urlRelatorio, "_blank");
 
   }

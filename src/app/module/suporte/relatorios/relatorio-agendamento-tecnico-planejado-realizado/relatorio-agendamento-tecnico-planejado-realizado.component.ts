@@ -98,8 +98,6 @@ export class RelatorioAgendamentoTecnicoPlanejadoRealizadoComponent {
       ParametroConst.PARAMETRO_AGENDAMENTO_CAFE_PROGRAMADO
     );
 
-    console.log(parametrosAgendamento);
-
     const urlRelatorio = gerarUrlRelatorio(
       "relatorio/RelatorioAgendamentoTecnicoPlanejadoPorRealizado.php",
       ['departamento', this.cmbDepartamento],

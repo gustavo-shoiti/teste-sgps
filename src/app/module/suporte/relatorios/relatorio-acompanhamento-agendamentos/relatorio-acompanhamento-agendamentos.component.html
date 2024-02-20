@@ -15,7 +15,7 @@
             <div class="row justify-content-center">
                 <div class="col-auto col-auto">
                     <div class="form-check form-check-inline" *ngFor="let coluna of colunas">
-                        <input class="form-check-input" type="checkbox" [checked]="coluna.visible" (change)="setVisibleColumns(coluna.id)">
+                        <input class="form-check-input" style="border: 1px solid black;" type="checkbox" [checked]="coluna.visible" (change)="setVisibleColumns(coluna.id)">
                         <label class="form-check-label" (change)="setVisibleColumns(coluna.id)">{{coluna.header}}</label>
                     </div>
                 </div>
@@ -91,7 +91,7 @@
                 <tbody>
                     <tr *ngFor="let row of _gdAcompanhamentoAgendamento; let i = index">
                         <ng-container *ngFor="let coluna of colunas">
-                          <td style="max-width: 500px; text-overflow: ellipsis; white-space: nowrap; overflow: hidden;" [hidden]="!coluna.visible">{{row[coluna.field]}}</td>
+                          <td style="max-width: 500px; text-overflow: ellipsis; white-space: nowrap; overflow: hidden;" (click)="clickColumn(row, coluna.field)"  [hidden]="!coluna.visible">{{row[coluna.field]}}</td>
                         </ng-container>
                         <td>
                     <tr *ngIf="_gdAcompanhamentoAgendamento.length <= 0">

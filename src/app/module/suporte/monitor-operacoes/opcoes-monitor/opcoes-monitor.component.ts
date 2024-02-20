@@ -84,19 +84,16 @@ export class OpcoesMonitorComponent {
   }
   //---------------
   async exibirOrdensDeServicoAbertas() {
-    console.log(this.ticketHistorico.idTecnico);
     this._homeComponent.abrirTelaListagemOrdemServico(this.ticketHistorico.idTecnico, "ordemServicoAberta");
     this.visible = false;
   }
 
   async exibirOrdensDeServicoDeHoje() {
-    console.log(this.ticketHistorico.idTecnico);
     this._homeComponent.abrirTelaListagemOrdemServico(this.ticketHistorico.idTecnico, "ordemServicoHoje");
     this.visible = false;
   }
 
   async exibirAtendimentosDeHoje() {
-    console.log(this.ticketHistorico.idTecnico);
     this._homeComponent.abrirTelaListagemOrdemServico(this.ticketHistorico.idTecnico, "atendimentosDeHoje");
     this.visible = false;
   }

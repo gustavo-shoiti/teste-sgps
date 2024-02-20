@@ -89,7 +89,6 @@ export class RelatorioTicketPontoAlteradoComponent implements OnInit {
       filtro.push(new Filtro(FiltroConst.PROJETO_ID_EQUIPE, this.equipeSelecionada));
       let res = await this._projetoService.listar(filtro, 500);
       if (AmfUtil.validarResponse(res) && res.data.body.length > 0) {
-        console.log("entro", res.data.body)
         this.projetoObjeto = res.data.body;
         this.filtroProjeto = res.data.body.map(
           (item: any) => new Option(`${item.milestoneAtivo}`, item.milestoneAtivo)

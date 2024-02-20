@@ -46,7 +46,6 @@ export class RelatorioTempoEntregaOsComponent {
 
   closed() {
     this.modal.hide();
-    console.log(this.visualizaOSAcimaTempo);
   }
 
   private async carregarProdutos() {

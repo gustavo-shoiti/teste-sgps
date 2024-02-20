@@ -99,7 +99,7 @@ export class CompilacaoHarbourRepositorioComponent implements OnInit {
       this.validaMarcaTodos();
 
     } catch (error) {
-      console.log(error);
+      console.error(error);
     }
   }
 
@@ -136,7 +136,7 @@ export class CompilacaoHarbourRepositorioComponent implements OnInit {
           await this._compilacaoHarbourService.compilarPorId(linha.id.toString(), 0);
           this.atualizarGridTelaAnterior();
         } catch (error) {
-          console.log(error);
+          console.error(error);
         }
       }
     });

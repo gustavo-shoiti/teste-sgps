@@ -154,6 +154,7 @@ export class HomeComponent {
           this.listagemOrdemServico.status = "null or suptec.codsit is not null";
           this.listagemOrdemServico.cmbFiltrarPor1 = FiltroConst.ORDEM_SERVICO_CODIGO_TECNICO;
           this.listagemOrdemServico.filtroPrimeiroTecnico = true;
+          this.listagemOrdemServico.listar();
           break;
         case "atendimentosDeHoje":
           this.listagemOrdemServico.status = "null or suptec.codsit is not null";

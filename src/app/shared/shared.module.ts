@@ -116,7 +116,8 @@ import { RelatorioClientesTecnicoResponsavelAtendimentoSuporteComponent } from '
 import { RelatorioTempoAgendamentoExternoControleVisitaComponent } from '../module/suporte/relatorios/relatorio-tempo-agendamento-externo-controle-visita/relatorio-tempo-agendamento-externo-controle-visita.component';
 import { RelatorioResumoGeralComponent } from '../module/suporte/relatorios/relatorio-resumo-geral/relatorio-resumo-geral.component';
 import { RelatorioParticipacaoResultadosEquipeComponent } from '../module/suporte/relatorios/relatorio-participacao-resultados-equipe/relatorio-participacao-resultados-equipe.component';
-
+import { RelatorioSgbiUsabilidadeClientesComponent } from '../module/suporte/relatorios/relatorio-sgbi-usabilidade-clientes/relatorio-sgbi-usabilidade-clientes.component';
+import { RelatorioSuporteProdutividadeTecnicosComponent } from '../module/suporte/relatorios/relatorio-suporte-produtividade-tecnicos/relatorio-suporte-produtividade-tecnicos.component';
 
 @NgModule({
   declarations: [
@@ -229,6 +230,8 @@ import { RelatorioParticipacaoResultadosEquipeComponent } from '../module/suport
     RelatorioResumoGeralComponent,
     RelatorioParticipacaoResultadosEquipeComponent,
     RelatorioParticipacaoIndicadorEntregaSlaComponent,
+    RelatorioSgbiUsabilidadeClientesComponent,
+    RelatorioSuporteProdutividadeTecnicosComponent
   ],
   imports: [
     CommonModule,

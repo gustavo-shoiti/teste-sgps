@@ -10,6 +10,7 @@ import { AlertConst } from 'src/app/const/alert-const';
 import { AcompanhamentoAgendamentoHandler } from 'src/app/handler/acompanhamento-agendamento-handler';
 import { UsuarioFiltroService } from 'src/app/service/web/usuario-filtro.service';
 import { ExportaGrid } from 'src/app/util/exporta-gid';
+import { HomeComponent } from 'src/app/component/home/home.component';
 
 
 @Component({
@@ -46,7 +47,8 @@ export class RelatorioAcompanhamentoAgendamentosComponent {
   private acompanhamentoAgendHandler = new AcompanhamentoAgendamentoHandler();
   private usuarioStorageService = inject(UsuarioStorageService);
 
-  constructor(private _alertService: AlertService, private _usuarioFiltroService: UsuarioFiltroService) { }
+  constructor(private _alertService: AlertService, 
+    private _usuarioFiltroService: UsuarioFiltroService, private _homeComponent: HomeComponent) { }
 
   open() {
     this.visible = true;
@@ -132,7 +134,6 @@ export class RelatorioAcompanhamentoAgendamentosComponent {
 
   showConfiguracao() {
     this.customize = !this.customize;
-    console.log(this.customize)
   }
 
   setVisibleColumns(colunaId: number) {
@@ -163,5 +164,16 @@ export class RelatorioAcompanhamentoAgendamentosComponent {
       arrayDados.push(row)
     });
     ExportaGrid.exportarListagemParaXLS(colunaSelecionada, arrayDados, 'ListagemTickets.xls', 'Listagem de Tickets');
+  }
+
+  clickColumn(row: any, field: string) {
+    
+    if (field == 'qtdeOS') {
+      this._homeComponent.abrirTelaListagemOrdemServico(row.idTecnico, 'ordemServicoAcompanhamentoAgendamento', this.dtDataDe, this.dtDataAte);
+    }
+
+    if (field == 'agendamentos') {
+      this._alertService.message(AlertConst.TITLE_ATENCAO, "Essa tela ainda não foi desenvolvida!");
+    }
   }
 }

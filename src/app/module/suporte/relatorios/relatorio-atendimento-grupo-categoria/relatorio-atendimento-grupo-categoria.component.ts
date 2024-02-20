@@ -85,7 +85,6 @@ export class RelatorioAtendimentoGrupoCategoriaComponent {
       return;
     }
     this.idAgendamentos = agendamentos.join(",");
-    console.log(this.idAgendamentos);
   }
 
   gerarRelatorio() {

@@ -1855,14 +1855,7 @@ export class AlterarTicketComponent{
       let filtros = new Array();
       filtros.push(new Filtro(FiltroConst.MILESTONE_NAME, ticketForm.cmbMilestone))
 
-      console.log('filtro', filtros);
-
-
-
-
       let res = await this._projetoService.localizarMilestone(filtros);
-
-      console.log('res.', res.data.body);
 
 
       let projeto = Object.assign(new Projeto(), res.data.body);
@@ -1870,10 +1863,6 @@ export class AlterarTicketComponent{
 
       let sprintSelecionada: number = ticketForm.cmbSprint != null ? ticketForm.cmbSprint : null;
       let milestoneSelecionado: string = ticketForm.cmbMilestone;
-
-      console.log('this.dataAtual1 ', this.dataAtual);
-      console.log('projetoAtivo1 ', projetoAtivo);
-
 
 
       let sprintProjetoAtivoTicket: number = await this._ultilitarioService.getSprint(this.dataAtual,projetoAtivo);
@@ -1926,9 +1915,6 @@ export class AlterarTicketComponent{
       this.confirmaSalvar();
     } else if (!this.usuario.equipes[0].equipe.semProjeto) {
       this.projeto = Object.assign(new Projeto(), this.usuario.equipes[0].equipe.projetoAtivo);
-
-      console.log('this.dataAtual2 ', this.dataAtual);
-      console.log('projeto2 ', this.projeto);
 
       let sprintProjetoAtivoUsuario = await this._ultilitarioService.getSprint(this.dataAtual, this.projeto);
       let milestoneProjetoAtivoUsuario = this.projeto.milestoneAtivo;

@@ -94,8 +94,7 @@ export class RelatorioClientesUfMunicipiosComponent {
       ['cidade', cmbCidade],
       ['situacao', situacaoFinal]
     );
-    
-    console.log(urlRelatorio);
+  
     window.open(urlRelatorio, "_blank");
   }
 

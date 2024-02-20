@@ -16,11 +16,11 @@ export class DadosClienteService extends AmfAbstractService<ResponseAmf> {
     }
 
     listar(filtro: Filtro[]) {
-        return super.invoke('listar', filtro);
+        return super.invoke('listar', [filtro]);
     }
 
     listarDetalhe(filtro: Filtro[]) {
-        return super.invoke('listarDeatlhe', filtro);
+        return super.invoke('listarDetalhe', [filtro]);
     }
 
     listarUltimoLogin(filtro: Filtro[], maximo: number = 100) {
