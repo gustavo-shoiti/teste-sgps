@@ -1,0 +1,56 @@
+<app-modal-basic #modal [dialogClass]="'modal-md'" [title]="'Relatório de O.S.V.R.X Desenvolvimento'">
+    <div class="app-modal-header col row">
+        <div class="col">
+            <label class="col">Relatório de O.S.V.R.X Desenvolvimento</label>
+        </div>
+        <div class="col-auto align-content-end">
+            <button type="button" aria-hidden="true" class="col border-0"
+                style="width: 20px; background-color: transparent;" (click)="this.closed()">
+                <i class="icofont icofont-error"></i>
+            </button>
+        </div>
+    </div>
+    <div class="app-modal-body">
+        <div class="row col">
+            <div class="row col mt-3">
+                <label class="col-auto condensed-alinhado" style="text-align: end;">De:</label>
+                <input type="date" class="form-control form-control-sm condensed col" [(ngModel)]="dtDataDe">
+
+                <label class="col-auto condensed-alinhado" style="text-align: end;">Até:</label>
+                <input type="date" class="form-control form-control-sm condensed col" [(ngModel)]="dtDataAte">
+            </div>
+        </div>
+        <div class="row col">
+            <div class="row col mt-3">
+                <label class="col-md-3 col-form-label">Técnico V.R:</label>
+                <ng-select class="form-control-sm col-md-4 condensed-select" [(ngModel)]="tecnicos"
+                    [items]="_cmbTecnicos" bindLabel="label" bindValue="value"></ng-select>
+                <div class="col-md-1">
+                    <button type="button" class="btn btn-light btn-sm"><i
+                            class="icofont icofont-plus-circle" (click)="inserirTecnico()"></i></button>
+                </div>
+                <div class="col-md-4">
+                    <input type="text" class="form-control-sm ml-3" [(ngModel)]="tecnicosSelecionados"/>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-3">
+            <div class="col-md-6">
+                <label class="col-form-label">Técnico Desenvolvimento</label>
+            </div>
+            <div class="col-md-6">
+                <ng-select class="form-control form-control-sm condensed-select" [(ngModel)]="tecnicoDev"
+                    [items]="_cmbTecnicos" bindLabel="label" bindValue="value">
+                </ng-select>
+            </div>
+        </div>
+        <div class="app-modal-footer col">
+            <button class="btn btn-primary btn-sm col mt-4" type="button" (click)="this.gerarRelatorio()">
+                <span>
+                    <i class="icofont icofont-file-pdf"></i>
+                    <span class="text-center" style="margin-left: 5px;">Gerar Relatório</span>
+                </span>
+            </button>
+        </div>
+    </div>
+</app-modal-basic>

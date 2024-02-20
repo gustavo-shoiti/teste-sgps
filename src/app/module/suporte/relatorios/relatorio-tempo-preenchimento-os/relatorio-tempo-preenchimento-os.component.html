@@ -1,0 +1,99 @@
+<app-modal-basic #modal [dialogClass]="'modal-md'" [title]="'Relatório de Tempo de Preenchimento de O.S'">
+    <div class="app-modal-header col row">
+        <div class="col">
+            <label class="col">Relatório de Tempo de Preenchimento de O.S</label>
+        </div>
+        <div class="col-auto align-content-end">
+            <button type="button" aria-hidden="true" class="col border-0"
+                style="width: 20px; background-color: transparent;" (click)="this.closed()">
+                <i class="icofont icofont-error"></i>
+            </button>
+        </div>
+    </div>
+    <div class="app-modal-body">
+        <div class="row mt-2">
+            <div class="col-md-3">
+                <label class="col-form-label">Filtro:</label>
+            </div>
+            <div class="col-md-9">
+                <ng-select class="form-control form-control-sm condensed-select"
+                [(ngModel)]="cmbFiltro"
+                [items]="_cmbFiltro"
+                bindLabel="label"
+                bindValue="value"
+                value="departamento"
+                >
+                </ng-select>
+            </div>
+        </div>
+        <ng-template [ngIf]="cmbFiltro == 'departamento'">
+        <div class="row mt-2">
+            <div class="col-md-3">
+                <label class="col-form-label">Departamento:</label>
+            </div>
+            <div class="col-md-9">
+                <ng-select class="form-control form-control-sm condensed-select" [(ngModel)]="cmbDepartamento"
+                    [items]="_cmbDepartamento" bindLabel="label" bindValue="value" (ngModelChange)="this.carregarUsuarios()">
+                </ng-select>
+            </div>
+        </div>
+
+        <div class="row col mt-3">
+            <label class="col-auto condensed-alinhado" style="text-align: end;">De:</label>
+            <input type="date" class="form-control form-control-sm condensed col" [(ngModel)]="dtDataDe">
+
+            <label class="col-auto condensed-alinhado" style="text-align: end;">Até:</label>
+            <input type="date" class="form-control form-control-sm condensed col" [(ngModel)]="dtDataAte">
+        </div>
+        <div class="row mt-3">
+            <div class="col-md-12 row">
+                <Label class="col-auto condensed-alinhado">Filtro:</Label>
+                <input type="text" class="form-control form-control-sm condensed-alinhado col" [(ngModel)]="filtro"
+                    (ngModelChange)="filtrar()">
+            </div>
+        </div>
+        <div class="col mt-3" style="height: 40vh; overflow-y: auto;">
+            <div class="col mt-3" style="height: 35vh;">
+              <table class="table table-hover">
+                <thead>
+                  <tr>
+                    <th></th>
+                    <th>Descrição</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let row of _cmbUsuariosFiltrados; let i = index">
+                    <td> <input type="checkbox" [checked]="row.check" (change)="checkUsuario(row.value)"></td>
+                    <td>{{row.label}}</td>
+                  </tr>
+                  <tr *ngIf="_cmbUsuarios.length <= 0">
+                    <td colspan="2">Nenhum Registro Encontrado</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </ng-template>
+        <ng-template [ngIf]="cmbFiltro == 'ordemServico'">
+            <div class="row mt-3">
+                <div class="col-md-12 row">
+                    <label class="col-auto condensed-alinhado">Ordem  de Serviço:</label>
+                    <input type="text" class="form-control form-control-sm condensed-alinhado col" [(ngModel)]="ordemServicoTxt">
+                </div>
+            </div>
+        </ng-template>
+    </div>
+    <div class="app-modal-footer col">
+        <div class="row">
+            <div class="col">
+                <button class="btn btn-primary btn-sm condensed" type="button" (click)="this.gerarRelatorio()"
+                    title="Gerar Relatório PDF">
+                    <span>
+                        <i class="icofont icofont-file-pdf"></i>
+                        <span class="text-center" style="margin-left: 5px;">Gerar Relatório</span>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </div>
+</app-modal-basic>

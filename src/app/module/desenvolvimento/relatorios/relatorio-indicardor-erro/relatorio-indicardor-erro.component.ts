@@ -119,7 +119,7 @@ export class RelatorioIndicardorErroComponent implements OnInit {
   gerarRelatorio() {
     let equipe: Equipe = this.equipeObjeto.find(equipe => equipe.id == Number(this.equipeSelecionada)) || new Equipe;
 
-    let link: String = `/relatorio/RelatorioIndicadorErro.php?equipe=${equipe.descricao}&milestone=${this.projetoSelecionado}&sprint=${this.sprintSelecionada}`;
+    let link: String = `relatorio/RelatorioIndicadorErro.php?equipe=${equipe.descricao}&milestone=${this.projetoSelecionado}&sprint=${this.sprintSelecionada}`;
     let relatorioS = environment.urlHost + link;
     window.open(relatorioS, "_blank");
   }

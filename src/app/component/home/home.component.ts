@@ -39,6 +39,7 @@ import { ControleVisitasComponent } from 'src/app/module/suporte/controle-visita
 import { ModulosProdutoComponent } from 'src/app/module/ordem-servico/cadastro-tabelas/modulos-produto/modulos-produto.component';
 import { ListagemTicketNaoTestadosComponent } from 'src/app/module/desenvolvimento/ticket/listagem-ticket-nao-testados/listagem-ticket-nao-testados.component';
 import { AlterarMensagemRevisaoComponent } from 'src/app/module/desenvolvimento/ticket/alterar-mensagem-revisao/alterar-mensagem-revisao.component';
+import { RelatoriosSuporteComponent } from 'src/app/module/suporte/relatorios/relatorios-suporte.component';
 import { AgendarTecnicoComponent } from 'src/app/module/suporte/agendamento/agendar-tecnico/agendar-tecnico.component';
 import { NovaOrdemServicoComponent } from 'src/app/module/ordem-servico/nova-ordem-servico/nova-ordem-servico.component';
 import { AgendamentosRapidosComponent } from 'src/app/module/geral/usuarios/agendamentos-rapidos/agendamentos-rapidos.component';
@@ -81,9 +82,11 @@ export class HomeComponent {
   @ViewChild('modulosProduto', {static: false}) modulosProduto!: ModulosProdutoComponent;
   @ViewChild('listagemTicketNaoTestado', {static: false}) listagemTicketNaoTestado!: ListagemTicketNaoTestadosComponent
   @ViewChild('alterarMensagemRevisao', {static: false}) alterarMensagemRevisao!: AlterarMensagemRevisaoComponent
+  @ViewChild('relatorioSuporte', {static: false}) relatorioSuporte!: RelatoriosSuporteComponent 
   @ViewChild('agendamentoTecnico', {static: false}) agendamentoTecnico!: AgendarTecnicoComponent;
   @ViewChild('novaOrdemServico', {static: false}) novaOrdemServico!: NovaOrdemServicoComponent;
   @ViewChild('agendamentosRapidos', {static: false}) agendamentosRapidos!: AgendamentosRapidosComponent;
+
   public consideraMonitorOperacoes: boolean = false;
   usuario = new Usuario;
   parametro: Parametro[] = [];
@@ -166,6 +169,7 @@ export class HomeComponent {
           this.listagemOrdemServico.status = "null or suptec.codsit is not null";
           this.listagemOrdemServico.cmbFiltrarPor1 = FiltroConst.ORDEM_SERVICO_CODIGO_TECNICO;
           this.listagemOrdemServico.filtroPrimeiroTecnico = true;
+          this.listagemOrdemServico.listar();
           break;
         case "atendimentosDeHoje":
           this.listagemOrdemServico.status = "null or suptec.codsit is not null";

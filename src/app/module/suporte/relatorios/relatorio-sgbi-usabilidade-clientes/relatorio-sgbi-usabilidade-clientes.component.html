@@ -1,0 +1,70 @@
+<app-card *ngIf="visible" [dialogClass]="'w-75'">
+    <div class="app-card-header col row">
+        <div class="col">
+            <label class="col">Usabilidade dos Clientes SGBI</label>
+        </div>
+        <div class="col-auto align-content-end">
+            <button type="button" aria-hidden="true" class="col border-0"
+                style="width: 20px; background-color: transparent;" (click)="onClose()">
+                <i class="icofont icofont-error"></i>
+            </button>
+        </div>
+    </div>
+    <div class="app-card-body">
+        <div class="row">
+            <div class="col-md-11 mt-3">
+                <h3 class="text-center">Usabilidade dos Clientes SGBI</h3>
+            </div>
+        </div>
+        <div class="row mt-2">
+            <div class="col-auto">
+                <label class="col-form-label">Departamento:</label>
+            </div>
+            <div class="col-md-2">
+                <ng-select class="form-control form-control-sm condensed-select" bindLabel="label"
+                    bindValue="value"></ng-select>
+            </div>
+            <div class="col-md-2">
+                <div class="d-flex align-items-center">
+                    <label class="col-auto condensed-alinhado" style="text-align: end;" >De:</label>
+                    <input type="date" class="form-control form-control-sm condensed col" [(ngModel)]="dtDataDe">
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="d-flex align-items-center">
+                    <label class="col-auto condensed-alinhado" style="text-align: end;">Até:</label>
+                    <input type="date" class="form-control form-control-sm condensed col" [(ngModel)]="dtDataAte">
+                </div>
+            </div>
+            <div class="col-md-2">
+                <button type="button" class="condensed btn btn-primary col" (click)="datasEntreInicioEFim()"><i class="icofont icofont-search"></i>
+                    Pesquisar</button>
+            </div>
+            <div class="col-auto">
+                <p>Qtd registros:</p>
+            </div>
+        </div>
+        <div class="col mt-3" style="height: 40vh; overflow-y: auto;">
+            <div class="col mt-3" style="height: 35vh;">
+              <table class="table table-hover table-ligh">
+                <thead>
+                <td style="font-weight: bold;">Clientes</td>
+                <td *ngFor="let row of datas" style="font-weight: bold; padding-left: 20px; text-align: center;">{{row}}</td>
+                <td>Total</td>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let row of _gdDadosCliente; let i = index">
+                        <td>{{row["cliente"]}}</td>
+                        <ng-container *ngFor="let coluna of datas">
+                            <td style="max-width: 500px; text-overflow: ellipsis; white-space: nowrap; overflow: hidden;">{{+row[coluna] || 0}}</td>
+                        </ng-container>
+                        <td>{{somaValores(row)}}</td>
+                    </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        <div class="app-card-footer">
+        </div>
+    </div>
+</app-card>

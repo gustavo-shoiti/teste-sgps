@@ -23,4 +23,7 @@ export class TabVenService extends AmfAbstractService<ResponseAmf> {
     return super.invoke('listarAtivo', [filtros]);
   }
 
+  listarTecnicosCliente(filtro: Filtro[]) {
+    return super.invoke('listarTecnicosCliente', [filtro]);
+  }
 }

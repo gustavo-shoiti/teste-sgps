@@ -149,11 +149,11 @@ export class RelatorioApontamentoHorasEquipeComponent implements OnInit {
     }
 
     if (equipe.semProjeto == true) {
-      let link: String = `/relatorio/RelatorioApontamentoHoraEquipeSemProjeto.php?equipe=${this.equipeSelecionada.toString()}&dtinicio=${dataDe.toString()}&dtfim=${dataAte.toString()}`;
+      let link: String = `relatorio/RelatorioApontamentoHoraEquipeSemProjeto.php?equipe=${this.equipeSelecionada.toString()}&dtinicio=${dataDe.toString()}&dtfim=${dataAte.toString()}`;
       let relatorioN = environment.urlHost + link;
       window.open(relatorioN, "_blank");
     } else {
-      let link: String = `/relatorio/RelatorioApontamentoHoraEquipe.php?equipe=${this.equipeSelecionada.toString()}&projeto=${this.projetoSelecionado}&sprint=${this.sprintSelecionada}`;
+      let link: String = `relatorio/RelatorioApontamentoHoraEquipe.php?equipe=${this.equipeSelecionada.toString()}&projeto=${this.projetoSelecionado}&sprint=${this.sprintSelecionada}`;
       let relatorioS = environment.urlHost + link;
       window.open(relatorioS, "_blank");
     }

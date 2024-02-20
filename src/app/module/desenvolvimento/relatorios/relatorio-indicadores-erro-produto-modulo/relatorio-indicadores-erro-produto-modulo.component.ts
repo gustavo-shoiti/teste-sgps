@@ -148,7 +148,7 @@ export class RelatorioIndicadoresErroProdutoModuloComponent{
       }
     });
 
-    let link: String = `/relatorio/RelatorioIndicadoresErroProdutoModulo.php?produto=${produtoTmp.toString()}&dataDe=${dataDe.toString()}&dataAte=${dataAte.toString()}`;
+    let link: String = `relatorio/RelatorioIndicadoresErroProdutoModulo.php?produto=${produtoTmp.toString()}&dataDe=${dataDe.toString()}&dataAte=${dataAte.toString()}`;
     let relatorioS = environment.urlHost + link;
     window.open(relatorioS, "_blank");
   }

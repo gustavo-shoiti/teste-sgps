@@ -1,0 +1,64 @@
+<app-modal-basic #modal [dialogClass]="'modal-md'" [title]="'Relatório Resumo Geral'">
+    <div class="app-modal-header col row">
+      <div class="col">
+        <label class="col">Relatório Resumo Geral</label>
+      </div>
+      <div class="col-auto align-content-end">
+        <button type="button" aria-hidden="true" class="col border-0" style="width: 20px; background-color: transparent;"
+          (click)="this.closed()">
+          <i class="icofont icofont-error"></i>
+        </button>
+      </div>
+    </div>
+    <div class="app-modal-body">
+        <div class="row mt-2">
+            <div class="col-md-2">
+                <label class="col-form-label">Mês:</label>
+            </div>
+            <div class="col-md-10">
+                <ng-select class="form-control form-control-sm condensed-select" [items]="_cmbMes" bindLabel="texto" bindValue="value" [(ngModel)]="cmbMes">
+                </ng-select>
+            </div>
+        </div>
+        <div class="row mt-2">
+            <div class="col-md-2">
+                <label class="col-form-label">Ano:</label>
+            </div>
+            <div class="col-md-10">
+                <ng-select class="form-control form-control-sm condensed-select" [items]="_cmbAno" [(ngModel)]="cmbAno">
+                </ng-select>
+            </div>
+        </div>
+        <div class="row mt-2">
+            <div class="col-md-3">
+                <label class="col-form-label">Departamento:</label>
+            </div>
+            <div class="col-md-9">
+                <ng-select class="form-control form-control-sm condensed-select" [items]="_cmbDepartamentos" [(ngModel)]="cmbDepartamento">
+                </ng-select>
+            </div>
+        </div>
+    </div>
+    <div class="app-modal-footer col">
+      <div class="row">
+        <div class="col">
+          <button class="btn btn-primary btn-sm condensed" type="button" (click)="this.gerarRelatorio('pdf')"
+            title="Gerar Relatório PDF">
+            <span>
+              <i class="icofont icofont-file-pdf"></i>
+              <span class="text-center" style="margin-left: 5px;">Gerar Relatório</span>
+            </span>
+          </button>
+        </div>
+        <div class="col">
+          <button class="btn btn-success btn-sm condensed" type="button" (click)="this.gerarRelatorio('xlm')"
+            title="Gerar Relatório XLS">
+            <span>
+              <i class="icofont icofont-file-excel"></i>
+              <span class="text-center" style="margin-left: 5px;">Gerar Relatório</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </app-modal-basic>
