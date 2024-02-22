@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { CookieService } from 'ngx-cookie-service';
 import { HomeComponent } from 'src/app/component/home/home.component';
 import { TokenCookieService } from 'src/app/cookie/token-cookie.service';
@@ -15,6 +15,44 @@ import { UsuarioStorageService } from 'src/app/storage/web/usuario-storage.servi
 })
 
 export class MenuComponent {
+
+  MENU: any[] = []
+
+  MENUITEMCV: any[] = [
+    {
+      state: "suporte",
+      name: "Suporte",
+      type: "sub",
+      icon: "icofont icofont-chart-histogram",
+      children: [
+        {
+          state: "controle-visita",
+          short_label: "C",
+          name: "Controle de visita",
+          type: "sub",
+          children: [
+            {
+              state: "novo-controle-visita",
+              name: "Novo Controle de Visita",
+              type: "link",
+              permission: {
+                rotina: "ControleDeVisita",
+                item: "inserir",
+              },
+            },
+          ],
+          permission: {
+            rotina: "",
+            item: "",
+          },
+        },
+      ],
+      permission: {
+        rotina: "",
+        item: "",
+      },
+    },
+  ];
 
   MENUITEMS: any[] = [
     {
@@ -532,6 +570,7 @@ export class MenuComponent {
   permissoes = new Array<UsuarioPermissao>();
 
   _cad = new CardComponent;
+  isMobile: any;
 
   constructor(private home: HomeComponent,
     private authService: AuthService,
@@ -540,14 +579,25 @@ export class MenuComponent {
     this._tokenCookie = new TokenCookieService(this._cookieService);
     this.usuario = usuarioStorageService.get();
     this.permissoes = this.usuarioStorageService.get().permissoes;
-    this.getPermissao();
+    this.onResize("")     
+  }
+  @HostListener('window:resize', ['$event'])
+  onResize(event: any) {
+    this.isMobile = window.innerWidth < 768;
+    this.getPermissao();    
   }
 
   getMenu(): any[] {
+    if(this.isMobile){
+      return this.MENUITEMCV;
+    }
     return this.MENUITEMS;
   }
 
   getIndexItemMenu(comp: any) {
+    if(this.isMobile){
+      return this.MENUITEMCV.indexOf(comp);
+    }
     return this.MENUITEMS.indexOf(comp);
   }
 
@@ -666,7 +716,7 @@ export class MenuComponent {
   }
 
   async getPermissao() {
-    const MENUITEMSPermissao: any[] = JSON.parse(JSON.stringify(this.MENUITEMS));
+    const MENUITEMSPermissao: any[] = this.isMobile ? JSON.parse(JSON.stringify(this.MENUITEMCV)): JSON.parse(JSON.stringify(this.MENUITEMS));    
     MENUITEMSPermissao.forEach((menu, i) => {
       if (menu.children) {
         menu.children.forEach((submenu: any, j: number) => {
@@ -687,7 +737,7 @@ export class MenuComponent {
 
       }
     });
-    this.MENUITEMS = MENUITEMSPermissao
+    this.MENU = MENUITEMSPermissao
   }
 
   validaMenu(rotina: string, item: string) {
