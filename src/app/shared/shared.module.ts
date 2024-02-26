@@ -90,6 +90,7 @@ import { ModalDiasComponent } from '../module/suporte/agendamento/modal-dias/mod
 import { NovaOrdemServicoComponent } from '../module/ordem-servico/nova-ordem-servico/nova-ordem-servico.component';
 import { PipesModule } from '../component/pipes/pipes.module';
 import { AgendamentosRapidosComponent } from '../module/geral/usuarios/agendamentos-rapidos/agendamentos-rapidos.component';
+import { AgendamentoApontamentoRapidoAtalhosComponent } from '../component/agendamento-apontamento-rapido-atalhos/agendamento-apontamento-rapido-atalhos.component';
 
 
 @NgModule({
@@ -175,7 +176,8 @@ import { AgendamentosRapidosComponent } from '../module/geral/usuarios/agendamen
     ModalAgendamentoTecnicoComponent,
     ModalDiasComponent,
     NovaOrdemServicoComponent,
-    AgendamentosRapidosComponent
+    AgendamentosRapidosComponent,
+    AgendamentoApontamentoRapidoAtalhosComponent
   ],
   imports: [
     CommonModule,
