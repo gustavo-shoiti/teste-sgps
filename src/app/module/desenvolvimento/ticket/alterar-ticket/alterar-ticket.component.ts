@@ -1024,7 +1024,7 @@ export class AlterarTicketComponent{
     try {
       filtros.push(new Filtro(FiltroConst.REVISION_MESSAGE, this.codOrd.toString()));
       let res = await this._revisionService.listar(filtros);
-      this.revisoes = Object.assign(new String, res.data.body);
+      this.revisoes = res.data.body
 
     } catch (e: any) {
       console.error(e);
