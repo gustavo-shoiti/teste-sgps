@@ -49,7 +49,7 @@ export class TelaCadastroQuestionarioDeAlteracaoDeOutraEquipeComponent {
 		this.perguntaDaQuestao_02();
   }
 
-  perguntaDaQuestao_01(): void {
+  perguntaDaQuestao_01() {
     this.questao01 = "1) Onde alteração/correção foi implementada?";
   }
 
@@ -205,9 +205,10 @@ export class TelaCadastroQuestionarioDeAlteracaoDeOutraEquipeComponent {
       mensagemComentarioQuestao02 += QuestionarioDeAlteracaoDeOutraEquipe.HARBOUR + " - ";
     }
 
-    mensagemComentarioQuestao02 += this.cmbExistencia;
+    mensagemComentarioQuestao02 += this.cmbExistencia == 'S' ? "Existe" :  "Não Existe";
     if (this.cmbExistencia == QuestionarioDeAlteracaoDeOutraEquipe.EXISTENTE) {
-      mensagemComentarioQuestao02 += " - " + this.cmbImplementacao;
+      let implementado = this._cbImplementacao.find(i => i.value == this.cmbImplementacao)
+      mensagemComentarioQuestao02 += " - " + implementado?.label;
       if (this.txtObservacao != "") {
         mensagemComentarioQuestao02 += " - " + this.txtObservacao;
       }

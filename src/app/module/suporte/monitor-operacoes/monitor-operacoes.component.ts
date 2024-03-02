@@ -41,7 +41,6 @@ export class MonitorOperacoesComponent implements OnInit {
 
   _especialidade = new Array();
   _departamentos = new Array();
-  _cmbDepartamentos = new Array();
   _gdAtendimentos = new Array();
   _gdAgendamentos = new Array();
 
@@ -58,7 +57,7 @@ export class MonitorOperacoesComponent implements OnInit {
   ckAtualizaMonitor: boolean = false;
 
   intervalo: any;
-  cmbDepartamentos: string = "";
+  cmbDepartamentos: any = "";
   title = "Monitor de Operações Suporte Técnico";
 
   time = new Date();
@@ -113,9 +112,10 @@ export class MonitorOperacoesComponent implements OnInit {
 
   private async listarEspecialidade() {
     try {
-      let res = await this._especialidadeTecnicoService.listar(new Array());
+      let res = await this._especialidadeTecnicoService.listar([]);
+
       if (AmfUtil.validarResponse(res)) {
-        this._especialidade = Object.assign(new Array(), res.data.boldy);
+        this._especialidade = Object.assign(new Array(), res.data.body);
       }
       this.listarDepartamentos();
     } catch (error: any) {
@@ -129,10 +129,14 @@ export class MonitorOperacoesComponent implements OnInit {
       let res = await this._departamentoService.listar(new Array());
       if (AmfUtil.validarResponse(res)) {
         let departamentos = new Array();
-        departamentos.push({
+        let todos = {
+          tipo: "",
           id: 0,
           nome: "Todos"
-        });
+        };
+
+        departamentos.push(todos);
+        this.cmbDepartamentos = todos;
 
         res.data.body.forEach((departamento: Departamento) => {
           departamentos.push({
@@ -151,10 +155,6 @@ export class MonitorOperacoesComponent implements OnInit {
         }
         this._departamentos = departamentos;
 
-        this._cmbDepartamentos = this._departamentos.map(
-          departamento => new Option(`${departamento.id} - ${departamento.nome}`, departamento.id)
-        );
-        this.cmbDepartamentos = String(0);
       }
     } catch (error: any) {
       console.error(error);
@@ -223,16 +223,15 @@ export class MonitorOperacoesComponent implements OnInit {
       let filtroGeral = new Filtro;
 
       if (!this.monitorOperacaoListarOutros) {
-        filtroGeral = new Filtro(FiltroConst.MONITOR_OPERACOES_USUARIO_LOGADO, String(this.usuario.id));
+        filtroGeral = new Filtro(FiltroConst.MONITOR_OPERACOES_USUARIO_LOGADO, this.usuario.id.toString());
         filtros.push(filtroGeral);
       }
-      let departamento = this._departamentos.find(depart => depart.id.toString() == this.cmbDepartamentos);
 
-      if (Number(this.cmbDepartamentos) > 0) {
-        if (departamento.tipo == "D") {
-          filtroGeral = new Filtro(FiltroConst.MONITOR_OPERACOES_ID_DEPARTAMENTO, departamento.id);
-        } else if (departamento.tipo == "E") {
-          filtroGeral = new Filtro(FiltroConst.MONITOR_OPERACOES_USUARIO_ESPECIALIDADE, departamento.id);
+      if (this.cmbDepartamentos && this.cmbDepartamentos.id > 0) {
+        if (this.cmbDepartamentos.tipo == "D") {
+          filtroGeral = new Filtro(FiltroConst.MONITOR_OPERACOES_ID_DEPARTAMENTO, this.cmbDepartamentos.id);
+        } else if (this.cmbDepartamentos.tipo == "E") {
+          filtroGeral = new Filtro(FiltroConst.MONITOR_OPERACOES_USUARIO_ESPECIALIDADE, this.cmbDepartamentos.id);
         }
         filtros.push(filtroGeral);
       }
@@ -262,13 +261,11 @@ export class MonitorOperacoesComponent implements OnInit {
         filtros.push(filtroGeral)
       }
 
-      let departamento = this._departamentos.find(depart => depart.id.toString() == this.cmbDepartamentos);
-
-      if (this.cmbDepartamentos != "") {
-        if (departamento.tipo == "D") {
-          filtroGeral = new Filtro(FiltroConst.MONITOR_OPERACOES_ID_DEPARTAMENTO, departamento.id);
-        } else if (departamento.tipo == "E") {
-          filtroGeral = new Filtro(FiltroConst.MONITOR_OPERACOES_USUARIO_ESPECIALIDADE, departamento.id);
+      if (this.cmbDepartamentos && this.cmbDepartamentos.tipo != "") {
+        if (this.cmbDepartamentos.tipo == "D") {
+          filtroGeral = new Filtro(FiltroConst.MONITOR_OPERACOES_ID_DEPARTAMENTO, this.cmbDepartamentos.id);
+        } else if (this.cmbDepartamentos.tipo == "E") {
+          filtroGeral = new Filtro(FiltroConst.MONITOR_OPERACOES_USUARIO_ESPECIALIDADE, this.cmbDepartamentos.id);
         }
         filtros.push(filtroGeral);
       }
@@ -318,10 +315,6 @@ export class MonitorOperacoesComponent implements OnInit {
       }
     }
     this.fazendoChamada = false;
-  }
-
-  onClickAgendamento(agendamento: any) {
-
   }
 
   formatarLabel(texto: String) {

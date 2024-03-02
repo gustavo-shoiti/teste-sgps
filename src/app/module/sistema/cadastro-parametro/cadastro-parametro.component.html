@@ -6,7 +6,7 @@
     <div class="col-auto align-content-end">
       <button type="button" aria-hidden="true" class="col border-0" style="width: 20px; background-color: transparent;"
         (click)="closed()">
-        <span class="btn-close" aria-label="Close"></span>
+        <i class="icofont icofont-error"></i>
       </button>
     </div>
   </div>
@@ -396,6 +396,9 @@
     </div>
   </div>
   <div class="app-card-footer row col justify-content-end">
+    <div class="col-6">
+      <small class="text-primary col">Insira valor zero (0) para não validar o tempo do parâmetro</small>
+    </div>
     <div class="col-6 row ">
       <button type="button" class="btn btn-success condensed-alinhado col" (click)="salvar()"
         [disabled]="this.formularioTreinamento.invalid || this.formularioGeral.invalid || this.formularioMonitor.invalid || !this.validaFormularioEmpresaParceira()">

@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { FiltroConst } from 'src/app/const/filtro-const';
 import { NotificationConst } from 'src/app/const/notification-const';
@@ -24,10 +24,10 @@ import { Protec } from 'src/app/model/sgps/protec';
 import { TipoAtendimento } from 'src/app/const/tipo-atendimento';
 import { ProjetoUtil } from 'src/app/util/projeto-util';
 import { TelaListagemAbrirOsProjetoComponent } from './tela-listagem-abrir-os-projeto/tela-listagem-abrir-os-projeto.component';
-import { Router } from '@angular/router';
 import { ModalBasicComponent } from 'src/app/shared/modal-basic/modal-basic.component';
 import { AlertConst } from 'src/app/const/alert-const';
 import { AmfUtil } from 'src/app/util/amf-util';
+import { StringUtil } from 'src/app/util/string-util';
 
 @Component({
   selector: 'app-tela-filtro-abrir-os-projeto',
@@ -36,14 +36,12 @@ import { AmfUtil } from 'src/app/util/amf-util';
 })
 export class TelaFiltroAbrirOsProjetoComponent {
   @ViewChild('modal') modal!: ModalBasicComponent;
-  // @ViewChild('modalTelaAbririOSProjeto') modalTelaAbririOSProjeto: ModalTelaListagemAbrirOsProjetoComponent;
-  @ViewChild('telaListagemAbrirOsProjeto', {static: false}) telaListagemAbrirOsProjeto!: TelaListagemAbrirOsProjetoComponent;
+  @ViewChild('telaListagemAbrirOsProjeto', { static: false }) telaListagemAbrirOsProjeto!: TelaListagemAbrirOsProjetoComponent;
   formulario!: FormGroup;
 
-  private FORMATO_DATA_YYYYMMDD_BARRA: String = "YYYY/MM/DD";
-  private FORMATO_DATA_DDMMYY_BARRA: String = "DD/MM/YY";
-  private FORMATO_DATA_DDMMYYYY_BARRA: String = "DD/MM/YYYY";
-  private FORMATO_DATA_YYYYMMDD: String = "YYYYMMDD";
+  private FORMATO_DATA_YYYYMMDD_BARRA: string = "YYYY/MM/DD";
+  private FORMATO_DATA_DDMMYYYY_BARRA: string = "DD/MM/YYYY";
+  private FORMATO_DATA_YYYYMMDD: string = "YYYYMMDD";
 
   titulo = 'Selecione o Apontamento';
 
@@ -73,7 +71,7 @@ export class TelaFiltroAbrirOsProjetoComponent {
     private _alertService: AlertService,
     private _ticketService: TicketService,
     private _equipeService: EquipeService,
-    private _feriadoService: FeriadoService) {}
+    private _feriadoService: FeriadoService) { }
 
   open() {
     this.usuario = this._usuarioStorage.get();
@@ -91,23 +89,18 @@ export class TelaFiltroAbrirOsProjetoComponent {
     for (let equipe of this.equipes) {
       equipeUsuario.push(equipe);
     }
-
     this.selectEquipes = equipeUsuario.map(
-      (equipe: any) => ({'label':equipe.equipe.descricao, 'value':equipe.equipe.id})
+      (equipe: any) => ({ 'label': equipe.equipe.descricao, 'value': equipe.equipe.id })
     );
-
     this.selectedEquipe = equipeUsuario[0].equipe.id.toString();
-
-    this.cmbEquipe_changeHandler();
+    this.cmbEquipeChange();
   }
 
-  cmbEquipe_changeHandler() {
+  cmbEquipeChange() {
     if (this.selectedEquipe == null) {
       return;
     }
-
     let equipe = this.equipes.find(equipe => equipe.equipe.id == Number(this.selectedEquipe)) || new UsuarioEquipe();
-
     if (equipe.equipe.id != 0) {
       this.carregarProjetosEquipe();
     }
@@ -116,7 +109,6 @@ export class TelaFiltroAbrirOsProjetoComponent {
   private async carregarProjetosEquipe() {
     let filtros: Filtro[] = [];
     let filtro: Filtro;
-
     filtro = new Filtro(FiltroConst.PROJETO_ID_EQUIPE, this.selectedEquipe);
     filtros.push(filtro);
 
@@ -124,11 +116,11 @@ export class TelaFiltroAbrirOsProjetoComponent {
     this.projetos = res.data.body;
 
     this.projetosOptions = res.data.body.map(
-      (milestone: any) => ({'label':milestone.milestoneAtivo, 'value':milestone.id})
+      (milestone: any) => ({ 'label': milestone.milestoneAtivo, 'value': milestone.id })
     );
   }
 
-  async cmbProjeto_changeHandler() {
+  async cmbProjetoChange() {
     this.listarFeriados();
     try {
       let res = await this._equipeService.localizar(Number(this.selectedEquipe));
@@ -145,11 +137,8 @@ export class TelaFiltroAbrirOsProjetoComponent {
 
   private async listarFeriados() {
     try {
-
       let projeto = this.projetos.find(projeto => projeto.id == Number(this.selectedProjeto)) || new Projeto();
-
       let res = await this._feriadoService.listarParaApontamento(projeto.dtInicioProj, projeto.dtFimProj);
-
       this.feriados = res.data.body;
     } catch (e: any) {
       console.error(e);
@@ -158,17 +147,14 @@ export class TelaFiltroAbrirOsProjetoComponent {
   }
 
   validarCampos() {
-
     if (!this.selectedEquipe) {
       this._notificationService.warning(NotificationConst.TITLE_WARNING, `Existe campos invalidos`);
       return;
     }
-
     if (!this.selectedProjeto) {
       this._notificationService.warning(NotificationConst.TITLE_WARNING, `Existe campos invalidos`);
       return;
     }
-
     this.visualizarOS();
   }
 
@@ -188,15 +174,11 @@ export class TelaFiltroAbrirOsProjetoComponent {
     let arrayAuditoriaGQA = new Array();
     let arrayGeracaoBaseline = new Array();
     let arrayAlteracaoTicket = new Array();
-
-
-    console.log('this.projeto.dtInicioProj ', this.projeto.dtInicioProj);
-
     let dataInicial: Date = new Date(this.projeto.dtInicioProj);
     let dataFinal: Date = new Date(this.projeto.dtFimProj);
 
     let diaBaseline: number = FunctionsUtil.retornarDiaSemanaNumero(this.projeto.diaBaseline);
-    let baselinePlanejamento: String;
+    let baselinePlanejamento: string;
     let datasBaseline = new Array;
     let datasBaselineNaoRepetidas = new Array();
     let diaAuditoriaGC: number = FunctionsUtil.retornarDiaSemanaNumero(this.projeto.diaAuditoriaGC);
@@ -208,24 +190,17 @@ export class TelaFiltroAbrirOsProjetoComponent {
     let diaReview: number = FunctionsUtil.retornarDiaSemanaNumero(this.projeto.diaReview);
     let diaSp1: number = FunctionsUtil.retornarDiaSemanaNumero(this.projeto.diaSp1);
 
-    //Procura a Baseline de Planejamento.
     while (dataInicial.getDay() != diaBaseline) {
       dataInicial.setDate(dataInicial.getDate() - 1);
     }
     if (this.isFeriado(dataInicial)) {
       dataInicial.setDate(dataInicial.getDate() - 1);
     }
-
-    console.log('dataInicial ', dataInicial);
-
-
     baselinePlanejamento = DateField.dateToString(new Date(dataInicial), this.FORMATO_DATA_YYYYMMDD) + "BP";
 
     //Volta a dataInicial do projeto.
     console.log('this.projeto.dtInicioProj ', this.projeto.dtInicioProj);
-
     dataInicial = new Date(this.projeto.dtInicioProj);
-
     let qtdeDiasEntreBaseline: number = 1;
 
     if (this.projeto.qtdeBaseline == 1) {
@@ -233,25 +208,22 @@ export class TelaFiltroAbrirOsProjetoComponent {
     } else if (this.projeto.qtdeBaseline == 2) {
       qtdeDiasEntreBaseline = 7;
     }
-
-    //Pula pra semana da primeira Baseline.
     dataInicial.setDate(dataInicial.getDate() + qtdeDiasEntreBaseline);
-
-    //Procura todas as Baselines
-    while (FunctionsUtil.diasDeDiferenca(new Date(dataInicial), new Date(dataFinal)) >= 0) {
+    while (FunctionsUtil.diasDeDiferenca(dataInicial, dataFinal) >= 0) {
+      let dateCopy = new Date(dataInicial)
       if (dataInicial.getDay() == diaBaseline) {
-        datasBaseline.push(dataInicial);
+        datasBaseline.push(dateCopy);
 
         if (this.projeto.qtdeBaseline == 2) {
-          datasBaseline.push(dataInicial);
-          datasBaselineNaoRepetidas.push(dataInicial);
+          datasBaseline.push(dateCopy);
+          datasBaselineNaoRepetidas.push(dateCopy);
         } else if (this.projeto.qtdeBaseline == 1) {
-          datasBaseline.push(dataInicial);
-          datasBaseline.push(dataInicial);
-          datasBaseline.push(dataInicial);
-          datasBaselineNaoRepetidas.push(dataInicial);
+          datasBaseline.push(dateCopy);
+          datasBaseline.push(dateCopy);
+          datasBaseline.push(dateCopy);
+          datasBaselineNaoRepetidas.push(dateCopy);
         } else {
-          datasBaselineNaoRepetidas.push(dataInicial);
+          datasBaselineNaoRepetidas.push(dateCopy);
         }
         dataInicial.setDate(dataInicial.getDate() + qtdeDiasEntreBaseline);
       }
@@ -264,12 +236,11 @@ export class TelaFiltroAbrirOsProjetoComponent {
     for (let d: number = 0; d < datasBaselineNaoRepetidas.length; d++) {
       let dataBaseline: Date = datasBaselineNaoRepetidas[d];
       if (dataBaseline.getDay() == diaGeracaoBaseline) {
-        let dataBaselineAux: String = DateField.dateToString(new Date(dataBaseline), this.FORMATO_DATA_DDMMYYYY_BARRA)?? ""
+        let dataBaselineAux: string = DateField.dateToString(new Date(dataBaseline), this.FORMATO_DATA_DDMMYYYY_BARRA)?? ""
         if (this.isFeriado(dataBaseline)) {
           dataBaseline.setDate(dataBaseline.getDate() - 1);
         }
-        let baselineAtualAux: String = DateField.dateToString(new Date(dataBaseline), this.FORMATO_DATA_YYYYMMDD)?? ""
-
+        let baselineAtualAux: string = DateField.dateToString(new Date(dataBaseline), this.FORMATO_DATA_YYYYMMDD)?? ""
         if (this.projeto.qtdeBaseline == 1) {
           baselineAtualAux += "BE";
         } else if (this.projeto.qtdeBaseline == 2) {
@@ -278,22 +249,17 @@ export class TelaFiltroAbrirOsProjetoComponent {
           baselineAtualAux += "B" + (d + 1);
         }
 
-        console.log('baselineAtualAux ', baselineAtualAux);
-
-
-        arrayGeracaoBaseline.push(this.criarOrdemServico(SprintAtual, FunctionsUtil.removeAcentos("GERACAO DE BASELINE - " + this.projeto.milestoneAtivo + " - BASELINE " + baselineAtualAux + " - "), dataBaselineAux.toString(), dataBaselineAux));
+        arrayGeracaoBaseline.push(this.criarOrdemServico(SprintAtual, FunctionsUtil.removeAcentos("GERACAO BASELINE-" + this.projeto.milestoneAtivo + " - BASELINE " + baselineAtualAux + " - "), dataBaselineAux.toString(), dataBaselineAux));
         baselinesCriadas = true;
       }
     }
-    console.log('this.projeto.dtInicioProj ', this.projeto.dtInicioProj);
 
     dataInicial = new Date(this.projeto.dtInicioProj);
+
     let dataAtual: string = "";
     let dataBaselineString: string = "";
-
     let baselineAtual: string = "";
     let baselineAnterior: string = "";
-
     let numeroBaseline: string = "";
     let numeroBaselineAnterior: string = "";
 
@@ -302,16 +268,10 @@ export class TelaFiltroAbrirOsProjetoComponent {
 
     let ordemServico: OrdemServico;
 
-    while (FunctionsUtil.diasDeDiferenca(new Date(dataInicial), new Date(dataFinal)) >= 0) {
-      //o -1 é para representar os indices do array de baselines... (0, 1, 2 e 3)
+    while (FunctionsUtil.diasDeDiferenca(dataInicial, dataFinal) >= 0) {
       sprint = Number(ProjetoUtil.getSprint(dataInicial, this.projeto)) - 1;
-
-      console.log('datasBaseline[sprint] ', datasBaseline[sprint]);
-      console.log('dataInicial ', dataInicial);
-
-
-      dataBaselineString = DateField.dateToString(datasBaseline[sprint], this.FORMATO_DATA_DDMMYY_BARRA);
-      dataAtual = DateField.dateToString(new Date(dataInicial), this.FORMATO_DATA_DDMMYY_BARRA)?? ""
+      dataBaselineString = DateField.dateToString(datasBaseline[sprint], this.FORMATO_DATA_DDMMYYYY_BARRA);
+      dataAtual = DateField.dateToString(new Date(dataInicial), this.FORMATO_DATA_DDMMYYYY_BARRA)?? ""
 
       if (this.projeto.qtdeBaseline == 1) {
         numeroBaseline = "BE";
@@ -323,144 +283,101 @@ export class TelaFiltroAbrirOsProjetoComponent {
         numeroBaseline = "B" + (sprint + 1);
         numeroBaselineAnterior = "B" + sprint;
       }
-
       SprintAtual = sprint + 1;
       SprintAnterior = sprint;
       let dataBaselineAtual: Date = datasBaseline[sprint];
-
       let dataBaselineAnterior: Date = datasBaseline[sprint];
-
       if (this.isFeriado(dataBaselineAtual)) {
         dataInicial.setDate(dataInicial.getDate() - 1);
       }
-
       if (this.isFeriado(dataBaselineAnterior)) {
         dataInicial.setDate(dataInicial.getDate() - 1);
       }
 
       baselineAtual = DateField.dateToString(new Date(dataBaselineAtual), this.FORMATO_DATA_YYYYMMDD) + numeroBaseline;
-
-      console.log('dataBaselineAnterior.toString() ', dataBaselineAnterior.toString(), numeroBaselineAnterior);
-
-
       baselineAnterior = DateField.dateToString(new Date(dataBaselineAnterior), this.FORMATO_DATA_YYYYMMDD) + numeroBaselineAnterior;
 
       //SP1 criada para todas as Sprints
       if (dataInicial.getDay() == diaSp1) {
         arraySP12.push(this.criarOrdemServico(SprintAtual, FunctionsUtil.removeAcentos("SP1/2 - " + this.projeto.milestoneAtivo + " - BASELINE " + baselineAtual + " - " + dataAtual), dataBaselineString));
       }
-
-      // break;
-
       if (Number(ProjetoUtil.getSprint(dataInicial, this.projeto)) == 1) {
-        //Auditorias para a Baseline de Planejamento
         if (dataInicial.getDay() == diaAuditoriaGC) {
           ordemServico = this.criarOrdemServico(SprintAtual, FunctionsUtil.removeAcentos("AUDITORIA DE GC - " + this.projeto.milestoneAtivo + " - BASELINE " + baselinePlanejamento + " - "), dataBaselineString, dataAtual);
           arrayAuditoriaGC.push(ordemServico);
         }
-
         if (dataInicial.getDay() == diaAuditoriaGQA) {
-          arrayAuditoriaGQA.push(this.criarOrdemServico(SprintAtual, FunctionsUtil.removeAcentos("AUDITORIA DE GQA - " + this.projeto.milestoneAtivo + " - BASELINE " + baselinePlanejamento + " - "), dataBaselineString, dataAtual));
+          arrayAuditoriaGQA.push(this.criarOrdemServico(SprintAtual, FunctionsUtil.removeAcentos("AUDITORIA DE GQA - " + this.projeto.milestoneAtivo + " - BASELINE " + baselinePlanejamento + " -"), dataBaselineString, dataAtual));
         }
       }
 
-      console.log('baselineAnterior', baselineAnterior);
-
-
-      //Retrospectiva, Review e Geracao de Baseline não são criadas na primeira sprint
       if (Number(ProjetoUtil.getSprint(dataInicial, this.projeto)) > 1) {
         if (dataInicial.getDay() == diaRetrospectiva) {
           arrayRetrospectiva.push(this.criarOrdemServico(SprintAnterior, "RETROSPECTIVA - " + this.projeto.milestoneAtivo + " - BASELINE " + baselineAnterior + " - ", dataBaselineString, dataAtual));
-          arrayAlteracaoTicket.push(this.criarOrdemServico(SprintAnterior, FunctionsUtil.removeAcentos("ALTERACAO DE TICKET - " + this.projeto.milestoneAtivo + " - BASELINE " + baselineAnterior + " - "), dataBaselineString, dataAtual));
+          arrayAlteracaoTicket.push(this.criarOrdemServico(SprintAnterior, FunctionsUtil.removeAcentos("ALTERACAO TICKET-" + this.projeto.milestoneAtivo + " - BASELINE " + baselineAnterior + " - "), dataBaselineString, dataAtual));
         }
-
         if (dataInicial.getDay() == diaReview) {
           arrayReview.push(this.criarOrdemServico(SprintAnterior, FunctionsUtil.removeAcentos("REVIEW - " + this.projeto.milestoneAtivo + " - BASELINE " + baselineAnterior + " - " + dataAtual), dataBaselineString));
         }
-
         if (Number(ProjetoUtil.getSprint(dataInicial, this.projeto)) == 4 && dataInicial.getDay() == diaReuniaoMensal && (this.projeto.equipeReuniaoMensal != null && this.projeto.equipeReuniaoMensal != "")) {
           arrayReuniaoMensal.push(this.criarOrdemServico(SprintAtual, FunctionsUtil.removeAcentos("REUNIAO MENSAL DO DESENVOLVIMENTO - " + this.projeto.equipeReuniaoMensal + " - " + dataAtual), dataBaselineString));
         }
-
         if (this.projeto.qtdeBaseline == 4) {
           if (dataInicial.getDay() == diaGeracaoBaseline && !baselinesCriadas) {
-            arrayGeracaoBaseline.push(this.criarOrdemServico(SprintAnterior, FunctionsUtil.removeAcentos("GERACAO DE BASELINE - " + this.projeto.milestoneAtivo + " - BASELINE " + baselineAnterior + " - "), dataBaselineString, dataAtual));
+            arrayGeracaoBaseline.push(this.criarOrdemServico(SprintAnterior, FunctionsUtil.removeAcentos("GERACAO BASELINE-" + this.projeto.milestoneAtivo + " - BASELINE " + baselineAnterior + " - "), dataBaselineString, dataAtual));
           }
-
           if (dataInicial.getDay() == diaAuditoriaGC) {
             ordemServico = this.criarOrdemServico(SprintAnterior, FunctionsUtil.removeAcentos("AUDITORIA DE GC - " + this.projeto.milestoneAtivo + " - BASELINE " + baselineAnterior + " - "), dataBaselineString, dataAtual)
             arrayAuditoriaGC.push(ordemServico);
           }
-
           if (dataInicial.getDay() == diaAuditoriaGQA) {
-            arrayAuditoriaGQA.push(this.criarOrdemServico(SprintAnterior, FunctionsUtil.removeAcentos("AUDITORIA DE GQA - " + this.projeto.milestoneAtivo + " - BASELINE " + baselineAnterior + " - "), dataBaselineString, dataAtual));
+            arrayAuditoriaGQA.push(this.criarOrdemServico(SprintAnterior, FunctionsUtil.removeAcentos("AUDITORIA DE GQA - " + this.projeto.milestoneAtivo + " - BASELINE " + baselineAnterior + " -"), dataBaselineString, dataAtual));
           }
-
         } else if (this.projeto.qtdeBaseline == 2) {
           if (Number(ProjetoUtil.getSprint(dataInicial, this.projeto)) == 3) {
             if (dataInicial.getDay() == diaGeracaoBaseline && !baselinesCriadas) {
-              arrayGeracaoBaseline.push(this.criarOrdemServico(SprintAnterior, FunctionsUtil.removeAcentos("GERACAO DE BASELINE - " + this.projeto.milestoneAtivo + " - BASELINE " + baselineAnterior + " - "), dataBaselineString, dataAtual));
+              arrayGeracaoBaseline.push(this.criarOrdemServico(SprintAnterior, FunctionsUtil.removeAcentos("GERACAO BASELINE-" + this.projeto.milestoneAtivo + " - BASELINE " + baselineAnterior + " - "), dataBaselineString, dataAtual));
             }
-
             if (dataInicial.getDay() == diaAuditoriaGC) {
               ordemServico = this.criarOrdemServico(SprintAnterior, FunctionsUtil.removeAcentos("AUDITORIA DE GC - " + this.projeto.milestoneAtivo + " - BASELINE " + baselineAnterior + " - "), dataBaselineString, dataAtual);
               arrayAuditoriaGC.push(ordemServico);
             }
-
             if (dataInicial.getDay() == diaAuditoriaGQA) {
-              arrayAuditoriaGQA.push(this.criarOrdemServico(SprintAnterior, FunctionsUtil.removeAcentos("AUDITORIA DE GQA - " + this.projeto.milestoneAtivo + " - BASELINE " + baselineAnterior + " - "), dataBaselineString, dataAtual));
+              arrayAuditoriaGQA.push(this.criarOrdemServico(SprintAnterior, FunctionsUtil.removeAcentos("AUDITORIA DE GQA - " + this.projeto.milestoneAtivo + " - BASELINE " + baselineAnterior + " -"), dataBaselineString, dataAtual));
             }
           }
         }
       }
       dataInicial.setDate(dataInicial.getDate() + 1);
     }
-
-    // Adianta uma semana no fim do projeto para criar as O.S. da semana seguinte
     dataFinal.setDate(dataFinal.getDate() + 7);
-
-    console.log('datasBaseline[datasBaseline.length - 1]', datasBaseline[datasBaseline.length - 1]);
-
-
-    dataBaselineString = DateField.dateToString(new Date(datasBaseline[datasBaseline.length - 1]), this.FORMATO_DATA_DDMMYY_BARRA);
+    dataBaselineString = DateField.dateToString(new Date(datasBaseline[datasBaseline.length - 1]), this.FORMATO_DATA_DDMMYYYY_BARRA);
+    dataBaselineString = DateField.dateToString(new Date(datasBaseline[datasBaseline.length - 1]), this.FORMATO_DATA_DDMMYYYY_BARRA);
 
     while (FunctionsUtil.diasDeDiferenca(new Date(dataInicial), new Date(dataFinal)) >= 0) {
-
       dataAtual = (DateField.dateToString(new Date(dataInicial), this.FORMATO_DATA_YYYYMMDD_BARRA));
-
       if (dataInicial.getDay() == diaRetrospectiva) {
         arrayRetrospectiva.push(this.criarOrdemServico(SprintAtual, FunctionsUtil.removeAcentos("RETROSPECTIVA - " + this.projeto.milestoneAtivo + " - BASELINE " + baselineAtual + " - "), dataBaselineString, dataAtual));
-        arrayAlteracaoTicket.push(this.criarOrdemServico(SprintAtual, FunctionsUtil.removeAcentos("ALTERACAO DE TICKET - " + this.projeto.milestoneAtivo + " - BASELINE " + baselineAtual + " - "), dataBaselineString, dataAtual));
+        arrayAlteracaoTicket.push(this.criarOrdemServico(SprintAtual, FunctionsUtil.removeAcentos("ALTERACAO TICKET-" + this.projeto.milestoneAtivo + " - BASELINE " + baselineAtual + " - "), dataBaselineString, dataAtual));
       }
-
       if (dataInicial.getDay() == diaReview) {
         arrayReview.push(this.criarOrdemServico(SprintAtual, FunctionsUtil.removeAcentos("REVIEW - " + this.projeto.milestoneAtivo + " - BASELINE " + baselineAtual + " - " + dataAtual), dataBaselineString));
       }
-
       if (dataInicial.getDay() == diaGeracaoBaseline && !baselinesCriadas) {
-        arrayGeracaoBaseline.push(this.criarOrdemServico(SprintAtual, FunctionsUtil.removeAcentos("GERACAO DE BASELINE - " + this.projeto.milestoneAtivo + " - BASELINE " + baselineAtual + " - "), dataBaselineString, dataAtual));
+        arrayGeracaoBaseline.push(this.criarOrdemServico(SprintAtual, FunctionsUtil.removeAcentos("GERACAO BASELINE-" + this.projeto.milestoneAtivo + " - BASELINE " + baselineAtual + " - "), dataBaselineString, dataAtual));
       }
-
       if (dataInicial.getDay() == diaAuditoriaGC) {
         let os: OrdemServico = this.criarOrdemServico(SprintAtual, FunctionsUtil.removeAcentos("AUDITORIA DE GC - " + this.projeto.milestoneAtivo + " - BASELINE " + baselineAtual + " - "), dataBaselineString, dataAtual);
         arrayAuditoriaGC.push(os);
       }
-
       if (dataInicial.getDay() == diaAuditoriaGQA) {
-        arrayAuditoriaGQA.push(this.criarOrdemServico(SprintAtual, FunctionsUtil.removeAcentos("AUDITORIA DE GQA - " + this.projeto.milestoneAtivo + " - BASELINE " + baselineAtual + " - "), dataBaselineString, dataAtual));
+        arrayAuditoriaGQA.push(this.criarOrdemServico(SprintAtual, FunctionsUtil.removeAcentos("AUDITORIA DE GQA - " + this.projeto.milestoneAtivo + " - BASELINE " + baselineAtual + " -"), dataBaselineString, dataAtual));
       }
-
       if (dataInicial.getDay() == diaEncerramento) {
         arrayEncerramentoProjeto.push(this.criarOrdemServico(SprintAtual, FunctionsUtil.removeAcentos("ENCERRAMENTO DO PROJETO - " + this.projeto.milestoneAtivo + " - " + dataAtual), dataBaselineString));
       }
-
       dataInicial.setDate(dataInicial.getDate() + 1);
     }
-
-    console.log('arrayGeracaoBaseline' ,arrayGeracaoBaseline);
-
-
-    // Sempre seguir essa ordenação conforme requisito da O.S #364390
     this.criarArrayOrdemServico(arraySP12);
     this.criarArrayOrdemServico(arrayRetrospectiva);
     this.criarArrayOrdemServico(arrayReview);
@@ -470,7 +387,6 @@ export class TelaFiltroAbrirOsProjetoComponent {
     this.criarArrayOrdemServico(arrayAuditoriaGQA);
     this.criarArrayOrdemServico(arrayGeracaoBaseline);
     this.criarArrayOrdemServico(arrayAlteracaoTicket);
-
     this.verificarOSAbertas();
   }
 
@@ -480,46 +396,52 @@ export class TelaFiltroAbrirOsProjetoComponent {
     });
   }
 
-  private criarOrdemServico(sprint: number, descricao: String, dataVersao: string, descricao2: String = ""): OrdemServico {
+  private criarOrdemServico(sprint: number, descricao: string, dataVersao: string, descricao2: string = ""): OrdemServico {
+    let descricaoFormatada = descricao;
+    let descricao2Formatada = descricao2;
+    if (descricao2.length <= 0) {
+      let ano = descricao.substring(descricao.length - 10)
+      ano = ano.split("/")[2].substring(2, 4)
+      descricaoFormatada = descricao.substring(0, descricao.length - 4) + ano
+    } else {
+      let descricao2Ano = descricao2.split("/")[2].substring(2, 4)
+      descricao2Formatada = descricao2.substring(0, descricao2.length - 4) + descricao2Ano;
+    }
 
     let ordemServico: OrdemServico = new OrdemServico();
-
-    //Suptec
     let suptec: Suptec = new Suptec();
     suptec.integraComTrac = "S";
-    suptec.codcli = 10104; //GERAL
+    suptec.codcli = 10104;
     suptec.contato = this.usuario.login.toUpperCase();
     suptec.usuaber = this.usuario.login.toUpperCase().substr(0, 10);
-    suptec.descricaoOS = descricao.toUpperCase() + "\n" + descricao2.toUpperCase();
-    suptec.descricao1 = descricao.substr(0, 70).toUpperCase();
-    suptec.descricao2 = descricao2.toUpperCase();
-    suptec.codsitant = 6; //PROGRAMACAO
+    suptec.descricaoOS = descricaoFormatada.toUpperCase() + "\n" + descricao2Formatada.toUpperCase();
+    suptec.descricao1 = descricaoFormatada.substring(0, 70).toUpperCase();
+    suptec.descricao2 = descricao2Formatada.toUpperCase();
+    suptec.codsitant = 6;
     suptec.dataversao = dataVersao;
     suptec.codprodsg = this.projeto.codProdPadrao;
     suptec.modulatend = this.projeto.codModuloPadrao;
     suptec.prioridade = this.projeto.prioridade;
     suptec.codcat = this.projeto.codCategoriaPadrao;
     let agora: Date = new Date();
-
     suptec.data = DateField.dateToString(new Date(agora), this.FORMATO_DATA_YYYYMMDD_BARRA);
 
     // Colocar 0 se for menos que 10
     suptec.hora = (agora.getHours() > 9 ? agora.getHours() : "0" + (agora.getHours())) + ":" + (agora.getMinutes() > 9 ? agora.getMinutes() : "0" + (agora.getMinutes()));
     agora = new Date("");
 
-    //Protec
     let protec: Protec = new Protec();
     protec.tecnico = Number(this.projeto.codTecnico);
-    protec.codsit = 6; //PROGRAMACAO
+    protec.codsit = 6;
     protec.codcat = this.projeto.codCategoriaPadrao;
 
-    //Ticket
     let ticket: Ticket = new Ticket();
     if (ordemServico.id) {
       ticket.id = ordemServico.id;
     } else {
       ticket.id = 0;
     }
+
     ticket.type = Ticket.TIPO_ATA;
     ticket.owner = this.projeto.nomeTecnico;
     ticket.reporter = this.usuario.login;
@@ -527,12 +449,11 @@ export class TelaFiltroAbrirOsProjetoComponent {
     ticket.milestone = this.projeto.milestoneAtivo;
     ticket.version = dataVersao;
     ticket.status = Ticket.STATUS_NEW;
-    ticket.summary = descricao.toUpperCase() + descricao2.toUpperCase();
+    ticket.summary = descricaoFormatada.toUpperCase() + descricao2Formatada.toUpperCase();
     ticket.description = "Considerar a descricao do ticket.";
     ticket.keywords = "10104 - GERAL";
 
-    //(Sp1, review, retrospectiva, alteracao de ticket, reuniao semanal)
-    if ((descricao.indexOf("ALTERACAO DE TICKET") >= 0) ||
+    if ((descricao.indexOf("ALTERACAO TICKET") >= 0) ||
       (descricao.indexOf("REVIEW") >= 0) ||
       (descricao.indexOf("RETROSPECTIVA") >= 0) ||
       (descricao.indexOf("REUNIAO SEMANAL") >= 0) ||
@@ -540,29 +461,27 @@ export class TelaFiltroAbrirOsProjetoComponent {
       ticket.sprint = sprint;
     }
 
-    ordemServico.descricaoOS = descricao.toUpperCase() + descricao2.toUpperCase();
+    ordemServico.descricaoOS = descricaoFormatada.toUpperCase() + descricao2Formatada.toUpperCase();
     ordemServico.tipoAtendimento = TipoAtendimento.VALOR_NENHUM.toString();
     ordemServico.ticket = ticket;
     ordemServico.suptec = suptec;
     ordemServico.protec = protec;
     ordemServico.usuarioLogado = this.usuario.id;
+    let descricaoCompleta = StringUtil.trim(descricao.toUpperCase() + descricao2.toUpperCase())
+    ordemServico.data = descricaoCompleta.substring(descricaoCompleta.length - 10, descricaoCompleta.length);
 
-    return ordemServico as OrdemServico;
+    return ordemServico;
   }
 
   private async verificarOSAbertas() {
-
     let filtros = new Array<Filtro>();
     filtros.push(new Filtro(FiltroConst.TICKET_TIPO, 'Ata'));
-    filtros.push(new Filtro(FiltroConst.TICKET_MILESTONE, String(this.projeto.milestoneAtivo)));
+    filtros.push(new Filtro(FiltroConst.TICKET_MILESTONE, this.projeto.milestoneAtivo));
 
     try {
       let res = await this._ticketService.listar(filtros);
-
       this.tickets = res.data.body;
-
       this.onResultVerificarOSAbertas();
-
     } catch (e: any) {
       console.error(e);
       this._notificationService.error(AlertConst.TITLE_DEFAULT, e.message)
@@ -581,11 +500,10 @@ export class TelaFiltroAbrirOsProjetoComponent {
     this.telaListagemAbrirOsProjeto.open(this.projeto, this.arrayOrdensServico)
     this.arrayOrdensServico = new Array();
     this.closed()
-
   }
 
   private isFeriado(data: Date): Boolean {
-    let dataConvertida: String = DateField.dateToString(new Date(data), this.FORMATO_DATA_DDMMYYYY_BARRA);
+    let dataConvertida: string = DateField.dateToString(new Date(data), this.FORMATO_DATA_DDMMYYYY_BARRA);
     for (let i: number = 0; i < this.feriados.length; i++) {
       if (dataConvertida == this.feriados[i].data) {
         return true;

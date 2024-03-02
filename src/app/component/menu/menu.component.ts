@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { CookieService } from 'ngx-cookie-service';
 import { HomeComponent } from 'src/app/component/home/home.component';
 import { TokenCookieService } from 'src/app/cookie/token-cookie.service';
@@ -15,6 +15,44 @@ import { UsuarioStorageService } from 'src/app/storage/web/usuario-storage.servi
 })
 
 export class MenuComponent {
+
+  MENU: any[] = []
+
+  MENUITEMCV: any[] = [
+    {
+      state: "suporte",
+      name: "Suporte",
+      type: "sub",
+      icon: "icofont icofont-chart-histogram",
+      children: [
+        {
+          state: "controle-visita",
+          short_label: "C",
+          name: "Controle de visita",
+          type: "sub",
+          children: [
+            {
+              state: "novo-controle-visita",
+              name: "Novo Controle de Visita",
+              type: "link",
+              permission: {
+                rotina: "ControleDeVisita",
+                item: "inserir",
+              },
+            },
+          ],
+          permission: {
+            rotina: "",
+            item: "",
+          },
+        },
+      ],
+      permission: {
+        rotina: "",
+        item: "",
+      },
+    },
+  ];
 
   MENUITEMS: any[] = [
     {
@@ -122,6 +160,27 @@ export class MenuComponent {
           permission: {
             rotina: "ReabrirOrdemDeServico",
             item: "alterar",
+          }
+        },
+        {
+          state: "cadastro-tabelas",
+          name: "Cadastro de tabelas",
+          type: "sub",
+          children: [
+            {
+              state: "modulos-produto",
+              name: "Modulos de Produto",
+              type: "link",
+              children: [],
+              permission: {
+                rotina: "ModuloProduto",
+                item: "listar",
+              },
+            },
+          ],
+          permission: {
+            rotina: "OrdemDeServico",
+            item: "",
           },
         },
       ],
@@ -162,7 +221,47 @@ export class MenuComponent {
             rotina: "MonitorDeOperacoes",
             item: "listar",
           },
-        }
+        },
+        {
+          state: "controle-visita",
+          short_label: "C",
+          name: "Controle de visita",
+          type: "sub",
+          children: [
+            {
+              state: "novo-controle-visita",
+              name: "Novo Controle de Visita",
+              type: "link",
+              permission: {
+                rotina: "ControleDeVisita",
+                item: "inserir",
+              },
+            },
+            {
+              state: "controle-visitas",
+              name: "Controle de Visitas",
+              type: "link",
+              permission: {
+                rotina: "ControleDeVisita",
+                item: "listar",
+              },
+            },
+          ],
+          permission: {
+            rotina: "",
+            item: "",
+          },
+        },
+        {
+          state: "relatorios-suporte",
+          name: "Relatórios",
+          type: "link",
+          children: [],
+          permission: {
+            rotina: "",
+            item: "",
+          },
+        },
       ],
       permission: {
         rotina: "",
@@ -198,6 +297,24 @@ export class MenuComponent {
                 item: 'listar'
               }
             },
+            {
+              state: "listagem-ticket-nao-testados",
+              name: "Tickets não Testados",
+              type: "link",
+              permission: {
+                rotina: 'Ticket',
+                item: 'listar'
+              }
+            },
+            {
+              state: "alterar-mensagem-revisao",
+              name: "Alterar Revisão",
+              type: "link",
+              permission: {
+                rotina: "AlterarRevisao",
+                item: "alterar",
+              },
+            },
           ],
           permission: {
             rotina: "",
@@ -227,15 +344,15 @@ export class MenuComponent {
                 item: "listar",
               },
             },
-            // {
-            //   state: "filtro-abrir-os-projeto",
-            //   name: "Abrir O.S. do Projeto",
-            //   type: "link",
-            //   permission: {
-            //     rotina: "AbrirOSProjeto",
-            //     item: "inserir",
-            //   },
-            // },
+            {
+              state: "filtro-abrir-os-projeto",
+              name: "Abrir O.S. do Projeto",
+              type: "link",
+              permission: {
+                rotina: "AbrirOSProjeto",
+                item: "inserir",
+              },
+            },
             {
               state: "gerar-plano-projeto",
               name: "Gerar Plano de Projeto",
@@ -381,12 +498,14 @@ export class MenuComponent {
     },
     {
       state: "sistema",
+      short_label: "S",
       name: "Sistema",
       type: "sub",
       icon: "icofont icofont-world",
       children: [
         {
           state: "versao-sgpsweb",
+          short_label: "VS",
           name: "Sobre",
           type: "link",
           children: [],
@@ -397,6 +516,7 @@ export class MenuComponent {
         },
         {
           state: "cadastro-parametro",
+          short_label: "CP",
           name: "Parâmetros",
           type: "link",
           children: [],
@@ -407,6 +527,7 @@ export class MenuComponent {
         },
         // {
         //   state: "cadastro-parametro",
+        //   short_label: "CP",
         //   name: "Parâmetros",
         //   type: "link",
         //   permission: {
@@ -416,6 +537,7 @@ export class MenuComponent {
         // },
         // {
         //   state: "log-operacoes",
+        //   short_label: "LO",
         //   name: "Log de Operações",
         //   type: "link",
         //   permission: {
@@ -425,6 +547,7 @@ export class MenuComponent {
         // },
         // {
         //   state: "trocar-equipe",
+        //   short_label: "VS",
         //   name: "Trocar equipe",
         //   type: "link",
         //   permission: {
@@ -447,6 +570,7 @@ export class MenuComponent {
   permissoes = new Array<UsuarioPermissao>();
 
   _cad = new CardComponent;
+  isMobile: any;
 
   constructor(private home: HomeComponent,
     private authService: AuthService,
@@ -455,14 +579,25 @@ export class MenuComponent {
     this._tokenCookie = new TokenCookieService(this._cookieService);
     this.usuario = usuarioStorageService.get();
     this.permissoes = this.usuarioStorageService.get().permissoes;
-    this.getPermissao();
+    this.onResize("")     
+  }
+  @HostListener('window:resize', ['$event'])
+  onResize(event: any) {
+    this.isMobile = window.innerWidth < 768;
+    this.getPermissao();    
   }
 
   getMenu(): any[] {
+    if(this.isMobile){
+      return this.MENUITEMCV;
+    }
     return this.MENUITEMS;
   }
 
   getIndexItemMenu(comp: any) {
+    if(this.isMobile){
+      return this.MENUITEMCV.indexOf(comp);
+    }
     return this.MENUITEMS.indexOf(comp);
   }
 
@@ -544,6 +679,24 @@ export class MenuComponent {
         case 'alterar-senha':
           this.home.alterarSenha.open()
           break;
+        case 'novo-controle-visita':
+          this.home.openControleVisita()
+          break;
+        case 'controle-visitas':
+          this.home.controleVisitas.open()
+          break;
+        case 'modulos-produto':
+          this.home.modulosProduto.open()
+          break;
+        case 'listagem-ticket-nao-testados':
+          this.home.listagemTicketNaoTestado.open()
+          break;
+        case 'alterar-mensagem-revisao':
+          this.home.alterarMensagemRevisao.open()
+          break;
+        case 'relatorios-suporte':
+          this.home.relatorioSuporte.open()
+          break;
         case 'agendar-tecnico':
           this.home.agendamentoTecnico.open()
           break;
@@ -563,7 +716,7 @@ export class MenuComponent {
   }
 
   async getPermissao() {
-    const MENUITEMSPermissao: any[] = JSON.parse(JSON.stringify(this.MENUITEMS));
+    const MENUITEMSPermissao: any[] = this.isMobile ? JSON.parse(JSON.stringify(this.MENUITEMCV)): JSON.parse(JSON.stringify(this.MENUITEMS));    
     MENUITEMSPermissao.forEach((menu, i) => {
       if (menu.children) {
         menu.children.forEach((submenu: any, j: number) => {
@@ -584,7 +737,7 @@ export class MenuComponent {
 
       }
     });
-    this.MENUITEMS = MENUITEMSPermissao
+    this.MENU = MENUITEMSPermissao
   }
 
   validaMenu(rotina: string, item: string) {

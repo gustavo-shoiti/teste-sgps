@@ -1,0 +1,517 @@
+<app-card *ngIf="visible" [dialogClass]="'w-100'">
+  <div class="app-card-header col row">
+    <div class="col">
+      <label class="col">Novo controle de visita</label>
+    </div>
+    <div class="col-auto align-content-end">
+      <button type="button" aria-hidden="true" class="col border-0" style="width: 20px; background-color: transparent;"
+        (click)="closed()">
+        <i class="icofont icofont-error"></i>
+      </button>
+    </div>
+  </div>
+  <div class="app-card-body">
+    <form [formGroup]="formulario" class="col">
+      <div class="row">
+        <div class="col-sm-12 col-md-4 col-lg-4">
+          <label>Código:</label>
+          <input type="text" class="form-control form-control-sm condensed" readonly formControlName="codigo" />
+        </div>
+        <div class="col-sm-12 col-md-4 col-lg-4">
+          <label>Filial:</label>
+          <ng-select name="select" class="form-control-sm condensed-select" formControlName="filial"
+            [items]="this._filial" bindLabel="label" bindValue="value" placeholder="Selecione o Filtro">
+          </ng-select>
+        </div>
+        <div class="col-sm-12 col-md-4 col-lg-4">
+          <label>Tipo visita:</label>
+          <ng-select name="select" class="form-control-sm condensed-select" formControlName="tipoVisita"
+            [items]="this._tipoVisita" bindLabel="label" bindValue="value" placeholder="Selecione o Filtro"
+            (ngModelChange)="changeTipovisita($event)">
+          </ng-select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-4">
+          <label>Técnico:</label>
+          <ng-select name="select" class="form-control-sm condensed-select" formControlName="tecnico"
+            [items]="this._tecnico" bindLabel="label" bindValue="value" placeholder="Selecione o Filtro"
+            (ngModelChange)="localizarUsuario($event)">
+          </ng-select>
+        </div>
+        <div class="col-md-4">
+          <label class="col">CPF/CNPJ Cliente:</label>
+          <div class="col-auto row">
+            <input type="text" class="form-control form-control-sm col condensed-alinhado" appCpfCnpjMask
+              formControlName="cpf" (keyup.enter)="pesquisaCpfCnpj()" />
+            <i class="icofont icofont-search col-auto condensed-alinhado" (click)="pesquisaCpfCnpj()"
+              aria-hidden="true"></i>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <label>Data visita:</label>
+          <input type="date" class="form-control form-control-sm condensed col-auto" formControlName="dataVisita" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-2">
+          <label class="col-auto">Desloca. Ini:</label>
+          <input type="text" appHoraMask class="form-control form-control-sm condensed col-auto" maxlength="5"
+            placeholder="--:--" formControlName="deslocamentoInicial" />
+        </div>
+        <div class="col-md-2">
+          <label class="col-auto">Hora Ini. Visita:</label>
+          <input type="text" appHoraMask class="form-control form-control-sm condensed col-auto" maxlength="5"
+            placeholder="--:--" formControlName="horaInicialVisita" />
+        </div>
+        <div class="col-md-4">
+          <label class="col-auto">Intervalo:</label>
+          <div class="auto row">
+            <input type="text" appHoraMask class="form-control form-control-sm condensed-alinhado col" maxlength="5"
+              placeholder="--:--" formControlName="intervaloIni" />
+            <input type="text" appHoraMask class="form-control form-control-sm condensed-alinhado col" maxlength="5"
+              placeholder="--:--" formControlName="intervaloFim" />
+          </div>
+        </div>
+        <div class="col-md-2">
+          <label class="col-auto">Hora Fim Visita:</label>
+          <input type="text" appHoraMask class="form-control form-control-sm condensed col-auto" maxlength="5"
+            placeholder="--:--" formControlName="horaFimVisita" />
+        </div>
+        <div class="col-md-2">
+          <label class="col-auto">Desloca. Fim:</label>
+          <input type="text" appHoraMask class="form-control form-control-sm condensed col-auto" maxlength="5"
+            placeholder="--:--" formControlName="deslocamentoFinal" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-4">
+          <label>Contato:</label>
+          <input type="text" class="form-control form-control-sm condensed" formControlName="contato" />
+        </div>
+        <div class="col-md-4">
+          <label>E-mail contato:</label>
+          <input type="text" class="form-control form-control-sm condensed" formControlName="email" />
+        </div>
+        <div class="col-md-4">
+          <label>Assunto:</label>
+          <input type="text" class="form-control form-control-sm condensed" formControlName="assunto" />
+        </div>
+      </div>
+
+      <div class="col-md-12 mt-2 row justify-content-end">
+        <label class="col row condensed-alinhado justify-content-end">O.S Pendência:</label>
+        <div class="col-md-4 row">
+          <input class="form-control form-control-sm condensed-alinhado col" type="text" formControlName="ordemServico">
+          <button id="btnSalvar" class="condensed-alinhado col-auto border-0 btnImages"
+            title="Abrir nova ordem de serviço" (click)="abrirOrdemServico()" type="button">
+            <i class="icofont icofont-plus-circle size-icon-button" style="color: green;"></i>
+          </button>
+          <button class="condensed-alinhado col-auto border-0 btnImages" (click)="visualizarOS()"
+            title="Visualizar ordem serviço" type="button">
+            <i class="icofont icofont-list size-icon-button" style="color: #0d6efd;"></i>
+          </button>
+        </div>
+      </div>
+    </form>
+    <form [formGroup]="formularioAbas" class="mt-2" [hidden]="false">
+      <nav>
+        <div class="nav nav-tabs" id="nav-tab" role="tablist">
+          <button #cvDescricao class="nav-link col-sm-1 col-lg-2 active" data-bs-toggle="tab"
+            (click)="mudaAbaSelecionada('cvDescricao')" type="button" role="tab"
+            aria-selected="false">Descrição</button>
+          <button class="nav-link col-sm-1 col-lg-2" data-bs-toggle="tab" (click)="mudaAbaSelecionada('cvTreinamento')"
+            type="button" role="tab" aria-selected="false">Treinamento</button>
+          <button class="nav-link col-sm-1 col-lg-3" data-bs-toggle="tab" (click)="mudaAbaSelecionada('cvOrdemServico')"
+            type="button" role="tab" aria-selected="false">Ordem de Serviço</button>
+          <button class="nav-link col-sm-1 col-lg-3" data-bs-toggle="tab"
+            (click)="mudaAbaSelecionada('cvControleVisita')" type="button" role="tab" aria-selected="false">Controle de
+            Visita</button>
+          <button #cvCheckList class="nav-link col-sm- col-lg-2" data-bs-toggle="tab"
+            (click)="mudaAbaSelecionada('cvCheckList')" type="button" role="tab"
+            aria-selected="false">CheckList</button>
+        </div>
+
+        <div class="tab-content" id="nav-tabContent">
+          <div class="tab-pane fade show active"
+            [hidden]="!(this.abaSelecionada === ('cvDescricao' + this.codigoPesquisa))">
+            <div class="row">
+              <div class="col-12 mt-2">
+                <div *ngIf="!tipoVisita">
+                  <textarea name="descricao" id="descricao" cols="55" rows="12" formControlName="descricao"
+                    class="form-control"></textarea>
+                </div>
+
+                <div class="row" *ngIf="tipoVisita">
+                  <div class="col-xl-6">
+                    <textarea class="form-control" name="tarefa" id="tarefa" cols="25" rows="10"
+                      formControlName="tarefa"></textarea>
+                  </div>
+                  <div class="col-xl-6">
+                    <label for="">Data da próxima visita</label>
+                    <input class="form-control" type="date" formControlName="dataProximaVisita">
+                    <label for="">Pendências para a próxima reunião:</label>
+                    <textarea class="form-control" cols="25" formControlName="pendencia"></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div [hidden]="!(this.abaSelecionada === ('cvOrdemServico' + this.codigoPesquisa))">
+            <div class="row">
+              <div class="row">
+                <div class="col-sm-12 col-md-3 col-lg-2 mt-2">
+                  <label>Filtro por:</label>
+                  <select id="filtroOs" class="form-control form-control-sm condensed" formControlName="filtroOs">
+                    <option *ngFor="let statusOs of opcoesStatusOS" [ngValue]="statusOs.valor">
+                      {{statusOs.label}}
+                    </option>
+                  </select>
+                </div>
+                <div class="col-sm-12 col-md-3 col-lg-3 mt-2">
+                  <label>De: </label>
+                  <input type="date" class="form-control form-control-sm condensed" formControlName="dataDeOs">
+                </div>
+                <div class="col-sm-12 col-md-3 col-lg-3 mt-2">
+                  <label>Até: </label>
+                  <input type="date" class="form-control form-control-sm condensed" formControlName="dataAteOs">
+                </div>
+                <div class="col-sm-1 col-md-2 col-lg-3 mt-2">
+                  <label class="col-12" style="color: transparent;">.</label>
+                  <button class="btn btn-primary condensed-alinhado" (click)="listarOrdemServico()"
+                    [disabled]="this.carregandoOrdemServico" type="button">
+                    <i class="icofont icofont-search col-auto" *ngIf="!this.carregandoOrdemServico"
+                      (click)="pesquisaCpfCnpj()" aria-hidden="true"></i>
+                    <span class="spinner-border" *ngIf="this.carregandoOrdemServico" role="status"
+                      style="width: 15px; height: 15px;"></span> Procurar
+                  </button>
+                </div>
+              </div>
+              <div class="row mt-2" *ngIf="!this.carregandoOrdemServico">
+                <div class="col-12">
+                  <div class="col-md-12 mt-3" style="height:  calc(100vh - 620px); overflow: auto;">
+                    <table class="table table-hover table-ligh">
+                      <thead>
+                        <tr>
+                          <th> Numero O.S</th>
+                          <th> Descrição</th>
+                          <th> Técnico</th>
+                          <th> Situação</th>
+                          <th> Data</th>
+                          <th> Horário</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let row of _rows_ordem_servico">
+                          <td> {{ row.id }}</td>
+                          <td> {{ row.descricaoOS }}</td>
+                          <td> {{ row.nomeTecnico }}</td>
+                          <td> {{ row.descricaoSituacao }}</td>
+                          <td> {{ row.data }}</td>
+                          <td> {{ row.hora }}</td>
+                        </tr>
+                        <label *ngIf="_rows_ordem_servico.length <= 0">Nenhum Registro Encontrado</label>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div [hidden]="!(this.abaSelecionada === ('cvControleVisita' + this.codigoPesquisa))">
+            <div class="row">
+              <div class="row mt-2">
+                <div class="col-sm-6 col-lg-3">
+                  <label>De: </label>
+                  <input type="date" class="form-control form-control-sm condensed" formControlName="dataDeControle">
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                  <label>Até: </label>
+                  <input type="date" class="form-control form-control-sm condensed" formControlName="dataAteControle">
+                </div>
+                <div class="col-sm-3">
+                  <label class="col-12" style="color: transparent;">.</label>
+                  <button class="btn btn-primary condensed-alinhado" type="button" (click)="listarControleDeVisitas()"
+                    [disabled]="this.carregandoControleVisita">
+                    <i class="icofont icofont-search col-auto" *ngIf="!this.carregandoControleVisita"
+                      (click)="listarControleDeVisitas()" aria-hidden="true"></i>
+                    <span class="spinner-border" *ngIf="this.carregandoControleVisita" role="status"
+                      style="width: 15px; height: 15px;"></span> Procurar
+                  </button>
+                </div>
+              </div>
+              <div class="row mt-2" *ngIf="!this.carregandoControleVisita">
+                <div class="col-12">
+                  <div class="col-md-12 mt-3" style="height:  calc(100vh - 620px); overflow: auto;">
+                    <table class="table table-hover table-ligh">
+                      <thead>
+                        <tr>
+                          <th> Data visita</th>
+                          <th> Contato</th>
+                          <th> TipoVisita</th>
+                          <th> Opções</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let row of _rows_controle_visita">
+                          <td> {{ row.dataVisita }}</td>
+                          <td> {{ row.contato }}</td>
+                          <td> {{ row.tipoVisita }}</td>
+                          <td>
+                            <button class="border-0 btnImages" title="Imprimir controle de visita" container="body"
+                              (click)="imprimirControleVisita(row)">
+                              <i class="icofont icofont-printer border-0"></i>
+                            </button>
+                            <button class="border-0 btnImages" title="Visualizar controle de visita" container="body"
+                              (click)="visualizaControleVisita(row)">
+                              <i class="icofont icofont-eye-alt border-0"></i>
+                            </button>
+                            <button class="border-0 btnImages" title="Alterar controle de visita" container="body"
+                              (click)="alterarControleVisita(row)">
+                              <i class="icofont icofont-ui-edit border-0"></i>
+                            </button>
+                            <button class="border-0 btnImages" title="Excluir controle de visita" container="body"
+                              (click)="excluirControleVisita(row.id)">
+                              <i class="icofont icofont-ui-delete border-0"></i>
+                            </button>
+                          </td>
+                        </tr>
+                        <label *ngIf="_rows_controle_visita.length <= 0">Nenhum Registro Encontrado</label>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <div [hidden]="!(this.abaSelecionada === ('cvTreinamento' + this.codigoPesquisa))">
+            <div class="row">
+              <div class="row">
+                <div class="col-sm-12 col-lg-3">
+                  <label>De: </label>
+                  <input type="date" class="form-control form-control-sm condensed" formControlName="dataDeTreinamento">
+                </div>
+                <div class="col-sm-12 col-lg-3">
+                  <label>Até: </label>
+                  <input type="date" class="form-control form-control-sm condensed"
+                    formControlName="dataAteTreinamento">
+                </div>
+                <div class="col-sm-4 row">
+                  <label class="col-12" style="color: transparent;">.</label>
+                  <div class="col">
+                    <button class="btn btn-primary condensed-alinhado col" type="button"
+                      (click)="listarTreinamentos(100)" [disabled]="this.carregandoOrdemServico">
+                      <i class="icofont icofont-search" *ngIf="!this.carregandoOrdemServico" aria-hidden="true"></i>
+                      <span class="spinner-border" *ngIf="this.carregandoOrdemServico" role="status"
+                        style="width: 15px; height: 15px;"></span> Procurar
+                    </button>
+                  </div>
+                  <div class="col condensed-alinhado">
+                    <button id="btnSalvar" class="col-auto border-0 btnImages" title="Novo treinamento" type="button"
+                      (click)="cadastrarNovoTreinamento()">
+                      <i class="icofont icofont-plus-circle size-icon-button" style="color: green;"></i>
+                    </button>
+                  </div>
+
+                </div>
+              </div>
+              <div class="row mt-2">
+                <div class="col-12">
+                  <div class="col-md-12 mt-3" style="height:  calc(100vh - 620px); overflow: auto;">
+                    <table class="table table-hover table-ligh">
+                      <thead>
+                        <tr>
+                          <th> Código</th>
+                          <th> Descrição</th>
+                          <th> Instrutor</th>
+                          <th> Data</th>
+                          <th> Participantes</th>
+                          <th> Modúlo</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let row of _rows_treinamento" (dblclick)="alterarRegistro_dbClick(row)">
+                          <td> {{ row.id }}</td>
+                          <td class="ellipsisText"> {{ row.descricao }}</td>
+                          <td class="ellipsisText"> {{ row.nomeInstrutor }}</td>
+                          <td class="ellipsisText"> {{ row.datasTreinamento }}</td>
+                          <td class="ellipsisText"> {{ row.participantesTreinamento }}</td>
+                          <td class="ellipsisText"> {{ row.moduloTreinamento }}</td>
+                        </tr>
+                        <label *ngIf="_rows_treinamento.length <= 0">Nenhum Registro Encontrado</label>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <div [hidden]="!(this.abaSelecionada === ('cvCheckList' + this.codigoPesquisa))"
+            style="height:  calc(100vh - 541px); overflow: auto; overflow-x: hidden;">
+            <div class="col-sm-12 col-lg-12 mt-3">
+              <!-- <b for="">{{pergunta1}}</b> -->
+              <b>Qual é a pergunta?</b>
+              <div class="col-sm-12 col-lg-12">
+                <input class="col-auto condensed-alinhado" type="radio" name="backupSistema" value="Sim"
+                  formControlName="backupSistema">
+                <label class="col-auto condensed-alinhado">Sim</label>
+                <input class="col-auto condensed-alinhado" type="radio" name="backupSistema" value="Não"
+                  formControlName="backupSistema">
+                <label class="col-auto condensed-alinhado">Não</label>
+              </div>
+              <div class="row mt-3">
+                <div class="col-sm-10 col-lg-2">
+                  <label class="condensed-alinhado col-auto">Data do último backup</label>
+                  <input type="date" class="form-control form-control-sm condensed-alinhado"
+                    formControlName="dataUtimoBackupSistema">
+                </div>
+                <div class="col-sm-10 col-lg-5">
+                  <label class="condensed-alinhado">Nome da pessoa que realiza o backup </label>
+                  <input type="text" class="form-control form-control-sm condensed-alinhado"
+                    name="nomePessoaBackupSistema" formControlName="nomePessoaBackupSistema">
+                </div>
+              </div>
+            </div>
+            <div class="mt-3">
+              <div class="col-12">
+                <!-- <b for="">{{pergunta10}}</b> -->
+                <b>Qual é a próxima pergunta?</b>
+                <div class="col-sm-12">
+                  <input class="col-auto condensed-alinhado" type="radio" name="rbgPergunta10" value="Sim"
+                    formControlName="rbgPergunta10">
+                  <label class="col-auto condensed-alinhado">Sim</label>
+                  <input class="col-auto condensed-alinhado" type="radio" name="rbgPergunta10" value="Não"
+                    formControlName="rbgPergunta10">
+                  <label class="col-auto condensed-alinhado">Não</label>
+                </div>
+                <div class="row mt-2">
+                  <div class="col-sm-10 col-lg-3">
+                    <label class="col-auto condensed-alinhado col-auto">Data do último backup</label>
+                    <input type="date" class="form-control form-control-sm condensed-alinhado col"
+                      name="dtDataPergunta10" formControlName="dtDataPergunta10">
+                  </div>
+                  <div class="col-sm-10 col-lg-5">
+                    <label class="condensed-alinhado col-auto">Nome da pessoa que realiza o backup </label>
+                    <input type="text" class="form-control form-control-sm condensed-alinhado col"
+                      name="txtPessoaPergunta10" formControlName="txtPessoaPergunta10">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mt-3">
+              <div class="col-12">
+                <!-- <b for="">{{pergunta8}}</b> -->
+                <b>Pergunta o que quiser</b>
+                <div class="row">
+                  <div class="col-sm-4 col-lg-2">
+                    <input class="condensed-alinhado" type="radio" name="rbgPergunta8" (ngModelChange)="mostrarPerguntaEsconder($event)"
+                      value="Manager" formControlName="rbgPergunta8">
+                    <label class="condensed-alinhado">Manager</label>
+                  </div>
+                  <div class="col-sm-4 col-lg-2">
+                    <input class="condensed-alinhado" type="radio" name="rbgPergunta8" (ngModelChange)="mostrarPerguntaEsconder($event)"
+                      value="SGDFe" formControlName="rbgPergunta8">
+                    <label class="condensed-alinhado">SGDFe</label>
+                  </div>
+                  <div class="col-sm-4 col-lg-2">
+                    <input class="condensed-alinhado" type="radio" name="rbgPergunta8" (ngModelChange)="mostrarPerguntaEsconder($event)"
+                      value="Não Utiliza" formControlName="rbgPergunta8">
+                    <label class="condensed-alinhado">Não Utiliza</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="mt-3" *ngIf="!this.vbPergunta9">
+              <div class="col-12">
+                <!-- <b for="">{{pergunta9}}</b> -->
+                <b>Pergunte....</b>
+                <div class="col-12">
+                  <input class="col-auto condensed-alinhado" type="radio" name="backupRealizado" value="Sim"
+                    formControlName="backupRealizado">
+                  <label class="col-auto condensed-alinhado">Sim</label>
+                  <input class="col-auto condensed-alinhado" type="radio" name="backupRealizado" value="Não"
+                    formControlName="backupRealizado">
+                  <label class="col-auto condensed-alinhado">Não</label>
+                </div>
+                <div class="col-sm-10 col-lg-4 mt-3">
+                  <label class="col-auto condensed-alinhado col-auto">Data do último backup</label>
+                  <input type="date" class="form-control form-control-sm condensed-alinhado col" name="dataUltimoBackup"
+                    formControlName="dataUltimoBackup">
+                </div>
+              </div>
+            </div>
+            <div class="row mt-3">
+              <!-- <b for="">{{pergunta3}}</b> -->
+              <b>Pergunte....2</b>
+              <div class="col-12">
+                <input class="col-auto condensed-alinhado" type="radio" value="Sim" formControlName="fechamento">
+                <label class="col-auto condensed-alinhado">Sim</label>
+                <input class="col-auto condensed-alinhado" type="radio" value="Não" formControlName="fechamento">
+                <label class="col-auto condensed-alinhado">Não</label>
+                <input class="col-auto condensed-alinhado" type="radio" name="fechamento" value="Não Utiliza"
+                  formControlName="fechamento">
+                <label class="col-auto condensed-alinhado">Não Utiliza</label>
+              </div>
+            </div>
+            <div class="row mt-3">
+              <!-- <b for="">{{pergunta4}}</b> -->
+              <b>Pergunte...3</b>
+              <div class="col-12">
+                <input class="col-auto condensed-alinhado" type="radio" value="Sim" name="rbgPergunta4"
+                  formControlName="rbgPergunta4">
+                <label class="col-auto condensed-alinhado">Sim</label>
+                <input class="col-auto condensed-alinhado" type="radio" value="Não" name="rbgPergunta4"
+                  formControlName="rbgPergunta4">
+                <label class="col-auto condensed-alinhado">Não</label>
+              </div>
+            </div>
+            <div class="mt-3">
+              <!-- <b for="">{{pergunta7}}</b> -->
+              <b>Pergunte..4</b>
+              <div class="col-12">
+                <input class="condensed-alinhado col-auto" type="radio" name="clieneSGBI" id="sim" value="Sim"
+                  formControlName="clieneSGBI">
+                <label class="condensed-alinhado col-auto">Sim</label>
+                <input class="condensed-alinhado col-auto" type="radio" name="clieneSGBI" id="nao" value="Não"
+                  formControlName="clieneSGBI">
+                <label class="condensed-alinhado col-auto">Não</label>
+              </div>
+              <div class="col-sm-12 col-lg-6 mt-3 row">
+                <label class="condensed-alinhado col-auto">Data da último importação de vendas</label>
+                <input type="date" class="form-control form-control-sm col-auto condensed-alinhado"
+                  name="dataUtimaImportacao" formControlName="dataUtimaImportacao">
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </form>
+  </div>
+
+  <div class="app-card-footer row justify-content-end">
+    <div class="col-6 row">
+      <button type="button" class="btn btn-danger condensed-alinhado col" (click)="this.carregarFormulario()"><i
+          class="icofont icofont-minus-circle" value="Cancelar"></i> Cancelar</button>
+
+      <button type="button" *ngIf="this.btnSalvarEditar" class="btn btn-success condensed-alinhado col"
+        (click)="this.validacoesSalvar()">
+        <span class="spinner-border" *ngIf="salvando" role="status" style="width: 15px; height: 15px;"></span>
+        <i *ngIf="!salvando" class="icofont icofont-check-circled"></i> Salvar
+      </button>
+
+      <button type="button" *ngIf="!this.btnSalvarEditar" class="btn btn-primary condensed-alinhado col"
+        (click)="this.editar()"><i class="icofont icofont-edit" value="Editar"></i> Editar</button>
+    </div>
+  </div>
+
+</app-card>
+<app-modal-listagem-cliente-pesquisa #modalListagemClientePesquisa
+  (close)="validateCnpjCpf()"></app-modal-listagem-cliente-pesquisa>

@@ -46,7 +46,7 @@ export class ControleVisita {
   intervaloInicio: string;
   intervaloFim: string;
   //Ultilizado para salvar um agendamentoTecnico quando salva um novo controle de visita
-  agendamentoTecnico: Array<any>;
+  agendamentoTecnico?: Array<any>;
   //Utilizado na aba checklist
   checklistPerguntas: Array<any>;
   checklistRespostas: ControleVisitaRespostas[];

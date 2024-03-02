@@ -75,11 +75,9 @@ export class TelaFiltroApontamentoProjetoComponent {
       const res = await this._projetoService.listar(filtros);
       if (AmfUtil.validarResponse(res)) {
         this.projetos = res.data.body;
-        console.log('his.usuario.equipes', this.usuario.equipes);
         
         this.selectedProjeto = this.usuario.equipes[0].equipe.projetoAtivo;
-        console.log('this.selectedProjeto ', this.selectedProjeto);
-        
+
         for (let projeto of this.projetos) {
           if (this.selectedProjeto.milestoneAtivo == projeto.milestoneAtivo) {
             this.selectedProjeto = projeto;
@@ -108,7 +106,6 @@ export class TelaFiltroApontamentoProjetoComponent {
   onClickRelatorio() {
     if (this.selectedEquipe.id > 0) {
       let link = "";
-      console.log('projeto ', this.selectedProjeto);
       
       if (this.selectedEquipe.equipe.semProjeto) {
         let equipeSemProjeto: Equipe = this.selectedEquipe.equipe;
@@ -131,15 +128,11 @@ export class TelaFiltroApontamentoProjetoComponent {
     this.localizarProjetoAnterior();
     const dataAtual = new Date();
     if (this.selectedEquipe.id > 0) {
-      console.log('his.selectedEquipe ', this.selectedEquipe);
       
       if (this.selectedEquipe.equipe.semProjeto) {
         let equipeSemProjeto: Equipe = this.selectedEquipe.equipe;
         let mes: number = this.selectMes;
         let ano: number = this.selectAno;
-
-
-        console.log('mes ', mes, 'ano ',ano);
 
         if (dataAtual.getFullYear() == ano && dataAtual.getMonth() == mes) {
           // this.modalApPro.alterar(this.selectedProjeto, this.projetoAnterior, this.usuario, equipeSemProjeto, mes, ano, Equipe.EQUIPE_DESENVOLVIMENTO);

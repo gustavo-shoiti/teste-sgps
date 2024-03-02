@@ -17,6 +17,8 @@ import { ParametroService } from '../web/parametro.service';
 import { UsuarioAcaoService } from '../web/usuario-acao.service';
 import { UsuarioService } from '../web/usuario.service';
 import {CookieService} from 'ngx-cookie-service';
+import { UsuarioEquipe } from 'src/app/model/web/usuario-equipe';
+import { AlertConst } from 'src/app/const/alert-const';
 
 @Injectable({
   providedIn: 'root'
@@ -42,7 +44,6 @@ export class AuthService {
       let res = await this._usuarioService.login(credenciais.login, credenciais.password);
 
       if (!res.data.body.ERRO) {
-        console.log(res.data.body)
         let usuario = Object.assign(new Usuario(), res.data.body);
         if (this.validUsuario(usuario)) {
           await this.entrar(usuario);
@@ -68,6 +69,25 @@ export class AuthService {
   private async entrar(usuario: Usuario) {
     await this.loadAcoes()
     await this.loadParam(usuario);
+
+    if(usuario.equipes.length > 0){
+      if(usuario.equipes.length > 1){
+        let fkIdEquipePadrao = usuario.fkIdEquipePadrao;
+        if(usuario.fkIdEquipePadrao != null){
+          usuario.equipes.forEach(usuarioEquipe => {
+            if(usuarioEquipe.equipe.id == fkIdEquipePadrao){
+              usuario.equipeSelecionada = usuarioEquipe;
+            }
+          });
+        }else {
+          usuario.equipeSelecionada = usuario.equipes[0];
+          this._notificationService.warning(AlertConst.TITLE_WARNING, "Selecione uma equipe padrão no cadastro do usuario.");
+        }
+      }else{
+        usuario.equipeSelecionada = usuario.equipes[0];
+      }
+    }    
+
     this._usuarioStorageService.set(usuario);
     this._tokenCookie.set(usuario.token);
     await this._router.navigate(['/home']);

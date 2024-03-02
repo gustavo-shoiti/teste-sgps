@@ -30,9 +30,6 @@ export class SgListagemComponent {
     // { nome: 'Maria', idade: 30, cidade: 'Rio de Janeiro' },
     // { nome: 'Carlos', idade: 22, cidade: 'Belo Horizonte' });
 
-
-    console.log(this.data);
-    console.log(this.columnHeaders);
   }
 
   getResult(){

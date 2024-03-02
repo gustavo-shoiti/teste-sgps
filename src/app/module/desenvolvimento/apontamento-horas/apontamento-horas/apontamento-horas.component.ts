@@ -410,7 +410,7 @@ export class ApontamentoHorasComponent {
     if (apontamento.id > 0) {
       this._alertService.questionDinamic(NotificationConst.TITLE_ATENCAO, "Já existe apontamento para esse horário!\n"
         + apontamento.nomeAtividadeGeral + "\n" + dia + "\n" + horaInicial + " - " + horaFinal,
-        'Substituir', 'Cancelar', () => this.resolverApontamentoConflitanteSubstituir(apontamento), null)
+        'Substituir', 'Cancelar', () => this.resolverApontamentoConflitanteSubstituir(apontamento), () => {})
     } else {
       this._alertService.questionDinamic(NotificationConst.TITLE_ATENCAO, "Já existe apontamento para esse horário!\n"
         + apontamento.nomeAtividadeGeral + "\n" + dia + "\n" + horaInicial + " - " + horaFinal,

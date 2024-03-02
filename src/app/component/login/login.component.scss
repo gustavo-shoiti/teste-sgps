@@ -1,5 +1,5 @@
 .container{
-  width: 800px;
+  width: 50%;
 }
 
 .img-natal-anonovo {
@@ -17,4 +17,12 @@
   width: 90%;
 }
 
+@media screen and (max-width: 768px) {
+  .container {
+    width: 100%;
+  }
 
+  .img-natal-anonovo {
+    display: none;
+}
+}

@@ -37,12 +37,11 @@ export class VisualizarProblemaCompilacaoHarbourComponent implements OnInit {
       this.mostraProblema(Object.assign(new CompilacaoHarbour(), res.data.body));
 
     } catch (error) {
-      console.log(error);
+      console.error(error);
     }
   }
 
   mostraProblema( compilacaoHarbour: CompilacaoHarbour ) {
-    console.log(compilacaoHarbour);
     this.titulo = compilacaoHarbour.outputfile + " - " + compilacaoHarbour.timestamp + " - " + compilacaoHarbour.outputtype;
     this.formulario.controls['log'].setValue(compilacaoHarbour.output);
     this.modalVisualizarProblemasCompilacaoHarbour.show();

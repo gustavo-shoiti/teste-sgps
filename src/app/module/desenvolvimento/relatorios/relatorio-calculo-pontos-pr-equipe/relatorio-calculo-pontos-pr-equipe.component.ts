@@ -86,7 +86,7 @@ export class RelatorioCalculoPontosPrEquipeComponent implements OnInit {
 
   gerarRelatorio() {
     let equipe: Equipe = this.equipeObjeto.find(equipe => equipe.id == Number(this.equipeSelecionada));
-    let link: String = `/relatorio/RelatorioCalculoPontosPREquipe.php?equipe=${equipe.descricao.toString()}&ano=${this.anoSelecionado.toString()}&semestre=${this.semestreSelecionado.toString()}`;
+    let link: String = `relatorio/RelatorioCalculoPontosPREquipe.php?equipe=${equipe.descricao.toString()}&ano=${this.anoSelecionado.toString()}&semestre=${this.semestreSelecionado.toString()}`;
     let relatorioN = environment.urlHost + link;
     window.open(relatorioN, "_blank");
 

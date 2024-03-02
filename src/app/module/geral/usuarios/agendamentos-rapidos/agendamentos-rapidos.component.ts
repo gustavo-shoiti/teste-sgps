@@ -56,7 +56,7 @@ export class AgendamentosRapidosComponent {
     this.listarAgendamentoRapido()
   }
 
-  onClose() {
+  closed() {
     this.visible = false;
     this.limpar();
     this._gdAgendamentoRapido = []

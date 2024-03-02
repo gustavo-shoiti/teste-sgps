@@ -45,7 +45,7 @@ export class RelatorioOsAbertaTicketFechadoComponent implements OnInit {
       return;
     }
     
-    let link: String = `/relatorio/RelatorioOSAbertaTicketFechado.php?dataDe=${dataDe.toString()}&dataAte=${dataAte.toString()}`;
+    let link: String = `relatorio/RelatorioOSAbertaTicketFechado.php?dataDe=${dataDe.toString()}&dataAte=${dataAte.toString()}`;
     let relatorioS = environment.urlHost + link;
     window.open(relatorioS, "_blank");
     

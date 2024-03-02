@@ -1,0 +1,84 @@
+<app-card *ngIf="visible" [dialogClass]="'w-75'">
+  <div class="app-card-header col row">
+    <div class="col">
+      <label class="col">Modulos de Produto</label>
+    </div>
+    <div class="col-auto align-content-end">
+      <button type="button" aria-hidden="true" class="col border-0" style="width: 20px; background-color: transparent;"
+        (click)="onClose()">
+        <i class="icofont icofont-error"></i>
+      </button>
+    </div>
+  </div>
+  <div class="app-card-body">
+    <div class="row col">
+      <div class="row col-md-4">
+        <label class="col-auto condensed-alinhado">Filtro:</label>
+        <ng-select class="form-control-sm condensed-select col" [items]="_cmbFiltro" [(ngModel)]="cmbFiltro"
+          (keyup.enter)="lista()" bindLabel="label" bindValue="value" [appendTo]="'div'">
+        </ng-select>
+      </div>
+      <div class="row col-md-4">
+        <label class="col-auto condensed-alinhado">Texto:</label>
+        <input type="text" class="form-control form-control-sm col condensed-alinhado" [(ngModel)]="txtFiltro"
+          (keyup.enter)="lista()">
+      </div>
+      <div class="col">
+        <button type="button" class="condensed-alinhado btn btn-primary" (click)="mostrarCadastro()"><i
+            class="icofont icofont-plus-circle"></i>Novo Registro</button>
+      </div>
+    </div>
+    <div class="container mt-4" style="background-color: beige;" *ngIf="mostraCadastro">
+      <div class="row justify-content-md-center col">
+        <div class="col-md-8 row">
+          <label class="col-auto condensed-alinhado">Código Modulo:</label>
+          <input type="text" class="form-control form-control-sm condensed-alinhado col" [(ngModel)]="txtCodigo" readonly>
+          <label class="col-auto condensed-alinhado">Descrição:</label>
+          <input type="text" class="form-control form-control-sm col condensed-select" [(ngModel)]="txtDescricaoModulo">
+        </div>
+
+        <div class="col-md-8 row">
+
+          <label class="col-auto condensed-alinhado">Produto:</label>
+
+          <input type="text" class="form-control form-control-sm condensed-alinhado col" [(ngModel)]="txtProduto" (keyup)="atualizaSelectCadastroProduto()">
+
+          <ng-select class="form-control-sm condensed-select col-md-8" [items]="_cmbProduto" [(ngModel)]="txtProduto"
+            (keyup.enter)="lista()" bindLabel="descricao" bindValue="codigo" [appendTo]="'div'" (ngModelChange)="atualizaSelectCadastroProduto()">
+          </ng-select>
+          <div class="row justify-content-md-center mt-3">
+            <button type="button" class="condensed-alinhado btn btn-success col-md-2" (click)="cadastro()"><i
+                class="icofont icofont-check-circled"></i> Salvar </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col mt-3" style="height: calc(90vh - 200px); overflow: auto;">
+      <table class="table table-hover table-ligh">
+        <thead>
+          <tr>
+            <th>Código Módulo</th>
+            <th>Descrição</th>
+            <th>Nome do Sistema</th>
+            <th>Opções</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let produto of _gdDados;">
+            <td>{{produto.codigo}}</td>
+            <td>{{produto.descricao}}</td>
+            <td>{{produto.nomeProduto}}</td>
+            <td><button type="button" style="color: red" class="btnImages border-0 col">
+                <i class="icofont icofont-trash border-0" title="Excluir" (click)="excluir(produto)"></i></button>
+              <button type="button" class="btnImages border-0 col" title="Alterar" style="color: #0d6efd" (click)="alterar(produto)">
+                <i class="icofont icofont-ui-edit border-0"></i>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="app-card-footer">
+  </div>
+</app-card>

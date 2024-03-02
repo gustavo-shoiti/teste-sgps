@@ -5,8 +5,8 @@
     </div>
     <div class="col-auto align-content-end">
       <button type="button" aria-hidden="true" class="col border-0" style="width: 20px; background-color: transparent;"
-        (click)="this.modalSenhaSuporte.hide()">
-        <span class="btn-close" aria-label="Close"></span>
+        (click)="onCloseModal()">
+        <i class="icofont icofont-error"></i>
       </button>
     </div>
   </div>
@@ -63,7 +63,7 @@
       <button type="button" class="btn btn-primary col condensed-alinhado" (click)="gerarSenha()"
         [disabled]="!this.formulario.valid" [ngClass]="this.formulario.invalid ? 'disabled' : ''">
         <i class="icofont icofont-check-circled size-icon-button"></i> Gerar senha</button>
-      <button type="button" class="btn btn-danger col condensed-alinhado" (click)="this.modalSenhaSuporte.hide()">
+      <button type="button" class="btn btn-danger col condensed-alinhado" (click)="onCloseModal()">
         <i class="icofont icofont-close-circled size-icon-button"></i> Cancelar</button>
     </div>
   </div>
