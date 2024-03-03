@@ -19,7 +19,7 @@ export class AgendamentoGeralSuporteService extends AmfAbstractService<ResponseA
 
   salvar(agendamento: AgendamentoGeral, _arrayDiasSemanaSelecionado: any[]){
 
-    super.invoke('salvar', [agendamento, _arrayDiasSemanaSelecionado]);
+    return super.invoke('salvar', [agendamento, _arrayDiasSemanaSelecionado]);
   }
 
   listar(filtro: Filtro[]) {
@@ -27,15 +27,15 @@ export class AgendamentoGeralSuporteService extends AmfAbstractService<ResponseA
   }
 
   excluir(idAgendamento: number){
-    super.invoke('excluir', [idAgendamento]);
+    return super.invoke('excluir', [idAgendamento]);
   }
 
   agendarTecnico(agendamentoGeral: AgendamentoGeral, webAtividadeGeral: number){
-    super.invoke('agendarTecnico', [agendamentoGeral, webAtividadeGeral]);
+    return super.invoke('agendarTecnico', [agendamentoGeral, webAtividadeGeral]);
   }
 
   abrirAgendamentoNovo(ordemServico: number, tipoAtendimento: string, idTecnico: number){
-    super.invoke('abrirAgendamentoNovo', [ordemServico,tipoAtendimento, idTecnico]);
+    return super.invoke('abrirAgendamentoNovo', [ordemServico,tipoAtendimento, idTecnico]);
   }
 
   localizarAgendamento(ordemServico: number): Promise<ResponseAmf>{
@@ -43,10 +43,14 @@ export class AgendamentoGeralSuporteService extends AmfAbstractService<ResponseA
   }
 
   editarAgendamento(codTecnico: number, ordemServico: number, tipoAtendimento: any){
-    super.invoke('editarAgendamento', [codTecnico, ordemServico, tipoAtendimento]);
+    return super.invoke('editarAgendamento', [codTecnico, ordemServico, tipoAtendimento]);
   }
 
   salvarRapido(agendamentoGeral: AgendamentoGeral, fkIdWebAtividadeGeral: number){
-    super.invoke('salvarRapido', [agendamentoGeral, fkIdWebAtividadeGeral]);
+    return super.invoke('salvarRapido', [agendamentoGeral, fkIdWebAtividadeGeral]);
+  }
+
+  excluirPorPeriodo(agendamentoTecnico: AgendamentoGeral, arrayDiasSemanaSelecionado: any[]){
+    return super.invoke('excluir', [agendamentoTecnico, arrayDiasSemanaSelecionado]);
   }
 }

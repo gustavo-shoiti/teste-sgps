@@ -1,13 +1,19 @@
-import { Component } from "@angular/core"
+import { Component, OnInit } from "@angular/core"
 import { AlertConst } from "src/app/const/alert-const"
+import { FiltroConst } from "src/app/const/filtro-const"
 import { NotificationConst } from "src/app/const/notification-const"
+import { Filtro } from "src/app/model/filtro/filtro"
 import { AgendamentoGeral } from "src/app/model/web/agendamento-geral"
+import { AgendamentoRapido } from "src/app/model/web/agendamento-rapido"
+import { AtividadeGeral } from "src/app/model/web/atividade-geral"
 import { Usuario } from "src/app/model/web/usuario"
 import { AlertService } from "src/app/service/shared/alert.service"
 import { NotificationService } from "src/app/service/shared/notification.service"
 import { AgendamentoGeralSuporteService } from "src/app/service/web/agendamento-geral-suporte.service"
+import { AgendamentoRapidoService } from "src/app/service/web/agendamento-rapido.service"
 import { UsuarioStorageService } from "src/app/storage/web/usuario-storage.service"
 import { AmfUtil } from "src/app/util/amf-util"
+import { DateField } from "src/app/util/date-field-util"
 
 
 @Component({
@@ -15,7 +21,7 @@ import { AmfUtil } from "src/app/util/amf-util"
   templateUrl: './agendamento-rapido-atalhos.component.html',
   styleUrls: ['./agendamento-rapido-atalhos.component.scss']
 })
-export class AgendamentoRapidoAtalhosComponent {
+export class AgendamentoRapidoAtalhosComponent implements OnInit {
 
   idTipoAgendamentoRapido = ""
   solicitaDescricaoAgendamento = ""
@@ -23,19 +29,31 @@ export class AgendamentoRapidoAtalhosComponent {
   descricaoAgendamento = ""
 
   telaObservacaoAgendamentoRapidoModel = ""
+  idTipoUltimoAgendamentoRapido = ""
    
   telaObservacaoAgendamentoRapido = false
+  criouAgendamentoRapido = false;
 
   agendamentoTecnico = new AgendamentoGeral()
 
   usuario = new Usuario
 
+  agendamentosRapidos: any[] = []
+  _agendamentosTecnico = []
+
   constructor(private _alertService: AlertService,
               private _notificationService: NotificationService,
               private _usuarioServiceStorage: UsuarioStorageService,
-              private _agendamentoGeralSuporteService: AgendamentoGeralSuporteService){
-                this.usuario = _usuarioServiceStorage.get()
-              }
+              private _agendamentoGeralSuporteService: AgendamentoGeralSuporteService,
+              private _agendamentoRapido: AgendamentoRapidoService){
+
+    this.usuario = _usuarioServiceStorage.get()
+  }
+
+  ngOnInit(){
+    this.listarAgendamentoRapido()
+
+  }
 
   realizarAgendamentoTecnicoRapido( idTipoAgendamento: string, ocultarCampoObservacao: boolean = false, ocultarCampoTicket: boolean = false ){
     if( idTipoAgendamento == "" || idTipoAgendamento == "-1" ) {
@@ -181,6 +199,104 @@ export class AgendamentoRapidoAtalhosComponent {
   }
 
   setaValorPadraoBotoes(){
+    this.listarAgendamentoTecnico();
+  }
+
+  private async listarAgendamentoTecnico(){
+    let filtros = new Array()
+    filtros.push(new Filtro( FiltroConst.AGENDAMENTO_TECNICO_FK_ID_TECNICO, this.usuario.tabven.codigo.toString()))
+    filtros.push(new Filtro( FiltroConst.AGENDAMENTO_TECNICO_STATUS, "IS NULL" ))
+
+    try {
+      let res = await this._agendamentoGeralSuporteService.listar(filtros)
+      if(AmfUtil.validarResponse(res)){
+        this._agendamentosTecnico = res.data.body
+        // limparEstadoBotoes();
+        this.idTipoUltimoAgendamentoRapido = ""
+        let dataHoje: String = DateField.dateToString(new Date(), "YYYY/MM/DD")
+        
+        //caso exixtir agendamentos tecnicos nao finalizado
+        if( this._agendamentosTecnico.length > 0 ) {
+
+          this._agendamentosTecnico.forEach((agendamentos: AgendamentoGeral) => {
+            if( agendamentos.dataFim == null ) {
+              if( agendamentos.dataInicio == dataHoje ) {
+                this.agendamentoTecnico = agendamentos;
+              }
+              
+              this.idTipoUltimoAgendamentoRapido = agendamentos.atividadeGeral?.id.toString() || "";
+            }
+          });
+          
+          
+          if( this.idTipoUltimoAgendamentoRapido == "" ) {
+            this.agendamentoTecnico = new AgendamentoGeral();
+          }
+        }
+        this.listarAgendamentoRapido();
+      }
+
+    } catch (error: any) {
+      console.error(error)
+      this._notificationService.error(NotificationConst.TITLE_DEFAULT,error.message)
+    }
 
   }
+
+  private async listarAgendamentoRapido(){
+    let filtros= new Array()
+    filtros.push(new Filtro(FiltroConst.AGENDAMENTO_RAPIDO_USUARIO, this.usuario.id.toString()))
+    filtros.push(new Filtro(FiltroConst.AGENDAMENTO_RAPIDO_DEPARTAMENTO, this.usuario.departamento.id.toString()))
+
+    try {
+      let res = await this._agendamentoRapido.listar(filtros)
+      if(AmfUtil.validarResponse(res)){
+        this.agendamentosRapidos = res.data.body
+
+        this.agendamentosRapidos.forEach(ag =>{
+          ag['click'] = false
+        })
+
+        console.log('agendamentoRapido ', this.agendamentosRapidos);
+        
+
+        if(!this.criouAgendamentoRapido){
+          this.criarAgendamentosRapidos();
+        }
+
+        this.verificarUltimoAgendamento()
+      }
+    } catch (error: any) {
+      console.error(error)
+      this._notificationService.error(NotificationConst.TITLE_DEFAULT,error.message)
+    }
+  }
+
+  criarAgendamentosRapidos(){
+
+  }
+
+  verificarUltimoAgendamento(){
+
+  }
+
+  acaoAgendamento(agendamentoRapidos: any){
+    console.log(agendamentoRapidos.id);
+    this.agendamentosRapidos.forEach(ag => {
+      if(ag.id == agendamentoRapidos.id)
+        ag.click ? ag.click = false : ag.click = true 
+      });
+
+      this.realizarAgendamentoSuporteTecnicoRapido(agendamentoRapidos.idTipoAgendamentoTecnico, agendamentoRapidos.solicitaDescricao, agendamentoRapidos.solicitaTicket, agendamentoRapidos.descricao);
+
+  }
+  realizarAgendamentoSuporteTecnicoRapido(idTipoAgendamento: string, solicitaDescAgendamentoRapido: string, solicitaTicketAgendamentoRapido: string, descricao:string){
+    this.idTipoAgendamentoRapido = idTipoAgendamento;
+    this.solicitaDescricaoAgendamento = solicitaDescAgendamentoRapido;
+    this.solicitaTicketAgendamento = solicitaTicketAgendamentoRapido;
+    this.descricaoAgendamento = descricao;
+    
+    this.localizarAgendamentoTecnico();
+  }
+  
 }

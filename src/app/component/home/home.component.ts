@@ -104,6 +104,7 @@ export class HomeComponent {
 
   async openOrdemServico(idCodOrd: number = 0, alterarOS = true, apenasVisualizar = true, atualizaCamposTela = true, situacaoGeraOutroProcedimento = false) {
       const ordemServicoRef = this.ordemServico.createComponent(OrdemServicoComponent);
+      ordemServicoRef.instance.txtReabrirOS = idCodOrd.toString();
       ordemServicoRef.instance.buscarOrdemServico(idCodOrd.toString())
       ordemServicoRef.instance.apenasVisualizar = apenasVisualizar;
       ordemServicoRef.instance.alterarOS = alterarOS;
