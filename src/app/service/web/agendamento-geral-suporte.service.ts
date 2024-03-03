@@ -53,4 +53,8 @@ export class AgendamentoGeralSuporteService extends AmfAbstractService<ResponseA
   excluirPorPeriodo(agendamentoTecnico: AgendamentoGeral, arrayDiasSemanaSelecionado: any[]){
     return super.invoke('excluir', [agendamentoTecnico, arrayDiasSemanaSelecionado]);
   }
+
+  localizarAberto(idTecnico: number, idAtividadeGeral?: number){
+    return super.invoke('localizarAberto', [idTecnico, idAtividadeGeral]);
+  }
 }

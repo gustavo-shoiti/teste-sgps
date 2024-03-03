@@ -1,5 +1,0 @@
-<div class="col-auto row justify-content-center" *ngFor="let agendamentoRapido of agendamentosRapidos">
-    <div class="round" [ngStyle]="{'background-color': '#' + agendamentoRapido.cor, 'filter': agendamentoRapido.click ? 'grayscale(0%)' : 'grayscale(70%)'}" (click)="acaoAgendamento(agendamentoRapido)">
-        <small class=" col-auto">{{agendamentoRapido.letra}}</small>
-    </div>
-</div>

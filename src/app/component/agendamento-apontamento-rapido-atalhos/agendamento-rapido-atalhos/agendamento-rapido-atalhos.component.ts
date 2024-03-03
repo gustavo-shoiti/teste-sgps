@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core"
+import { Component, OnInit, ViewChild } from "@angular/core"
 import { AlertConst } from "src/app/const/alert-const"
 import { FiltroConst } from "src/app/const/filtro-const"
 import { NotificationConst } from "src/app/const/notification-const"
@@ -14,6 +14,7 @@ import { AgendamentoRapidoService } from "src/app/service/web/agendamento-rapido
 import { UsuarioStorageService } from "src/app/storage/web/usuario-storage.service"
 import { AmfUtil } from "src/app/util/amf-util"
 import { DateField } from "src/app/util/date-field-util"
+import { ObservacaoAgendamentoRapidoComponent } from "../observacao-agendamento-rapido/observacao-agendamento-rapido.component"
 
 
 @Component({
@@ -22,6 +23,8 @@ import { DateField } from "src/app/util/date-field-util"
   styleUrls: ['./agendamento-rapido-atalhos.component.scss']
 })
 export class AgendamentoRapidoAtalhosComponent implements OnInit {
+
+  @ViewChild('observacao') observacao !: ObservacaoAgendamentoRapidoComponent;
 
   idTipoAgendamentoRapido = ""
   solicitaDescricaoAgendamento = ""
@@ -55,7 +58,7 @@ export class AgendamentoRapidoAtalhosComponent implements OnInit {
 
   }
 
-  realizarAgendamentoTecnicoRapido( idTipoAgendamento: string, ocultarCampoObservacao: boolean = false, ocultarCampoTicket: boolean = false ){
+  realizarAgendamentoTecnicoRapido( idTipoAgendamento: string, ocultarCampoObservacao: boolean = false, ocultarCampoTicket: boolean = false, eventButton: MouseEvent){
     if( idTipoAgendamento == "" || idTipoAgendamento == "-1" ) {
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, "Selecione uma atribuição para o Tipo de Agendamento no menu Sistema > Parâmetros")
       return
@@ -71,58 +74,113 @@ export class AgendamentoRapidoAtalhosComponent implements OnInit {
       this.esconderCampoTicket()
     }
     
-    this.localizarAgendamentoTecnico()
+    this.localizarAgendamentoTecnico(eventButton)
   }
 
   esconderCampoObservacao(){
-    this.telaObservacaoAgendamentoRapido = false
+    this.observacao.hBoxObservacao = false
   }
 
   esconderCampoTicket(){
-    this.telaObservacaoAgendamentoRapido = false
+    this.observacao.hBoxTicket = false
   }
 
-  localizarAgendamentoTecnico() {
+  private async localizarAgendamentoTecnico(eventButton: MouseEvent) {
+    console.log('agendamentoTecnico', this.agendamentoTecnico);
+    
     if( this.agendamentoTecnico.id > 0 ) {
       try {
+        console.log("entro 1");
         
+        let res = await this._agendamentoGeralSuporteService.localizarAberto(this.agendamentoTecnico.fkIdTecnico, this.agendamentoTecnico.atividadeGeral?.id)
+        if(AmfUtil.validarResponse(res)){
+          this.agendamentoTecnico = res.data.body
+          if(this.agendamentoTecnico.dataFim){
+            this._notificationService.error(NotificationConst.TITLE_DEFAULT, "O Agendamento já foi finalizado!")
+            this.limparEstadoBotoes();
+            return
+          }
+          this._alertService.question(AlertConst.TITLE_ATENCAO,"Tem Certeza que Deseja Finalizar Agendamento de " + this.agendamentoTecnico.atividadeGeral?.nome + "?", () => {
+            this.carregaDataAtual();
+          })
+        }
       } catch (error: any) {
-        console.error(error);
-        this._notificationService.error(NotificationConst.TITLE_DEFAULT, error.message)
+        this.limparEstadoBotoes();
+        this.agendamentoTecnico = new AgendamentoGeral();
+        this._notificationService.error(NotificationConst.TITLE_DEFAULT, "O Agendamento já foi finalizado ou excluido!")
+        this.criarNovoAoFecharAberto();
       }
     } else {
+      console.log("entro 2", this.solicitaDescricaoAgendamento, this.solicitaTicketAgendamento);
+
       if( this.solicitaDescricaoAgendamento == "S" ) {
         this.exibirCampoObservacao();
+        this.onObservacao(eventButton)
       } 
+      
       if( this.solicitaTicketAgendamento == "S" ){
         this.exibirCampoTicket();
+        this.onObservacao(eventButton)
       }
       
       if(this.solicitaDescricaoAgendamento != "S" && this.solicitaTicketAgendamento != "S"){
         this.salvarAgendamentoRapido();
       }else{
-        this.telaObservacaoAgendamentoRapido = true;
+        this.onObservacao(eventButton)
       }
     }
   }
 
+  onObservacao(eventButton: MouseEvent){
+    eventButton.preventDefault()
+    this.observacao.posicionar(eventButton.pageX,eventButton.pageY)
+  }
+
+  private limparEstadoBotoes(){
+
+  }
+
+  private carregaDataAtual(){
+
+  }
+
+  private criarNovoAoFecharAberto(){
+    if( this.idTipoAgendamentoRapido != this.idTipoUltimoAgendamentoRapido ){
+      if( this.solicitaDescricaoAgendamento == "S" ) {
+        this.exibirCampoObservacao();
+      } 
+      
+      if( this.solicitaTicketAgendamento == "S" ){
+        this.exibirCampoTicket();
+      }
+      
+      if( this.solicitaDescricaoAgendamento != "S" && this.solicitaTicketAgendamento != "S" ){
+        this.salvarAgendamentoRapido();
+      }else{
+        this.observacao.hBoxRodapeObservacao = true
+      }
+    } else {
+      this.setaValorPadraoBotoes();
+    }
+  }
+
   exibirCampoObservacao(){
-    this.telaObservacaoAgendamentoRapido = true
+    this.observacao.hBoxObservacao = true
     	
     if( this.solicitaDescricaoAgendamento == "S" ) {
-      this.telaObservacaoAgendamentoRapidoModel = "Descrição " + this.descricaoAgendamento
+      this.observacao.lblObservacao = "Descrição " + this.descricaoAgendamento
     }
   }
 
   exibirCampoTicket(){
-    this.telaObservacaoAgendamentoRapido = true;
-    
+    this.observacao.hBoxTicket = true
+
     if(this.telaObservacaoAgendamentoRapido){
 
     }
     
     if( this.solicitaTicketAgendamento == "S" ){
-      this.telaObservacaoAgendamentoRapidoModel = "Ticket " + this.descricaoAgendamento
+      this.observacao.lblTicket = "Ticket " + this.descricaoAgendamento
     }
   }
 
@@ -280,23 +338,27 @@ export class AgendamentoRapidoAtalhosComponent implements OnInit {
 
   }
 
-  acaoAgendamento(agendamentoRapidos: any){
+  acaoAgendamento(agendamentoRapidos: any, eventButton: MouseEvent){
     console.log(agendamentoRapidos.id);
+    console.log('eventButton', eventButton);
+    
+    this.esconderCampoObservacao();
+		this.esconderCampoTicket();
     this.agendamentosRapidos.forEach(ag => {
       if(ag.id == agendamentoRapidos.id)
         ag.click ? ag.click = false : ag.click = true 
       });
 
-      this.realizarAgendamentoSuporteTecnicoRapido(agendamentoRapidos.idTipoAgendamentoTecnico, agendamentoRapidos.solicitaDescricao, agendamentoRapidos.solicitaTicket, agendamentoRapidos.descricao);
+      this.realizarAgendamentoSuporteTecnicoRapido(agendamentoRapidos.fkIdWebAtividadeGeral, agendamentoRapidos.atividadeGeral.descricaoObrigatorio, agendamentoRapidos.atividadeGeral.ticketObrigatorio, agendamentoRapidos.atividadeGeral.nome, eventButton);
 
   }
-  realizarAgendamentoSuporteTecnicoRapido(idTipoAgendamento: string, solicitaDescAgendamentoRapido: string, solicitaTicketAgendamentoRapido: string, descricao:string){
+  realizarAgendamentoSuporteTecnicoRapido(idTipoAgendamento: string, solicitaDescAgendamentoRapido: string, solicitaTicketAgendamentoRapido: string, descricao:string, eventButton: MouseEvent){
     this.idTipoAgendamentoRapido = idTipoAgendamento;
     this.solicitaDescricaoAgendamento = solicitaDescAgendamentoRapido;
     this.solicitaTicketAgendamento = solicitaTicketAgendamentoRapido;
     this.descricaoAgendamento = descricao;
     
-    this.localizarAgendamentoTecnico();
+    this.localizarAgendamentoTecnico(eventButton);
   }
   
 }
