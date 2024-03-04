@@ -1,0 +1,52 @@
+<div class="row mt-3">
+    <div class="col-lg-12 col-sm-12 col-md-12 mt-3">
+        <input class="col-auto condensed-alinhado" type="checkbox" [(ngModel)]="isCheckAll">
+        <label class="col-auto condensed-alinhado">Marcar Todas Permissões</label>
+    </div>
+</div>
+<div class="col mt-3" style="height: 40vh; overflow-y: auto;">
+    <div class="col mt-3" style="height: 35vh;">
+        <table class="table table-bordered mx-auto">
+            <thead class="sticky-top">
+                <tr class="align-middle text-center">
+                    <th>Rotina</th>
+                    <th>Listar</th>
+                    <th>Inserir</th>
+                    <th>Alterar</th>
+                    <th>Excluir</th>
+                    <th>List. Outros</th>
+                    <th>Alt. Outros</th>
+                    <th>Exc. Outros</th>
+                </tr>
+            </thead>
+            <tbody>
+                <ng-container *ngFor="let geral of permissaoData">
+                    <tr>
+                        <td>{{ geral.descricao}}</td>
+                        <td class="align-middle text-center">
+                            <input class="col-auto condensed-alinhado" type="checkbox" *ngIf="geral.checkListar === 'S'" [checked]="isCheck">
+                        </td>
+                        <td  class="align-middle text-center">
+                            <input class="col-auto condensed-alinhado" type="checkbox" *ngIf="geral.checkInserir === 'S'">
+                        </td>
+                        <td class="align-middle text-center">
+                            <input class="col-auto condensed-alinhado" type="checkbox" *ngIf="geral.checkAlterar === 'S'">
+                        </td>
+                        <td class="align-middle text-center">
+                            <input class="col-auto condensed-alinhado" type="checkbox" *ngIf="geral.checkExcluir === 'S'">
+                        </td>
+                        <td class="align-middle text-center">
+                            <input class="col-auto condensed-alinhado" type="checkbox" *ngIf="geral.checkListarOutros === 'S'">
+                        </td>
+                        <td class="align-middle text-center">
+                            <input class="col-auto condensed-alinhado" type="checkbox" *ngIf="geral.checkAlterarOutros === 'S'">
+                        </td>
+                        <td class="align-middle text-center">
+                            <input class="col-auto condensed-alinhado" type="checkbox" *ngIf="geral.checkExcluirOutros === 'S'">
+                        </td>
+                    </tr>
+                </ng-container>
+            </tbody>
+        </table>
+    </div>
+</div>

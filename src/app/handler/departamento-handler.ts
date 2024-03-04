@@ -6,7 +6,7 @@ import { ResponseUtils } from "../util/response-utils";
 
 export class DepartamentoHandler {
     private _departamentoService = inject(DepartamentoService);
-    private responseUtils = new ResponseUtils()
+    private responseUtils = new ResponseUtils();
 
     public async listarDepartamentos(nome: string, codigo: string): Promise<Option[]> {
         try {
