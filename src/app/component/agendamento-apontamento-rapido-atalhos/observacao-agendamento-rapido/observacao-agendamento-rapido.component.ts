@@ -1,4 +1,5 @@
-import { Component, ElementRef, HostListener } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
+import { AgendamentoRapidoAtalhosComponent } from '../agendamento-rapido-atalhos/agendamento-rapido-atalhos.component';
 
 @Component({
   selector: 'app-observacao-agendamento-rapido',
@@ -9,42 +10,48 @@ export class ObservacaoAgendamentoRapidoComponent {
 
   lblTicket = ""
   lblObservacao = ""
+  observacaoModel = ""
+  ticketModel = ""
+
   hBoxTicket = false
   hBoxObservacao = false
   hBoxRodapeObservacao = false
-  ignoreClick = true
+
   left = 0
   top = 0
+
   larguraTotal = window.innerWidth;
   alturaTotal = window.innerHeight;
 
-  constructor(private elementRef: ElementRef){}
+  agendamentoRapidoAtalho!: AgendamentoRapidoAtalhosComponent
 
-  posicionar(left: number, top: number){
-    console.log(this.alturaTotal, top);
-    
-    if(this.alturaTotal < top + 200){
+  callback!: Function
+
+  posicionar(left: number, top: number, callback: Function) {
+    this.ticketModel = ""
+    this.observacaoModel = ""
+    this.callback = callback
+
+    if (this.alturaTotal < top + 200) {
       this.top = this.alturaTotal - 150
     }
     this.left = left
-    this.ignoreClick = true;
-
-    setTimeout(() => {
-      this.ignoreClick = false;
-    }, 0);
-    this.hBoxRodapeObservacao = true
-    console.log('posicionar', this.hBoxRodapeObservacao);
-    
+    this.hBoxRodapeObservacao = this.hBoxRodapeObservacao ? false : true
   }
 
-  // @HostListener('document:click', ['$event'])
-  // onDocumentClick(event: Event) {
-  //   console.log('this.hBoxRodapeObservacao',this.hBoxRodapeObservacao);
-    
-  //   if (!this.ignoreClick && !this.elementRef.nativeElement.contains(event.target)) {
-  //     console.log("entro", this.elementRef.nativeElement.contains(event.target));
-  //     this.hBoxRodapeObservacao = false
-  //   }
-  // }
+  salvarAgendamentoRapidoComEvento(event: KeyboardEvent) {
+    if (event.key == 'Enter') {
+      this.callback()
+      this.hBoxRodapeObservacao = false
+    } else if (event.key == 'Escape') {
+      this.hBoxRodapeObservacao = false
+    }
+  }
 
+  @HostListener('document:keydown', ['$event'])
+  handleKeyboardEvent(event: KeyboardEvent): void {
+    if (event.key === 'Escape') {
+      this.hBoxRodapeObservacao = false
+    }
+  }
 }

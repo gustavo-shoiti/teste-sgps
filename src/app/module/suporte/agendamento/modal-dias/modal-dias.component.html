@@ -5,8 +5,8 @@
     </div>
     <div class="col-auto align-content-end">
       <button type="button" aria-hidden="true" class="col border-0" style="width: 20px; background-color: transparent;"
-        (click)="fechar()">
-        <span class="btn-close" aria-label="Close"></span>
+        (click)="this.closed()">
+        <i class="icofont icofont-error"></i>
       </button>
     </div>
   </div>
@@ -45,15 +45,16 @@
 
         <div class="col-auto">
           <label for="sabado" class="col-12">SAB:</label>
-          <input id="sabado" class="col-12"  type="checkbox" formControlName="sabado" />
+          <input id="sabado" class="col-12" type="checkbox" formControlName="sabado" />
         </div>
       </div>
     </form>
   </div>
   <div class="app-modal-footer">
     <div class="col-auto row justify-content-end">
-      <button id="ok" type="button" class="btn btn-success condensed-alinhado col-auto" (click)="this.carregarDiasSemana()">
-      <i class="icofont icofont-check"></i> Salvar dias selecionados</button>
+      <button id="ok" type="button" class="btn btn-success condensed-alinhado col-auto"
+        (click)="this.carregarDiasSemana()">
+        <i class="icofont icofont-check"></i> Salvar dias selecionados</button>
     </div>
   </div>
 </app-modal-basic>

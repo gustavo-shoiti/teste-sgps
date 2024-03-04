@@ -21,6 +21,9 @@ import { AlertConst } from 'src/app/const/alert-const';
 import { UsuarioEquipe } from 'src/app/model/web/usuario-equipe';
 import { ModalDiasComponent } from '../modal-dias/modal-dias.component';
 import { HomeComponent } from 'src/app/component/home/home.component';
+import { ParametroStorageService } from 'src/app/storage/web/parametro-storage.service';
+import { Parametro } from 'src/app/model/web/parametro';
+import { ParametroConst } from 'src/app/const/parametro-const';
 
 @Component({
   selector: 'app-agendar-tecnico',
@@ -49,6 +52,7 @@ export class AgendarTecnicoComponent {
   abriuTelaDiasSemana: boolean = false;
   visible: boolean = false;
   editando: boolean = false;
+  btnFinalizar: boolean = false;
 
   numeroDaProspeccao: string = "";
   numeroProspeccaoValido: string = "";
@@ -62,6 +66,8 @@ export class AgendarTecnicoComponent {
 
   _tableConfig = TableUtil.getConfig();
 
+  _parametro: Parametro[] = []
+
   constructor(private _usuarioStorage: UsuarioStorageService,
     private _tabvemService: TabVenService,
     private _atividadeGeral: AtividadeGeralService,
@@ -69,8 +75,10 @@ export class AgendarTecnicoComponent {
     private _utilitarioService: UtilitarioService,
     private _alertService: AlertService,
     private _notificationService: NotificationService,
-    private _homeComponent: HomeComponent) {
+    private _homeComponent: HomeComponent,
+    private _parametroStorageServe: ParametroStorageService) {
 
+    this._parametro = _parametroStorageServe.get();
     this.carregaFormulario();
   }
 
@@ -266,7 +274,7 @@ export class AgendarTecnicoComponent {
         }
       }
     } else {
-      if (formulario.intervaloInicio != "" || formulario.intervaloFim != "") {
+      if (formulario.intervaloInicio || formulario.intervaloFim) {
         this._alertService.message(AlertConst.TITLE_ATENCAO, `Não é possivel Inserir um Agendamento Aberto com Pausa.`);
         return;
       }
@@ -401,9 +409,9 @@ export class AgendarTecnicoComponent {
     this.formulario.controls["fkIdTecnico"].setValue(agendamento.fkIdTecnico);
     this.formulario.controls["atividadeGeral"].setValue(atividadeObjeto.id);
     this.formulario.controls["dataInicio"].setValue(DateField.dateFormat("YYYY-MM-DD", agendamento.dataInicio));
-    this.formulario.controls["dataFim"].setValue(DateField.dateFormat("YYYY-MM-DD", agendamento.dataFim));
+    this.formulario.controls["dataFim"].setValue(agendamento.dataFim ? DateField.dateFormat("YYYY-MM-DD", agendamento.dataFim) : "");
     this.formulario.controls["horaInicio"].setValue(agendamento.horaInicio);
-    this.formulario.controls["horaFim"].setValue(agendamento.horaFim);
+    this.formulario.controls["horaFim"].setValue(agendamento.horaFim ?? "");
     this.formulario.controls["intervaloInicio"].setValue(agendamento.intervaloInicio);
     this.formulario.controls["intervaloFim"].setValue(agendamento.intervaloFim);
     this.formulario.controls["ticket"].setValue(agendamento.ticket);
@@ -542,12 +550,14 @@ export class AgendarTecnicoComponent {
   }
 
   abrirOS(row: any) {
-    this._homeComponent.openOrdemServico(row.ticket, true, false)
+    if(row.id > 0)
+      this._homeComponent.openOrdemServico(row.ticket, true, false)
   }
 
   finalizar() {
     let horaAtual = (this.dataAtual.getHours() > 9 ? this.dataAtual.getHours() : '0' + this.dataAtual.getHours()) + ":" + (this.dataAtual.getMinutes() > 9 ? this.dataAtual.getMinutes() : '0' + this.dataAtual.getMinutes());
     this.formulario.controls['horaFim'].setValue(horaAtual)
+    this.formulario.controls['dataFim'].setValue(DateField.dateToString(this.dataAtual, "yyyy-mm-dd"))
   }
 
   closed() {
@@ -555,6 +565,27 @@ export class AgendarTecnicoComponent {
     this.limpar(false);
     this.editando = false
     this.visible = false
+  }
+
+  liberarEdicao(exibirFinalizar: boolean = true, row: any) {
+    let idAgendamentoCafe = this._parametro.find((parametro) => parametro.nomeParametro == ParametroConst.PARAMETRO_AGENDAMENTO_CAFE) || new Parametro;    
+    
+    if (row.fkIdWebAtividadeGeral == idAgendamentoCafe.valorParametro) {
+      this.formulario.controls["dataInicio"].disable()
+      this.formulario.controls["dataFim"].disable()
+      this.formulario.controls["horaInicio"].disable()
+      this.formulario.controls["horaFim"].disable()
+      this.formulario.controls["intervaloInicio"].disable()
+      this.formulario.controls["intervaloFim"].disable()
+    }else{
+      this.formulario.enable()
+    }
+
+    this.btnFinalizar = exibirFinalizar
+
+    if (this.formulario.controls["dataFim"].value != "") {
+      this.formulario.controls["diasSemana"].setValue(true)
+    }
   }
 }
 
