@@ -147,33 +147,33 @@
                 </ul>
                 <container-element [ngSwitch]="permissoesTabs">
                     <div *ngSwitchCase="'geral'">
-                        <app-tabela-permissao-usuario [permissaoData]="permissaoGeral" [isCheck]="marcarTodosPermissaoGeral"></app-tabela-permissao-usuario>
+                        <app-tabela-permissao-usuario [permissaoData]="permissaoGeral" [isCheckAll]="marcarTodosPermissaoGeral"></app-tabela-permissao-usuario>
                     </div>
                     <div *ngSwitchCase="'ordemServico'">
                         <app-tabela-permissao-usuario
-                            [permissaoData]="permissaoOrdemServico"></app-tabela-permissao-usuario>
+                            [permissaoData]="permissaoOrdemServico"  [isCheckAll]="marcarTodosPermissaoOrdemServico"></app-tabela-permissao-usuario>
                     </div>
                     <div *ngSwitchCase="'geracaoSenha'">
                         <app-tabela-permissao-usuario
-                            [permissaoData]="permissaoGeracaoSenha"></app-tabela-permissao-usuario>
+                            [permissaoData]="permissaoGeracaoSenha" [isCheckAll]="marcarTodosPermissaoGeracaoSenha"></app-tabela-permissao-usuario>
                     </div>
                     <div *ngSwitchCase="'comercial'">
                         <app-tabela-permissao-usuario
-                            [permissaoData]="permissaoComercial"></app-tabela-permissao-usuario>
+                            [permissaoData]="permissaoComercial" [isCheckAll]="marcarTodosPermissaoComercial"></app-tabela-permissao-usuario>
                     </div>
                     <div *ngSwitchCase="'suporte'">
-                        <app-tabela-permissao-usuario [permissaoData]="permissaoSuporte"></app-tabela-permissao-usuario>
+                        <app-tabela-permissao-usuario [permissaoData]="permissaoSuporte" [isCheckAll]="marcarTodosPermissaoSuporte"></app-tabela-permissao-usuario>
                     </div>
                     <div *ngSwitchCase="'desenvolvimento'">
                         <app-tabela-permissao-usuario
-                            [permissaoData]="permissaoDesenvolvimento"></app-tabela-permissao-usuario>
+                            [permissaoData]="permissaoDesenvolvimento" [isCheckAll]="marcarTodosPermissaoDesenvolvimento"></app-tabela-permissao-usuario>
                     </div>
                     <div *ngSwitchCase="'qualidade'">
                         <app-tabela-permissao-usuario
-                            [permissaoData]="permissaoQualidade"></app-tabela-permissao-usuario>
+                            [permissaoData]="permissaoQualidade" [isCheckAll]="marcarTodosPermissaoQualidade"></app-tabela-permissao-usuario>
                     </div>
                     <div *ngSwitchCase="'sistema'">
-                        <app-tabela-permissao-usuario [permissaoData]="permissaoSistema"></app-tabela-permissao-usuario>
+                        <app-tabela-permissao-usuario [permissaoData]="permissaoSistema" [isCheckAll]="marcarTodosPermissaoSistema"></app-tabela-permissao-usuario>
                     </div>
                 </container-element>
             </div>

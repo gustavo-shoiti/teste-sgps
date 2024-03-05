@@ -15,6 +15,7 @@ import { Equipe } from 'src/app/model/web/equipe';
 import { Estacao } from 'src/app/model/web/estacao';
 import { Impressora } from 'src/app/model/web/impressora';
 import { Usuario } from 'src/app/model/web/usuario';
+import { UsuarioPermissao } from 'src/app/model/web/usuario-permissao';
 
 @Component({
   selector: 'app-novo-usuario',
@@ -27,14 +28,14 @@ export class NovoUsuarioComponent {
   cadastroUsuariosTab = 'usuario';
   permissoesTabs = 'geral';
 
-  permissaoGeral: Permissao[] = [];
-  permissaoOrdemServico: Permissao[] = [];
-  permissaoGeracaoSenha: Permissao[] = [];
-  permissaoComercial: Permissao[] = [];
-  permissaoSuporte: Permissao[] = [];
-  permissaoDesenvolvimento: Permissao[] = [];
-  permissaoQualidade: Permissao[] = [];
-  permissaoSistema: Permissao[] = [];
+  permissaoGeral: UsuarioPermissao[] = [];
+  permissaoOrdemServico: UsuarioPermissao[] = [];
+  permissaoGeracaoSenha: UsuarioPermissao[] = [];
+  permissaoComercial: UsuarioPermissao[] = [];
+  permissaoSuporte: UsuarioPermissao[] = [];
+  permissaoDesenvolvimento: UsuarioPermissao[] = [];
+  permissaoQualidade: UsuarioPermissao[] = [];
+  permissaoSistema: UsuarioPermissao[] = [];
   _gridEquipe: Equipe[] = [];
   _gdImpressora: Impressora[] = [];
   _cmbTecnico: Option[] = [];
@@ -51,6 +52,7 @@ export class NovoUsuarioComponent {
   marcarTodosPermissaoSuporte = false;
   marcarTodosPermissaoDesenvolvimento = false;
   marcarTodosPermissaoQualidade = false;
+  marcarTodosPermissaoSistema = false;
 
   impressoraHandler = new ImpressoraHandler();
   equipeHandler = new EquipeHandler();
@@ -149,11 +151,6 @@ export class NovoUsuarioComponent {
       )
     }
   }
-
-  // public marcarTodosPermissoes() {
-  //   switch ()
-  // }
-
 
   public permissaoSelecionada(permissao: Permissao) {
     console.log(permissao);
