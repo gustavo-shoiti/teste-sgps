@@ -123,6 +123,8 @@ import { ModalDiasComponent } from '../module/suporte/agendamento/modal-dias/mod
 import { NovaOrdemServicoComponent } from '../module/ordem-servico/nova-ordem-servico/nova-ordem-servico.component';
 import { PipesModule } from '../component/pipes/pipes.module';
 import { AgendamentosRapidosComponent } from '../module/geral/usuarios/agendamentos-rapidos/agendamentos-rapidos.component';
+import { NovoUsuarioComponent } from '../module/geral/usuarios/novo-usuario/novo-usuario.component';
+import { TabelaPermissaoUsuarioComponent } from '../component/tabela-permissao-usuario/tabela-permissao-usuario.component';
 
 @NgModule({
   declarations: [
@@ -240,7 +242,9 @@ import { AgendamentosRapidosComponent } from '../module/geral/usuarios/agendamen
     ModalAgendamentoTecnicoComponent,
     ModalDiasComponent,
     NovaOrdemServicoComponent,
-    AgendamentosRapidosComponent
+    AgendamentosRapidosComponent,
+    NovoUsuarioComponent,
+    TabelaPermissaoUsuarioComponent
   ],
   imports: [
     CommonModule,
