@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { UsuarioPermissao } from 'src/app/model/web/usuario-permissao';
 
 type PermissaoProperty = 'listar' | 'inserir' | 'alterar' | 'excluir' | 'listarOutros' | 'alterarOutros' | 'excluirOutros';
@@ -8,10 +8,16 @@ type PermissaoProperty = 'listar' | 'inserir' | 'alterar' | 'excluir' | 'listarO
   templateUrl: './tabela-permissao-usuario.component.html',
   styleUrls: ['./tabela-permissao-usuario.component.scss']
 })
-export class TabelaPermissaoUsuarioComponent {
+export class TabelaPermissaoUsuarioComponent implements OnInit {
+
   @Input() permissaoData: UsuarioPermissao[] = [];
   isCheck: boolean  = false;
   @Input() isCheckAll: boolean = false;
+
+  ngOnInit(): void {
+    this.checkIfAllSelected()
+  }
+
 
   onCheckboxChange(permissao: UsuarioPermissao, propertyName: PermissaoProperty): void {
     permissao[propertyName] = permissao[propertyName] === 'N' ? 'S' : 'N';
@@ -31,55 +37,24 @@ export class TabelaPermissaoUsuarioComponent {
   }
 
   checkIfAllSelected(): boolean {
-    // let isCheck = false;
-    // for (const autorizacao of this.permissaoData) {
-    //   if (autorizacao.permissao.checkInserir == 'S' && autorizacao.inserir == 'S') {
-    //     isCheck = true;
-
-    //     if (autorizacao.permissao.checkListar == 'S' && autorizacao.listar == 'S') {
-    //       isCheck = true;
-    //     }
-    //   }
-    //   if (autorizacao.permissao.checkInserir == 'S' && autorizacao.inserir == 'S') {
-    //     isCheck = true;
-    //   }
-    //   if (autorizacao.permissao.checkInserir == 'S' && autorizacao.inserir == 'S') {
-    //     isCheck = true;
-    //   }
-    //   if (autorizacao.permissao.checkInserir == 'S' && autorizacao.inserir == 'S') {
-    //     isCheck = true;
-    //   }
-    //   if (autorizacao.permissao.checkInserir == 'S' && autorizacao.inserir == 'S') {
-    //     isCheck = true;
-    //   }
-    //   if (autorizacao.permissao.checkInserir == 'S' && autorizacao.inserir == 'S') {
-    //     isCheck = true;
-    //   }
-    return false;
+    for (const autorizacao of this.permissaoData) {
+      if (
+        (autorizacao.permissao.checkListar === 'S' && autorizacao.listar !== 'S') ||
+        (autorizacao.permissao.checkAlterar === 'S' && autorizacao.alterar !== 'S') ||
+        (autorizacao.permissao.checkInserir === 'S' && autorizacao.inserir !== 'S') ||
+        (autorizacao.permissao.checkExcluir === 'S' && autorizacao.excluir !== 'S') ||
+        (autorizacao.permissao.checkListarOutros === 'S' && autorizacao.listarOutros !== 'S') ||
+        (autorizacao.permissao.checkAlterarOutros === 'S' && autorizacao.alterarOutros !== 'S') ||
+        (autorizacao.permissao.checkExcluirOutros === 'S' && autorizacao.excluirOutros !== 'S')
+      ) {
+        this.isCheckAll = false;
+        return false;
+      }
     }
-
-
-    // this.permissaoData = this.permissaoData.filter(t => t.fkIdPermissao != 134)
-    // console.log(this.permissaoData);
-    
-    // for (const autorizacao of this.permissaoData) {
-    //   if (
-    //     autorizacao.listar !== 'S' && autorizacao.permissao.checkListar !== 'S' ||
-    //     autorizacao.alterar !== 'S'  && autorizacao.permissao.checkAlterar !== 'S' ||
-    //     autorizacao.inserir !== 'S'  && autorizacao.permissao.checkInserir !== 'S' ||
-    //     autorizacao.excluir !== 'S'  && autorizacao.permissao.checkExcluir !== 'S' ||
-    //     autorizacao.listarOutros !== 'S'  && autorizacao.permissao.checkListarOutros !== 'S' ||
-    //     autorizacao.alterarOutros !== 'S'  && autorizacao.permissao.checkAlterarOutros !== 'S' ||
-    //     autorizacao.excluirOutros !== 'S'  && autorizacao.permissao.checkExcluirOutros !== 'S'
-    //   ) {
-    //     this.isCheckAll = false
-    //     return false;
-    //   }
-    // }
-    // this.isCheckAll = true
-    // console.log(this.permissaoData);
-    // return true;
-  // }
+    this.isCheckAll = this.permissaoData.length > 0;
+    return true;
+  }
+  
 
   
 }

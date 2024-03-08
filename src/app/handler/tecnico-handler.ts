@@ -19,6 +19,17 @@ export class TecnicoHandler {
         }
     }
 
+    public async listarTecnicosAtivo2(filtro: Filtro[]): Promise<Option[]> {
+        try {
+            const res = await this._tabvenService.listarAtivo(filtro);
+            const tecnicos = this.responseUtils.processarResposta(res, 'nome', 'fkIdUsuario');
+            return tecnicos
+        } catch (error) {
+            this.responseUtils.handleError(error);
+            throw error;
+        }
+    }
+
     public async listarTecnicosCliente(filtro: Filtro[]): Promise<Option[]> {
         try {
             const res = await this._tabvenService.listarTecnicosCliente(filtro);
