@@ -113,7 +113,11 @@ export class RelatorioOrdemServicoTipoClienteComponent {
       ['modulo', cmbModulo],
       ['categoria', cmbCategoria],
       ['situacao', cmbSituacao],
-      ['tipoCliente', clientesSelecionadosFormatado]
+      ['tipoCliente', clientesSelecionadosFormatado],
+      ['dataDe', datas.dataDeFormatada],
+      ['dataAte', datas.dataAteFormatada],
+      ['cadcli', ''],
+      ['sgpscli', '']
     );
     
     window.open(urlRelatorio, "_blank");
