@@ -120,6 +120,22 @@ export class MenuComponent {
             item: "",
           },
         },
+        {
+          state: "treinamento",
+          name: "Treinamento",
+          type: "sub",
+          children: [
+            {
+              state: "novo-treinamento",
+              name: "Novo Treinamento",
+              type: "link",
+              permission: {
+                rotina: "Treinamento",
+                item: "inserir",
+              },
+            },
+          ]
+        }
       ],
       permission: {
         rotina: "",
@@ -721,6 +737,9 @@ export class MenuComponent {
           break;
         case 'novo-usuario':
           this.home.novoUsuario.open();
+          break;
+        case 'novo-treinamento':
+          this.home.novoTreinamento.open();
           break;
         default:
           break;

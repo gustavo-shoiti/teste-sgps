@@ -8,7 +8,7 @@ import { TabelaPermissaoUsuarioComponent } from './component/tabela-permissao-us
 
 @NgModule({
   declarations: [
-    AppComponent
+    AppComponent,
   ],
   imports: [
     BrowserModule,

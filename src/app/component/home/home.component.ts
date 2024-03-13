@@ -44,6 +44,7 @@ import { AgendarTecnicoComponent } from 'src/app/module/suporte/agendamento/agen
 import { NovaOrdemServicoComponent } from 'src/app/module/ordem-servico/nova-ordem-servico/nova-ordem-servico.component';
 import { AgendamentosRapidosComponent } from 'src/app/module/geral/usuarios/agendamentos-rapidos/agendamentos-rapidos.component';
 import { NovoUsuarioComponent } from 'src/app/module/geral/usuarios/novo-usuario/novo-usuario.component';
+import { NovoTreinamentoComponent } from 'src/app/module/geral/treinamento/novo-treinamento/novo-treinamento.component';
 
 @Component({
   selector: 'app-home',
@@ -88,6 +89,7 @@ export class HomeComponent {
   @ViewChild('novaOrdemServico', {static: false}) novaOrdemServico!: NovaOrdemServicoComponent;
   @ViewChild('agendamentosRapidos', {static: false}) agendamentosRapidos!: AgendamentosRapidosComponent;
   @ViewChild('novoUsuario', {static: false}) novoUsuario!: NovoUsuarioComponent;
+  @ViewChild('novoTreinamento', {static: false}) novoTreinamento!: NovoTreinamentoComponent;  
 
   public consideraMonitorOperacoes: boolean = false;
   usuario = new Usuario;

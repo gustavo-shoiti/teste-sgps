@@ -125,6 +125,7 @@ import { PipesModule } from '../component/pipes/pipes.module';
 import { AgendamentosRapidosComponent } from '../module/geral/usuarios/agendamentos-rapidos/agendamentos-rapidos.component';
 import { NovoUsuarioComponent } from '../module/geral/usuarios/novo-usuario/novo-usuario.component';
 import { TabelaPermissaoUsuarioComponent } from '../component/tabela-permissao-usuario/tabela-permissao-usuario.component';
+import { NovoTreinamentoComponent } from '../module/geral/treinamento/novo-treinamento/novo-treinamento.component';
 
 @NgModule({
   declarations: [
@@ -244,7 +245,8 @@ import { TabelaPermissaoUsuarioComponent } from '../component/tabela-permissao-u
     NovaOrdemServicoComponent,
     AgendamentosRapidosComponent,
     NovoUsuarioComponent,
-    TabelaPermissaoUsuarioComponent
+    TabelaPermissaoUsuarioComponent,
+    NovoTreinamentoComponent
   ],
   imports: [
     CommonModule,
