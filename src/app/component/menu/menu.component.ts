@@ -135,6 +135,31 @@ export class MenuComponent {
               },
             },
           ]
+        },
+        {
+          state: "cadastro-tabelas",
+          name: "Cadastro de Tabelas",
+          type: "sub",
+          children: [
+            {
+              state: "instituicao-treinamento",
+              name: "Instituição de Treinamento",
+              type: "link",
+              permission: {
+                rotina: "InstituicaoTreinamento",
+                item: "listar",
+              },
+            },
+            {
+              state: "pessoas",
+              name: "Pessoas",
+              type: "link",
+              permission: {
+                rotina: "Pessoa",
+                item: "listar",
+              },
+            },
+          ]
         }
       ],
       permission: {
@@ -740,6 +765,12 @@ export class MenuComponent {
           break;
         case 'novo-treinamento':
           this.home.novoTreinamento.open();
+          break;
+        case 'instituicao-treinamento':
+          this.home.instituicaoTreinamento.open();  
+          break;
+        case 'pessoas':
+          this.home.pessoa.open();
           break;
         default:
           break;

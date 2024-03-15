@@ -6,7 +6,7 @@ import { Component } from '@angular/core';
   styleUrls: ['./novo-treinamento.component.scss']
 })
 export class NovoTreinamentoComponent {
-  visible = true;
+  visible = false;
   treinamentoTabs = 'modulo';
 
   open() {

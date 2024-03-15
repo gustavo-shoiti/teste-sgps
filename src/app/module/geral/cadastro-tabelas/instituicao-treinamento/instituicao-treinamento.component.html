@@ -1,0 +1,106 @@
+<app-card *ngIf="visible" [dialogClass]="'w-50'">
+    <div class="app-card-header col row">
+        <div class="col">
+            <label class="col">Instituição de Treinamento</label>
+        </div>
+        <div class="col-auto align-content-end">
+            <button type="button" aria-hidden="true" class="col border-0"
+                style="width: 20px; background-color: transparent;" (click)="this.closed()">
+                <i class="icofont icofont-error"></i>
+            </button>
+        </div>
+    </div>
+    <div class="app-card-body">
+        <div class="mt-2 row">
+            <div class="col-md-1 col-lg-1">
+                <label class="col-form-label">Filtro:</label>
+            </div>
+            <div class="col-md-3 col-lg-3">
+                <ng-select class="form-control form-control-sm condensed-select" [items]="_cmbFiltrarPor"
+                    bindLabel="label" bindValue="value" [(ngModel)]="cmbFiltrarPor"></ng-select>
+            </div>
+            <div class="col-md-1 col-lg-1">
+                <label class="col-form-label">Texto:</label>
+            </div>
+            <div class="col-md-3 col-lg-3" *ngIf="cmbFiltrarPor == '04300'">
+                <input type="number" class="form-control form-control-sm condensed" [(ngModel)]="txtProcurarPor"
+                    (ngModelChange)="pesquisar()">
+            </div>
+            <div class="col-md-3 col-lg-3" *ngIf="cmbFiltrarPor != '04300'">
+                <input type="text" class="form-control form-control-sm condensed" [(ngModel)]="txtProcurarPor"
+                    (ngModelChange)="pesquisar()" [disabled]="cmbFiltrarPor == ''">
+            </div>
+            <div class="col-md-4 col-lg-4">
+                <button type="button" class="btn btn-success condensed-alinhado" (click)="mostrarCadastro()">
+                    <i class="icofont icofont-plus-circle"></i>Novo Registro
+                </button>
+            </div>
+            <div class="container mt-4" style="background-color: beige;" *ngIf="cadastro">
+                <div class="row justify-content-md-center col">
+                    <div class="col-md-2">
+                        <label class="col-auto condensed-alinhado">Código:</label>
+                        <input type="text" class="form-control form-control-md condensed-alinhado" readonly [(ngModel)]="id">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="col-auto condensed-alinhado">Nome:</label>
+                        <input type="text" class="form-control form-control-sm col condensed-select" [(ngModel)]="nome">
+                    </div>
+                    <div class="col-sm-2 col-md-2 col-lg-2">
+                        <label class="col-auto condensed-alinhado" style="color: transparent;">Planejado</label>
+                        <div class="col row">
+                            <input class="col-auto" type="checkbox" [checked]="planejado" (change)="changeCheck()">
+                            <label class="col-auto">Planejado</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row justify-content-md-center mt-3">
+                    <button type="button" class="condensed-alinhado btn btn-success col-md-2" (click)="salvar()">
+                        <i class="icofont icofont-check-circled"></i>Salvar 
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="mt-3">
+            <div class="col mt-3" style="height: 40vh; overflow-y: auto;">
+                <div class="col mt-3" style="height: 35vh;">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Nome</th>
+                                <th>Tipo</th>
+                                <th>Opções</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let instituicao of _gdRegistroFiltrados">
+                                <td class="ellipsisText">{{instituicao.id}}</td>
+                                <td class="ellipsisText">{{instituicao.nome}}</td>
+                                <td class="ellipsisText" *ngIf="instituicao.interno == 'S'">Interno</td>
+                                <td class="ellipsisText" *ngIf="instituicao.interno == 'N'">Externo</td>
+                                <td>
+                                    <button type="button" style="color: red; margin-right: 10px;"
+                                        class="btnImages border-0 col" (click)="excluir(instituicao)">
+                                        <i class="icofont icofont-trash border-0" title="Excluir"></i>
+                                    </button>
+                                    <button type="button" class="btnImages border-0 col" title="Alterar" style="color: #0d6efd" (click)="alterar(instituicao)">
+                                        <i class="icofont icofont-ui-edit border-0"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr *ngIf="_gdRegistro.length <= 0">
+                                <td colspan="2">Nenhum Registro Encontrado</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="app-card-footer col row justify-content-end">
+        <div class="col-3 row">
+            <button type="button" class="btn btn-danger condensed-alinhado col" (click)="closed()"><i
+                    class="icofont icofont-minus-circle" value="Cancelar"></i> Cancelar</button>
+        </div>
+    </div>
+</app-card>
