@@ -1,7 +1,7 @@
 <app-menu></app-menu>
 <app-acesso-rapido-bar></app-acesso-rapido-bar>
 
-<footer class="footer fixed-bottom row">
+<footer class="footer fixed-bottom row" *ngIf="isSuporte">
     <app-estacao *ngIf="this.consideraMonitorOperacoes" class="col-auto"></app-estacao>
     <app-agendamento-rapido-atalhos class="col-auto row"></app-agendamento-rapido-atalhos>       
 </footer>

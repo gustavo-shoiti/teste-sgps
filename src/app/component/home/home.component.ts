@@ -90,6 +90,7 @@ export class HomeComponent {
   public consideraMonitorOperacoes: boolean = false;
   usuario = new Usuario;
   parametro: Parametro[] = [];
+  isSuporte = false
 
   constructor(private _usuarioStorage: UsuarioStorageService,
               private _parametroStorage: ParametroStorageService,
@@ -123,6 +124,7 @@ export class HomeComponent {
 
   loadUsuario() {
     this.usuario = Object.assign(new Usuario(), this._usuarioStorage.get());
+    this.isSuporte = this.usuario.departamento.nome == "Suporte" ? true: false
     this.parametro = this._parametroStorage.get()
     if (this.usuario.consideraMonitorOperacoes == "S" && (this.usuario.fkIdRamal == 0 || this.usuario.fkIdRamal == null)){
       this.consideraMonitorOperacoes = true;
