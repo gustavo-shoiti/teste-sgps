@@ -126,6 +126,8 @@ import { AgendamentosRapidosComponent } from '../module/geral/usuarios/agendamen
 import { AgendamentoRapidoAtalhosComponent } from '../component/agendamento-apontamento-rapido-atalhos/agendamento-rapido-atalhos/agendamento-rapido-atalhos.component';
 import { ObservacaoAgendamentoRapidoComponent } from '../component/agendamento-apontamento-rapido-atalhos/observacao-agendamento-rapido/observacao-agendamento-rapido.component';
 import { NotificacaoRetornoComponent } from '../component/agendamento-apontamento-rapido-atalhos/notificacao-retorno/notificacao-retorno.component';
+import { NovoUsuarioComponent } from '../module/geral/usuarios/novo-usuario/novo-usuario.component';
+import { TabelaPermissaoUsuarioComponent } from '../component/tabela-permissao-usuario/tabela-permissao-usuario.component';
 
 @NgModule({
   declarations: [
@@ -246,7 +248,9 @@ import { NotificacaoRetornoComponent } from '../component/agendamento-apontament
     AgendamentosRapidosComponent,
     AgendamentoRapidoAtalhosComponent,
     ObservacaoAgendamentoRapidoComponent,
-    NotificacaoRetornoComponent
+    NotificacaoRetornoComponent,
+    NovoUsuarioComponent,
+    TabelaPermissaoUsuarioComponent
   ],
   imports: [
     CommonModule,

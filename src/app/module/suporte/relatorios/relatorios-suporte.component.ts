@@ -70,7 +70,7 @@ export class RelatoriosSuporteComponent {
     { rotina: "agendamentosRealizados", tela: "TelaFiltroAgendamentosRealizados", label: "Agendamentos realizados" },
     { rotina: "agendamentoRealizadosPorTenicoDetalhado", tela: "TelaFiltroAgendamentoRealizadosPorTecnicosDetalhado", label: "Agendamentos Realizados por Técnico (Detalhado)" },
     { rotina: "acompanhamentoAgendamentos", tela: "TelaFiltroAcompanhamentoAgendamentos", label: "Acompanhamento de Agendamentos" },
-    { rotina: "agendamentoTecnicoPlanejadoXRealizado", tela: "TelaFiltroAgendamentoTecnicoPlanejadoXRealizado", label: "Técnico de Planejamento X Realizado" },
+    // { rotina: "agendamentoTecnicoPlanejadoXRealizado", tela: "TelaFiltroAgendamentoTecnicoPlanejadoXRealizado", label: "Técnico de Planejamento X Realizado" },
     { rotina: "tempoPreenchimentoOS", tela: "TelaFiltroTempoPreenchimentoOS", label: "Tempo de Preenchimento de O.S" },
     { rotina: "atendimentoPorGrupoCategoria", tela: "TelaFiltroAtendimentoPorGrupoCategoria", label: "Atendimento Por Grupo Categoria" },
     { rotina: "rankVisitas", tela: "TelaFiltroRankVisitas", label: "Rank Visitas" },
@@ -139,9 +139,9 @@ export class RelatoriosSuporteComponent {
       case "acompanhamentoAgendamentos":
         this.filtroAcompanhamentoAgendamentos.open();
         break;
-      case "agendamentoTecnicoPlanejadoXRealizado":
-        this.filtroAgendamentoTecnicoPlanejadoXRealizado.open();
-        break;
+      // case "agendamentoTecnicoPlanejadoXRealizado":
+      //   this.filtroAgendamentoTecnicoPlanejadoXRealizado.open();
+      //   break;
       case "tempoPreenchimentoOS":
         this.filtroTempoPreenchimentoOS.open();
         break;

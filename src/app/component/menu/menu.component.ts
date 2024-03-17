@@ -96,6 +96,16 @@ export class MenuComponent {
               },
             },
             {
+              state: "novo-usuario",
+              name: "Novo usuário",
+              type: "link",
+              permission: {
+                rotina: "",
+                item: "",
+              },
+            },
+
+            {
               state: "agendamentos-rapidos",
               name: "Agendamentos Rápidos",
               type: "link",
@@ -708,6 +718,9 @@ export class MenuComponent {
           break;
         case 'agendamentos-rapidos':
           this.home.agendamentosRapidos.open();
+          break;
+        case 'novo-usuario':
+          this.home.novoUsuario.open();
           break;
         default:
           break;

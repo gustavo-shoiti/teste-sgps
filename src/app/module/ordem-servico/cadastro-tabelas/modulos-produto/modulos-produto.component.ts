@@ -107,7 +107,6 @@ export class ModulosProdutoComponent {
     modatp.sr_recno = Number(this.rc_recno);
     
     try {
-      console.log(modatp);
       await this._modatpService.salvar(modatp);
       this.mostraCadastro = false;
       this.limpar();
