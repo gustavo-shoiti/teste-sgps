@@ -125,6 +125,7 @@ import { PipesModule } from '../component/pipes/pipes.module';
 import { AgendamentosRapidosComponent } from '../module/geral/usuarios/agendamentos-rapidos/agendamentos-rapidos.component';
 import { AgendamentoRapidoAtalhosComponent } from '../component/agendamento-apontamento-rapido-atalhos/agendamento-rapido-atalhos/agendamento-rapido-atalhos.component';
 import { ObservacaoAgendamentoRapidoComponent } from '../component/agendamento-apontamento-rapido-atalhos/observacao-agendamento-rapido/observacao-agendamento-rapido.component';
+import { NotificacaoRetornoComponent } from '../component/agendamento-apontamento-rapido-atalhos/notificacao-retorno/notificacao-retorno.component';
 
 @NgModule({
   declarations: [
@@ -244,7 +245,8 @@ import { ObservacaoAgendamentoRapidoComponent } from '../component/agendamento-a
     NovaOrdemServicoComponent,
     AgendamentosRapidosComponent,
     AgendamentoRapidoAtalhosComponent,
-    ObservacaoAgendamentoRapidoComponent
+    ObservacaoAgendamentoRapidoComponent,
+    NotificacaoRetornoComponent
   ],
   imports: [
     CommonModule,

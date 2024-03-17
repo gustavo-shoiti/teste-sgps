@@ -14,6 +14,8 @@ import { AmfUtil } from "src/app/util/amf-util"
 import { DateField } from "src/app/util/date-field-util"
 import { ObservacaoAgendamentoRapidoComponent } from "../observacao-agendamento-rapido/observacao-agendamento-rapido.component"
 import { UtilitarioService } from "src/app/service/web/utilitario.service"
+import { NotificacaoRetornoComponent } from "../notificacao-retorno/notificacao-retorno.component"
+import { MonitorOperacaoAtendimentoService } from "src/app/service/web/monitor-operacao-atendimento.service"
 
 
 @Component({
@@ -24,6 +26,7 @@ import { UtilitarioService } from "src/app/service/web/utilitario.service"
 export class AgendamentoRapidoAtalhosComponent implements OnInit {
 
   @ViewChild('observacao') observacao !: ObservacaoAgendamentoRapidoComponent;
+  @ViewChild('notificacaoRetorno') notificacaoRetorno !: NotificacaoRetornoComponent;
 
   idTipoAgendamentoRapido = ""
   solicitaDescricaoAgendamento = ""
@@ -44,20 +47,23 @@ export class AgendamentoRapidoAtalhosComponent implements OnInit {
   agendamentosRapidos: any[] = []
   _agendamentosTecnico = []
 
+  qdtRetorno = 0 
+  intervalo: any;
 
   constructor(private _alertService: AlertService,
     private _notificationService: NotificationService,
     private _usuarioServiceStorage: UsuarioStorageService,
     private _agendamentoGeralSuporteService: AgendamentoGeralSuporteService,
     private _agendamentoRapido: AgendamentoRapidoService,
-    private _utilitarioService: UtilitarioService) {
+    private _utilitarioService: UtilitarioService,
+    private _monitorOperacoesAtendimentoService: MonitorOperacaoAtendimentoService){
 
     this.usuario = _usuarioServiceStorage.get()
   }
 
   ngOnInit() {
     this.listarAgendamentoTecnico()
-
+    this.contarRetornos()
   }
 
   realizarAgendamentoTecnicoRapido(idTipoAgendamento: string, ocultarCampoObservacao: boolean = false, ocultarCampoTicket: boolean = false, eventButton: MouseEvent) {
@@ -364,6 +370,7 @@ export class AgendamentoRapidoAtalhosComponent implements OnInit {
 
   acaoAgendamento(agendamentoRapidos: any, eventButton: MouseEvent) {
     this.eventButton = eventButton
+    this.notificacaoRetorno.notificacaRetorno = false
     this.esconderCampoObservacao();
     this.esconderCampoTicket();
     this.realizarAgendamentoSuporteTecnicoRapido(agendamentoRapidos.fkIdWebAtividadeGeral, agendamentoRapidos.atividadeGeral.descricaoObrigatorio, agendamentoRapidos.atividadeGeral.ticketObrigatorio, agendamentoRapidos.atividadeGeral.nome);
@@ -376,6 +383,21 @@ export class AgendamentoRapidoAtalhosComponent implements OnInit {
     this.descricaoAgendamento = descricao;
 
     this.localizarAgendamentoTecnico();
+  }
+
+  onClickRetorno(eventButton: MouseEvent){
+    this.observacao.hBoxRodapeObservacao = false
+    this.eventButton = eventButton
+    this.eventButton.preventDefault()
+    this.notificacaoRetorno.posicionar(this.eventButton.pageX, this.eventButton.pageY)
+    this.notificacaoRetorno.open()
+  }
+
+   async contarRetornos(){
+    this.qdtRetorno = (await this._monitorOperacoesAtendimentoService.listarOSTipoRetorno()).data.body[0].ticketsHistorico.length
+    this.intervalo = setInterval(async () => {
+      this.qdtRetorno = (await this._monitorOperacoesAtendimentoService.listarOSTipoRetorno()).data.body[0].ticketsHistorico.length
+    }, 10000);
   }
 
 }
