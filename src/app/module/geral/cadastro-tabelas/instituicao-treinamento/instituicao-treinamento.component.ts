@@ -12,7 +12,7 @@ import { InstituicaoTreinamentoService } from 'src/app/service/web/instituicao-t
   styleUrls: ['./instituicao-treinamento.component.scss']
 })
 export class InstituicaoTreinamentoComponent {
-  visible: boolean = true;
+  visible: boolean = false;
   _cmbFiltrarPor = [
     { value: FiltroConst.INSTITUICAO_TREINAMENTO_ID, label: "Código", tipo: "P" },
     { value: FiltroConst.INSTITUICAO_TREINAMENTO_NOME, label: "Nome", tipo: "P" }

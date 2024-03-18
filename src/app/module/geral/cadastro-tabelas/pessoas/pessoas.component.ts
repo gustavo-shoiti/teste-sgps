@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { FiltroConst } from 'src/app/const/filtro-const';
+import { Filtro } from 'src/app/model/filtro/filtro';
 
 @Component({
   selector: 'app-pessoas',
@@ -6,7 +8,10 @@ import { Component } from '@angular/core';
   styleUrls: ['./pessoas.component.scss']
 })
 export class PessoasComponent {
-  visible = false;
+  visible = true;
+  cadastro: boolean = false;
+  cmbFiltroPessoa: string = '';
+  txtFiltroDescricao: string = '';
 
   open() {
     this.visible = true;
@@ -14,5 +19,15 @@ export class PessoasComponent {
 
   closed() {
     this.visible = false;
+  }
+
+  mostrarCadastro() {
+    this.cadastro = !this.cadastro;
+  }
+
+  listarPessoa() {
+    const filtro = new Array(new Filtro(this.cmbFiltroPessoa, this.txtFiltroDescricao));
+    
+  
   }
 } 
