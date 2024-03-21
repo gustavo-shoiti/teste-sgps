@@ -143,8 +143,8 @@ export class AgendamentoRapidoAtalhosComponent implements OnInit {
   private async carregaDataAtual() {
     try {
       let res = await this._utilitarioService.dataAtual("YYYY-MM-DD")
-      if (AmfUtil.validarResponse(res)) {
-        this.dataAtual = new Date(res.data.body)
+      if (AmfUtil.validarResponse(res)) {        
+        this.dataAtual = res.data.body
         this.horaAtualFinalServidor()
       }
     } catch (error: any) {
@@ -157,8 +157,8 @@ export class AgendamentoRapidoAtalhosComponent implements OnInit {
     try {
       let res = await this._utilitarioService.horarioAtual("HH:MM")
       if (AmfUtil.validarResponse(res)) {
-        this.horaAtual = res.data.body
-        this.agendamentoTecnico.dataFim = DateField.dateToString(this.dataAtual, "DD/MM/YYYY") + " " + this.horaAtual + ":00";
+        this.horaAtual = res.data.body        
+        this.agendamentoTecnico.dataFim = DateField.dateFormat("DD/MM/YYYY",this.dataAtual.toString()) + " " + this.horaAtual + ":00";        
         let dataInicio: Date = new Date(this.agendamentoTecnico.dataInicio)
         this.agendamentoTecnico.dataInicio = DateField.dateToString(dataInicio, "DD/MM/YYYY") + " " + this.agendamentoTecnico.horaInicio + ":01";
         if (this.horaAtual == this.agendamentoTecnico.horaInicio) {
