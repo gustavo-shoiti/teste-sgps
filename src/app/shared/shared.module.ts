@@ -128,6 +128,7 @@ import { ObservacaoAgendamentoRapidoComponent } from '../component/agendamento-a
 import { NotificacaoRetornoComponent } from '../component/agendamento-apontamento-rapido-atalhos/notificacao-retorno/notificacao-retorno.component';
 import { NovoUsuarioComponent } from '../module/geral/usuarios/novo-usuario/novo-usuario.component';
 import { TabelaPermissaoUsuarioComponent } from '../component/tabela-permissao-usuario/tabela-permissao-usuario.component';
+import { ListagemFecharOsProjetoComponent } from '../module/desenvolvimento/projeto/listagem-fechar-os-projeto/listagem-fechar-os-projeto.component';
 
 @NgModule({
   declarations: [
@@ -250,7 +251,8 @@ import { TabelaPermissaoUsuarioComponent } from '../component/tabela-permissao-u
     ObservacaoAgendamentoRapidoComponent,
     NotificacaoRetornoComponent,
     NovoUsuarioComponent,
-    TabelaPermissaoUsuarioComponent
+    TabelaPermissaoUsuarioComponent,
+    ListagemFecharOsProjetoComponent
   ],
   imports: [
     CommonModule,

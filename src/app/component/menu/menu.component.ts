@@ -373,6 +373,15 @@ export class MenuComponent {
               },
             },
             {
+              state: "listagem-fechar-os-projeto",
+              name: "Fechar O.S Projeto",
+              type: "link",
+              permission: {
+                rotina: "FecharOSProjeto",
+                item: "listar",
+              },
+            },
+            {
               state: "compilar-versao-harbour-melhorada",
               name: "New Compilar Versão Harbour",
               type: "link",
@@ -721,6 +730,9 @@ export class MenuComponent {
           break;
         case 'novo-usuario':
           this.home.novoUsuario.open();
+          break;
+        case 'listagem-fechar-os-projeto':
+          this.home.listagemfecharOsProjeto.open()
           break;
         default:
           break;
