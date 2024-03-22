@@ -6,13 +6,15 @@ import { AmfAbstractService } from "../amf.abstract.service";
 import { Injectable } from "@angular/core";
 import { Filtro } from "src/app/model/filtro/filtro";
 import { Funcao } from "src/app/model/web/funcao";
+import { handleError } from "src/app/util/errors-response.utils";
+import { NotificationService } from "../shared/notification.service";
 
 @Injectable({
     providedIn: 'root'
 })
 export class FuncaoService extends AmfAbstractService<ResponseAmf> {
 
-    constructor(_cookieService: CookieService) {
+    constructor(_cookieService: CookieService, private _notificationService: NotificationService) {
         super(FuncaoService.name, ServiceConst.FUNCAO, new TokenCookieService(_cookieService));
     }
 
@@ -30,6 +32,17 @@ export class FuncaoService extends AmfAbstractService<ResponseAmf> {
 
     excluir(id: number) {
         return super.invoke('excluir', [id]);
+    }
+
+    async localizarFuncao(id: number) {
+        try {
+            const funcao = await super.invoke('localizar', [id]);
+            console.log(funcao.data.body);
+            return funcao.data.body as Funcao;
+        } catch (error: any) {
+            handleError(error, this._notificationService);
+            return null;
+          }
     }
 }
 

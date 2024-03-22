@@ -1,4 +1,4 @@
-<app-card *ngIf="visible" [dialogClass]="'w-50'">
+<app-card *ngIf="visible" [dialogClass]="'w-75'">
     <div class="app-card-header col row">
         <div class="col">
             <label class="col">Pessoas</label>
@@ -16,19 +16,20 @@
                 <label class="col-form-label">Filtro:</label>
             </div>
             <div class="col-md-3 col-lg-3">
-                <ng-select class="form-control form-control-sm condensed-select"></ng-select>
+                <ng-select class="form-control form-control-sm condensed-select" [items]="filtroPessoa" bindLabel="label" bindValue="value" [(ngModel)]="filtroSelecionado"></ng-select>
             </div>
             <div class="col-md-1 col-lg-1">
                 <label class="col-form-label">Texto:</label>
             </div>
-            <!-- <div class="col-md-3 col-lg-3">
-                <input type="number" class="form-control form-control-sm condensed">
-            </div> -->
-            <div class="col-md-3 col-lg-3">
-                <input type="text" class="form-control form-control-sm condensed">
+            <div class="col-md-3 col-lg-3" *ngIf="filtroSelecionado == '04200' || filtroSelecionado == '04202'">
+                <input type="number" class="form-control form-control-sm condensed" [(ngModel)]="txtProcurarPor" (ngModelChange)="filtrarPessoas()">
             </div>
+            <div class="col-md-3 col-lg-3" *ngIf="filtroSelecionado != '04200' && filtroSelecionado != '04202'">
+                <input type="text" class="form-control form-control-sm condensed" [(ngModel)]="txtProcurarPor" (ngModelChange)="filtrarPessoas()" [disabled]="filtroSelecionado">
+            </div>
+            
             <div class="col-md-4 col-lg-4">
-                <button type="button" class="btn btn-success condensed-alinhado">
+                <button type="button" class="btn btn-success condensed-alinhado" (click)="mostrarCadastro()">
                     <i class="icofont icofont-plus-circle"></i>Nova Pessoa
                 </button>
             </div>
@@ -36,19 +37,19 @@
                 <div class="row justify-content-md-center col">
                     <div class="col-md-2">
                         <label class="col-auto condensed-alinhado">Código:</label>
-                        <input type="text" class="form-control form-control-md condensed-alinhado" readonly>
+                        <input type="text" class="form-control form-control-sm condensed-alinhado" readonly [(ngModel)]="txtCodigoPessoa">
                     </div>
                     <div class="col-md-2">
                         <label class="col-auto condensed-alinhado">Cliente:</label>
-                        <input type="text" class="form-control form-control-sm col condensed-select">
+                        <input type="text" class="form-control form-control-sm col condensed-select" [(ngModel)]="txtClienteCadCli" (keyup.enter)="pesquisa()">
                     </div>
                     <div class="col-md-4">
                         <label class="col-auto condensed-alinhado">Nome Fantasia:</label>
-                        <input type="text" class="form-control form-control-sm col condensed-select">
+                        <input type="text" class="form-control form-control-sm col condensed-select" readonly [(ngModel)]="txtClienteFantasia">
                     </div>
                     <div class="col-md-2 col-lg-2">
                         <label class="col-auto condensed-alinhado" style="color: transparent;">Pesquisar</label>
-                        <button type="button" class="btn btn-primary condensed-alinhado">
+                        <button type="button" class="btn btn-primary condensed-alinhado" (click)="pesquisa()">
                             <i class="icofont icofont-search"></i>Pesquisar
                         </button>
                     </div>
@@ -56,21 +57,22 @@
                 <div class="col row offset-md-1 mt-2">
                     <div class="col-md-7">
                         <label class="col-auto condensed-alinhado">Nome:</label>
-                        <input type="text" class="form-control form-control-sm col condensed-select">
+                        <input type="text" class="form-control form-control-sm col condensed-select" [(ngModel)]="txtnome" *ngIf="!usuarioSG">
+                        <ng-select class="form-control form-control-sm condensed-select" [items]="_cmbUsuario" bindLabel="nome" [(ngModel)]="cmbUsuario" *ngIf="usuarioSG" (ngModelChange)="buscaInfousuario()"></ng-select>
                     </div>
                 </div>
                 <div class="col row offset-md-1 mt-2">
                     <div class="col-md-5">
                         <label class="col-auto condensed-alinhado">Email:</label>
-                        <input type="text" class="form-control form-control-sm col condensed-select">
+                        <input type="text" class="form-control form-control-sm col condensed-select" [(ngModel)]="txtEmail" [disabled]="usuarioSG">
                     </div>
                     <div class="col-md-5">
                         <label class="col-auto condensed-alinhado">Cargo:</label>
-                        <input type="text" class="form-control form-control-sm col condensed-select">
+                        <input type="text" class="form-control form-control-sm col condensed-select" [(ngModel)]="txtCargo" [disabled]="usuarioSG">
                     </div>
                 </div>
                 <div class="row justify-content-md-center mt-3">
-                    <button type="button" class="condensed-alinhado btn btn-success col-md-2">
+                    <button type="button" class="condensed-alinhado btn btn-success col-md-2" (click)="salvarPessoa()">
                         <i class="icofont icofont-check-circled"></i>Salvar
                     </button>
                 </div>
@@ -89,23 +91,22 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td></td>
-                                <td></td>
-                                <td></td>
+                            <tr *ngFor="let pessoa of _gdPessoaFiltrado">
+                                <td>{{pessoa.id}}</td>
+                                <td>{{pessoa.nome}}</td>
+                                <td>{{pessoa.fkcodclicadcli}} - {{pessoa.nomefanCadcli}}</td>
                                 <td>
-                                    <button type="button" style="color: red; margin-right: 10px;"
-                                        class="btnImages border-0 col">
+                                    <button type="button" style="color: red; margin-right: 10px;" class="btnImages border-0 col" (click)="excluir(pessoa)">
                                         <i class="icofont icofont-trash border-0" title="Excluir"></i>
                                     </button>
-                                    <button type="button" class="btnImages border-0 col" title="Alterar" style="color: #0d6efd">
+                                    <button type="button" class="btnImages border-0 col" title="Alterar" style="color: #0d6efd" (click)="alterarPessoa(pessoa)">
                                         <i class="icofont icofont-ui-edit border-0"></i>
                                     </button>
                                 </td>
                             </tr>
-                            <!-- <tr *ngIf="_gdRegistro.length <= 0">
+                            <tr *ngIf="_gdPessoa.length <= 0">
                                 <td colspan="2">Nenhum Registro Encontrado</td>
-                            </tr> -->
+                            </tr>
                         </tbody>
                     </table>
                 </div>
@@ -121,3 +122,4 @@
         </div>
     </div>
 </app-card>
+<app-modal-listagem-cliente-pesquisa #modalListagem (close)="onCloseModal()"></app-modal-listagem-cliente-pesquisa>

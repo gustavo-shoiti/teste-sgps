@@ -6,13 +6,16 @@ import { Filtro } from 'src/app/model/filtro/filtro';
 import { ServiceConst } from 'src/app/const/service-const';
 import { TokenCookieService } from 'src/app/cookie/token-cookie.service';
 import { CookieService } from 'ngx-cookie-service';
+import { AmfUtil } from 'src/app/util/amf-util';
+import { NotificationService } from '../shared/notification.service';
+import { handleError } from 'src/app/util/errors-response.utils';
 
 @Injectable({
   providedIn: 'root'
 })
 export class UsuarioService extends AmfAbstractService<ResponseAmf> {
 
-  constructor(_cookieService: CookieService) {
+  constructor(_cookieService: CookieService, private _notificationService: NotificationService) {
     super(UsuarioService.name, ServiceConst.USUARIO,new TokenCookieService(_cookieService));
   }
 
@@ -55,4 +58,34 @@ export class UsuarioService extends AmfAbstractService<ResponseAmf> {
   limpaEstacao(idTecnico: string): Promise<ResponseAmf>{
     return super.invoke('limpaEstacao',[idTecnico])
   }
+
+  public async listarUsuario(filtro: Filtro[], quantidadeListar?: number): Promise<Usuario[]> {
+    try {
+      const res = await super.invoke('listar', [filtro, quantidadeListar]);
+
+      if (!AmfUtil.validarResponse(res)) {
+        throw Error('Ocorreu um erro ao listar os usuários');
+      }
+      return res.data.body as Usuario[];
+
+    } catch (error: any) {
+      handleError(error, this._notificationService);
+    }
+    return [];
+  }
+
+  public async localizarUsuario(id: number): Promise<Usuario | null> {
+    let res = null;
+
+    try {
+      res = await super.invoke('localizar', [id]);      
+    
+    } catch (error: any) {
+      handleError(error, this._notificationService);
+      console.log('Nosso catch que está no service');
+    }
+
+    return res.data.body;
+  }
+
 }

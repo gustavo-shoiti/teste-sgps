@@ -30,17 +30,17 @@ export class InstituicaoTreinamentoComponent {
   constructor(
     private _instituicaoTreinamento: InstituicaoTreinamentoService,
     private _alertService: AlertService
-  ) {
-    this.listar();
-  }
+  ) {}
 
   open() {
     this.visible = true;
+    this.listar();
   }
 
   closed() {
     this.visible = false;
     this._gdRegistro = [];
+    this._gdRegistroFiltrados = [];
   }
 
   async salvar() {
