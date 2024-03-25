@@ -132,6 +132,7 @@ import { NovoTreinamentoComponent } from '../module/geral/treinamento/novo-trein
 import { PessoasComponent } from '../module/geral/cadastro-tabelas/pessoas/pessoas.component';
 import { InstituicaoTreinamentoComponent } from '../module/geral/cadastro-tabelas/instituicao-treinamento/instituicao-treinamento.component';
 import { ListagemFecharOsProjetoComponent } from '../module/desenvolvimento/projeto/listagem-fechar-os-projeto/listagem-fechar-os-projeto.component';
+import { CadastroSolucaoTicketComponent } from '../module/desenvolvimento/projeto/listagem-fechar-od-projeto/cadastro-solucao-ticket/cadastro-solucao-ticket.component';
 
 @NgModule({
   declarations: [
@@ -258,8 +259,8 @@ import { ListagemFecharOsProjetoComponent } from '../module/desenvolvimento/proj
     NovoTreinamentoComponent,
     PessoasComponent,
     InstituicaoTreinamentoComponent,
-    ListagemFecharOsProjetoComponent
-
+    ListagemFecharOsProjetoComponent,
+    CadastroSolucaoTicketComponent
   ],
   imports: [
     CommonModule,

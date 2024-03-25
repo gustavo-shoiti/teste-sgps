@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { HomeComponent } from 'src/app/component/home/home.component';
+import { AlertConst } from 'src/app/const/alert-const';
 import { FiltroConst } from 'src/app/const/filtro-const';
 import { NotificationConst } from 'src/app/const/notification-const';
 import { Filtro } from 'src/app/model/filtro/filtro';
@@ -10,6 +11,8 @@ import { EquipeService } from 'src/app/service/web/equipe.service';
 import { ProjetoService } from 'src/app/service/web/projeto.service';
 import { TicketService } from 'src/app/service/web/ticket.service';
 import { AmfUtil } from 'src/app/util/amf-util';
+import { CadastroSolucaoTicketComponent } from '../listagem-fechar-od-projeto/cadastro-solucao-ticket/cadastro-solucao-ticket.component';
+import { OrdemServicoService } from 'src/app/service/web/ordem-servico.service';
 
 @Component({
   selector: 'app-listagem-fechar-os-projeto',
@@ -17,13 +20,20 @@ import { AmfUtil } from 'src/app/util/amf-util';
   styleUrls: ['./listagem-fechar-os-projeto.component.scss']
 })
 export class ListagemFecharOsProjetoComponent {
+  @ViewChild("modalCadastroSolucaoTicket") modalCadastroSolucaoTicket!: CadastroSolucaoTicketComponent
+
   loading = false
+  loadingFechando = false
   visible = true
   marcarTodos = false
+
   valorFiltroEquipe = ""
   valorFiltroMilestone = ""
+  solucao = ""
+
   opcoesFiltroMilestone = []
   opcoesFiltroEquipe = []
+
   rows = new Array()
   cmbUsuario = new Array()
   idEquipes = new Array()
@@ -34,10 +44,10 @@ export class ListagemFecharOsProjetoComponent {
               private _notificationService: NotificationService,
               private _projetoService: ProjetoService,
               private _ticketService: TicketService,
-              private _homeComponent: HomeComponent){
-                this.listarEquipes();
-
-              }
+              private _homeComponent: HomeComponent,
+              private _ordemServicoService: OrdemServicoService){
+    this.listarEquipes();
+  }
 
   open(){
     this.visible = true
@@ -65,9 +75,7 @@ export class ListagemFecharOsProjetoComponent {
 
   async listarProjetos(){
     let filtro = new Array(new Filtro( FiltroConst.PROJETO_ID_EQUIPE, this.valorFiltroEquipe ))
-    try {
-      console.log('filtro ',filtro);
-      
+    try {      
       let res = await this._projetoService.listarAbertos(filtro)
       if(AmfUtil.validarResponse(res)){
         this.cmbProjeto = res.data.body
@@ -89,28 +97,38 @@ export class ListagemFecharOsProjetoComponent {
     let milestoneAtivo = this.cmbProjeto.find(projeto => projeto.id == this.valorFiltroMilestone).milestoneAtivo
     let filtro = new Array(new Filtro( FiltroConst.TICKET_MILESTONE, milestoneAtivo ), new Filtro( FiltroConst.TICKET_STATUS, Ticket.STATUS_NEW ))    
     try {
+      this.loading = true
       let res = await this._ticketService.listarOSProjeto(filtro)
       if(AmfUtil.validarResponse(res)){
-        console.log(res.data.body);
-        
         this.rows = res.data.body
       }
     } catch (error: any) {
       console.error(error);
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, error.message);
     }
+    this.loading = false
   }
 
   closed(){
     this.visible = false
+    this.valorFiltroEquipe = ""
+    this.valorFiltroMilestone = ""
+    this.solucao = ""
+    this.marcarTodos = false
+  
+    this.opcoesFiltroMilestone = []
+    this.opcoesFiltroEquipe = []
+  
+    this.rows = new Array()
+    this.cmbUsuario = new Array()
+    this.idEquipes = new Array()
   }
 
   editarTicket(ticket: any){
     this._homeComponent.openTicket(ticket)
   }
 
-  marcarTodosCheck(event: any){
-    console.log(this.marcarTodos);
+  marcarTodosCheck(){
     this.marcarTodos = this.marcarTodos ? false : true
     if(this.marcarTodos){
       this.rows.forEach(ticket => {
@@ -137,8 +155,48 @@ export class ListagemFecharOsProjetoComponent {
     this.marcarTodos = true;
   }
 
-  chkMarcar_change(row: any){
+  abrirTelaCadastroSolucaoTicket(){
+    let possuiTicketSelecionado: boolean =  false
 
+    this.rows.forEach(ticket => {
+      if(ticket.check){
+        possuiTicketSelecionado = true
+        return
+      }
+    });
+
+    if(!possuiTicketSelecionado){
+      this._notificationService.error(NotificationConst.TITLE_DEFAULT,"Seleciona ao menos uma O.S")
+      return
+    }
+
+    this.modalCadastroSolucaoTicket.open((txtSolucao: string) => {
+      this.solucao = txtSolucao
+      this.salvar()
+    } )    
+   
+  }
+
+  async salvar(){
+    var ticketsSelecionados = new Array(); 
+
+    this.rows.forEach(ticket => {
+      if (ticket.check) {
+        ticketsSelecionados.push(ticket.id);
+      }
+    });
+
+    try {
+      this.loadingFechando = true
+      await this._ordemServicoService.finalizarOrdensDeServico(ticketsSelecionados, this.solucao)
+      this._notificationService.success(NotificationConst.TITLE_SUCCESS,"Ordens de servico finalizadas com sucesso!")
+      this.listar()
+    } catch (error: any) {
+      console.error(error);
+      this._notificationService.error(NotificationConst.TITLE_DEFAULT, error.message);
+    }
+    this.loadingFechando = false
+      
   }
 
 }
