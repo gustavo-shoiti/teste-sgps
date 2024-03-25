@@ -24,7 +24,7 @@ export class ListagemFecharOsProjetoComponent {
 
   loading = false
   loadingFechando = false
-  visible = true
+  visible = false
   marcarTodos = false
 
   valorFiltroEquipe = ""
