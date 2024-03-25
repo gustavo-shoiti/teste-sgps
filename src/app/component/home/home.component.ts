@@ -44,6 +44,9 @@ import { AgendarTecnicoComponent } from 'src/app/module/suporte/agendamento/agen
 import { NovaOrdemServicoComponent } from 'src/app/module/ordem-servico/nova-ordem-servico/nova-ordem-servico.component';
 import { AgendamentosRapidosComponent } from 'src/app/module/geral/usuarios/agendamentos-rapidos/agendamentos-rapidos.component';
 import { NovoUsuarioComponent } from 'src/app/module/geral/usuarios/novo-usuario/novo-usuario.component';
+import { NovoTreinamentoComponent } from 'src/app/module/geral/treinamento/novo-treinamento/novo-treinamento.component';
+import { PessoasComponent } from 'src/app/module/geral/cadastro-tabelas/pessoas/pessoas.component';
+import { InstituicaoTreinamentoComponent } from 'src/app/module/geral/cadastro-tabelas/instituicao-treinamento/instituicao-treinamento.component';
 import { ListagemFecharOsProjetoComponent } from 'src/app/module/desenvolvimento/projeto/listagem-fechar-os-projeto/listagem-fechar-os-projeto.component';
 
 @Component({
@@ -89,6 +92,9 @@ export class HomeComponent {
   @ViewChild('novaOrdemServico', {static: false}) novaOrdemServico!: NovaOrdemServicoComponent;
   @ViewChild('agendamentosRapidos', {static: false}) agendamentosRapidos!: AgendamentosRapidosComponent;
   @ViewChild('novoUsuario', {static: false}) novoUsuario!: NovoUsuarioComponent;
+  @ViewChild('novoTreinamento', {static: false}) novoTreinamento!: NovoTreinamentoComponent;  
+  @ViewChild('pessoa', {static: false}) pessoa!: PessoasComponent;
+  @ViewChild('instituicaoTreinamento', {static: false}) instituicaoTreinamento!: InstituicaoTreinamentoComponent;
   @ViewChild('listagemfecharOsProjeto', {static: false}) listagemfecharOsProjeto!: ListagemFecharOsProjetoComponent;
 
   public consideraMonitorOperacoes: boolean = false;

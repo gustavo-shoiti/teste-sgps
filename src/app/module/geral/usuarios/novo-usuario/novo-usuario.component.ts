@@ -48,7 +48,7 @@ export class NovoUsuarioComponent {
   especialidade: string = '';
   ramal: string = '';
   horaInicial: string = '';
-  checkAtivo: string = 'S';
+  checkAtivo: string = 'N';
   checkConsideraMonitorAgendamento: string = 'N';
   checkConsideraLoginZeus: string = 'S';
   checkConsideraMonitorOperacoes: string = 'S';

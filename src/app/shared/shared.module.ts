@@ -128,6 +128,9 @@ import { ObservacaoAgendamentoRapidoComponent } from '../component/agendamento-a
 import { NotificacaoRetornoComponent } from '../component/agendamento-apontamento-rapido-atalhos/notificacao-retorno/notificacao-retorno.component';
 import { NovoUsuarioComponent } from '../module/geral/usuarios/novo-usuario/novo-usuario.component';
 import { TabelaPermissaoUsuarioComponent } from '../component/tabela-permissao-usuario/tabela-permissao-usuario.component';
+import { NovoTreinamentoComponent } from '../module/geral/treinamento/novo-treinamento/novo-treinamento.component';
+import { PessoasComponent } from '../module/geral/cadastro-tabelas/pessoas/pessoas.component';
+import { InstituicaoTreinamentoComponent } from '../module/geral/cadastro-tabelas/instituicao-treinamento/instituicao-treinamento.component';
 import { ListagemFecharOsProjetoComponent } from '../module/desenvolvimento/projeto/listagem-fechar-os-projeto/listagem-fechar-os-projeto.component';
 
 @NgModule({
@@ -252,7 +255,11 @@ import { ListagemFecharOsProjetoComponent } from '../module/desenvolvimento/proj
     NotificacaoRetornoComponent,
     NovoUsuarioComponent,
     TabelaPermissaoUsuarioComponent,
+    NovoTreinamentoComponent,
+    PessoasComponent,
+    InstituicaoTreinamentoComponent,
     ListagemFecharOsProjetoComponent
+
   ],
   imports: [
     CommonModule,

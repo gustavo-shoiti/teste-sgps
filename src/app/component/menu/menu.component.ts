@@ -120,6 +120,47 @@ export class MenuComponent {
             item: "",
           },
         },
+        {
+          state: "treinamento",
+          name: "Treinamento",
+          type: "sub",
+          children: [
+            {
+              state: "novo-treinamento",
+              name: "Novo Treinamento",
+              type: "link",
+              permission: {
+                rotina: "Treinamento",
+                item: "inserir",
+              },
+            },
+          ]
+        },
+        {
+          state: "cadastro-tabelas",
+          name: "Cadastro de Tabelas",
+          type: "sub",
+          children: [
+            {
+              state: "instituicao-treinamento",
+              name: "Instituição de Treinamento",
+              type: "link",
+              permission: {
+                rotina: "InstituicaoTreinamento",
+                item: "listar",
+              },
+            },
+            {
+              state: "pessoas",
+              name: "Pessoas",
+              type: "link",
+              permission: {
+                rotina: "Pessoa",
+                item: "listar",
+              },
+            },
+          ]
+        }
       ],
       permission: {
         rotina: "",
@@ -730,6 +771,15 @@ export class MenuComponent {
           break;
         case 'novo-usuario':
           this.home.novoUsuario.open();
+          break;
+        case 'novo-treinamento':
+          this.home.novoTreinamento.open();
+          break;
+        case 'instituicao-treinamento':
+          this.home.instituicaoTreinamento.open();  
+          break;
+        case 'pessoas':
+          this.home.pessoa.open();
           break;
         case 'listagem-fechar-os-projeto':
           this.home.listagemfecharOsProjeto.open()
