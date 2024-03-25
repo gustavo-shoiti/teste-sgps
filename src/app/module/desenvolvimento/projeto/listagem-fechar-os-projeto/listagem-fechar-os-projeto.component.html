@@ -1,0 +1,119 @@
+<app-card *ngIf="visible" [dialogClass]="'w-100'">
+  <div class="app-card-header col row">
+    <div class="col">
+      <label class="col">Fechar O.S Projeto</label>
+    </div>
+    <div class="col-auto align-content-end">
+      <button
+        type="button"
+        aria-hidden="true"
+        class="col border-0"
+        style="width: 20px; background-color: transparent"
+        (click)="closed()"
+      >
+        <i class="icofont icofont-error"></i>
+      </button>
+    </div>
+  </div>
+  <div class="app-card-body">
+    <div class="row">
+      <div class="col-md-1">
+        <label>Equipe: </label>
+      </div>
+      <div class="col-md-2">
+        <ng-select
+          id="filtroEquipe"
+          [(ngModel)]="valorFiltroEquipe"
+          [items]="opcoesFiltroEquipe"
+          class="form-control-sm condensed-select col"
+          bindLabel="label"
+          bindValue="value"
+          (ngModelChange)="this.listarProjetos()"
+        ></ng-select>
+      </div>
+      <div class="col-md-1">
+        <label>Milestone: </label>
+      </div>
+      <div class="col-md-2">
+        <ng-select
+          id="filtroMilestone"
+          [(ngModel)]="valorFiltroMilestone"
+          bindLabel="label"
+          bindValue="value"
+          [items]="opcoesFiltroMilestone"
+          class="form-control-sm condensed-select"
+        ></ng-select>
+      </div>
+      <div class="col-md-2">
+        <button
+          class="btn btn-primary condensed-alinhado col-12"
+          type="button"
+          (click)="listar()"
+        >
+          <span
+            class="spinner-border spinner-border-sm"
+            *ngIf="this.loading"
+          ></span>
+          <span class="icofont icofont-search" *ngIf="!this.loading"></span>
+          Procurar
+        </button>
+      </div>
+    </div>
+    <div
+      class="col-md-12 mt-3"
+      style="height: calc(90vh - 250px); overflow: auto"
+    >
+      <table class="table table-hover table-ligh">
+        <thead>
+          <tr>
+            <td>
+              <input #event
+                type="checkbox"
+                [checked]="marcarTodos"
+                (change)="marcarTodosCheck(event)"
+              />
+            </td>
+            <td style="font-weight: bold">Ticket</td>
+            <td style="font-weight: bold">Descrição</td>
+            <td style="font-weight: bold">Assinatura</td>
+            <td style="font-weight: bold">Opções</td>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            *ngFor="let row of rows; let i = index"
+            
+          >
+            <td>
+              <input
+                type="checkbox"
+                [checked]="row.check"
+                (click)="verificaCheck(row.id)"
+              />
+            </td>
+            <td (dblclick)="editarTicket(row.id)">{{ row.id }}</td>
+            <td class="ellipsisText" style="max-width: 50vh" title="{{row.summary}}">{{ row.summary }}</td>
+            <td class="ellipsisText" style="max-width: 50vh" title="{{row.assinaturas}}">{{ row.assinaturas }}</td>
+            <td>
+              <button
+                type="button"
+                class="btnImages border-0"
+                title="Editar ticket"
+                (click)="editarTicket(row.id)"
+              >
+                <i class="icofont icofont-ui-edit"></i>
+              </button>
+            </td>
+          </tr>
+          <label *ngIf="rows.length <= 0">Nenhum Registro Encontrado</label>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="app-card-footer">
+    <button class="btn btn-primary condensed-alinhado col-4" type="button">
+        <span class="icofont icofont-check-circled"></span>
+        Fechar O.S
+    </button>
+  </div>
+</app-card>

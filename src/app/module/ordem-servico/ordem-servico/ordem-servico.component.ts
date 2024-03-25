@@ -444,12 +444,18 @@ export class OrdemServicoComponent {
 
   async buscarOrdemServico(idCodOrd: string) {
     const regex = new RegExp('^[0-9]+$');
+    console.log(idCodOrd);
+    console.log(regex.test(idCodOrd));
+    
+    
     if (!regex.test(idCodOrd))
       return;
 
     this.visible = true;
 
     await this.abrirOrdemServico()
+    console.log('this.txtReabrirOS', this.txtReabrirOS);
+    
 
     if(this.txtReabrirOS == ""){
       return;

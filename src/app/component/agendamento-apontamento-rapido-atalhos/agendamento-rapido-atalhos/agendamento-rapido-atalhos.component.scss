@@ -1,0 +1,14 @@
+.round {
+    background-color: blue;
+    border-radius: 15px;
+    height: 30px;
+    width: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 5px;
+}
+
+.round:hover{
+    cursor: pointer;
+}
