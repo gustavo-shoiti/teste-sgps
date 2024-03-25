@@ -22,10 +22,10 @@
                 <label class="col-form-label">Texto:</label>
             </div>
             <div class="col-md-3 col-lg-3" *ngIf="filtroSelecionado == '04200' || filtroSelecionado == '04202'">
-                <input type="number" class="form-control form-control-sm condensed" [(ngModel)]="txtProcurarPor" (ngModelChange)="filtrarPessoas()">
+                <input type="number" class="form-control form-control-sm condensed" [(ngModel)]="txtProcurarPor" (ngModelChange)="filtrarPessoas()" [disabled]="!filtroSelecionado">
             </div>
             <div class="col-md-3 col-lg-3" *ngIf="filtroSelecionado != '04200' && filtroSelecionado != '04202'">
-                <input type="text" class="form-control form-control-sm condensed" [(ngModel)]="txtProcurarPor" (ngModelChange)="filtrarPessoas()" [disabled]="filtroSelecionado">
+                <input type="text" class="form-control form-control-sm condensed" [(ngModel)]="txtProcurarPor" (ngModelChange)="filtrarPessoas()" [disabled]="!filtroSelecionado">
             </div>
             
             <div class="col-md-4 col-lg-4">
@@ -114,11 +114,9 @@
         </div>
     </div>
     <div class="app-card-footer col row justify-content-end">
-        <div class="col-6 row">
+        <div class="col-3 row">
             <button type="button" class="btn btn-danger condensed-alinhado col" (click)="closed()"><i
                     class="icofont icofont-minus-circle" value="Cancelar"></i> Cancelar</button>
-
-            <button type="button" class="btn btn-success condensed-alinhado col">Salvar</button>
         </div>
     </div>
 </app-card>

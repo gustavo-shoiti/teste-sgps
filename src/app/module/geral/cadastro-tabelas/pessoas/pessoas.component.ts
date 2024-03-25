@@ -64,8 +64,6 @@ export class PessoasComponent {
   mostrarCadastro() {
     this.cadastro = !this.cadastro;
     this.limparCampos();
-    console.log(this.filtroSelecionado);
-    
   }
 
 
@@ -188,7 +186,7 @@ export class PessoasComponent {
     }
 
     else if (this.filtroSelecionado == FiltroConst.PESSOA_CODCLI) {
-      this._gdPessoaFiltrado = this._gdPessoa.filter(r => (r.fkcodclicadcli ? '' : r.fkcodclicadcli.toString()).indexOf(this.txtProcurarPor.toString()) >= 0);
+      this._gdPessoaFiltrado = this._gdPessoa.filter(r => (r.fkcodclicadcli ? r.fkcodclicadcli.toString(): '').indexOf(this.txtProcurarPor.toString()) >= 0);
     }
 
     else {
