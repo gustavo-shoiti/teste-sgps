@@ -104,6 +104,15 @@ export class MenuComponent {
                 item: "",
               },
             },
+            {
+              state: "listagem-usuario",
+              name: "Listagem de Usuário",
+              type: "link",
+              permission: {
+                rotina: "",
+                item: "",
+              },
+            },
 
             {
               state: "agendamentos-rapidos",
@@ -771,6 +780,9 @@ export class MenuComponent {
           break;
         case 'pessoas':
           this.home.pessoa.open();
+          break;
+        case 'listagem-usuario':
+          this.home.listagemUsuario.open();
           break;
         default:
           break;

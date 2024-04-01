@@ -47,6 +47,7 @@ import { NovoUsuarioComponent } from 'src/app/module/geral/usuarios/novo-usuario
 import { NovoTreinamentoComponent } from 'src/app/module/geral/treinamento/novo-treinamento/novo-treinamento.component';
 import { PessoasComponent } from 'src/app/module/geral/cadastro-tabelas/pessoas/pessoas.component';
 import { InstituicaoTreinamentoComponent } from 'src/app/module/geral/cadastro-tabelas/instituicao-treinamento/instituicao-treinamento.component';
+import { ListagemUsuarioComponent } from 'src/app/module/geral/usuarios/listagem-usuario/listagem-usuario.component';
 
 @Component({
   selector: 'app-home',
@@ -94,6 +95,7 @@ export class HomeComponent {
   @ViewChild('novoTreinamento', {static: false}) novoTreinamento!: NovoTreinamentoComponent;  
   @ViewChild('pessoa', {static: false}) pessoa!: PessoasComponent;
   @ViewChild('instituicaoTreinamento', {static: false}) instituicaoTreinamento!: InstituicaoTreinamentoComponent;
+  @ViewChild('listagemUsuario', {static: false}) listagemUsuario!: ListagemUsuarioComponent
 
   public consideraMonitorOperacoes: boolean = false;
   usuario = new Usuario;

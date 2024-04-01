@@ -31,7 +31,7 @@ export class PessoasComponent {
   cmbFiltroPessoa: string = '';
   txtFiltroDescricao: string = '';
   _gdPessoa: Pessoa[] = []
-  _cmbUsuario: Usuario[] = [];
+  _cmbUsuario: Usuario[] | null = null;
   usuarioSG: boolean = false;
   txtCodigoPessoa: number = 0;
   txtEmail: string = '';

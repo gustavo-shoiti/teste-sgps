@@ -8,6 +8,7 @@ import { Filtro } from "src/app/model/filtro/filtro";
 import { Funcao } from "src/app/model/web/funcao";
 import { handleError } from "src/app/util/errors-response.utils";
 import { NotificationService } from "../shared/notification.service";
+import { NotificationConst } from "src/app/const/notification-const";
 
 @Injectable({
     providedIn: 'root'
@@ -34,13 +35,23 @@ export class FuncaoService extends AmfAbstractService<ResponseAmf> {
         return super.invoke('excluir', [id]);
     }
 
-    async localizarFuncao(id: number) {
+    public async localizarFuncao(id: number) {
         try {
             const funcao = await super.invoke('localizar', [id]);
-            console.log(funcao.data.body);
             return funcao.data.body as Funcao;
         } catch (error: any) {
             handleError(error, this._notificationService);
+            return null;
+          }
+    }
+
+    public async listarFuncao(filtro: Filtro[]): Promise<Funcao[] | null> {
+        try {
+            const res = await super.invoke('listar', [filtro]);
+            return res.data.body as Funcao[];
+        } catch (error: any) {
+            console.error(error)
+            this._notificationService.error(NotificationConst.TITLE_DEFAULT, error.message);
             return null;
           }
     }

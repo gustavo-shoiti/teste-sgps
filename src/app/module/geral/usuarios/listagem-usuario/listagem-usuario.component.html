@@ -1,0 +1,117 @@
+<app-card *ngIf="visible" [dialogClass]="'w-100'">
+    <div class="app-card-header col row">
+        <div class="col">
+            <label class="col">Listagem de Usuário</label>
+        </div>
+        <div class="col-auto align-content-end">
+            <button type="button" aria-hidden="true" class="col border-0"
+                style="width: 20px; background-color: transparent;" (click)="closed()">
+                <i class="icofont icofont-error"></i>
+            </button>
+        </div>
+    </div>
+    <div class="app-card-body">
+        <div class="container mt-3" style="border: solid 1px;" *ngIf="customize">
+            <div class="row justify-content-center">
+                <div class="col-auto col-auto">
+                    <div class="form-check form-check-inline" *ngFor="let coluna of colunas">
+                        <input class="form-check-input" style="border: 1px solid black;" type="checkbox"
+                            [checked]="coluna.visible" (change)="setVisibleColumns(coluna.id)">
+                        <label class="form-check-label"
+                            (change)="setVisibleColumns(coluna.id)">{{coluna.header}}</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-2">
+            <div class="col-md-11 mt-3">
+                <h5 class="text-center">Listagem de Usuário</h5>
+            </div>
+            <div class="col-md-1">
+                <button class="btn btn-default btnImages condensed" type="button"
+                    title="Exportar para um arquivo Excel">
+                    <span class="text-center"><i class="icofont icofont-file-excel"></i></span>
+                </button>
+                <button class="btn btn-default btnImages condensed" type="button" (click)="showConfiguracao()"
+                    style="margin-left: 5px;">
+                    <span class="text-center"><i class="icofont icofont-settings-alt"></i></span>
+                </button>
+            </div>
+        </div>
+        <div class="row mt-4">
+            <div class="col-auto">
+                <label class="col-form-label">Filtrar por:</label>
+            </div>
+            <div class="col-md-1">
+                <ng-select class="form-control form-control-sm condensed-select" [items]="_cmbFiltrarPor"
+                    bindLabel="texto" bindValue="value" [(ngModel)]="cmbFiltrarPor"
+                    (ngModelChange)="alterarSelecaoFiltro()"></ng-select>
+            </div>
+            <div class="col-md-2">
+                <ng-select class="form-control form-control-sm condensed-select" bindLabel="nome" bindValue="id"
+                    [items]="arrayDados" [(ngModel)]="cmbArrayDados"></ng-select>
+            </div>
+            <div class="col-auto">
+                <label class="col-form-label">Situação:</label>
+            </div>
+            <div class="col-md-1">
+                <ng-select class="form-control form-control-sm condensed-select" [items]="_cmbSituacao"
+                    bindLabel="texto" bindValue="value" [(ngModel)]="cmbSituacao"></ng-select>
+            </div>
+            <div class="col-auto">
+                <label class="col-form-label">Qtde Registros:</label>
+            </div>
+            <div class="col-md-1">
+                <input class="form-control form-control-sm condensed-select" type="number" min="1"  [(ngModel)]="limiteQuantidade">
+            </div>
+
+            <div class="col-auto">
+                <button type="button" class="condensed btn btn-primary col" (click)="listar()">
+                    <i class="icofont icofont-search"></i><label>Pesquisar</label>
+                </button>
+            </div>
+            <div class="col-auto">
+                <p>Qtd usuários listados: {{quantidadeRegistro}}</p>
+            </div>
+        </div>
+        <div class="position-fixed top-50 start-50 translate-middle" *ngIf="isLoading">
+            <div class="spinner-border text-primary" style="width: 6rem; height: 6rem;" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+        <div class="col mt-3" style="height: calc(90vh - 305px); overflow: auto;">
+            <table class="table table-hover table-ligh" *ngIf="!isLoading">
+                <thead>
+                    <tr>
+                        <ng-container *ngFor="let coluna of colunas">
+                            <td *ngIf="coluna.visible" style="font-weight: bold;" [ngStyle]="{'min-width.px': coluna.width}" >{{coluna.header}}</td>
+                        </ng-container>
+                        <td style="font-weight: bold;">Opções</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let row of _gdDados; let i = index">
+                        <ng-container *ngFor="let coluna of colunas">
+                            <td [hidden]="!coluna.visible" class="ellipsisText" title="{{getValue(row, coluna.field)}}">
+                                {{getValue(row, coluna.field)}}
+                              </td>
+                        </ng-container>
+                        <td class="ellipsisText">
+                            <button type="button" style="color: red;" class="btnImages border-0 col-auto">
+                                <i class="icofont icofont-trash border-0" title="Excluir"></i>
+                            </button>
+                            <button type="button" class="btnImages border-0 col-auto" title="Alterar" style="color: #0d6efd">
+                                <i class="icofont icofont-ui-edit border-0"></i>
+                            </button>
+                        </td>
+                        <td>
+                    <tr *ngIf="quantidadeRegistro <= 0">
+                        <td colspan="2">Nenhum Registro Encontrado</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="app-card-footer">
+    </div>
+</app-card>

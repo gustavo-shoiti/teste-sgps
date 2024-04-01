@@ -9,6 +9,7 @@ import { CookieService } from 'ngx-cookie-service';
 import { AmfUtil } from 'src/app/util/amf-util';
 import { NotificationService } from '../shared/notification.service';
 import { handleError } from 'src/app/util/errors-response.utils';
+import { NotificationConst } from 'src/app/const/notification-const';
 
 @Injectable({
   providedIn: 'root'
@@ -59,19 +60,16 @@ export class UsuarioService extends AmfAbstractService<ResponseAmf> {
     return super.invoke('limpaEstacao',[idTecnico])
   }
 
-  public async listarUsuario(filtro: Filtro[], quantidadeListar?: number): Promise<Usuario[]> {
+  public async listarUsuario(filtro: Filtro[], quantidadeListar?: number): Promise<Usuario[] | null> {
     try {
       const res = await super.invoke('listar', [filtro, quantidadeListar]);
-
-      if (!AmfUtil.validarResponse(res)) {
-        throw Error('Ocorreu um erro ao listar os usuários');
-      }
       return res.data.body as Usuario[];
 
     } catch (error: any) {
-      handleError(error, this._notificationService);
+      console.error(error)
+      this._notificationService.error(NotificationConst.TITLE_DEFAULT, error.message);
+      return null;
     }
-    return [];
   }
 
   public async localizarUsuario(id: number): Promise<Usuario | null> {
@@ -82,7 +80,6 @@ export class UsuarioService extends AmfAbstractService<ResponseAmf> {
     
     } catch (error: any) {
       handleError(error, this._notificationService);
-      console.log('Nosso catch que está no service');
     }
 
     return res.data.body;
