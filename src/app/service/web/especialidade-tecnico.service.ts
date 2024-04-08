@@ -25,7 +25,7 @@ export class EspecialidadeTecnicoService extends AmfAbstractService<ResponseAmf>
   public async listarEspecialidade(filtro: Filtro[]): Promise<EspecialidadeTecnico[] | null> {
     try {
       const res = await super.invoke('listar', [filtro]);
-      return res.data.body as EspecialidadeTecnico[]; 
+      return res.data.body; 
     
     } catch (error: any) {
       console.error(error)

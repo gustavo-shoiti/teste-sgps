@@ -6,7 +6,6 @@ import { Filtro } from 'src/app/model/filtro/filtro';
 import { ServiceConst } from 'src/app/const/service-const';
 import { TokenCookieService } from 'src/app/cookie/token-cookie.service';
 import { CookieService } from 'ngx-cookie-service';
-import { AmfUtil } from 'src/app/util/amf-util';
 import { NotificationService } from '../shared/notification.service';
 import { handleError } from 'src/app/util/errors-response.utils';
 import { NotificationConst } from 'src/app/const/notification-const';
@@ -83,6 +82,16 @@ export class UsuarioService extends AmfAbstractService<ResponseAmf> {
     }
 
     return res.data.body;
+  }
+
+  public async salvarUsuario(usuario: Usuario, salvaPermissao = true): Promise<void> {
+    try {
+      super.invoke('salvar', [usuario, salvaPermissao]);
+      
+    } catch (error: any) {
+      console.error(error)
+      this._notificationService.error(NotificationConst.TITLE_DEFAULT, error.message);
+    }
   }
 
 }

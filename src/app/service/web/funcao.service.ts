@@ -48,7 +48,7 @@ export class FuncaoService extends AmfAbstractService<ResponseAmf> {
     public async listarFuncao(filtro: Filtro[]): Promise<Funcao[] | null> {
         try {
             const res = await super.invoke('listar', [filtro]);
-            return res.data.body as Funcao[];
+            return res.data.body;
         } catch (error: any) {
             console.error(error)
             this._notificationService.error(NotificationConst.TITLE_DEFAULT, error.message);

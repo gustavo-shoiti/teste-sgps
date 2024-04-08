@@ -1,9 +1,12 @@
-import { Component, inject } from '@angular/core';
-import { filter } from 'rxjs';
+import { Component } from '@angular/core';
+import { HomeComponent } from 'src/app/component/home/home.component';
+import { AlertConst } from 'src/app/const/alert-const';
 import { FiltroConst } from 'src/app/const/filtro-const';
 import { Filtro } from 'src/app/model/filtro/filtro';
+import { Usuario } from 'src/app/model/web/usuario';
 import { UsuarioFiltro } from 'src/app/model/web/usuario-filtro';
 import { TabVenService } from 'src/app/service/sgps/tabven.service';
+import { AlertService } from 'src/app/service/shared/alert.service';
 import { DepartamentoService } from 'src/app/service/web/departamento.service';
 import { EquipeService } from 'src/app/service/web/equipe.service';
 import { EspecialidadeTecnicoService } from 'src/app/service/web/especialidade-tecnico.service';
@@ -11,6 +14,7 @@ import { FuncaoService } from 'src/app/service/web/funcao.service';
 import { UsuarioFiltroService } from 'src/app/service/web/usuario-filtro.service';
 import { UsuarioService } from 'src/app/service/web/usuario.service';
 import { UsuarioStorageService } from 'src/app/storage/web/usuario-storage.service';
+import { PermissionUtil } from 'src/app/util/permission-util';
 
 
 @Component({
@@ -21,7 +25,7 @@ import { UsuarioStorageService } from 'src/app/storage/web/usuario-storage.servi
 export class ListagemUsuarioComponent {
 
   customize: boolean = false;
-  visible: boolean = false;
+  visible: boolean = true;
 
   colunas = [
     { id: 1, header: 'Código do Usuário', visible: true, field: 'id', tipo: "string", width: 220 },
@@ -53,18 +57,17 @@ export class ListagemUsuarioComponent {
   ];
 
   _gdDados: any[] | null = []
-  cmbArrayDados: string = '';
+  cmbArrayDados: string | null = null;
   arrayDados: any | null = null;
-  cmbSituacao: string = '';
+  cmbSituacao: string | null = '';
   quantidadeRegistro: number = 0;
   cmbFiltrarPor: string = '';
   txtProcurarPor: string = '';
   isLoading = false;
   limiteQuantidade: number = 100;
-
-  private usuarioStorageService = inject(UsuarioStorageService).get();
-
-
+  getUsuarioStorageService: Usuario = new Usuario();
+  buscaPorLogin: boolean = false;
+  
   constructor(
     private _departamentoService: DepartamentoService,
     private _equipeService: EquipeService,
@@ -72,12 +75,15 @@ export class ListagemUsuarioComponent {
     private _usuarioService: UsuarioService,
     private _funcaoService: FuncaoService,
     private _especialidadeService: EspecialidadeTecnicoService,
-    private _usuarioFiltroService: UsuarioFiltroService
-  ) {
-    this.selecionarFiltroPadraoDoUsuario();
-  }
+    private _usuarioFiltroService: UsuarioFiltroService,
+    private _home: HomeComponent,
+    private _usuarioStorageService: UsuarioStorageService,
+    private _alertService: AlertService,
+  ) {}
 
   open() {
+    this.getUsuarioStorageService = this._usuarioStorageService.get();
+    this.selecionarFiltroPadraoDoUsuario();
     this.visible = true;
   }
 
@@ -100,9 +106,9 @@ export class ListagemUsuarioComponent {
       if(field == "bloqueado") {
         
         if( obj[field] == "N"){
-          return 'Ativo'
+          return 'Ativo';
         }
-      return "Inativo"
+      return "Inativo";
       }
     }
 
@@ -126,8 +132,10 @@ export class ListagemUsuarioComponent {
   }
 
   private async listarTecnicos() {
-    const tecnicoFiltro = new Array(new Filtro(FiltroConst.TABVEN_DATA_SITUACAO, "null"));
-    return await this._tabvenService.listarTecnicos(tecnicoFiltro);
+    const tecnicoFiltro = new Array(new Filtro(FiltroConst.TABVEN_DATA_SITUACAO, "null"));  
+    const tecnico = await this._tabvenService.listarTecnicosAtivo(tecnicoFiltro) || [];
+    let tecnicoResult: any = tecnico.map((obj: any) => ({ "nome": obj.nome, "id": obj.codigo }))
+    return tecnicoResult;
   }
 
   private async listarUsuario() {
@@ -144,34 +152,36 @@ export class ListagemUsuarioComponent {
     return especialidadefiltro;
   }
 
-  private selecionarFiltroPadraoDoUsuario() {
-
-    if (this.usuarioStorageService.filtros) {
-      this.usuarioStorageService.filtros.forEach(filtro => {
-        this.definirFiltroSalvoFiltrarPor(filtro);
+  private async selecionarFiltroPadraoDoUsuario() {
+    
+    if (this.getUsuarioStorageService.filtros) {
+      this.getUsuarioStorageService.filtros.forEach(filtro => {
+        this.definirFiltroSalvo(filtro);      
       });
     }
-  }
-
-  private definirFiltroSalvoFiltrarPor(filtro: UsuarioFiltro) {
-    if (filtro.nomeTela == UsuarioFiltro.TELA_LISTAGEM_USUARIO && filtro.nomeFiltro != UsuarioFiltro.SITUACAO) {
-    
-      this.cmbFiltrarPor = filtro.valorSelecionado;
-      this.cmbArrayDados = filtro.valorFiltro;
-
-      if (filtro.valorSelecionado == FiltroConst.USUARIO_BLOQUEADO) {
-        this.cmbSituacao = filtro.valorFiltro;
-      }
-    }
     this.alterarSelecaoFiltro();
+  }
+  
+
+  private definirFiltroSalvo(filtro: UsuarioFiltro) {
+    
+    if (filtro.nomeTela === UsuarioFiltro.TELA_LISTAGEM_USUARIO && filtro.nomeFiltro === UsuarioFiltro.SITUACAO) {
+      this.cmbSituacao = filtro.valorFiltro;     
+    }
+
+    if (filtro.nomeTela === UsuarioFiltro.TELA_LISTAGEM_USUARIO && filtro.nomeFiltro === UsuarioFiltro.FILTRAR_POR) {
+      this.cmbFiltrarPor = filtro.valorSelecionado;      
+      this.cmbArrayDados = filtro.valorFiltro == 'null' ? '' : filtro.valorFiltro;
+    }
+
   }
 
   public listar() {
     const filtro = new Array();
-
-    if (this.cmbArrayDados != null && this.cmbFiltrarPor) {
-      
-      filtro.push(new Filtro(this.cmbFiltrarPor, this.cmbArrayDados));
+    
+    if (this.cmbArrayDados && this.cmbFiltrarPor) {
+    
+      filtro.push(new Filtro(this.cmbFiltrarPor, this.cmbArrayDados || ''));
     }
 
     if (this.cmbSituacao) {      
@@ -183,37 +193,38 @@ export class ListagemUsuarioComponent {
 
   private async salvarFiltroUsuario(filtro: Filtro[], quantidadeListar: number) {
     this._gdDados = await this._usuarioService.listarUsuario(filtro, quantidadeListar);
-    console.log(this._gdDados);
+
     this.quantidadeRegistro = this._gdDados ? this._gdDados.length : 0;
 
-    const usuarioFiltro = new UsuarioFiltro();
-    usuarioFiltro.fkIdWebUsuario = this.usuarioStorageService.id;
+    let usuarioFiltro = new UsuarioFiltro();
+    usuarioFiltro.fkIdWebUsuario = this.getUsuarioStorageService.id;
     usuarioFiltro.nomeTela = UsuarioFiltro.TELA_LISTAGEM_USUARIO;
     usuarioFiltro.nomeFiltro = UsuarioFiltro.FILTRAR_POR;
     usuarioFiltro.valorFiltro = this.cmbFiltrarPor + UsuarioFiltro.SEPARADOR_VALORES + this.cmbArrayDados;
-
     await this._usuarioFiltroService.salvar(usuarioFiltro);
 
-    const newUsuarioFiltro = new UsuarioFiltro();
-    newUsuarioFiltro.fkIdWebUsuario = this.usuarioStorageService.id;
-    newUsuarioFiltro.nomeTela = UsuarioFiltro.TELA_LISTAGEM_USUARIO;
-    newUsuarioFiltro.nomeFiltro = UsuarioFiltro.SITUACAO;
-    newUsuarioFiltro.valorFiltro = this.cmbSituacao + UsuarioFiltro.SEPARADOR_VALORES + this.cmbSituacao;
-    await this._usuarioFiltroService.salvar(newUsuarioFiltro);
+    usuarioFiltro = new UsuarioFiltro();
+    usuarioFiltro.fkIdWebUsuario = this.getUsuarioStorageService.id;
+    usuarioFiltro.nomeTela = UsuarioFiltro.TELA_LISTAGEM_USUARIO;
+    usuarioFiltro.nomeFiltro = UsuarioFiltro.SITUACAO;
+    usuarioFiltro.valorFiltro = this.cmbSituacao + UsuarioFiltro.SEPARADOR_VALORES + this.cmbSituacao;
+    await this._usuarioFiltroService.salvar(usuarioFiltro);
 
-    const newFiltro = new Array(new Filtro(FiltroConst.USUARIO_FILTRO_ID_USUARIO, this.usuarioStorageService.id.toString()));
+    const newFiltro = new Array(new Filtro(FiltroConst.USUARIO_FILTRO_ID_USUARIO, this.getUsuarioStorageService.id.toString()));
 
     const res = await this._usuarioFiltroService.listarUsuariosFiltrados(newFiltro);
 
     if (res) {
-      this.usuarioStorageService.filtros = new Array(res);
+      this.getUsuarioStorageService.filtros = res.data.body;
+      this._usuarioStorageService.set(this.getUsuarioStorageService);
     }
   }
 
   public async alterarSelecaoFiltro() {
+    this.buscaPorLogin = false;
 
     switch (this.cmbFiltrarPor) {
-
+      
       case FiltroConst.USUARIO_ID_DEPARTAMENTO:
         this.arrayDados = await this.listarDepartamentos();
         break;
@@ -234,8 +245,48 @@ export class ListagemUsuarioComponent {
         break;
       case FiltroConst.USUARIO_LOGIN_USUARIO:
         this.arrayDados = null;
+        this.buscaPorLogin = true;
         break;
     }
+  }
+
+  public excluir(usuario: Usuario) {
+    
+    const permissaoExcluirOutros = PermissionUtil.hasPermission(this.getUsuarioStorageService.permissoes, 'Usuario', 'excluirOutros');
+    const permissaoExcluir = PermissionUtil.hasPermission(this.getUsuarioStorageService.permissoes, 'Usuario', 'excluir');
+    
+
+    if (!permissaoExcluir || !permissaoExcluirOutros) {
+      return;
+    }   
+
+    const messagem = `Deseja realmente excluir o ${usuario.id} - ${usuario.nome}`;
+
+    this._alertService.questionYesNo(AlertConst.TITLE_ATENCAO, messagem, () => this.excluirConfirmado(usuario.id), () => this);
+  }
+
+  excluirConfirmado(id: number) {
+    this._usuarioService.excluir(id);
+    this.listar();
+
+  }
+
+  public async alterar(id: number) {
+    
+    const permissaoAlterarOutros = PermissionUtil.hasPermission(this.getUsuarioStorageService.permissoes, 'Usuario', 'alterarOutros');
+    const permissaoAlterar = PermissionUtil.hasPermission(this.getUsuarioStorageService.permissoes, 'Usuario', 'alterar');
+    
+    if (!permissaoAlterarOutros || !permissaoAlterar) {
+      return;
+    }   
+
+    
+    await this._home.novoUsuario.alterarRegistro(id, (listar: boolean) => {
+      if(listar){
+        this.listar();
+      }
+    });
+    this._home.novoUsuario.open();
   }
 
 }

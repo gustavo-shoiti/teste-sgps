@@ -53,7 +53,19 @@ export class EquipeService extends AmfAbstractService<ResponseAmf>{
   public async listarEquipes(modulo: Filtro[]): Promise<Equipe[] | null> {
     try {
       const res = await super.invoke('listar', [modulo])
-      return res.data.body as Equipe[]
+      return res.data.body;
+      
+    } catch (error: any) {
+      console.error(error)
+      this._notificationService.error(NotificationConst.TITLE_DEFAULT, error.message);
+      return null;
+    }
+  }
+
+  public async listarTodasEquipes(): Promise<Equipe[] | null> {
+    try {
+      const res = await super.invoke('listarTodos', []);
+      return res.data.body;
       
     } catch (error: any) {
       console.error(error)

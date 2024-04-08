@@ -48,8 +48,9 @@
                     (ngModelChange)="alterarSelecaoFiltro()"></ng-select>
             </div>
             <div class="col-md-2">
-                <ng-select class="form-control form-control-sm condensed-select" bindLabel="nome" bindValue="id"
-                    [items]="arrayDados" [(ngModel)]="cmbArrayDados"></ng-select>
+                <ng-select class="form-control form-control-sm condensed-select" bindLabel="nome" bindValue="id" [items]="arrayDados" [(ngModel)]="cmbArrayDados" *ngIf="buscaPorLogin === false">
+                </ng-select>
+                <input class="form-control form-control-sm condensed-select" type="text" [(ngModel)]="cmbArrayDados" *ngIf="buscaPorLogin === true">
             </div>
             <div class="col-auto">
                 <label class="col-form-label">Situação:</label>
@@ -62,7 +63,8 @@
                 <label class="col-form-label">Qtde Registros:</label>
             </div>
             <div class="col-md-1">
-                <input class="form-control form-control-sm condensed-select" type="number" min="1"  [(ngModel)]="limiteQuantidade">
+                <input class="form-control form-control-sm condensed-select" type="number" min="1"
+                    [(ngModel)]="limiteQuantidade">
             </div>
 
             <div class="col-auto">
@@ -84,7 +86,8 @@
                 <thead>
                     <tr>
                         <ng-container *ngFor="let coluna of colunas">
-                            <td *ngIf="coluna.visible" style="font-weight: bold;" [ngStyle]="{'min-width.px': coluna.width}" >{{coluna.header}}</td>
+                            <td *ngIf="coluna.visible" style="font-weight: bold;"
+                                [ngStyle]="{'min-width.px': coluna.width}">{{coluna.header}}</td>
                         </ng-container>
                         <td style="font-weight: bold;">Opções</td>
                     </tr>
@@ -94,17 +97,18 @@
                         <ng-container *ngFor="let coluna of colunas">
                             <td [hidden]="!coluna.visible" class="ellipsisText" title="{{getValue(row, coluna.field)}}">
                                 {{getValue(row, coluna.field)}}
-                              </td>
+                            </td>
                         </ng-container>
                         <td class="ellipsisText">
-                            <button type="button" style="color: red;" class="btnImages border-0 col-auto">
+                            <button type="button" style="color: red;" class="btnImages border-0 col-auto" (click)="excluir(row)">
                                 <i class="icofont icofont-trash border-0" title="Excluir"></i>
                             </button>
-                            <button type="button" class="btnImages border-0 col-auto" title="Alterar" style="color: #0d6efd">
+                            <button type="button" class="btnImages border-0 col-auto" title="Alterar"
+                                style="color: #0d6efd" (click)="alterar(row.id)">
                                 <i class="icofont icofont-ui-edit border-0"></i>
                             </button>
                         </td>
-                        <td>
+                    </tr>
                     <tr *ngIf="quantidadeRegistro <= 0">
                         <td colspan="2">Nenhum Registro Encontrado</td>
                     </tr>
