@@ -1,6 +1,6 @@
 <div class="row mt-3">
     <div class="col-lg-12 col-sm-12 col-md-12 mt-3">
-        <input class="col-auto condensed-alinhado" type="checkbox" [(ngModel)]="isCheckAll" (change)="onCheckBoxAllChange()">
+        <input class="col-auto condensed-alinhado" type="checkbox" [disabled]="visualizar" [(ngModel)]="isCheckAll" (change)="onCheckBoxAllChange()">
         <label class="col-auto condensed-alinhado">Marcar Todas Permissões</label>
     </div>
 </div>
@@ -24,25 +24,25 @@
                     <tr>
                         <td>{{ autorizacao.permissao.descricao }}</td>
                         <td class="align-middle text-center">
-                            <input class="col-auto condensed-alinhado" type="checkbox" *ngIf="autorizacao.permissao.checkListar === 'S'" [checked]="autorizacao.listar === 'S'" (change)="[onCheckboxChange(autorizacao, 'listar'), checkIfAllSelected()]">
+                            <input class="col-auto condensed-alinhado" type="checkbox" [disabled]="visualizar" *ngIf="autorizacao.permissao.checkListar === 'S'" [checked]="autorizacao.listar === 'S'" (change)="[onCheckboxChange(autorizacao, 'listar'), checkIfAllSelected()]">
                         </td>
                         <td  class="align-middle text-center">
-                            <input class="col-auto condensed-alinhado" type="checkbox" *ngIf="autorizacao.permissao.checkInserir === 'S'" [checked]="autorizacao.inserir === 'S'" (click)="onCheckboxChange(autorizacao, 'inserir')" (change)="checkIfAllSelected()">
+                            <input class="col-auto condensed-alinhado" type="checkbox" [disabled]="visualizar" *ngIf="autorizacao.permissao.checkInserir === 'S'" [checked]="autorizacao.inserir === 'S'" (click)="onCheckboxChange(autorizacao, 'inserir')" (change)="checkIfAllSelected()">
                         </td>
                         <td class="align-middle text-center">
-                            <input class="col-auto condensed-alinhado" type="checkbox" *ngIf="autorizacao.permissao.checkAlterar === 'S'" [checked]="autorizacao.alterar === 'S'" (click)="onCheckboxChange(autorizacao, 'alterar')" (change)="checkIfAllSelected()">
+                            <input class="col-auto condensed-alinhado" type="checkbox" [disabled]="visualizar" *ngIf="autorizacao.permissao.checkAlterar === 'S'" [checked]="autorizacao.alterar === 'S'" (click)="onCheckboxChange(autorizacao, 'alterar')" (change)="checkIfAllSelected()">
                         </td>
                         <td class="align-middle text-center">
-                            <input class="col-auto condensed-alinhado" type="checkbox" *ngIf="autorizacao.permissao.checkExcluir === 'S'" [checked]="autorizacao.excluir === 'S'" (change)="onCheckboxChange(autorizacao, 'excluir')" (change)="checkIfAllSelected()">
+                            <input class="col-auto condensed-alinhado" type="checkbox" [disabled]="visualizar" *ngIf="autorizacao.permissao.checkExcluir === 'S'" [checked]="autorizacao.excluir === 'S'" (change)="onCheckboxChange(autorizacao, 'excluir')" (change)="checkIfAllSelected()">
                         </td>
                         <td class="align-middle text-center">
-                            <input class="col-auto condensed-alinhado" type="checkbox" *ngIf="autorizacao.permissao.checkListarOutros === 'S'" [checked]="autorizacao.listarOutros === 'S'" (click)="onCheckboxChange(autorizacao, 'listarOutros')" (change)="checkIfAllSelected()">
+                            <input class="col-auto condensed-alinhado" type="checkbox" [disabled]="visualizar" *ngIf="autorizacao.permissao.checkListarOutros === 'S'" [checked]="autorizacao.listarOutros === 'S'" (click)="onCheckboxChange(autorizacao, 'listarOutros')" (change)="checkIfAllSelected()">
                         </td>
                         <td class="align-middle text-center">
-                            <input class="col-auto condensed-alinhado" type="checkbox" *ngIf="autorizacao.permissao.checkAlterarOutros === 'S'" [checked]="autorizacao.alterarOutros === 'S'" (click)="onCheckboxChange(autorizacao, 'alterarOutros')" (change)="checkIfAllSelected()">
+                            <input class="col-auto condensed-alinhado" type="checkbox" [disabled]="visualizar" *ngIf="autorizacao.permissao.checkAlterarOutros === 'S'" [checked]="autorizacao.alterarOutros === 'S'" (click)="onCheckboxChange(autorizacao, 'alterarOutros')" (change)="checkIfAllSelected()">
                         </td>
                         <td class="align-middle text-center">
-                            <input class="col-auto condensed-alinhado" type="checkbox" *ngIf="autorizacao.permissao.checkExcluirOutros === 'S'" [checked]="autorizacao.excluirOutros === 'S'" (click)="onCheckboxChange(autorizacao, 'excluirOutros')" (change)="checkIfAllSelected()">
+                            <input class="col-auto condensed-alinhado" type="checkbox" [disabled]="visualizar" *ngIf="autorizacao.permissao.checkExcluirOutros === 'S'" [checked]="autorizacao.excluirOutros === 'S'" (click)="onCheckboxChange(autorizacao, 'excluirOutros')" (change)="checkIfAllSelected()">
                         </td>
                     </tr>
                 </ng-container>

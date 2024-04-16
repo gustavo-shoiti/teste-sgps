@@ -41,10 +41,12 @@ export class UsuarioHandler {
     public async salvarUsuario(usuario: Usuario) {
         try {
             const res = await this._usuarioService.tecnicoTemOSEmAberto(usuario);
+            
             if (res.data.body == 'S') {
                 this._alertService.message(NotificationConst.TITLE_DEFAULT, "Não é permitido inativar o usuário, pois tem ordens de serviço em seu nome!");
                 return;
             }
+
             await this._usuarioService.salvar(usuario);
             this._alertService.message(NotificationConst.TITLE_SUCCESS, "Usuário salvo com sucesso");
             return true;

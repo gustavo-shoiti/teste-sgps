@@ -31,17 +31,17 @@
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-3">
                         <label for="">Nome:</label>
-                        <input type="text" class="form-control form-control-sm" [(ngModel)]="nome">
+                        <input type="text" class="form-control form-control-sm" [(ngModel)]="nome" [disabled]="visualizar">
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-2">
                         <label for="">Login:</label>
-                        <input type="text" class="form-control form-control-sm" [(ngModel)]="login">
+                        <input type="text" class="form-control form-control-sm" [(ngModel)]="login" [disabled]="visualizar">
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-2">
                         <label for="">Usuário (Trello):</label>
-                        <input type="text" class="form-control form-control-sm" [(ngModel)]="usuarioTrello">
+                        <input type="text" class="form-control form-control-sm" [(ngModel)]="usuarioTrello" [disabled]="visualizar">
                     </div>
-                    <div class="col-sm-12 col-md-4 col-lg-2">
+                    <div class="col-sm-12 col-md-4 col-lg-2" [hidden]="naoVisualizarSenha">
                         <label for="">Senha:</label>
                         <input type="text" class="form-control form-control-sm" [(ngModel)]="senha">
                     </div>
@@ -50,19 +50,19 @@
                     <div class="col-sm-12 col-md-2 col-lg-2">
                         <label for="">Técnico:</label>
                         <ng-select class="form-control form-control-sm condensed-select" [items]="_cmbTecnico"
-                            bindLabel="label" bindValue="value" [(ngModel)]="cmbTecnico"></ng-select>
+                            bindLabel="nome" bindValue="codigo" [(ngModel)]="cmbTecnico" [disabled]="visualizar"></ng-select>
                     </div>
                     <div class="col-sm-12 col-md-2 col-lg-2">
                         <label for="">Departamento:</label>
-                        <ng-select class="form-control form-control-sm condensed-select" [items]="_cmbDepartamento"
+                        <ng-select class="form-control form-control-sm condensed-select" [items]="_cmbDepartamento" [disabled]="visualizar"
                             bindLabel="nome" bindValue="id" [(ngModel)]="cmbDepartamento"></ng-select>
                     </div>
                     <div class="col-sm-12 col-md-2 col-lg-2">
                         <label for="">Função:</label>
-                        <ng-select class="form-control form-control-sm condensed-select" [items]="_cmbFuncao"
-                            bindLabel="label" bindValue="value" [(ngModel)]="cmbFuncao"></ng-select>
+                        <ng-select class="form-control form-control-sm condensed-select" [items]="_cmbFuncao" [disabled]="visualizar"
+                            bindLabel="nome" bindValue="id" [(ngModel)]="cmbFuncao"></ng-select>
                     </div>
-                    <div class="col-sm-12 col-md-4 col-lg-2">
+                    <div class="col-sm-12 col-md-4 col-lg-2" [hidden]="naoVisualizarSenha">
                         <label for="">Confirmação Senha:</label>
                         <input type="text" class="form-control form-control-sm" [(ngModel)]="confirmacaoSenha">
                     </div>
@@ -70,43 +70,43 @@
                 <div class="row mt-3">
                     <div class="col-sm-12 col-md-5 col-lg-5">
                         <label for="">Url Currículo:</label>
-                        <input type="text" class="form-control form-control-sm" [(ngModel)]="urlCurriculo">
+                        <input type="text" class="form-control form-control-sm" [(ngModel)]="urlCurriculo" [disabled]="visualizar">
                     </div>
                     <div class="col-sm-12 col-md-5 col-lg-5">
                         <label for="">Email:</label>
-                        <input type="text" class="form-control form-control-sm" [(ngModel)]="email">
+                        <input type="text" class="form-control form-control-sm" [(ngModel)]="email" [disabled]="visualizar">
                     </div>
                 </div>
                 <div class="row mt-3">
                     <div class="col-sm-12 col-md-2 col-lg-2">
                         <label for="">Especialidade:</label>
                         <ng-select class="form-control form-control-sm condensed-select"
-                            [items]="_cmbEspecialideTecnico" bindLabel="label" bindValue="value"
+                            [items]="_cmbEspecialideTecnico" bindLabel="descricao" bindValue="id" [disabled]="visualizar"
                             [(ngModel)]="especialidade"></ng-select>
                     </div>
                     <div class="col-sm-12 col-md-2 col-lg-2">
                         <label for="">Ramal:</label>
-                        <ng-select class="form-control form-control-sm condensed-select" [items]="_cmbRamais"
+                        <ng-select class="form-control form-control-sm condensed-select" [items]="_cmbRamais" [disabled]="visualizar"
                             bindLabel="ramal" bindValue="id" [(ngModel)]="ramal"></ng-select>
                     </div>
-                    <div class="col-sm-12 col-md-2 col-lg-2">
-                        <label class="condensed">Hora Inicial:</label>
+                    <div class="col-sm-12 col-md-3 col-lg-3">
+                        <label class="condensed">Tempo Mínimo Agendamento:</label>
                         <input appHoraMask class="form-control form-control-sm condensed linha-data__input-hora-ini"
-                            [(ngModel)]="horaInicial" />
+                            [(ngModel)]="tempoMinimoAgendamento" [disabled]="visualizar" />
                     </div>
                 </div>
                 <div class="col-lg-12 col-sm-12 col-md-12 mt-3">
                     <input class="col-auto condensed-alinhado" type="checkbox" [checked]="checkAtivo == 'N'"
-                        (change)="validarCheck($event, 1)">
+                        (change)="validarCheck($event, 1)" [disabled]="visualizar">
                     <label class="col-auto condensed-alinhado">Ativo</label>
                     <input class="col-auto condensed-alinhado" type="checkbox"
-                        [checked]="checkConsideraMonitorAgendamento == 'S'" (change)="validarCheck($event, 1)">
+                        [checked]="checkConsideraMonitorAgendamento == 'S'" (change)="validarCheck($event, 2)" [disabled]="visualizar">
                     <label class="col-auto condensed-alinhado">Considera no monitor de Agendamentos</label>
                     <input class="col-auto condensed-alinhado" type="checkbox"
-                        [checked]="checkConsideraMonitorOperacoes == 'S'" (change)="validarCheck($event, 1)">
+                        [checked]="checkConsideraMonitorOperacoes == 'S'" (change)="validarCheck($event, 3)" [disabled]="visualizar">
                     <label class="col-auto condensed-alinhado">Considera no monitor de Operações</label>
                     <input class="col-auto condensed-alinhado" type="checkbox"
-                        [checked]="checkConsideraLoginZeus == 'S'" (change)="validarCheck($event, 1)">
+                        [checked]="checkConsideraLoginZeus == 'S'" (change)="validarCheck($event, 4)" [disabled]="visualizar">
                     <label class="col-auto condensed-alinhado">Considera para login no Zeus</label>
                 </div>
             </div>
@@ -118,15 +118,15 @@
                         </div>
                         <div class="col-lg-1">
                             <input type="text" class="form-control form-control-sm condensed"
-                                [(ngModel)]="cmbTecnicoImportado">
+                                [(ngModel)]="cmbTecnicoImportado" [disabled]="visualizar">
                         </div>
                         <div class="col-lg-4 col-md-6 col-sm-12">
                             <ng-select class="form-control form-control-sm condensed-select" [items]="_cmbVendedorAtivo"
-                                [(ngModel)]="cmbTecnicoImportado" bindLabel="label" bindValue="value"></ng-select>
+                                [(ngModel)]="cmbTecnicoImportado" bindLabel="nome" bindValue="fkIdUsuario"></ng-select>
                         </div>
                         <div class="col-md-2">
                             <button type="button" class="condensed btn btn-primary col"
-                                (click)="importarPermissoes(cmbTecnicoImportado)">Importar</button>
+                                (click)="importarPermissoes(cmbTecnicoImportado)" [disabled]="visualizar">Importar</button>
                         </div>
                     </div>
                 </div>
@@ -159,38 +159,38 @@
                         <button class="nav-link" [ngClass]="{'active': permissoesTabs === 'sistema'}"
                             (click)="updateTabsPermissoes('sistema')">Sistema</button>
                 </ul>
-                <container-element [ngSwitch]="permissoesTabs">
+                <container-element *ngIf="permissaoGeral.length > 0" [ngSwitch]="permissoesTabs">
                     <div *ngSwitchCase="'geral'">
                         <app-tabela-permissao-usuario [permissaoData]="permissaoGeral"
-                            [isCheckAll]="marcarTodosPermissaoGeral"></app-tabela-permissao-usuario>
+                            [isCheckAll]="marcarTodosPermissaoGeral" [visualizar]="visualizar"></app-tabela-permissao-usuario>
                     </div>
                     <div *ngSwitchCase="'ordemServico'">
                         <app-tabela-permissao-usuario [permissaoData]="permissaoOrdemServico"
-                            [isCheckAll]="marcarTodosPermissaoOrdemServico"></app-tabela-permissao-usuario>
+                            [isCheckAll]="marcarTodosPermissaoOrdemServico" [visualizar]="visualizar"></app-tabela-permissao-usuario>
                     </div>
                     <div *ngSwitchCase="'geracaoSenha'">
                         <app-tabela-permissao-usuario [permissaoData]="permissaoGeracaoSenha"
-                            [isCheckAll]="marcarTodosPermissaoGeracaoSenha"></app-tabela-permissao-usuario>
+                            [isCheckAll]="marcarTodosPermissaoGeracaoSenha" [visualizar]="visualizar"></app-tabela-permissao-usuario>
                     </div>
                     <div *ngSwitchCase="'comercial'">
                         <app-tabela-permissao-usuario [permissaoData]="permissaoComercial"
-                            [isCheckAll]="marcarTodosPermissaoComercial"></app-tabela-permissao-usuario>
+                            [isCheckAll]="marcarTodosPermissaoComercial" [visualizar]="visualizar"></app-tabela-permissao-usuario>
                     </div>
                     <div *ngSwitchCase="'suporte'">
                         <app-tabela-permissao-usuario [permissaoData]="permissaoSuporte"
-                            [isCheckAll]="marcarTodosPermissaoSuporte"></app-tabela-permissao-usuario>
+                            [isCheckAll]="marcarTodosPermissaoSuporte" [visualizar]="visualizar"></app-tabela-permissao-usuario>
                     </div>
                     <div *ngSwitchCase="'desenvolvimento'">
                         <app-tabela-permissao-usuario [permissaoData]="permissaoDesenvolvimento"
-                            [isCheckAll]="marcarTodosPermissaoDesenvolvimento"></app-tabela-permissao-usuario>
+                            [isCheckAll]="marcarTodosPermissaoDesenvolvimento" [visualizar]="visualizar"></app-tabela-permissao-usuario>
                     </div>
                     <div *ngSwitchCase="'qualidade'">
                         <app-tabela-permissao-usuario [permissaoData]="permissaoQualidade"
-                            [isCheckAll]="marcarTodosPermissaoQualidade"></app-tabela-permissao-usuario>
+                            [isCheckAll]="marcarTodosPermissaoQualidade" [visualizar]="visualizar"></app-tabela-permissao-usuario>
                     </div>
                     <div *ngSwitchCase="'sistema'">
                         <app-tabela-permissao-usuario [permissaoData]="permissaoSistema"
-                            [isCheckAll]="marcarTodosPermissaoSistema"></app-tabela-permissao-usuario>
+                            [isCheckAll]="marcarTodosPermissaoSistema" [visualizar]="visualizar"></app-tabela-permissao-usuario>
                     </div>
                 </container-element>
             </div>
@@ -216,13 +216,12 @@
                                 <tbody>
                                     <tr *ngFor="let equipe of _gridEquipe">
                                         <td>
-                                            <input class="col-auto condensed-alinhado" type="checkbox"
-                                                (click)="adicionarEquipe(equipe)">
+                                            <input class="col-auto condensed-alinhado" type="checkbox" [disabled]="visualizar" (click)="adicionarEquipe(equipe)" [checked]="equipe.selected">
                                         </td>
                                         <td>
                                             <input class="col-auto condensed-alinhado" type="checkbox"
-                                                [disabled]="equipe.selectedConsideraIndicadores == null || equipe.selected == false"
-                                                [checked]="equipe.selected" (click)="removeIndicadores(equipe)">
+                                                [disabled]="equipe.selectedConsideraIndicadores == null || equipe.selected == false || visualizar"
+                                                [checked]="equipe.selectedConsideraIndicadores" (click)="removeIndicadores(equipe)">
                                         </td>
                                         <td>
                                             {{equipe.descricao}}
@@ -255,8 +254,8 @@
                                     <tbody class="align-middle text-center">
                                         <tr *ngFor="let impressora of _gdImpressora">
                                             <td>
-                                                <input class="col-auto condensed-alinhado" type="checkbox"
-                                                    (click)="selectedImpressora(impressora)">
+                                                <input class="col-auto condensed-alinhado" type="checkbox" [disabled]="visualizar" [checked]="impressora.selected"
+                                                    (click)="selectedImpressora(impressora)"> 
                                             </td>
                                             <td>
                                                 {{impressora.nome}}
@@ -275,7 +274,8 @@
         <div class="col-6 row">
             <button type="button" class="btn btn-danger condensed-alinhado col" (click)="closed()"><i class="icofont icofont-minus-circle" value="Cancelar"></i> Cancelar</button>
 
-            <button type="button" class="btn btn-success condensed-alinhado col" (click)="geraUsuario()">Salvar</button>
+            <button type="button" class="btn btn-success condensed-alinhado col" (click)="salvarUsuario()" [hidden]="visualizar">Salvar</button>
+            <button type="button" class="btn btn-primary condensed-alinhado col" (click)="alterarVisualizar(codigo)" [hidden]="!visualizar">Editar</button>
         </div>
     </div>
 </app-card>

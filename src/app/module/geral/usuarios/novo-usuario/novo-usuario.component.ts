@@ -1,27 +1,35 @@
+import { HoraUltils } from 'src/app/util/hora-utils';
 import { NotificationConst } from 'src/app/const/notification-const';
 import { EstacaoHandler } from '../../../../handler/estacao-handler';
-import { ImpressoraHandler } from './../../../../handler/impressora-handler';
 import { Permissao } from './../../../../model/web/permissao';
 import { Component } from '@angular/core';
 import { FiltroConst } from 'src/app/const/filtro-const';
-import { DepartamentoHandler } from 'src/app/handler/departamento-handler';
-import { EquipeHandler } from 'src/app/handler/equipe-handler';
-import { EspecialidadeTecnicoHandler } from 'src/app/handler/especialidade-tecnico-handler';
-import { FuncaoHandler } from 'src/app/handler/funcao-handler';
-import { TecnicoHandler } from 'src/app/handler/tecnico-handler';
-import { UsuarioHandler } from 'src/app/handler/usuario-handler';
-import { UsuarioPermissaoHandler } from 'src/app/handler/usuario-permissao-handler';
 import { Filtro } from 'src/app/model/filtro/filtro';
-import { Option } from 'src/app/model/shared/option';
 import { Departamento } from 'src/app/model/web/departamento';
 import { Equipe } from 'src/app/model/web/equipe';
 import { Impressora } from 'src/app/model/web/impressora';
 import { Usuario } from 'src/app/model/web/usuario';
 import { UsuarioEquipe } from 'src/app/model/web/usuario-equipe';
 import { UsuarioPermissao } from 'src/app/model/web/usuario-permissao';
-import { NotificationService } from 'src/app/service/shared/notification.service';
 import { FunctionsUtil } from 'src/app/util/functions-util';
 import { AlertService } from 'src/app/service/shared/alert.service';
+import { ImpressoraService } from 'src/app/service/web/impressora.service';
+import { EquipeService } from 'src/app/service/web/equipe.service';
+import { UsuarioPermissaoService } from 'src/app/service/web/usuario-permissao.service';
+import { AlertConst } from 'src/app/const/alert-const';
+import { UsuarioService } from 'src/app/service/web/usuario.service';
+import { NotificationService } from 'src/app/service/shared/notification.service';
+import { find } from 'rxjs';
+import { TabVenService } from 'src/app/service/sgps/tabven.service';
+import { Tabven } from 'src/app/model/web/tabven';
+import { EspecialidadeTecnicoService } from 'src/app/service/web/especialidade-tecnico.service';
+import { EspecialidadeTecnico } from 'src/app/model/web/especialidade-tecnico';
+import { DepartamentoService } from 'src/app/service/web/departamento.service';
+import { EstacaoService } from 'src/app/service/web/estacao.service';
+import { FuncaoService } from 'src/app/service/web/funcao.service';
+import { Funcao } from 'src/app/model/web/funcao';
+import { UsuarioStorageService } from 'src/app/storage/web/usuario-storage.service';
+import { PermissionUtil } from 'src/app/util/permission-util';
 
 @Component({
   selector: 'app-novo-usuario',
@@ -40,14 +48,14 @@ export class NovoUsuarioComponent {
   usuarioTrello: string = '';
   senha: string = '';
   cmbTecnico: string = '';
-  cmbDepartamento: Departamento = new Departamento();
+  cmbDepartamento: string = '';
   cmbFuncao: string = '';
   confirmacaoSenha: string = '';
   urlCurriculo: string = '';
   email: string = '';
   especialidade: string = '';
   ramal: string = '';
-  horaInicial: string = '';
+  tempoMinimoAgendamento: string = '';
   checkAtivo: string = 'N';
   checkConsideraMonitorAgendamento: string = 'N';
   checkConsideraLoginZeus: string = 'S';
@@ -61,14 +69,14 @@ export class NovoUsuarioComponent {
   permissaoDesenvolvimento: UsuarioPermissao[] = [];
   permissaoQualidade: UsuarioPermissao[] = [];
   permissaoSistema: UsuarioPermissao[] = [];
-  _gridEquipe: Equipe[] = [];
-  _gdImpressora: Impressora[] = [];
-  _cmbTecnico: Option[] = [];
-  _cmbVendedorAtivo: Option[] = [];
-  _cmbDepartamento: Departamento[] = [];
+  _gridEquipe: Equipe[] | null = [];
+  _gdImpressora: Impressora[] | null = null;
+  _cmbTecnico: Tabven[] | null = [];
+  _cmbVendedorAtivo: Tabven[] | null = [];
+  _cmbDepartamento: Departamento[] | null = [];
   _cmbDepartamentoFull: Departamento[] = [];
-  _cmbEspecialideTecnico: Option[] = [];
-  _cmbFuncao: Option[] = [];
+  _cmbEspecialideTecnico: EspecialidadeTecnico[] | null = [];
+  _cmbFuncao: Funcao[] | null = [];
   _cmbRamais: any[] = [];
   permissoesSelecionadas = [];
   marcarTodosPermissaoGeral = false;
@@ -85,47 +93,182 @@ export class NovoUsuarioComponent {
   impressorasSelecionadas: Impressora[] = [];
   impressoraPadrao: string = '';
   equipePadrao: string = '';
+  setCheck: boolean = false;
+  naoVisualizarSenha: boolean = false;
+  editar: boolean = false;
+  usuario: Usuario = new Usuario();
+  callback!: Function;
+  visualizar: boolean = false;
+  getUsuarioStorageService: Usuario = new Usuario();
 
-  impressoraHandler = new ImpressoraHandler();
-  equipeHandler = new EquipeHandler();
-  usuarioPermissaoHandler = new UsuarioPermissaoHandler();
-  usuarioHandler = new UsuarioHandler();
+  constructor(
+    private _alertService: AlertService,
+    private _impressoraService: ImpressoraService,
+    private _equipeService: EquipeService,
+    private _usuarioPermissaoService: UsuarioPermissaoService,
+    private _usuarioService: UsuarioService,
+    private _tabvenService: TabVenService,
+    private _notificationService: NotificationService,
+    private _especialidadeTecnicoService: EspecialidadeTecnicoService,
+    private _departamentoService: DepartamentoService,
+    private _estacaoService: EstacaoService,
+    private _funcaoService: FuncaoService,
+    private _usuarioStorageService: UsuarioStorageService,
+  ) {}
 
-  constructor(private _notificationService: NotificationService, private _alertService: AlertService) {
-    this.listarTodasPermissoes();
-    this.carregarNomesDasEquipes();
-    this.listarTodasPermissoes();
-    this.carregarNomeImpressoras();
-    this.carregarDadosDosTecnicos();
-    this.carregarDepartamento();
-    this.carregarEspecialidadeTecnico();
-    this.carregarRamais();
-    this.carregarFuncoes();
-  }
-
-  open() {
+  public async open() {
+    if (!this.usuario.id) {
+      await this.listarTodasPermissoes(); //Carrega a todas as permissões vazias
+    }
+    this.getUsuarioStorageService = this._usuarioStorageService.get();
+    await this.carregarFuncoes();
+    await this.carregarRamais();
+    await this.carregarNomeDasImpressoras();
+    await this.carregarNomesDasEquipes();
+    await this.carregarDadosDosTecnicos();
+    await this.carregarDepartamento();
+    await this.carregarEspecialidadeTecnico();
+    await this.carregarNomeDasImpressoras();
     this.visible = true;
-    // this.listarTodasPermissoes();
-    // this.carregarNomesDasEquipes();
-    // this.listarTodasPermissoes();
-    // this.carregarNomeImpressoras();
-    // this.carregarDadosDosTecnicos();
-    // this.carregarDepartamento();
-    // this.carregarEspecialidadeTecnico();
-    // this.carregarRamais();
-    // this.carregarFuncoes(); 
   }
 
-  closed() {
-    this.visible = false;
-    this.limpaArrays();
+  public async closed() {
+    const confirmacao = await this.closedAlert();
+    if (confirmacao) {
+      this.visible = false;
+      this.limparSelecionados();
+      this.limparCampos();
+      this.updateTabsPermissoes('geral');
+      this.updateTabsCadastroUsuarios('usuario');
+    }
   }
 
-  updateTabsCadastroUsuarios(tabValue: string) {
+  public async salvarUsuario() {
+    
+    this.criaUsuario();
+
+    if (this.usuario.bloqueado == 'S') {
+      const res = await this._usuarioService.tecnicoTemOSEmAberto(this.usuario);
+
+      if (res.data.body == 'S') {
+        this._notificationService.error(NotificationConst.TITLE_DEFAULT, "Não é permitido inativar o usuário, pois tem ordens de serviço em seu nome!");
+        return;
+      }
+
+    } else {
+      await this.salvarUsuarioAtivo();
+    }
+  }
+
+  private async salvarUsuarioAtivo() {
+
+    if (this.senha === this.confirmacaoSenha) {
+
+      await this._usuarioService.salvarUsuario(this.usuario);
+
+      this.visible = false;
+      this.naoVisualizarSenha = true;
+      this.limparSelecionados();
+      this.limparCampos();
+      this.updateTabsPermissoes('geral');
+      this.updateTabsCadastroUsuarios('usuario');
+
+    } else {
+      this._alertService.message(AlertConst.TITLE_ATENCAO, "Confirmação de Senha Incorreto!");
+      this.confirmacaoSenha = "";
+      return;
+    }
+    this.callback(true);
+  }
+
+
+  public async alterarRegistro(idUsuario: number, callback: Function, visualizar = false) {
+    
+    this.callback = callback;
+    this.editar = true;
+
+    if (visualizar) {
+      this.visualizar = true;
+      this.editar = false;
+    }
+    this.naoVisualizarSenha = true;
+    this.usuario = await this._usuarioService.localizarUsuario(idUsuario) || new Usuario();
+    
+    if (!this.usuario) {
+      this._notificationService.error(NotificationConst.TITLE_WARNING, "Não foi possível carregar as informações do usuário");
+      this.visible = false;
+      this.limparCampos();
+      return;
+    }
+
+    this.senha = this.usuario.senha;
+    this.confirmacaoSenha = this.usuario.senha;
+    this.codigo = this.usuario.id;
+    this.login = this.usuario.login;
+    this.nome = this.usuario.nome;
+    this.email = this.usuario.email;
+    this.urlCurriculo = this.usuario.urlCurriculo;
+    this.ramal = this.usuario?.fkIdRamal?.toString() ?? "";
+    this.tempoMinimoAgendamento = HoraUltils.converterMinutosParaHoras(this.usuario?.tempoMinimoAgendamento?.toString() ?? "");
+    this.cmbDepartamento = this.usuario?.departamento?.id?.toString() ?? "";
+    this.especialidade = this.usuario?.fkIdEspecialidadeTecnico?.toString() ?? "";
+    this.cmbFuncao = this.usuario.fkIdWebFuncao?.toString() ?? "";
+    this.cmbTecnico = this.usuario?.fkIdVendedor?.toString() ?? "";
+    this.checkAtivo = this.usuario.bloqueado;
+    this.checkConsideraMonitorAgendamento = this.usuario.consideraMonitorAgendamento;
+    this.checkConsideraMonitorOperacoes = this.usuario.consideraMonitorOperacoes;
+    this.checkConsideraLoginZeus = this.usuario.consideraLoginZeus;
+    this.usuarioTrello = this.usuario.nomeUsuarioTrello;
+
+    this.listarTodasPermissoes(this.usuario);
+    this.impressoraPadrao = this.usuario?.fkIdImpressoraPadrao?.toString() ?? "";
+    this.equipePadrao = this.usuario?.fkIdEquipePadrao?.toString() ?? "";
+
+    if (this.usuario?.impressoras) {
+      this._gdImpressora?.forEach(imp => {
+        this.usuario.impressoras.forEach(obj => {
+          if (imp.id === obj.id) {
+            imp.selected = true;
+            this.impressorasSelecionadas.push(imp);
+          }
+        });
+      });
+
+      if (this.usuario?.equipes) {
+        this._gridEquipe?.forEach(equipe => {
+          this.usuario.equipes.forEach(obj => {
+            if (equipe.id === obj.equipe.id) {
+              equipe.selected = true;
+              equipe.selectedConsideraIndicadores = obj.consideraIndicadores;
+              this.equipesSelecionadas.push(equipe);
+            }
+          });
+        });
+      }
+    }
+  }
+
+  public alterarVisualizar(id: number) {
+    const permissaoAlterarOutros = PermissionUtil.hasPermission(this.getUsuarioStorageService.permissoes, 'Usuario', 'alterarOutros');
+    const permissaoAlterar = PermissionUtil.hasPermission(this.getUsuarioStorageService.permissoes, 'Usuario', 'alterar');
+    
+    if (!permissaoAlterar && this.getUsuarioStorageService.id == id) {
+      this._notificationService.warning(NotificationConst.TITLE_ATENCAO, "Você não possui permissão para alterar o seu usuário");
+      return;
+    }
+
+    if (!permissaoAlterarOutros && this.getUsuarioStorageService.id != id) {
+      this._notificationService.warning(NotificationConst.TITLE_ATENCAO, "Você não possui permissão para alterar outros usuário");
+      return;
+    }
+    this.visualizar = false;
+  }
+
+  public updateTabsCadastroUsuarios(tabValue: string) {
     this.cadastroUsuariosTab = tabValue;
   }
 
-  updateTabsPermissoes(tabValue: string) {
+  public updateTabsPermissoes(tabValue: string) {
     this.permissoesTabs = tabValue;
   }
 
@@ -134,72 +277,66 @@ export class NovoUsuarioComponent {
       new Filtro(FiltroConst.USUARIO_PERMISSAO_FK_ID_USUARIO, usuario.id.toString()),
       new Filtro(FiltroConst.USUARIO_PERMISSAO_ABA, aba)
     );
-    const rotina = await this.usuarioPermissaoHandler.listarRotinas(filtro);
+    
+    const rotina = await this._usuarioPermissaoService.listarPermissoes(filtro) || [];
     return rotina;
   }
 
-  private async listarTodasPermissoes() {
-    this.permissaoGeral = await this.carregarPermissoesGerais(new Usuario(), Permissao.GERAL);
-    this.permissaoOrdemServico = await this.carregarPermissoesGerais(new Usuario(), Permissao.ORDEM_DE_SERVICO);
-    this.permissaoGeracaoSenha = await this.carregarPermissoesGerais(new Usuario(), Permissao.GERACAO_DE_SENHA);
-    this.permissaoComercial = await this.carregarPermissoesGerais(new Usuario(), Permissao.COMERCIAL);
-    this.permissaoSuporte = await this.carregarPermissoesGerais(new Usuario(), Permissao.SUPORTE);
-    this.permissaoDesenvolvimento = await this.carregarPermissoesGerais(new Usuario(), Permissao.DESENVOLVIMENTO);
-    this.permissaoQualidade = await this.carregarPermissoesGerais(new Usuario(), Permissao.QUALIDADE);
-    this.permissaoSistema = await this.carregarPermissoesGerais(new Usuario(), Permissao.SISTEMA);
+  private async listarTodasPermissoes(usuario: Usuario = new Usuario) {
+    
+    this.permissaoGeral = await this.carregarPermissoesGerais(usuario, Permissao.GERAL);
+    this.permissaoOrdemServico = await this.carregarPermissoesGerais(usuario, Permissao.ORDEM_DE_SERVICO);
+    this.permissaoGeracaoSenha = await this.carregarPermissoesGerais(usuario, Permissao.GERACAO_DE_SENHA);
+    this.permissaoComercial = await this.carregarPermissoesGerais(usuario, Permissao.COMERCIAL);
+    this.permissaoSuporte = await this.carregarPermissoesGerais(usuario, Permissao.SUPORTE);
+    this.permissaoDesenvolvimento = await this.carregarPermissoesGerais(usuario, Permissao.DESENVOLVIMENTO);
+    this.permissaoQualidade = await this.carregarPermissoesGerais(usuario, Permissao.QUALIDADE);
+    this.permissaoSistema = await this.carregarPermissoesGerais(usuario, Permissao.SISTEMA);
   }
 
   private async carregarNomesDasEquipes() {
-    this._gridEquipe = await this.equipeHandler.listarTodasEquipes();
+    this._gridEquipe = await this._equipeService.listarTodasEquipes();
   }
 
-  private async carregarNomeImpressoras() {
-    this._gdImpressora = await this.impressoraHandler.listarTodasEquipes();
+  private async carregarNomeDasImpressoras() {
+    this._gdImpressora = await this._impressoraService.listarImpressoras();
   }
 
   private async carregarDadosDosTecnicos() {
-    const tecnicoHandler = new TecnicoHandler();
     const filtro = new Array(new Filtro(FiltroConst.TABVEN_DATA_SITUACAO, "null"));
 
-    this._cmbTecnico = await tecnicoHandler.listarTecnicos([]);
-    this._cmbVendedorAtivo = await tecnicoHandler.listarTecnicosAtivo2(filtro);
+    this._cmbTecnico = await this._tabvenService.listarTecnicos([]);
+    this._cmbVendedorAtivo = await this._tabvenService.listarTecnicosAtivo(filtro);
   }
 
   private async carregarEspecialidadeTecnico() {
-    const especialidadeTecnico = new EspecialidadeTecnicoHandler();
-    this._cmbEspecialideTecnico = await especialidadeTecnico.listar([]);
+    this._cmbEspecialideTecnico = await this._especialidadeTecnicoService.listarEspecialidade([]);
   }
 
   private async carregarDepartamento() {
-    const departamentoHandler = new DepartamentoHandler();
-    this._cmbDepartamento = await departamentoHandler.listarDepartamentos2();
+    this._cmbDepartamento = await this._departamentoService.listarDepartamento();
   }
 
   private async carregarFuncoes() {
-    const funcaoHandler = new FuncaoHandler();
-    this._cmbFuncao = await funcaoHandler.listarFuncoes([]);
+    this._cmbFuncao = await this._funcaoService.listarFuncao([]);
   }
 
   private async carregarRamais() {
-    const ramaisHandler = new EstacaoHandler();
     const filtro = new Array(new Filtro(FiltroConst.ESTACAO_ESTACAO_IS, "null"));
-    this._cmbRamais = await ramaisHandler.listarRamais(filtro);
-    if (this._cmbRamais) {
-      this._cmbRamais.push(
-        {
-          id: 0,
-          ramal: "Estação"
-        }
-      )
-    }
+    this._cmbRamais = await this._estacaoService.listarEstacao(filtro);
+    this._cmbRamais.unshift(
+      {
+        id: 0,
+        ramal: "Estação"
+      }
+    )
   }
 
   public async importarPermissoes(id: string) {
-    this.limpaArrays();
+    this.limparPermissoes();
+    const res = await this._usuarioService.localizarUsuario(Number(id));
 
-    const res = await this.usuarioHandler.localizarUsuario(Number(id));
-
-    res.permissoes.forEach((obj: UsuarioPermissao) => {
+    res?.permissoes.forEach((obj: UsuarioPermissao) => {
       switch (obj.permissao.aba) {
         case Permissao.GERAL:
           this.permissaoGeral.push(obj);
@@ -231,21 +368,9 @@ export class NovoUsuarioComponent {
     });
   }
 
-  private limpaArrays() {
-
-    this.permissaoGeral = [];
-    this.permissaoOrdemServico = [];
-    this.permissaoGeracaoSenha = [];
-    this.permissaoComercial = [];
-    this.permissaoSuporte = [];
-    this.permissaoDesenvolvimento = [];
-    this.permissaoQualidade = [];
-    this.permissaoSistema = [];
-  }
-
   atualizaSelectPermissoesImportadas(id: string) {
-    const usuario = this._cmbVendedorAtivo.find((obj: any) => obj.value == id);
-    this.cmbTecnicoImportado = usuario?.value ? usuario?.value : "";
+    const usuario = this._cmbVendedorAtivo?.find((obj: Tabven) => obj.codigo.toString() === id);
+    this.cmbTecnicoImportado = usuario?.codigo?.toString() ?? "";
   }
 
   adicionarEquipe(equipe: Equipe) {
@@ -254,6 +379,7 @@ export class NovoUsuarioComponent {
     if (obj === -1) {
       this.equipesSelecionadas.push(equipe);
     } else {
+      this.equipePadrao = this.equipesSelecionadas[obj].id === Number(this.equipePadrao) ? '' : this.equipePadrao;
       this.equipesSelecionadas.splice(obj, 1);
     }
     this.equipesSelecionadas = [... this.equipesSelecionadas];
@@ -263,109 +389,91 @@ export class NovoUsuarioComponent {
   }
 
 
-  removeIndicadores(equipe: Equipe) {
+  public removeIndicadores(equipe: Equipe) {
     equipe.selectedConsideraIndicadores = !equipe.selectedConsideraIndicadores;
   }
 
-  selectedImpressora(impressora: Impressora) {
-    impressora.selected = !impressora.selected;
+  public selectedImpressora(impressora: Impressora) {
+    const index = this.impressorasSelecionadas.findIndex(obj => obj.id == impressora.id);
 
-    const obj = this.impressorasSelecionadas.findIndex(obj => obj.id == impressora.id);
-
-    if (obj === -1) {
+    if (index === -1) {
       this.impressorasSelecionadas.push(impressora);
     } else {
-      this.impressorasSelecionadas.splice(obj, 1);
+      this.impressoraPadrao = this.impressorasSelecionadas[index].id.toString() === this.impressoraPadrao ? '' : this.impressoraPadrao; 
+      this.impressorasSelecionadas.splice(index, 1);
     }
 
     this.impressorasSelecionadas = [... this.impressorasSelecionadas]
   }
 
-  geraUsuario() {
-    const usuario = new Usuario();
+  private limparSelecionados() {
+    this.impressorasSelecionadas.forEach(impressora => {
+      impressora.selected = false;
+    });
+
+    this.equipesSelecionadas.forEach(equipe => {
+      equipe.selected = false;
+      equipe.selectedConsideraIndicadores = false;
+    });
+  }
+
+  private criaUsuario() {
 
     if (this.impressorasSelecionadas.length === 0) {
-      this._alertService.message(NotificationConst.TITLE_ATENCAO, "Selecione ao menos uma impressora");
-      return;
+      this._notificationService.error(NotificationConst.TITLE_ATENCAO, "Selecione ao menos uma impressora");
+      throw new Error("Nenhuma impressora selecionada");
     }
 
-    usuario.id = Number(this.codigo);
-    usuario.impressoras = this.impressorasSelecionadas;
-    usuario.nome = this.nome;
-    usuario.login = this.login;
-    usuario.nomeUsuarioTrello = this.usuarioTrello;
-    usuario.senha = this.senha;
-    usuario.email = this.email;
-    usuario.urlCurriculo = this.urlCurriculo;
-    usuario.fkIdRamal = this.ramal ? Number(this.ramal) : 0;
+    this.usuario.impressoras = this.impressorasSelecionadas;
+    this.usuario.id = Number(this.codigo);
+    this.usuario.nome = this.nome;
+    this.usuario.login = this.login;
+    this.usuario.nomeUsuarioTrello = this.usuarioTrello;
+    this.usuario.senha = this.senha;
+    this.usuario.email = this.email;
+    this.usuario.urlCurriculo = this.urlCurriculo;
+    this.usuario.fkIdRamal =  Number(this.ramal) ?? 0;
+    this.usuario.tempoMinimoAgendamento = FunctionsUtil.horaStringToNumber(this.tempoMinimoAgendamento);
 
-    usuario.tempoMinimoAgendamento = FunctionsUtil.horaStringToNumber( this.horaInicial);
-    usuario.permissoes = new Array();
-    
-    this.permissaoGeral.forEach(permissao => {
-      usuario.permissoes.push(permissao);
-    });
-    
-    this.permissaoOrdemServico.forEach(permissao => {
-      usuario.permissoes.push(permissao);
-    });
-    
-    this.permissaoComercial.forEach(permissao => {
-      usuario.permissoes.push(permissao);
-    });
+    const todasPermissoes = [
+      ...this.permissaoGeral,
+      ...this.permissaoOrdemServico,
+      ...this.permissaoComercial,
+      ...this.permissaoGeracaoSenha,
+      ...this.permissaoSuporte,
+      ...this.permissaoDesenvolvimento,
+      ...this.permissaoQualidade,
+      ...this.permissaoSistema
+    ];
 
-    this.permissaoGeracaoSenha.forEach(permissao => {
-      usuario.permissoes.push(permissao)
-    });
-
-    this.permissaoComercial.forEach(permissao => {
-      usuario.permissoes.push(permissao);
-    });
-
-    this.permissaoSuporte.forEach(permissao => {
-      usuario.permissoes.push(permissao);
-    });
-
-    this.permissaoDesenvolvimento.forEach(permissao => {
-      usuario.permissoes.push(permissao);
-    });
-
-    this.permissaoQualidade.forEach(permissao => {
-      usuario.permissoes.push(permissao);
-    });
-
-    this.permissaoSistema.forEach(permissao => {
-      usuario.permissoes.push(permissao);
-    });
-  
-    let departamento = this._cmbDepartamento.find(dep => dep.id == Number(this.cmbDepartamento)) || new Departamento()
-    usuario.departamento = departamento;
-    usuario.fkIdEspecialidadeTecnico = Number(this.especialidade);
-    usuario.fkIdVendedor = Number(this.cmbTecnico);
-    usuario.fkIdWebFuncao = this.cmbFuncao ? Number(this.cmbFuncao) : 0;
-    usuario.fkIdImpressoraPadrao = this.impressoraPadrao ? Number(this.impressoraPadrao) : 0;
-    usuario.fkIdEquipePadrao = this.equipePadrao ? Number(this.equipePadrao) : 0;
-    usuario.bloqueado = this.checkAtivo;
-    usuario.consideraMonitorAgendamento = this.checkConsideraMonitorAgendamento;
-    usuario.consideraMonitorOperacoes = this.checkConsideraMonitorOperacoes;
-    usuario.consideraLoginZeus = this.checkConsideraLoginZeus;
+    this.usuario.permissoes = todasPermissoes;
+    const departamento = this._cmbDepartamento?.find(dep => dep.id == Number(this.cmbDepartamento)) || new Departamento();
+    this.usuario.departamento = departamento;
+    this.usuario.fkIdEspecialidadeTecnico = Number(this.especialidade);
+    this.usuario.fkIdVendedor = Number(this.cmbTecnico);
+    this.usuario.fkIdWebFuncao = this.cmbFuncao ? Number(this.cmbFuncao) : 0;
+    this.usuario.fkIdImpressoraPadrao = this.impressoraPadrao ? Number(this.impressoraPadrao) : 0;
+    this.usuario.fkIdEquipePadrao = this.equipePadrao ? Number(this.equipePadrao) : 0;
+    this.usuario.bloqueado = this.checkAtivo;
+    this.usuario.consideraMonitorAgendamento = this.checkConsideraMonitorAgendamento;
+    this.usuario.consideraMonitorOperacoes = this.checkConsideraMonitorOperacoes;
+    this.usuario.consideraLoginZeus = this.checkConsideraLoginZeus;
 
     const equipeSelecionada = new Array();
-    for (const equipes of this.equipesSelecionadas) { 
+    for (const equipes of this.equipesSelecionadas) {
       let usuarioEquipe = new UsuarioEquipe();
 
-      usuarioEquipe.fkIdWebUsuario = usuario.id;
+      usuarioEquipe.fkIdWebUsuario = this.usuario.id;
       usuarioEquipe.equipe = equipes;
       usuarioEquipe.consideraIndicadores = equipes.selectedConsideraIndicadores;
-      
-      equipeSelecionada.push(usuarioEquipe);  
+
+      equipeSelecionada.push(usuarioEquipe);
     }
-    usuario.equipes = equipeSelecionada ?? null;
-    this.salvarUsuario(usuario);
+    this.usuario.equipes = equipeSelecionada ?? null;
   }
 
   validarCheck(event: any, n: number) {
-    switch(n) {
+    switch (n) {
       case 1:
         this.checkAtivo = event.target.checked ? 'N' : 'S';
         break
@@ -381,12 +489,66 @@ export class NovoUsuarioComponent {
     }
   }
 
-  async salvarUsuario(usuario: Usuario) {
-    if (usuario.bloqueado == 'N' && this.checkAtivo == 'N') {
-      const res = await this.usuarioHandler.salvarUsuario(usuario);
-      if (res) {
-        this.closed();
-      }
-    }
+  private closedAlert() {
+    const messagem = "Algumas informações foram alteradas e serão perdidas. Deseja mesmo sair sem salvar?";
+    return new Promise<boolean>((resolve, reject) => {
+      this._alertService.questionYesNo(AlertConst.TITLE_ATENCAO, messagem, () => {
+        resolve(true); // Resolve como true se o usuário confirmar
+      }, () => {
+        resolve(false); // Rejeita como false se o usuário cancelar
+      });
+    });
+  }
+
+  private limparCampos() {
+
+    const camposPadrao = {
+      permissaoGeral: [],
+      permissaoOrdemServico: [],
+      permissaoGeracaoSenha: [],
+      permissaoComercial: [],
+      permissaoSuporte: [],
+      permissaoDesenvolvimento: [],
+      permissaoQualidade: [],
+      permissaoSistema: [],
+      equipesSelecionadas: [],
+      impressorasSelecionadas: [],
+      usuario: new Usuario(),
+      codigo: 0,
+      nome: '',
+      login: '',
+      usuarioTrello: '',
+      senha: '',
+      cmbTecnico: '',
+      cmbFuncao: '',
+      confirmacaoSenha: '',
+      urlCurriculo: '',
+      email: '',
+      especialidade: '',
+      ramal: '',
+      tempoMinimoAgendamento: '',
+      checkAtivo: 'N',
+      checkConsideraMonitorAgendamento: 'N',
+      checkConsideraLoginZeus: 'S',
+      checkConsideraMonitorOperacoes: 'S',
+      equipePadrao: '',
+      impressoraPadrao: '',
+      cmbDepartamento: new Departamento(),
+      visualizar: false,
+    };
+    Object.assign(this, camposPadrao);
+  }
+
+  private limparPermissoes() {
+    this.permissaoGeral = [];
+    this.permissaoOrdemServico = [];
+    this.permissaoGeracaoSenha = [];
+    this.permissaoComercial = [];
+    this.permissaoSuporte = [];
+    this.permissaoDesenvolvimento = [];
+    this.permissaoQualidade = [];
+    this.permissaoSistema = [];
+    this.equipesSelecionadas = [];
+    this.impressorasSelecionadas = [];
   }
 }

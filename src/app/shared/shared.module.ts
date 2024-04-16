@@ -131,6 +131,7 @@ import { TabelaPermissaoUsuarioComponent } from '../component/tabela-permissao-u
 import { NovoTreinamentoComponent } from '../module/geral/treinamento/novo-treinamento/novo-treinamento.component';
 import { PessoasComponent } from '../module/geral/cadastro-tabelas/pessoas/pessoas.component';
 import { InstituicaoTreinamentoComponent } from '../module/geral/cadastro-tabelas/instituicao-treinamento/instituicao-treinamento.component';
+import { ListagemUsuarioComponent } from '../module/geral/usuarios/listagem-usuario/listagem-usuario.component';
 import { ListagemFecharOsProjetoComponent } from '../module/desenvolvimento/projeto/listagem-fechar-os-projeto/listagem-fechar-os-projeto.component';
 import { CadastroSolucaoTicketComponent } from '../module/desenvolvimento/projeto/listagem-fechar-od-projeto/cadastro-solucao-ticket/cadastro-solucao-ticket.component';
 
@@ -259,6 +260,7 @@ import { CadastroSolucaoTicketComponent } from '../module/desenvolvimento/projet
     NovoTreinamentoComponent,
     PessoasComponent,
     InstituicaoTreinamentoComponent,
+    ListagemUsuarioComponent
     ListagemFecharOsProjetoComponent,
     CadastroSolucaoTicketComponent
   ],

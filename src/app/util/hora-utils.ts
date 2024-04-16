@@ -19,4 +19,13 @@ export class HoraUltils {
         // Converte as horas para minutos e soma aos minutos
         return horas * 60 + minutos;
       }
+
+
+      public static converterMinutosParaHoras(minutos: string) {
+        const hora = Math.floor(+minutos / 60);
+        const minuto = +minutos % 60;
+        const minutoFormatado = String(minuto).padStart(2, '0'); // Formata os minutos para sempre terem dois dígitos
+        return `${hora}:${minutoFormatado}`;
+    }
+    
 }
