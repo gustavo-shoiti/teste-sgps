@@ -29,7 +29,7 @@
             </div>
             <div class="col-md-1">
                 <button class="btn btn-default btnImages condensed" type="button"
-                    title="Exportar para um arquivo Excel">
+                    title="Exportar para um arquivo Excel" (click)="exportarListagemParaXLS()">
                     <span class="text-center"><i class="icofont icofont-file-excel"></i></span>
                 </button>
                 <button class="btn btn-default btnImages condensed" type="button" (click)="showConfiguracao()"
@@ -100,8 +100,8 @@
                             </td>
                         </ng-container>
                         <td class="ellipsisText">
-                            <button type="button" style="color: red;" class="btnImages border-0 col-auto" (click)="excluir(row)">
-                                <i class="icofont icofont-trash border-0" title="Excluir"></i>
+                            <button type="button" style="color: #1d0dfd; margin-right: 10px;" class="btnImages border-0 col-auto" (click)="visualizarUsuario(row.id)">
+                                <i class="icofont icofont-eye-alt border-0" title="visualizar"></i>
                             </button>
                             <button type="button" class="btnImages border-0 col-auto" title="Alterar"
                                 style="color: #0d6efd" (click)="alterar(row.id)">

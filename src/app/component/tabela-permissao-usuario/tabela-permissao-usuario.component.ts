@@ -13,6 +13,7 @@ export class TabelaPermissaoUsuarioComponent implements OnInit {
   @Input() permissaoData: UsuarioPermissao[] = [];
   isCheck: boolean  = false;
   @Input() isCheckAll: boolean = false;
+  @Input() visualizar: boolean = false;
 
   ngOnInit(): void {
     this.checkIfAllSelected()

@@ -28,6 +28,8 @@ import { DepartamentoService } from 'src/app/service/web/departamento.service';
 import { EstacaoService } from 'src/app/service/web/estacao.service';
 import { FuncaoService } from 'src/app/service/web/funcao.service';
 import { Funcao } from 'src/app/model/web/funcao';
+import { UsuarioStorageService } from 'src/app/storage/web/usuario-storage.service';
+import { PermissionUtil } from 'src/app/util/permission-util';
 
 @Component({
   selector: 'app-novo-usuario',
@@ -96,6 +98,8 @@ export class NovoUsuarioComponent {
   editar: boolean = false;
   usuario: Usuario = new Usuario();
   callback!: Function;
+  visualizar: boolean = false;
+  getUsuarioStorageService: Usuario = new Usuario();
 
   constructor(
     private _alertService: AlertService,
@@ -108,13 +112,15 @@ export class NovoUsuarioComponent {
     private _especialidadeTecnicoService: EspecialidadeTecnicoService,
     private _departamentoService: DepartamentoService,
     private _estacaoService: EstacaoService,
-    private _funcaoService: FuncaoService
+    private _funcaoService: FuncaoService,
+    private _usuarioStorageService: UsuarioStorageService,
   ) {}
 
   public async open() {
     if (!this.usuario.id) {
       await this.listarTodasPermissoes(); //Carrega a todas as permissões vazias
     }
+    this.getUsuarioStorageService = this._usuarioStorageService.get();
     await this.carregarFuncoes();
     await this.carregarRamais();
     await this.carregarNomeDasImpressoras();
@@ -176,16 +182,22 @@ export class NovoUsuarioComponent {
   }
 
 
-  public async alterarRegistro(idUsuario: number, callback: Function) {
-  
+  public async alterarRegistro(idUsuario: number, callback: Function, visualizar = false) {
+    
     this.callback = callback;
     this.editar = true;
+
+    if (visualizar) {
+      this.visualizar = true;
+      this.editar = false;
+    }
     this.naoVisualizarSenha = true;
     this.usuario = await this._usuarioService.localizarUsuario(idUsuario) || new Usuario();
     
     if (!this.usuario) {
       this._notificationService.error(NotificationConst.TITLE_WARNING, "Não foi possível carregar as informações do usuário");
       this.visible = false;
+      this.limparCampos();
       return;
     }
 
@@ -222,7 +234,6 @@ export class NovoUsuarioComponent {
         });
       });
 
-
       if (this.usuario?.equipes) {
         this._gridEquipe?.forEach(equipe => {
           this.usuario.equipes.forEach(obj => {
@@ -235,6 +246,22 @@ export class NovoUsuarioComponent {
         });
       }
     }
+  }
+
+  public alterarVisualizar(id: number) {
+    const permissaoAlterarOutros = PermissionUtil.hasPermission(this.getUsuarioStorageService.permissoes, 'Usuario', 'alterarOutros');
+    const permissaoAlterar = PermissionUtil.hasPermission(this.getUsuarioStorageService.permissoes, 'Usuario', 'alterar');
+    
+    if (!permissaoAlterar && this.getUsuarioStorageService.id == id) {
+      this._notificationService.warning(NotificationConst.TITLE_ATENCAO, "Você não possui permissão para alterar o seu usuário");
+      return;
+    }
+
+    if (!permissaoAlterarOutros && this.getUsuarioStorageService.id != id) {
+      this._notificationService.warning(NotificationConst.TITLE_ATENCAO, "Você não possui permissão para alterar outros usuário");
+      return;
+    }
+    this.visualizar = false;
   }
 
   public updateTabsCadastroUsuarios(tabValue: string) {
@@ -252,7 +279,6 @@ export class NovoUsuarioComponent {
     );
     
     const rotina = await this._usuarioPermissaoService.listarPermissoes(filtro) || [];
-    
     return rotina;
   }
 
@@ -507,7 +533,8 @@ export class NovoUsuarioComponent {
       checkConsideraMonitorOperacoes: 'S',
       equipePadrao: '',
       impressoraPadrao: '',
-      cmbDepartamento: new Departamento()
+      cmbDepartamento: new Departamento(),
+      visualizar: false,
     };
     Object.assign(this, camposPadrao);
   }

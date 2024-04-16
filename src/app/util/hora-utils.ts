@@ -24,6 +24,8 @@ export class HoraUltils {
       public static converterMinutosParaHoras(minutos: string) {
         const hora = Math.floor(+minutos / 60);
         const minuto = +minutos % 60;
-        return `${hora}:${minuto}`;
-      }
+        const minutoFormatado = String(minuto).padStart(2, '0'); // Formata os minutos para sempre terem dois dígitos
+        return `${hora}:${minutoFormatado}`;
+    }
+    
 }

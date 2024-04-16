@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
 import { HomeComponent } from 'src/app/component/home/home.component';
-import { AlertConst } from 'src/app/const/alert-const';
 import { FiltroConst } from 'src/app/const/filtro-const';
+import { NotificationConst } from 'src/app/const/notification-const';
 import { Filtro } from 'src/app/model/filtro/filtro';
 import { Usuario } from 'src/app/model/web/usuario';
 import { UsuarioFiltro } from 'src/app/model/web/usuario-filtro';
 import { TabVenService } from 'src/app/service/sgps/tabven.service';
-import { AlertService } from 'src/app/service/shared/alert.service';
+import { NotificationService } from 'src/app/service/shared/notification.service';
 import { DepartamentoService } from 'src/app/service/web/departamento.service';
 import { EquipeService } from 'src/app/service/web/equipe.service';
 import { EspecialidadeTecnicoService } from 'src/app/service/web/especialidade-tecnico.service';
@@ -14,6 +14,7 @@ import { FuncaoService } from 'src/app/service/web/funcao.service';
 import { UsuarioFiltroService } from 'src/app/service/web/usuario-filtro.service';
 import { UsuarioService } from 'src/app/service/web/usuario.service';
 import { UsuarioStorageService } from 'src/app/storage/web/usuario-storage.service';
+import { ExportaGrid } from 'src/app/util/exporta-gid';
 import { PermissionUtil } from 'src/app/util/permission-util';
 
 
@@ -25,7 +26,7 @@ import { PermissionUtil } from 'src/app/util/permission-util';
 export class ListagemUsuarioComponent {
 
   customize: boolean = false;
-  visible: boolean = true;
+  visible: boolean = false;
 
   colunas = [
     { id: 1, header: 'Código do Usuário', visible: true, field: 'id', tipo: "string", width: 220 },
@@ -56,7 +57,7 @@ export class ListagemUsuarioComponent {
     { value: 'S', texto: 'Inativos' }
   ];
 
-  _gdDados: any[] | null = []
+  _gdDados: any[] | null = [];
   cmbArrayDados: string | null = null;
   arrayDados: any | null = null;
   cmbSituacao: string | null = '';
@@ -78,12 +79,12 @@ export class ListagemUsuarioComponent {
     private _usuarioFiltroService: UsuarioFiltroService,
     private _home: HomeComponent,
     private _usuarioStorageService: UsuarioStorageService,
-    private _alertService: AlertService,
+    private _notificationService: NotificationService
   ) {}
 
-  open() {
+  async open() {
     this.getUsuarioStorageService = this._usuarioStorageService.get();
-    this.selecionarFiltroPadraoDoUsuario();
+    await this.selecionarFiltroPadraoDoUsuario();
     this.visible = true;
   }
 
@@ -162,7 +163,6 @@ export class ListagemUsuarioComponent {
     this.alterarSelecaoFiltro();
   }
   
-
   private definirFiltroSalvo(filtro: UsuarioFiltro) {
     
     if (filtro.nomeTela === UsuarioFiltro.TELA_LISTAGEM_USUARIO && filtro.nomeFiltro === UsuarioFiltro.SITUACAO) {
@@ -176,26 +176,24 @@ export class ListagemUsuarioComponent {
 
   }
 
-  public listar() {
+  public async listar() {
     const filtro = new Array();
-    
+        
     if (this.cmbArrayDados && this.cmbFiltrarPor) {
-    
       filtro.push(new Filtro(this.cmbFiltrarPor, this.cmbArrayDados || ''));
     }
-
-    if (this.cmbSituacao) {      
+    
+    if (this.cmbSituacao) {
       filtro.push(new Filtro(FiltroConst.USUARIO_BLOQUEADO, this.cmbSituacao));
     }
     
-    this.salvarFiltroUsuario(filtro, this.limiteQuantidade);
-  }
-
-  private async salvarFiltroUsuario(filtro: Filtro[], quantidadeListar: number) {
-    this._gdDados = await this._usuarioService.listarUsuario(filtro, quantidadeListar);
-
+    this._gdDados = await this._usuarioService.listarUsuario(filtro, this.limiteQuantidade);
     this.quantidadeRegistro = this._gdDados ? this._gdDados.length : 0;
 
+    this.salvarFiltroUsuario();
+  }
+
+  private async salvarFiltroUsuario() {
     let usuarioFiltro = new UsuarioFiltro();
     usuarioFiltro.fkIdWebUsuario = this.getUsuarioStorageService.id;
     usuarioFiltro.nomeTela = UsuarioFiltro.TELA_LISTAGEM_USUARIO;
@@ -244,49 +242,62 @@ export class ListagemUsuarioComponent {
         this.arrayDados = await this.listarEspecialidade();
         break;
       case FiltroConst.USUARIO_LOGIN_USUARIO:
-        this.arrayDados = null;
+        this.cmbArrayDados = null;
         this.buscaPorLogin = true;
         break;
     }
   }
 
-  public excluir(usuario: Usuario) {
-    
-    const permissaoExcluirOutros = PermissionUtil.hasPermission(this.getUsuarioStorageService.permissoes, 'Usuario', 'excluirOutros');
-    const permissaoExcluir = PermissionUtil.hasPermission(this.getUsuarioStorageService.permissoes, 'Usuario', 'excluir');
-    
-
-    if (!permissaoExcluir || !permissaoExcluirOutros) {
-      return;
-    }   
-
-    const messagem = `Deseja realmente excluir o ${usuario.id} - ${usuario.nome}`;
-
-    this._alertService.questionYesNo(AlertConst.TITLE_ATENCAO, messagem, () => this.excluirConfirmado(usuario.id), () => this);
-  }
-
-  excluirConfirmado(id: number) {
-    this._usuarioService.excluir(id);
-    this.listar();
-
-  }
-
   public async alterar(id: number) {
-    
+
     const permissaoAlterarOutros = PermissionUtil.hasPermission(this.getUsuarioStorageService.permissoes, 'Usuario', 'alterarOutros');
     const permissaoAlterar = PermissionUtil.hasPermission(this.getUsuarioStorageService.permissoes, 'Usuario', 'alterar');
     
-    if (!permissaoAlterarOutros || !permissaoAlterar) {
+    if (!permissaoAlterar && this.getUsuarioStorageService.id == id) {
+      this._notificationService.warning(NotificationConst.TITLE_ATENCAO, "Você não possui permissão para alterar o seu usuário");
       return;
-    }   
+    }
 
-    
+    if (!permissaoAlterarOutros && this.getUsuarioStorageService.id != id) {
+      this._notificationService.warning(NotificationConst.TITLE_ATENCAO, "Você não possui permissão para alterar outros usuário");
+      return;
+    }
+
+    await this._home.novoUsuario.open();
     await this._home.novoUsuario.alterarRegistro(id, (listar: boolean) => {
       if(listar){
         this.listar();
       }
     });
-    this._home.novoUsuario.open();
   }
 
+  public async visualizarUsuario(id: number) {
+    await this._home.novoUsuario.open();
+    await this._home.novoUsuario.alterarRegistro(id, () => {}, true);
+  }
+
+
+  exportarListagemParaXLS() {
+    let colunaSelecionada: Array<any> = Array();
+    let arrayDados: Array<any> = new Array();
+
+    this.colunas.forEach(coluna => {
+      if (coluna.visible) {
+        colunaSelecionada.push(coluna);
+      }
+    });
+
+    this._gdDados?.forEach(dados => {
+      let row = "";
+      this.colunas.forEach(coluna => {
+        if (coluna.visible) {
+          row += this.getValue(dados, coluna.field) + "#|#"
+        }
+      })
+      arrayDados.push(row)
+    });
+
+    ExportaGrid.exportarListagemParaXLS(colunaSelecionada, arrayDados, "ListagemUsuario.xls", "Listagem de Usuário");
+
+  }
 }
