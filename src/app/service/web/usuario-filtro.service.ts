@@ -31,7 +31,6 @@ export class UsuarioFiltroService extends AmfAbstractService<ResponseAmf> {
     try {
 
       const res = await super.invoke('listar', [filtro])
-      // console.log('Listar: ', res);
       return res;
 
     } catch (error: any) {
