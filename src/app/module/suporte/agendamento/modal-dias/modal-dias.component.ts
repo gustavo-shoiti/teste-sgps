@@ -138,7 +138,7 @@ export class ModalDiasComponent {
     this.modal.hide();
   }
 
-  fechar() {
+  closed() {
     this.modal.hide();
     this.callback(null);
   }

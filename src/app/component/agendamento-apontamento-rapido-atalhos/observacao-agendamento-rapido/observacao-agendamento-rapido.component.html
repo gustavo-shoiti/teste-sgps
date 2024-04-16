@@ -1,0 +1,13 @@
+<div *ngIf="hBoxRodapeObservacao" [style.top]="top + 'px'" [style.left]="left + 'px'"
+    class="context-menu col row justify-content-center">
+    <div *ngIf="hBoxTicket">
+        <label for="">{{lblTicket}}</label>
+        <input type="text" title="Digite o ticket do agendamento" class="form-control form-control-sm"
+            (keyup)="salvarAgendamentoRapidoComEvento($event)" [(ngModel)]="ticketModel">
+    </div>
+    <div *ngIf="hBoxObservacao">
+        <label for="">{{lblObservacao}}</label>
+        <input type="text" title="Digite a descrição do agendamento" class="form-control form-control-sm"
+            (keyup)="salvarAgendamentoRapidoComEvento($event)" [(ngModel)]="observacaoModel">
+    </div>
+</div>

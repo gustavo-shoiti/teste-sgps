@@ -10,7 +10,6 @@ import { Protec } from 'src/app/model/sgps/protec';
 import { AgendamentoGeral } from 'src/app/model/web/agendamento-geral';
 import { AtividadeGeral } from 'src/app/model/web/atividade-geral';
 import { OrdemServico } from 'src/app/model/web/ordem-servico';
-import { Tabven } from 'src/app/model/web/tabven';
 import { TicketHistorico } from 'src/app/model/web/ticket-historico';
 import { Usuario } from 'src/app/model/web/usuario';
 import { UsuarioAcao } from 'src/app/model/web/usuario-acao';

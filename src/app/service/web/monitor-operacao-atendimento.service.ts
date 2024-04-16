@@ -22,4 +22,8 @@ export class MonitorOperacaoAtendimentoService extends AmfAbstractService<Respon
   atualizarDisponivel(disponivel: boolean, fkIdVendedor: number){
     return super.invoke('atualizarDisponivel', [disponivel, fkIdVendedor]);
   }
+
+  listarOSTipoRetorno(){
+    return super.invoke('listarOSTipoRetorno', [])
+  }
 }

@@ -406,6 +406,8 @@ export class MonitorOperacoesComponent implements OnInit {
   }
 
   async editarOrdemServico(codigoOS: number) {
+    console.log(codigoOS);
+    
     this._homeComponent.openOrdemServico(codigoOS, true, false)
   }
 

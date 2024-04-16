@@ -123,12 +123,17 @@ import { ModalDiasComponent } from '../module/suporte/agendamento/modal-dias/mod
 import { NovaOrdemServicoComponent } from '../module/ordem-servico/nova-ordem-servico/nova-ordem-servico.component';
 import { PipesModule } from '../component/pipes/pipes.module';
 import { AgendamentosRapidosComponent } from '../module/geral/usuarios/agendamentos-rapidos/agendamentos-rapidos.component';
+import { AgendamentoRapidoAtalhosComponent } from '../component/agendamento-apontamento-rapido-atalhos/agendamento-rapido-atalhos/agendamento-rapido-atalhos.component';
+import { ObservacaoAgendamentoRapidoComponent } from '../component/agendamento-apontamento-rapido-atalhos/observacao-agendamento-rapido/observacao-agendamento-rapido.component';
+import { NotificacaoRetornoComponent } from '../component/agendamento-apontamento-rapido-atalhos/notificacao-retorno/notificacao-retorno.component';
 import { NovoUsuarioComponent } from '../module/geral/usuarios/novo-usuario/novo-usuario.component';
 import { TabelaPermissaoUsuarioComponent } from '../component/tabela-permissao-usuario/tabela-permissao-usuario.component';
 import { NovoTreinamentoComponent } from '../module/geral/treinamento/novo-treinamento/novo-treinamento.component';
 import { PessoasComponent } from '../module/geral/cadastro-tabelas/pessoas/pessoas.component';
 import { InstituicaoTreinamentoComponent } from '../module/geral/cadastro-tabelas/instituicao-treinamento/instituicao-treinamento.component';
 import { ListagemUsuarioComponent } from '../module/geral/usuarios/listagem-usuario/listagem-usuario.component';
+import { ListagemFecharOsProjetoComponent } from '../module/desenvolvimento/projeto/listagem-fechar-os-projeto/listagem-fechar-os-projeto.component';
+import { CadastroSolucaoTicketComponent } from '../module/desenvolvimento/projeto/listagem-fechar-od-projeto/cadastro-solucao-ticket/cadastro-solucao-ticket.component';
 
 @NgModule({
   declarations: [
@@ -247,12 +252,17 @@ import { ListagemUsuarioComponent } from '../module/geral/usuarios/listagem-usua
     ModalDiasComponent,
     NovaOrdemServicoComponent,
     AgendamentosRapidosComponent,
+    AgendamentoRapidoAtalhosComponent,
+    ObservacaoAgendamentoRapidoComponent,
+    NotificacaoRetornoComponent,
     NovoUsuarioComponent,
     TabelaPermissaoUsuarioComponent,
     NovoTreinamentoComponent,
     PessoasComponent,
     InstituicaoTreinamentoComponent,
     ListagemUsuarioComponent
+    ListagemFecharOsProjetoComponent,
+    CadastroSolucaoTicketComponent
   ],
   imports: [
     CommonModule,
