@@ -12,46 +12,48 @@ import { InstituicaoTreinamento } from "src/app/model/web/instituicao-treinament
 import { NotificationConst } from "src/app/const/notification-const";
 
 @Injectable({
-    providedIn: 'root'
-  })
-  export class InstituicaoTreinamentoService extends AmfAbstractService<ResponseAmf> {
-  
-    constructor(_cookieService: CookieService, private _notificationService: NotificationService) {
-      super(InstituicaoTreinamentoService.name, ServiceConst.INSTITUICAO_TREINAMENTO, new TokenCookieService(_cookieService));
-    }
+  providedIn: 'root'
+})
+export class InstituicaoTreinamentoService extends AmfAbstractService<ResponseAmf> {
 
-    async listar(filtro: Filtro[]): Promise<InstituicaoTreinamento[]> {
-      try {
-        const res = await super.invoke('listar', [filtro]);
-        
-        if (!AmfUtil.validarResponse(res)) {
-          throw Error('Ocorreu um erro ao listar as Instituições de Treinamento');
-        }
-        
-        return res.data.body as InstituicaoTreinamento[];
+  constructor(_cookieService: CookieService, private _notificationService: NotificationService) {
+    super(InstituicaoTreinamentoService.name, ServiceConst.INSTITUICAO_TREINAMENTO, new TokenCookieService(_cookieService));
+  }
 
-      } catch(error: any) {
-        handleError(error, this._notificationService);
+  async listar(filtro: Filtro[]): Promise<InstituicaoTreinamento[]> {
+    try {
+      const res = await super.invoke('listar', [filtro]);
+
+      if (!AmfUtil.validarResponse(res)) {
+        throw Error('Ocorreu um erro ao listar as Instituições de Treinamento');
       }
-      return [];
-    }
 
-    async excluir(id: number) {
-      try {
-        await super.invoke('excluir', [id]);
-        this._notificationService.success(NotificationConst.TITLE_SUCCESS, 'Excluído com sucesso');
+      return res.data.body as InstituicaoTreinamento[];
 
-      } catch(error: any) {
-        handleError(error, this._notificationService);
-      }
+    } catch (error: any) {
+      handleError(error, this._notificationService);
     }
+    return [];
+  }
 
-    async salvar(obj: InstituicaoTreinamento) {
-      try {
-        super.invoke('salvar', [obj]);
-        this._notificationService.success(NotificationConst.TITLE_SUCCESS, 'Instituição salva com sucesso');
-      } catch (error: any) {
-        handleError(error, this._notificationService);
-      }
+  async excluir(id: number) {
+    try {
+      await super.invoke('excluir', [id]);
+      this._notificationService.success(NotificationConst.TITLE_SUCCESS, 'Excluído com sucesso');
+
+    } catch (error: any) {
+      console.error(error)
+      this._notificationService.error(NotificationConst.TITLE_DEFAULT, error.message);
     }
+  }
+
+  async salvar(obj: InstituicaoTreinamento) {
+    try {
+      super.invoke('salvar', [obj]);
+      this._notificationService.success(NotificationConst.TITLE_SUCCESS, 'Instituição salva com sucesso');
+    } catch (error: any) {
+      console.error(error)
+      this._notificationService.error(NotificationConst.TITLE_DEFAULT, error.message);
+    }
+  }
 }
