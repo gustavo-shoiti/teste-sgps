@@ -48,6 +48,7 @@ import { NovoTreinamentoComponent } from 'src/app/module/geral/treinamento/novo-
 import { PessoasComponent } from 'src/app/module/geral/cadastro-tabelas/pessoas/pessoas.component';
 import { InstituicaoTreinamentoComponent } from 'src/app/module/geral/cadastro-tabelas/instituicao-treinamento/instituicao-treinamento.component';
 import { ListagemUsuarioComponent } from 'src/app/module/geral/usuarios/listagem-usuario/listagem-usuario.component';
+import { ListagemAcessosRapidosComponent } from 'src/app/module/geral/usuarios/listagem-acessos-rapidos/listagem-acessos-rapidos.component';
 
 @Component({
   selector: 'app-home',
@@ -96,6 +97,7 @@ export class HomeComponent {
   @ViewChild('pessoa', {static: false}) pessoa!: PessoasComponent;
   @ViewChild('instituicaoTreinamento', {static: false}) instituicaoTreinamento!: InstituicaoTreinamentoComponent;
   @ViewChild('listagemUsuario', {static: false}) listagemUsuario!: ListagemUsuarioComponent
+  @ViewChild('listagemAcessosRapidos', {static: false}) listagemAcessosRapidos!: ListagemAcessosRapidosComponent
 
   public consideraMonitorOperacoes: boolean = false;
   usuario = new Usuario;

@@ -87,15 +87,6 @@ export class MenuComponent {
           type: "sub",
           children: [
             {
-              state: "acao",
-              name: "Ação",
-              type: "link",
-              permission: {
-                rotina: "UsuarioAcao",
-                item: "listar",
-              },
-            },
-            {
               state: "novo-usuario",
               name: "Novo usuário",
               type: "link",
@@ -113,7 +104,24 @@ export class MenuComponent {
                 item: "",
               },
             },
-
+            {
+              state: "acao",
+              name: "Ação",
+              type: "link",
+              permission: {
+                rotina: "UsuarioAcao",
+                item: "listar",
+              },
+            },
+            {
+              state: "listagem-acessos-rapidos",
+              name: "Acessos Rápidos",
+              type: "link",
+              permission: {
+                rotina: "",
+                item: "",
+              },
+            },
             {
               state: "agendamentos-rapidos",
               name: "Agendamentos Rápidos",
@@ -783,6 +791,9 @@ export class MenuComponent {
           break;
         case 'listagem-usuario':
           this.home.listagemUsuario.open();
+          break;
+        case 'listagem-acessos-rapidos':
+          this.home.listagemAcessosRapidos.open();
           break;
         default:
           break;
