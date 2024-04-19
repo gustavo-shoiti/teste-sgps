@@ -132,6 +132,7 @@ import { NovoTreinamentoComponent } from '../module/geral/treinamento/novo-trein
 import { PessoasComponent } from '../module/geral/cadastro-tabelas/pessoas/pessoas.component';
 import { InstituicaoTreinamentoComponent } from '../module/geral/cadastro-tabelas/instituicao-treinamento/instituicao-treinamento.component';
 import { ListagemUsuarioComponent } from '../module/geral/usuarios/listagem-usuario/listagem-usuario.component';
+import { ListagemAcessosRapidosComponent } from '../module/geral/usuarios/listagem-acessos-rapidos/listagem-acessos-rapidos.component';
 import { ListagemFecharOsProjetoComponent } from '../module/desenvolvimento/projeto/listagem-fechar-os-projeto/listagem-fechar-os-projeto.component';
 import { CadastroSolucaoTicketComponent } from '../module/desenvolvimento/projeto/listagem-fechar-od-projeto/cadastro-solucao-ticket/cadastro-solucao-ticket.component';
 
@@ -260,7 +261,9 @@ import { CadastroSolucaoTicketComponent } from '../module/desenvolvimento/projet
     NovoTreinamentoComponent,
     PessoasComponent,
     InstituicaoTreinamentoComponent,
-    ListagemUsuarioComponent
+    ListagemUsuarioComponent,
+    ListagemAcessosRapidosComponent,
+    ListagemUsuarioComponent,
     ListagemFecharOsProjetoComponent,
     CadastroSolucaoTicketComponent
   ],
