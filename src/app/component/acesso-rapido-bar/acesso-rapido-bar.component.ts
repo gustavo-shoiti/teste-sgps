@@ -67,8 +67,10 @@ export class AcessoRapidoBarComponent implements OnInit{
             this._home.openTicket();
             return;
         }    
-
-        // @ts-ignore 
+        if (tela == "ReabrirOrdemServico") {
+            this._home.openReabrirOs()
+        }
+        // @ts-ignore  
         this._home[tela].open();
     }
 
@@ -126,7 +128,7 @@ export class AcessoRapidoBarComponent implements OnInit{
                     this.incluirAcessoRapidoCadastrar(usuarioAcessoRapido, `${imgPath}os.png`,"ordemServico","Ord. de Serv.");
                     break;
                 case "ReabrirOrdemDeServico":
-                    this.incluirAcessoRapidoCadastrar(usuarioAcessoRapido, `${imgPath}reaberturaOs.png`,"reabrir-ordem-servico","Reabrir O.S.");
+                    this.incluirAcessoRapidoCadastrar(usuarioAcessoRapido, `${imgPath}reaberturaOs.png`,"ReabrirOrdemServico","Reabrir O.S.");
                     break;
                 // case "ChecklistSuporte":
                 //     this.incluirAcessoRapidoListar(usuarioAcessoRapido, `${imgPath}checklist.png`,"/home","Checklist Suporte"); //não implementado no angular
