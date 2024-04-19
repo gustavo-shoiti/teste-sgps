@@ -82,9 +82,9 @@ export class AcessoRapidoBarComponent implements OnInit{
             
             switch (rotina) {
                 //Acessos Rapidos Aba Geral
-                // case "Usuario":
-                //     this.incluirAcessoRapidoListar(usuarioAcessoRapido, `${imgPath}usuario.png`, "/geral/usuarios/listagem-usuarios", "Usuário");
-                //     break;
+                case "Usuario":
+                    this.incluirAcessoRapidoListar(usuarioAcessoRapido, `${imgPath}usuario.png`, "listagemUsuario", "Listagem de Usuário");
+                    break;
                 // case "AnotacoesDeUsuario":
                 //     this.incluirAcessoRapidoCadastrar(usuarioAcessoRapido, `${imgPath}anotacoesDeUsuario.png`,"/geral/usuarios/anotacoes-usuario","Anotações do Usuário");
                 //     break;
@@ -111,9 +111,9 @@ export class AcessoRapidoBarComponent implements OnInit{
                 // case "Feriado":
                 //     this.incluirAcessoRapidoListar(usuarioAcessoRapido, `${imgPath}feriado.png`,"/geral/cadastro-tabela/funcao","Feriado");
                 //     break;
-                // case "Pessoa":
-                //     this.incluirAcessoRapidoListar(usuarioAcessoRapido, `${imgPath}pessoa.png`,"/geral/cadastro-tabela/pessoas","Pessoa");
-                //     break;
+                case "Pessoa":
+                    this.incluirAcessoRapidoListar(usuarioAcessoRapido, `${imgPath}pessoa.png`,"pessoa","Pessoa");
+                    break;
                 // case "Ramal":
                 //     this.incluirAcessoRapidoListar(usuarioAcessoRapido, `${imgPath}ramal.png`,"/home","Ramal"); //não implementado no angular
                 //     break;
@@ -122,21 +122,21 @@ export class AcessoRapidoBarComponent implements OnInit{
                 //     break;
                 //Acessos Rapidos Aba OrdemServico
                 case "OrdemDeServico":
-                    // this.incluirAcessoRapidoListar(usuarioAcessoRapido, `${imgPath}listagemOs.png`,"/ordem-servico/listagem-ordem-servico","List. Ord. de Serv.");
+                    this.incluirAcessoRapidoListar(usuarioAcessoRapido, `${imgPath}listagemOs.png`,"listagemOrdemServico","List. Ord. de Serv.");
                     this.incluirAcessoRapidoCadastrar(usuarioAcessoRapido, `${imgPath}os.png`,"ordemServico","Ord. de Serv.");
                     break;
-                // case "ReabrirOrdemDeServico":
-                //     this.incluirAcessoRapidoCadastrar(usuarioAcessoRapido, `${imgPath}reaberturaOs.png`,"/ordem-servico/reabrir-ordem-servico","Reabrir O.S.");
-                //     break;
+                case "ReabrirOrdemDeServico":
+                    this.incluirAcessoRapidoCadastrar(usuarioAcessoRapido, `${imgPath}reaberturaOs.png`,"reabrir-ordem-servico","Reabrir O.S.");
+                    break;
                 // case "ChecklistSuporte":
                 //     this.incluirAcessoRapidoListar(usuarioAcessoRapido, `${imgPath}checklist.png`,"/home","Checklist Suporte"); //não implementado no angular
                 //     break;
                 // case "ImpressaoResumoOS":
                 //     this.incluirAcessoRapidoListar(usuarioAcessoRapido, `${imgPath}impressaoResumoOS.png`,"/home","Impressão Resumo O.S."); //não implementado no angular
                 //     break;
-                // case "ModuloProduto":
-                //     this.incluirAcessoRapidoListar(usuarioAcessoRapido, `${imgPath}moduloProduto.png`,"/ordem-servico/cadastro-tabelas/modulo-produto","Módulos de Prod.");
-                //     break;
+                case "ModuloProduto":
+                    this.incluirAcessoRapidoListar(usuarioAcessoRapido, `${imgPath}moduloProduto.png`,"modulosProduto","Módulos de Prod.");
+                    break;
                 // case "Produto":
                 //     this.incluirAcessoRapidoListar(usuarioAcessoRapido, `${imgPath}produto.png`,"/ordem-servico/cadastro-tabelas/produto","Produtos");
                 //     break;
@@ -153,13 +153,13 @@ export class AcessoRapidoBarComponent implements OnInit{
                 // case "Status":
                 //     this.incluirAcessoRapidoListar(usuarioAcessoRapido, `${imgPath}status.png`,"/home","Status"); //não implementado no angular
                 //     break;
-                // //Acessos Rapidos Aba Suporte
-                // case "AgendamentoDeTecnico":
+                //Acessos Rapidos Aba Suporte
+                case "AgendamentoDeTecnico":
                 //     this.incluirAcessoRapidoListar(usuarioAcessoRapido, `${imgPath}agendamentoTecnico.png`,"/home","Listagem Agen. Técnico"); //não implementado no angular
                 //     this.incluirAcessoRapidoCadastrar(usuarioAcessoRapido, `${imgPath}agendamentoTecnicoMultiplo.png`,"/suporte/agendamento/agendamento-multiplo","Agen. Múltiplo");
-                //     this.incluirAcessoRapidoCadastrar(usuarioAcessoRapido, `${imgPath}novoAgendamentoTecnico.png`,"/suporte/agendamento/agendar-tecnico","Agen. Técnico");
+                    this.incluirAcessoRapidoCadastrar(usuarioAcessoRapido, `${imgPath}novoAgendamentoTecnico.png`,"agendamentoTecnico","Agen. Técnico");
                 //     this.incluirAcessoRapidoListar(usuarioAcessoRapido, `${imgPath}monitorAgendamentoUsuario.png`,"/home","Mon. Agendamentos Usuário"); //não implementado no angular
-                //     break;
+                    break;
                 // case "MonitorDeAgendamento":
                 //     this.incluirAcessoRapidoListar(usuarioAcessoRapido, `${imgPath}monitorAgendamento.png`,"/suporte/agendamento/monitor-agendamento","Mon. Agendamentos");
                 //     break;
@@ -172,9 +172,9 @@ export class AcessoRapidoBarComponent implements OnInit{
                 // case "ProblemaSolucao":
                 //     this.incluirAcessoRapidoListar(usuarioAcessoRapido, `${imgPath}problemaSolucao.png`,"/home","Problemas e Soluções"); //não implementado no angular
                 //     break;
-                // case "ControleDeVisita":
-                //     this.incluirAcessoRapidoListar(usuarioAcessoRapido, `${imgPath}controleVisita.png`,"/suporte/controle-visita/controle-visitas","Controle visitas");
-                //     break;
+                case "ControleDeVisita":
+                    this.incluirAcessoRapidoListar(usuarioAcessoRapido, `${imgPath}controleVisita.png`,"controleVisitas","Controle visitas");
+                    break;
                 case "MonitorDeOperacoes":
                     this.incluirAcessoRapidoListar(usuarioAcessoRapido, `${imgPath}monitor.png`,"monitorOperacoes","Mon. Operações");
                     break;
@@ -202,7 +202,7 @@ export class AcessoRapidoBarComponent implements OnInit{
                 //Acessos Rapidos Aba Desenvolvimento
                 case "Ticket":
                     this.incluirAcessoRapidoCadastrar(usuarioAcessoRapido, `${imgPath}ticket.png`,"ticket","Ticket");
-                    // this.incluirAcessoRapidoListar(usuarioAcessoRapido, `${imgPath}.png`,"/home","acessoRapidoTicketListar"); //estava sem definição no flex...
+                    this.incluirAcessoRapidoListar(usuarioAcessoRapido, `${imgPath}ticketLista.png`,"listarTicket","acessoRapidoTicketListar"); //estava sem definição no flex...
                     break;
                 case "ApontamentoDesenvolvimento":
                     this.incluirAcessoRapidoCadastrar(usuarioAcessoRapido, `${imgPath}apontamento.png`,"apontamentoHoras","Apontamento Desenvolvimento");

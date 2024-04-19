@@ -1,7 +1,7 @@
-<app-modal-basic #modal [dialogClass]="'modal-md'" [title]="'Relatório de Agendamentos Técnico Planejado X Realizado'">
+<app-modal-basic #modal [dialogClass]="'modal-xl'">
     <div class="app-modal-header col row">
         <div class="col">
-            <label class="col">Relatório Técnico de Planejamento X Realizado</label>
+            <label class="col">Acessos Rápidos</label>
         </div>
         <div class="col-auto align-content-end">
             <button type="button" aria-hidden="true" class="col border-0"
@@ -11,13 +11,66 @@
         </div>
     </div>
     <div class="app-modal-body">
-          
+        <ul class="nav nav-tabs mt-1">
+            <li class="nav-item">
+                <button class="nav-link" [ngClass]="{'active': permissoesTabs === 'geral'}"
+                    (click)="alternarAba('geral')" [disabled]="!permissaoGeral || permissaoGeral.length <= 0">Geral</button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" [ngClass]="{'active': permissoesTabs === 'ordemServico'}"
+                    (click)="alternarAba('ordemServico')"[disabled]="!permissaoOrdemServico || permissaoOrdemServico.length <= 0">Ordem de Serviço</button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" [ngClass]="{'active': permissoesTabs === 'geracaoSenha'}"
+                    (click)="alternarAba('geracaoSenha')" [disabled]="!permissaoGeracaoSenha || permissaoGeracaoSenha.length <= 0">Geração de Senha</button>
+            <li class="nav-item">
+                <button class="nav-link" [ngClass]="{'active': permissoesTabs === 'comercial'}"
+                    (click)="alternarAba('comercial')" [disabled]="!permissaoComercial || permissaoComercial.length <= 0">Comercial</button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" [ngClass]="{'active': permissoesTabs === 'desenvolvimento'}"
+                    (click)="alternarAba('desenvolvimento')" [disabled]="!permissaoDesenvolvimento || permissaoDesenvolvimento.length <= 0">Suporte</button>
+            <li class="nav-item">
+                <button class="nav-link" [ngClass]="{'active': permissoesTabs === 'suporte'}"
+                    (click)="alternarAba('suporte')" [disabled]="!permissaoSuporte || permissaoSuporte.length <= 0" >Desenvolvimento</button>
+            <li class="nav-item">
+                <button class="nav-link" [ngClass]="{'active': permissoesTabs === 'qualidade'}"
+                    (click)="alternarAba('qualidade')" [disabled]="!permissaoQualidade || permissaoQualidade.length <= 0">Qualidade</button>
+            <li class="nav-item">
+                <button class="nav-link" [ngClass]="{'active': permissoesTabs === 'sistema'}"
+                    (click)="alternarAba('sistema')" [disabled]="!permissaoSistema || permissaoSistema.length <= 0">Sistema</button>
+        </ul>
+        <div class="col mt-3" style="height: 40vh; overflow-y: auto;">
+            <div class="col mt-3" style="height: 35vh;">
+                <table class="table table-bordered mx-auto">
+                    <thead class="sticky-top">
+                        <tr class="align-middle text-center">
+                            <th>Rotina</th>
+                            <th>Acesso Rápido Listar</th>
+                            <th>Acesso Rápido Cadastrar</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <ng-container *ngFor="let data of permissaoData">
+                            <tr>
+                                <td>{{ data.permissao.descricao }}</td>
+                                <td class="align-middle text-center">
+                                    <input class="col-auto condensed-alinhado" type="checkbox" *ngIf="data.permissao.checkAcessoRapidoListar == 'S'" [checked]="data.acessoRapidoListar == 'S'" (click)="atualizaCheckBox('acessoRapidoListar', data.fkIdPermissao)">
+                                </td>
+                                <td  class="align-middle text-center">
+                                    <input class="col-auto condensed-alinhado" type="checkbox" *ngIf="data.permissao.checkAcessoRapidoCadastrar == 'S'" [checked]="data.acessoRapidoCadastrar == 'S'" (click)="atualizaCheckBox('acessoRapidoCadastrar', data.fkIdPermissao)">
+                                </td>
+                            </tr>
+                        </ng-container>
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </div>
     <div class="app-modal-footer col">
         <div class="row">
             <div class="col">
-                <button class="btn btn-primary btn-sm condensed" type="button">
-                </button>
+                <button class="btn btn-primary btn-sm condensed" type="button" (click)="salvar()">Salvar</button>
             </div>
         </div>
     </div>
