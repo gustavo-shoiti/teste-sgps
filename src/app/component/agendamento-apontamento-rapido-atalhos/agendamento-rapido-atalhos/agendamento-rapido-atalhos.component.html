@@ -1,0 +1,17 @@
+<div class="col-auto row justify-content-center" *ngFor="let agendamentoRapido of agendamentosRapidos">
+    <div class="round" title="{{agendamentoRapido.atividadeGeral.nome}}"
+        [ngStyle]="{'background-color': '#' + agendamentoRapido.cor,'opacity': agendamentoRapido.click ? '1' : '0.25',}"
+        (click)="acaoAgendamento(agendamentoRapido, $event)">
+        <small class=" col-auto">{{agendamentoRapido.letra}}</small>
+    </div>
+</div>
+<div class="col-auto row justify-content-center">
+    <div class="round" style="background-color: red;" (click)="onClickRetorno($event)">
+        <i class="icofont icofont-phone"></i>
+    </div>
+</div>
+<div class="col-auto row justify-content-center">
+    <label style="color: white;" *ngIf="qdtRetorno > 0">Temos {{qdtRetorno}} retornos</label>
+</div>
+<app-observacao-agendamento-rapido #observacao></app-observacao-agendamento-rapido>
+<app-notificacao-retorno #notificacaoRetorno></app-notificacao-retorno>

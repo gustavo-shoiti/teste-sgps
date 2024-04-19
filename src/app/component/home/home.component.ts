@@ -49,6 +49,7 @@ import { PessoasComponent } from 'src/app/module/geral/cadastro-tabelas/pessoas/
 import { InstituicaoTreinamentoComponent } from 'src/app/module/geral/cadastro-tabelas/instituicao-treinamento/instituicao-treinamento.component';
 import { ListagemUsuarioComponent } from 'src/app/module/geral/usuarios/listagem-usuario/listagem-usuario.component';
 import { ListagemAcessosRapidosComponent } from 'src/app/module/geral/usuarios/listagem-acessos-rapidos/listagem-acessos-rapidos.component';
+import { ListagemFecharOsProjetoComponent } from 'src/app/module/desenvolvimento/projeto/listagem-fechar-os-projeto/listagem-fechar-os-projeto.component';
 
 @Component({
   selector: 'app-home',
@@ -98,10 +99,12 @@ export class HomeComponent {
   @ViewChild('instituicaoTreinamento', {static: false}) instituicaoTreinamento!: InstituicaoTreinamentoComponent;
   @ViewChild('listagemUsuario', {static: false}) listagemUsuario!: ListagemUsuarioComponent
   @ViewChild('listagemAcessosRapidos', {static: false}) listagemAcessosRapidos!: ListagemAcessosRapidosComponent
+  @ViewChild('listagemfecharOsProjeto', {static: false}) listagemfecharOsProjeto!: ListagemFecharOsProjetoComponent;
 
   public consideraMonitorOperacoes: boolean = false;
   usuario = new Usuario;
   parametro: Parametro[] = [];
+  isSuporte = false
 
   constructor(private _usuarioStorage: UsuarioStorageService,
               private _parametroStorage: ParametroStorageService,
@@ -116,6 +119,7 @@ export class HomeComponent {
 
   async openOrdemServico(idCodOrd: number = 0, alterarOS = true, apenasVisualizar = true, atualizaCamposTela = true, situacaoGeraOutroProcedimento = false) {
       const ordemServicoRef = this.ordemServico.createComponent(OrdemServicoComponent);
+      ordemServicoRef.instance.txtReabrirOS = idCodOrd.toString();
       ordemServicoRef.instance.buscarOrdemServico(idCodOrd.toString())
       ordemServicoRef.instance.apenasVisualizar = apenasVisualizar;
       ordemServicoRef.instance.alterarOS = alterarOS;
@@ -134,6 +138,7 @@ export class HomeComponent {
 
   loadUsuario() {
     this.usuario = Object.assign(new Usuario(), this._usuarioStorage.get());
+    this.isSuporte = this.usuario.departamento.nome == "Suporte" ? true: false
     this.parametro = this._parametroStorage.get()
     if (this.usuario.consideraMonitorOperacoes == "S" && (this.usuario.fkIdRamal == 0 || this.usuario.fkIdRamal == null)){
       this.consideraMonitorOperacoes = true;

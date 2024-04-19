@@ -1,8 +1,11 @@
 <app-menu></app-menu>
-<div *ngIf="this.consideraMonitorOperacoes" class="col-md-2" style="position: fixed; left: 0; bottom: 0; text-align: start; z-index: 99999;">
-    <app-estacao></app-estacao>
-</div>
 <app-acesso-rapido-bar></app-acesso-rapido-bar>
+
+<footer class="footer fixed-bottom row" *ngIf="isSuporte">
+    <app-estacao *ngIf="this.consideraMonitorOperacoes" class="col-auto"></app-estacao>
+    <app-agendamento-rapido-atalhos class="col-auto row"></app-agendamento-rapido-atalhos>       
+</footer>
+<!-- ----------Telas-------- -->
 <app-versao-sistema #versao></app-versao-sistema>
 <app-alterar-ticket #ticket></app-alterar-ticket>
 <app-ordem-servico #ordemServico></app-ordem-servico>
@@ -35,9 +38,6 @@
 <app-listagem-ticket-nao-testados #listagemTicketNaoTestado></app-listagem-ticket-nao-testados>
 <app-alterar-mensagem-revisao #alterarMensagemRevisao></app-alterar-mensagem-revisao>
 <app-relatorios-suporte #relatorioSuporte></app-relatorios-suporte>
-<div *ngIf="this.consideraMonitorOperacoes" class="col-md-2" style="position: fixed; left: 0; bottom: 0; text-align: start; z-index: 99999;">
-    <app-estacao></app-estacao>
-</div>
 <app-agendar-tecnico #agendamentoTecnico></app-agendar-tecnico>
 <app-nova-ordem-servico #novaOrdemServico></app-nova-ordem-servico>
 <app-agendamentos-rapidos #agendamentosRapidos></app-agendamentos-rapidos>
@@ -47,3 +47,4 @@
 <app-pessoas #pessoa></app-pessoas>
 <app-listagem-usuario #listagemUsuario></app-listagem-usuario>
 <app-listagem-acessos-rapidos #listagemAcessosRapidos></app-listagem-acessos-rapidos>
+<app-listagem-fechar-os-projeto #listagemfecharOsProjeto></app-listagem-fechar-os-projeto>

@@ -44,7 +44,7 @@ export class OrdemServicoService extends AmfAbstractService<ResponseAmf> {
     return super.invoke('salvarLista', [ordensServico]);
   }
 
-  finalizarOrdensDeServico(ordensServico: OrdemServico, solucao: string){
+  finalizarOrdensDeServico(ordensServico: OrdemServico[], solucao: string){
     return super.invoke('finalizarOrdensDeServico', [ordensServico, solucao]);
   }
 

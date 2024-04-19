@@ -15,14 +15,14 @@
       <div class="row m-t-20">
         <div class="col-md-6">
           <label for="tecnico">Técnico:</label>
-          <ng-select [items]="tecnicosSelectOptions" formControlName="fkIdTecnico" bindLabel="label" bindValue="value" 
+          <ng-select [items]="tecnicosSelectOptions" formControlName="fkIdTecnico" bindLabel="label" bindValue="value"
             (ngModelChange)="this.tecnico_change()" class="form-control-sm condensed-select"
             [appendTo]="'div'"></ng-select>
 
         </div>
         <div class="col-md-6">
           <label for="atividadeGeral">Tipo:</label>
-          <ng-select (ngModelChange)="this.atividade_change($event)" bindLabel="label" bindValue="value" 
+          <ng-select (ngModelChange)="this.atividade_change($event)" bindLabel="label" bindValue="value"
             [items]="atividadesSelectOptions" formControlName="atividadeGeral" class="form-control-sm condensed-select"
             [appendTo]="'div'">
           </ng-select>
@@ -101,22 +101,24 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let row of agendamentoDia">
+          <tr *ngFor="let row of agendamentoDia" (dblclick)="abrirOS(row)">
             <td>{{row.atividadeGeral.nome}}</td>
             <td>{{row.tipo}}</td>
-            <td>{{row.dataInicio}}</td>
+            <td>{{row.dataInicio | date: 'dd/MM/yyyy'}}</td>
             <td>{{row.horaInicio}}</td>
-            <td>{{row.dataFim}}</td>
+            <td>{{row.dataFim | date: 'dd/MM/yyyy'}}</td>
             <td>{{row.horaFim}}</td>
             <td>{{row.ticket}}</td>
             <td>{{row.descricao}}</td>
             <td>{{row.cliente}}</td>
             <td>{{row.cidadeEstado}}</td>
             <td>
-              <button type="button" *ngIf="row.ticket > 0" class="btnImages border-0" title="Visualizar O.S" (click)="this.abrirOS(row)">
+              <button type="button" *ngIf="row.ticket > 0" class="btnImages border-0" title="Visualizar O.S"
+                (click)="this.abrirOS(row)">
                 <i class="icofont icofont-listine-dots border-0"></i>
               </button>
-              <button type="button" class="btnImages border-0" title="Editar" (click)="this.editaAgendamento(row)">
+              <button type="button" class="btnImages border-0" title="Editar"
+                (click)="this.editaAgendamento(row); liberarEdicao(true,row)">
                 <i class="icofont icofont-ui-edit border-0"></i>
               </button>
               <button type="button" class="btnImages border-0" title="Deletar" style="color: red"
@@ -138,8 +140,9 @@
       <button type="button" class="btn btn-success condensed-alinhado col" (click)="this.validarSalvar()">
         <i class="icofont icofont-check-circled"></i> Salvar
       </button>
-      <button type="button" class="btn btn-primary condensed-alinhado col" (click)="this.finalizar()">
-        Finalizar 
+      <button type="button" class="btn btn-primary condensed-alinhado col" *ngIf="btnFinalizar"
+        (click)="this.finalizar()">
+        Finalizar
       </button>
       <button type="button" class="btn btn-danger condensed-alinhado col" (click)="this.closed()">
         <i class="icofont icofont-error"></i>Cancelar

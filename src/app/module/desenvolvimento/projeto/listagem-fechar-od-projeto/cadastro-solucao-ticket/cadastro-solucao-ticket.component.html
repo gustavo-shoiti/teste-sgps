@@ -1,0 +1,24 @@
+<app-modal-basic #modal [dialogClass]="'modal-lg'">
+    <div class="app-modal-header col row">
+      <div class="col">
+        <label class="col">Informe a solução das O.S</label>
+      </div>
+      <div class="col-auto align-content-end">
+        <button type="button" aria-hidden="true" class="col border-0" style="width: 15px; background-color: transparent;"
+          (click)="this.closed()">
+          <i class="icofont icofont-error"></i>
+        </button>
+      </div>
+    </div>
+    <div class="app-modal-body">
+        <div>
+            <label class="col-12 mt-2">Informe a solução das O.S</label>
+            <textarea class="col-12" [(ngModel)]="txtMotivo"></textarea>
+        </div>
+    </div>
+    <div class="app-modal-footer col-12 row justify-content-end">
+        <button class="btn btn-primary condensed-alinhado col-4" type="button" (click)="salvar()">
+            <span class="icofont icofont-check-circled"></span> Salvar
+        </button>
+    </div>
+  </app-modal-basic>
