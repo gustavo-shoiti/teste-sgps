@@ -158,6 +158,9 @@ export class OrdemServicoComponent {
   carregouDadosClienteServidorLocal: boolean = true;
   visible: boolean = false;
   alterado: boolean = false;
+  loadingListOs: boolean = false;
+  loadingAtualizar: boolean = false;
+  loadingTreinamento = false;
 
   tituloAtendimentoAberto: boolean = false;
   tituloButtonOrigenRetorno: boolean = false;
@@ -298,7 +301,6 @@ export class OrdemServicoComponent {
   dtDataDe: string = "";
   dtDataAte: string = "";
   chkTodasFiliais: boolean = false;
-  loading: boolean = false;
   selectedOs: any[] = [];
 
   //------tabSet
@@ -443,19 +445,14 @@ export class OrdemServicoComponent {
   }
 
   async buscarOrdemServico(idCodOrd: string) {
-    const regex = new RegExp('^[0-9]+$');
-    console.log(idCodOrd);
-    console.log(regex.test(idCodOrd));
-    
+    const regex = new RegExp('^[0-9]+$');    
     
     if (!regex.test(idCodOrd))
       return;
 
     this.visible = true;
 
-    await this.abrirOrdemServico()
-    console.log('this.txtReabrirOS', this.txtReabrirOS);
-    
+    await this.abrirOrdemServico()  
 
     if(this.txtReabrirOS == ""){
       return;
@@ -743,7 +740,15 @@ export class OrdemServicoComponent {
       utilizaTef: new FormControl('', Validators.required),
     });
 
-;
+    this.disableForm()
+
+  }
+
+  private disableForm(){
+    this.formularioCadastroCliente.disable()
+    this.formularioClienteServidor.disable()
+    this.formularioCadastroDistribuidor.disable()
+    this.formularioCadastroAdicionais.disable()
   }
 
   async loadPermissao() {
@@ -3714,31 +3719,19 @@ export class OrdemServicoComponent {
     this.formularioClienteServidor.controls['tipo'].enable();
   }
 
-  protected async gdClienteProduto_clickHandler(event: any) {
-    if (event.type == 'click') {
-      let filtro = new Array();
-      let filtroCodigoProduto: Filtro;
-      let filtroCnpj: Filtro;
-
-      filtroCodigoProduto = new Filtro(FiltroConst.PRODUTOSG_CODIGO_PRODUTO, event.row.codigoProduto.toString());
-      filtro.push(filtroCodigoProduto);
-
-      filtroCodigoProduto = new Filtro(FiltroConst.PRODUTOSG_CODIGO_PRODUTO, event.row.codigoProduto.toString());
-      filtro.push(filtroCodigoProduto);
-
-      filtroCnpj = new Filtro(FiltroConst.PRODUTOSG_CNPJ, event.row.cnpj);
-      filtro.push(filtroCnpj);
-
-      try {
-        let res = await this._produtoService.localizar(filtro);
-        if (AmfUtil.validarResponse(res)) {
-          this.gdClienteModulo = res.data.body;
-        }
-      } catch (error: any) {
-        console.error("OrdemDeServico.gdClienteProduto_clickHandler", error.message);
-        this._notificationService.error(NotificationConst.TITLE_DEFAULT, error.message);
+  protected async gdClienteProduto_clickHandler(row: any) {
+    let filtros = []
+    filtros.push(new Filtro( FiltroConst.PRODUTOSG_CODIGO_PRODUTO, row.codigoProduto))
+    filtros.push(new Filtro( FiltroConst.PRODUTOSG_CNPJ, row.cnpj))
+    
+    try {
+      let res = await this._produtoService.localizar(filtros);
+      if (AmfUtil.validarResponse(res)) {
+        this.gdClienteModulo = res.data.body;
       }
-
+    } catch (error: any) {
+      console.error(error);
+      this._notificationService.error(NotificationConst.TITLE_DEFAULT, error.message);
     }
   }
 
@@ -3806,7 +3799,7 @@ export class OrdemServicoComponent {
   async listarOrdemServico(limite: number) {
     let filtros: Filtro[] = [];
     let status: string;
-    this.loading = true;
+    this.loadingListOs = true;
 
     if (!this.chkTodasFiliais) {
       filtros.push(new Filtro(FiltroConst.ORDEM_SERVICO_CODIGO_CLIENTE, this.ordemServico.cliente.cadcli.codcli10.toString()));
@@ -3837,12 +3830,12 @@ export class OrdemServicoComponent {
       let res = await this._ordemservicoService.listar(filtros, limite);
       if (AmfUtil.validarResponse(res)) {
         this.gdOrdemServico = res.data.body;
-        this.loading = false;
       }
     } catch (error: any) {
       console.error("OrdemDeServico.listarOrdemServico", error);
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, error.message);
     }
+    this.loadingListOs = false;
   }
 
   private onActivateOs(event: any) {
@@ -3864,6 +3857,7 @@ export class OrdemServicoComponent {
     let filtros: Filtro[] = [];
     let filtroDataDe: Filtro;
     let filtroDataAte: Filtro;
+    this.loadingAtualizar = true;
 
     this.gdAtualizacoes = [];
     filtros.push(new Filtro(FiltroConst.ATUALIZACAO_SISTEMA_COD_CLI, this.ordemServico.cliente.cadcli.codcli10.toString()));
@@ -3886,6 +3880,7 @@ export class OrdemServicoComponent {
       console.error("OrdemServicoComponent.listarAtualizacao", error);
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, error.message);
     }
+    this.loadingAtualizar = false;
   }
 
   /******************************************************
