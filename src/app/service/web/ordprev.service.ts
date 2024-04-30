@@ -32,6 +32,6 @@ export class OrdPrevService extends AmfAbstractService<ResponseAmf>{
   }
 
   excluir(ordPrev: Ordprev): Promise<ResponseAmf>{
-    return super.invoke('excluir', [Ordprev]);
+    return super.invoke('excluir', [ordPrev]);
   }
 }

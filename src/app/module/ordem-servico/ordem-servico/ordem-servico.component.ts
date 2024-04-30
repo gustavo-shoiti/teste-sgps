@@ -451,6 +451,11 @@ export class OrdemServicoComponent {
       return;
 
     this.visible = true;
+    
+    // Simula o clique após um pequeno atraso para garantir que o DOM esteja pronto
+    setTimeout(() => {
+      this.tabDescricao.nativeElement.click();
+    }, 100);
 
     await this.abrirOrdemServico()  
 
@@ -471,13 +476,13 @@ export class OrdemServicoComponent {
   async abrirOrdemServico() {
     this.loadAgregado();
 
+
     this._usuario = Object.assign(new Usuario(), this._usuarioStorage.get());
     this._usuarioAcao = Object.assign(new Array(), this._usuarioAcaoStorageService.get());
     this.parametro = this._parametroStorageService.get();
 
     this.localizarSLACategoria();
     this.abaSelecionada = "cvDescricao"+this.idOrdemServico;
-    // this.tabDescricao.nativeElement.click();
 
     if (this.reabrirOS && this.txtReabrirOS != "") {
       this.habilitarComboBox();
@@ -832,7 +837,7 @@ export class OrdemServicoComponent {
         this._produtos = agregado[0]['DADOS'];
 
         if (this.reabrirOS || this.alterarOS && this.txtReabrirOSHTML) {
-          // this.txtReabrirOSHTML.nativeElement.focus();
+          this.txtReabrirOSHTML.nativeElement.focus();
         }
 
         //---categorias
@@ -1343,13 +1348,13 @@ export class OrdemServicoComponent {
 
     }
 
-    // this.tituloButtonContDaInnerHTML.nativeElement.innerHTML = tituloContinuaDa + " " + linkButtonTextContinuaDa;
-    // this.tituloButtonContNaInnerHTML.nativeElement.innerHTML = tituloContinuaNa + " " + linkButtonTextContinuaNa;
-    // this.tituloButtonRetornoDaInnerHTML.nativeElement.innerHTML = tituloRetornoDa + " " + linkButtonTextRetornoDa;
-    // this.tituloButtonOrigenRetornoInnerHTML.nativeElement.innerHTML = tituloOrigemretorno + " " + linkButtonTextOrigemRetorno;
-    // this.tituloAtendimentoAbertoInnerHTML.nativeElement.innerHTML = linkAtendimentoAberto;
+    this.tituloButtonContDaInnerHTML.nativeElement.innerHTML = tituloContinuaDa + " " + linkButtonTextContinuaDa;
+    this.tituloButtonContNaInnerHTML.nativeElement.innerHTML = tituloContinuaNa + " " + linkButtonTextContinuaNa;
+    this.tituloButtonRetornoDaInnerHTML.nativeElement.innerHTML = tituloRetornoDa + " " + linkButtonTextRetornoDa;
+    this.tituloButtonOrigenRetornoInnerHTML.nativeElement.innerHTML = tituloOrigemretorno + " " + linkButtonTextOrigemRetorno;
+    this.tituloAtendimentoAbertoInnerHTML.nativeElement.innerHTML = linkAtendimentoAberto;
 
-    // this.tituloInnerHTML.nativeElement.innerHTML = `<label style="height: 0px;">${titulo}<label>`;
+    this.tituloInnerHTML.nativeElement.innerHTML = `<label style="height: 0px;">${titulo}<label>`;
 
     this.titulo = titulo;
     this.verificarPrazo(this.ordemServico.suptec.codord.toString());
@@ -1892,21 +1897,21 @@ export class OrdemServicoComponent {
 
     let permitirFinalizarOSEmpresaParceira: boolean = false;
 
-    this._usuarioAcao.forEach(usuarioAcao => {
+    for (const usuarioAcao of this._usuarioAcao) {
       if (usuarioAcao.fkIdUsuario == this._usuario.id && usuarioAcao.acao == acao) {
-        permitirFinalizarOSEmpresaParceira = true;
+        return true;
       }
-    });
+    }
 
     return permitirFinalizarOSEmpresaParceira;
   }
 
   private temAcaoFinalizarOSEmpresaParceira(acao: String): boolean {
-    this._usuarioAcao.forEach(usuarioAcao => {
+    for (const usuarioAcao of this._usuarioAcao) {
       if (usuarioAcao.acao == acao) {
         return true;
       }
-    });
+    }
     return false;
   }
 
@@ -1929,15 +1934,14 @@ export class OrdemServicoComponent {
       return permitirAlterarCategoria;
     }
 
-    this._usuarioAcao.forEach(usuarioAcao => {
-      if (usuarioAcao.acao == UsuarioAcaoConst.ALTERAR_OS_CATEGORIA && usuarioAcao.complementoAcao == this.codCatAnterior) {
+    for (const usuarioAcao of this._usuarioAcao) {
+      if (usuarioAcao.acao == UsuarioAcaoConst.ALTERAR_OS_CATEGORIA && usuarioAcao.complementoAcao == this.codCatAnterior) {     
         permitirAlterarCategoria = false;
         if (usuarioAcao.fkIdUsuario == this._usuario.id) {
-          permitirAlterarCategoria = true;
-          return permitirAlterarCategoria;
+          return true;
         }
       }
-    });
+    }
     return permitirAlterarCategoria;
 
   }
@@ -1961,15 +1965,14 @@ export class OrdemServicoComponent {
       return permitirTransferirCategoria;
     }
 
-    this._usuarioAcao.forEach(usuarioAcao => {
+    for (const usuarioAcao of this._usuarioAcao) {
       if (usuarioAcao.acao == UsuarioAcaoConst.TRANSFERIR_OS_CATEGORIA && usuarioAcao.complementoAcao == this.formularioProduto.controls['cmbCategoria'].value) {
         permitirTransferirCategoria = false;
         if (usuarioAcao.fkIdUsuario == this._usuario.id) {
-          permitirTransferirCategoria = true;
-          return permitirTransferirCategoria;
+          return true;
         }
       }
-    });
+    }
 
     return permitirTransferirCategoria;
 
@@ -1994,21 +1997,20 @@ export class OrdemServicoComponent {
       return permitirFinalizarCategoria;
     }
 
-    this._usuarioAcao.forEach(usuarioAcao => {
+    for (const usuarioAcao of this._usuarioAcao) {
       if (usuarioAcao.acao == UsuarioAcaoConst.FINALIZAR_TRANSFERIR_OS_CATEGORIA && usuarioAcao.complementoAcao == this.formularioProduto.controls['cmbCategoria'].value) {
         permitirFinalizarCategoria = false;
         if (usuarioAcao.fkIdUsuario == this._usuario.id) {
-          permitirFinalizarCategoria = true;
-          return permitirFinalizarCategoria;
+          return true;
         }
       }
-    });
+    }
 
     return permitirFinalizarCategoria;
 
   }
 
-  private validarAcaoAlterarOSCategoria(): boolean {
+  private validarAcaoAlterarOSCategoria(): boolean {    
     if (!this.usuarioTemAcaoAlterarOSCategoria()) {
       this._notificationService.warning(NotificationConst.TITLE_WARNING, "Sem permissão para alterar esta categoria!");
       this.formularioProduto.controls['cmbCategoria'].setValue(this.codCatAnterior);
@@ -2027,15 +2029,14 @@ export class OrdemServicoComponent {
       return permitirAlterarCategoria;
     }
 
-    this._usuarioAcao.forEach(usuarioAcao => {
+    for (const usuarioAcao of this._usuarioAcao) {
       if (usuarioAcao.acao == UsuarioAcaoConst.ALTERAR_OS_CATEGORIA && usuarioAcao.complementoAcao == this.formularioProduto.controls['cmbCategoria'].value) {
         permitirAlterarCategoria = false;
         if (usuarioAcao.fkIdUsuario == this._usuario.id) {
-          permitirAlterarCategoria = true;
-          return permitirAlterarCategoria;
+          return true;
         }
       }
-    });
+    }
 
     return permitirAlterarCategoria;
 
@@ -2057,15 +2058,14 @@ export class OrdemServicoComponent {
     let permitirAlterarProduto: boolean = true;
 
     if (this.ordemServico.suptec.codprodsg != this.formularioProduto.controls['cmbProduto'].value) {
-      this._usuarioAcao.forEach(usuarioAcao => {
+      for (const usuarioAcao of this._usuarioAcao) {
         if (usuarioAcao.acao == acao && usuarioAcao.complementoAcao == this.ordemServico.suptec.codprodsg) {
           permitirAlterarProduto = false;
           if (usuarioAcao.fkIdUsuario == this._usuario.id) {
-            permitirAlterarProduto = true;
-            return permitirAlterarProduto;
+            return true;
           }
         }
-      });
+      }
     }
 
     return permitirAlterarProduto;
@@ -2073,9 +2073,9 @@ export class OrdemServicoComponent {
   }
 
   private validarAcaoPassarOS(): boolean {
-    if (this.ordemServico.codigoTecnico != this.formularioProduto.controls['cmbTecnicos'].value) {
+    if (this.ordemServico.codigoTecnico != this.formularioProduto.controls['cmbTecnicos'].value) {      
       if (!this.verificarAcaoUsuarioComplemento(this.formularioProduto.controls['cmbTecnicos'].value, UsuarioAcaoConst.USUARIO_PASSAR_OS)) {
-        this._notificationService.warning(NotificationConst.TITLE_WARNING, "Sem permissão para alterar esta categoria!");
+        this._notificationService.warning(NotificationConst.TITLE_WARNING, "Sem permissão de transferir O.S para usuario");
         this.formularioProduto.controls['cmbCategoria'].setValue(this.codCatAnterior);
         this.habilitaSalvar(true);
         return false;
@@ -2092,15 +2092,14 @@ export class OrdemServicoComponent {
     }
 
     let permitirAcao: boolean = true;
-    this._usuarioAcao.forEach(usuarioAcao => {
+    for (const usuarioAcao of this._usuarioAcao) {
       if (usuarioAcao.acao == acaoUsuario && usuarioAcao.complementoAcao == tecnico) {
-        permitirAcao = false;
-        if (usuarioAcao.fkIdTecnico == this._usuario.id) {
-          permitirAcao = true;
-          return permitirAcao
+        permitirAcao = false
+        if (usuarioAcao.fkIdUsuario == this._usuario.id) {
+          return true
         }
       }
-    });
+    };
 
     return permitirAcao;
   }
@@ -2135,12 +2134,11 @@ export class OrdemServicoComponent {
   private usuarioTemAcaoTransferirOsTestada(tecnico: number, acao: String, ordemServicoTestada: boolean, ticketPossuiRevisao: boolean): boolean {
     var permitirAlterarUsuario: boolean = true;
 
-    this._usuarioAcao.forEach(usuarioAcao => {
+    for (const usuarioAcao of this._usuarioAcao) {
       if (usuarioAcao.acao == acao && usuarioAcao.fkIdUsuario == tecnico && !ordemServicoTestada && ticketPossuiRevisao) {
-        permitirAlterarUsuario = false;
-        return permitirAlterarUsuario;
+        return false;
       }
-    });
+    }
     return permitirAlterarUsuario;
   }
 
@@ -2221,12 +2219,11 @@ export class OrdemServicoComponent {
     let temAcaoSLAObrigatorio: boolean = false;
     let tecnico = this._tecnicos.find(tecnico => tecnico.codigo == this.formularioProduto.controls['cmbTecnicos'].value);
 
-    this._usuarioAcao.forEach(usuarioAcao => {
+    for (const usuarioAcao of this._usuarioAcao) {
       if (usuarioAcao.acao == UsuarioAcaoConst.SLA_OBRIGATORIO && usuarioAcao.complementoAcao == tecnico.fkIdUsuario) {
-        temAcaoSLAObrigatorio = false;
-        return temAcaoSLAObrigatorio;
+        return false;
       }
-    });
+    }
 
     return temAcaoSLAObrigatorio;
   }

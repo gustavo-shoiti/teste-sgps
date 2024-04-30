@@ -20,7 +20,7 @@ import { UsuarioStorageService } from 'src/app/storage/web/usuario-storage.servi
 export class TelaSenhaSuporteComponent {
 
   @ViewChild('modalSenhaSuporte') modalSenhaSuporte!: ModalBasicComponent;
-  @ViewChild('modalListagem') modalListagem!: ModalListagemClientePesquisaComponent;
+  @ViewChild('modalListagemClientePesquisa') modalListagemClientePesquisa!: ModalListagemClientePesquisaComponent;
 
   formulario!: FormGroup;
 
@@ -71,10 +71,10 @@ export class TelaSenhaSuporteComponent {
 
   buscaCliente() {
     if (this.formulario.controls['txtCodigoClienteSgsCli'].value != "") {
-      this.modalListagem.filtroSelecionado = FiltroConst.CLIENTE_PESQUISA_CODIGO_SGS;
-      this.modalListagem.textoFiltro = this.formulario.controls['txtCodigoClienteSgsCli'].value;
-      this.modalListagem.loadClienteService();
-      this.modalListagem.open();
+      this.modalListagemClientePesquisa.filtroSelecionado = FiltroConst.CLIENTE_PESQUISA_CODIGO_SGS;
+      this.modalListagemClientePesquisa.textoFiltro = this.formulario.controls['txtCodigoClienteSgsCli'].value;
+      this.modalListagemClientePesquisa.loadClienteService();
+      this.modalListagemClientePesquisa.open();
     } else {
       this.formulario.controls['txtCodigoClienteSgsCli'].setValue("");
       this._notificacaoService.warning(NotificationConst.TITLE_ATENCAO, "Cliente Inexistente!")
@@ -82,17 +82,17 @@ export class TelaSenhaSuporteComponent {
   }
 
   fantasiaCliente_KeyDown() {
-    this.modalListagem.filtroSelecionado = FiltroConst.CLIENTE_PESQUISA_NOME_FANTASIA;
-    this.modalListagem.textoFiltro = this.formulario.controls['txtNome'].value;
-    this.modalListagem.loadClienteService();
-    this.modalListagem.open();
+    this.modalListagemClientePesquisa.filtroSelecionado = FiltroConst.CLIENTE_PESQUISA_NOME_FANTASIA;
+    this.modalListagemClientePesquisa.textoFiltro = this.formulario.controls['txtNome'].value;
+    this.modalListagemClientePesquisa.loadClienteService();
+    this.modalListagemClientePesquisa.open();
   }
 
   cpfCliente_KeyDown() {
-    this.modalListagem.filtroSelecionado = FiltroConst.CLIENTE_PESQUISA_CNPJ_CPF;
-    this.modalListagem.textoFiltro = this.formulario.controls['txtCPF'].value;
-    this.modalListagem.loadClienteService();
-    this.modalListagem.open();
+    this.modalListagemClientePesquisa.filtroSelecionado = FiltroConst.CLIENTE_PESQUISA_CNPJ_CPF;
+    this.modalListagemClientePesquisa.textoFiltro = this.formulario.controls['txtCPF'].value;
+    this.modalListagemClientePesquisa.loadClienteService();
+    this.modalListagemClientePesquisa.open();
   }
 
   async gerarSenha() {
@@ -129,9 +129,12 @@ export class TelaSenhaSuporteComponent {
   }
 
   onCloseModal() {
-    this.openListagemCliente(this.modalListagem.afterBuscar);
-    this.modalSenhaSuporte.hide();
-    this.formulario.reset();
+    this.openListagemCliente(this.modalListagemClientePesquisa.afterBuscar);
+  }
+
+  closed(){
+    this.modalSenhaSuporte.hide()
+    this.formulario.reset()
   }
 
 }

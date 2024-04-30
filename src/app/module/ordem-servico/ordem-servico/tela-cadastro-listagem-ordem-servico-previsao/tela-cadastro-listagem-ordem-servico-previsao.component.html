@@ -30,7 +30,7 @@
     <div class="col m-4 border border" *ngIf="this.isNovoRegistro">
       <div class="col">
         <button (click)="mostrarCadastro()" class="col-md-12 row justify-content-end"
-          style="border-color: transparent; background-color: transparent; color: red; font-size: 15px;">X
+          style="border-color: transparent; background-color: transparent; color: red; font-size: 15px;">
         </button>
       </div>
       <div class="row col- mt-3">
@@ -45,11 +45,11 @@
         <div class="col-md-7">
             <label class="col-md-12 condensed ">Previsão de Entrega de O.S:</label>
             <div class="col-md-12" style="display: flex;">
-              <input type="text" class="form-control form-control-sm col condensed" [(ngModel)]="txtDiasPrevisao">
+              <input type="text" class="form-control form-control-sm col condensed" [(ngModel)]="txtDiasPrevisao" (ngModelChange)="somarDiasDataPrevisao()">
               <label for="" class="col-md-2 condensed">dias</label>
               <input type="date" class="col form-control form-control-sm condensed" [(ngModel)]="dtPrevisao">
-              <label for="" class="col" *ngIf="this.lblAlertaDataPrevisao != ''">{{this.lblAlertaDataPrevisao}}</label>
             </div>
+            <label for="" class="col-12" *ngIf="this.lblAlertaDataPrevisao != ''" style="color: red; font-size: 8px;">{{this.lblAlertaDataPrevisao}}</label>
           </div>
       </div>
       <div class="row col mt-3">
