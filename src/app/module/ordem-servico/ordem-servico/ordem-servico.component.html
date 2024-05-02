@@ -737,7 +737,7 @@
                 </div>
                 <div [hidden]="!(this.abaSelecionadaCliente === ('cvProdutos' + this.idOrdemServico))">
                   <div class="row">
-                    <div class="col-md-6 mt-3   " style="height: 200px;">
+                    <div class="col-md-6 mt-3" style="overflow: auto; height: 200px">
                       <table class="table table-hover table-ligh  ">
                         <thead>
                           <tr>
@@ -748,7 +748,7 @@
                           </tr>
                         </thead>
                         <tbody>
-                          <tr *ngFor="let row of gdClienteProduto">
+                          <tr *ngFor="let row of gdClienteProduto" (click)="gdClienteProduto_clickHandler(row)" style="cursor: pointer;">
                             <td>{{row.produto}}</td>
                             <td>{{row.submodulo}}</td>
                             <td>{{row.qtdpdv}}</td>
@@ -758,7 +758,7 @@
                         </tbody>
                       </table>
                     </div>
-                    <div class="col-md-6 mt-3   " style="height: 200px;">
+                    <div class="col-md-6 mt-3" style="overflow: auto; height: 200px">
                       <table class="table table-hover table-ligh  ">
                         <thead>
                           <tr>
@@ -799,12 +799,15 @@
                 <input class="col-auto condensed-alinhado" type="checkbox" [(ngModel)]="chkTodasFiliais">
                 <label class="col condensed" for="chkTodasFiliais">Todas as Filiais (Mesmo SGSCli)</label>
               </div>
-              <div class="col-md-1 row">
-                <input type="button" class="btn btn-primary condensed" (click)="this.listarOrdemServico(100)"
-                  value="Procurar" />
+              <div class="col-md-2 row">
+                <button type="button" class="btn btn-primary condensed" [disabled]="loadingListOs" (click)="this.listarOrdemServico(100)"
+                  value="Procurar"> <i class="icofont icofont-search"></i> Procurar</button>
               </div>
             </div>
-            <div class="col mt-3   " style="height: 200px;">
+            <div class="col mt-3" *ngIf="this.loadingListOs" style="text-align: center">
+              <span class="spinner-border text-primary" role="status" style="width: 15px; height: 15px;"></span>
+            </div>
+            <div class="col mt-3" style="overflow: auto; height: 400px" *ngIf="!this.loadingListOs">
               <table class="table table-hover table-ligh  ">
                 <thead>
                   <tr>
@@ -843,11 +846,14 @@
                   [(ngModel)]="dtDataAtualizacaoAte">
               </div>
               <div class="col-md-2 row ">
-                <input type="button" class="btn btn-primary condensed-alinhado" (click)="this.listarAtualizacao(50)"
-                  value="Procurar" />
+                <button type="button" class="btn btn-primary condensed-alinhado" [disabled]="loadingAtualizar" (click)="this.listarAtualizacao(50)"
+                  value="Procurar"><i class="icofont icofont-search"></i> Procurar</button>
               </div>
             </div>
-            <div class="col mt-3   " style="height: 200px;">
+            <div class="col mt-3" *ngIf="this.loadingAtualizar" style="text-align: center">
+              <span class="spinner-border text-primary" role="status" style="width: 15px; height: 15px;"></span>
+            </div>
+            <div class="col mt-3" style="overflow: auto; height: 400px" *ngIf="!this.loadingAtualizar">
               <table class="table table-hover table-ligh  ">
                 <thead>
                   <tr>
@@ -887,12 +893,15 @@
                   [(ngModel)]="dtTreinamentosDataAte">
               </div>
               <div class="col-md-2 row ">
-                <input type="button" class="btn btn-primary condensed-alinhado" (click)="this.listarTreinamentos(20)"
-                  value="Procurar" />
+                <button type="button" class="btn btn-primary condensed-alinhado" (click)="this.listarTreinamentos(20)"
+                  value="Procurar"><i class="icofont icofont-search"></i> Procurar</button>
               </div>
             </div>
-            <div class="col mt-3   " style="height: 200px;">
-              <table class="table table-hover table-ligh  ">
+            <div class="col mt-3" *ngIf="this.loadingTreinamento" style="text-align: center">
+              <span class="spinner-border text-primary" role="status" style="width: 15px; height: 15px;"></span>
+            </div>
+            <div class="col mt-3" style="overflow: auto; height: 400px" *ngIf="!this.loadingTreinamento">
+              <table class="table table-hover table-ligh">
                 <thead>
                   <tr>
                     <th> Data</th>
@@ -906,7 +915,7 @@
                     <td>{{row.datasTreinamento}}</td>
                     <td>{{row.horaInicial}}</td>
                     <td>{{row.horaFinal}}</td>
-                    <td>{{row.descricao}}</td>
+                    <td class="ellipsisText" title="{{row.descricao}}">{{row.descricao}}</td>
                   </tr>
                   <label *ngIf="gdTreinamentos.length <= 0">Nenhum Registro Encontrado</label>
                 </tbody>
@@ -968,7 +977,7 @@
               </div>
             </div>
             <div class="row">
-              <div class="col-md-6 mt-3   " style="height: 150px;">
+              <div class="col-md-6 mt-3" style="overflow: auto; height: 150px">
                 <table class="table table-hover table-ligh  ">
                   <thead>
                     <tr>
@@ -977,7 +986,7 @@
                     </tr>
                   </thead>
                   <tbody>
-                    <tr *ngFor="let row of _gdComentariosTrac">
+                    <tr *ngFor="let row of _gdComentariosTrac" (click)="gbComentariosTrac_itemClick(row.comentario)">
                       <td>{{row.data}}</td>
                       <td>{{row.usuario}}</td>
                     </tr>
@@ -985,10 +994,10 @@
                   </tbody>
                 </table>
               </div>
-              <div class="col-md-6 mt-3">
+              <div class="col-md-6 mt-3" style="height: 120px">
                 <label>Comentário:</label>
                 <textarea [disabled]="true" id="txtComentarioTrac" class="condensed-text-area"
-                  style="width: 100%; height: 150px; resize: none" [(ngModel)]="txtComentarioTrac"></textarea>
+                  style="width: 100%; height:100%; resize: none" [(ngModel)]="txtComentarioTrac"></textarea>
               </div>
             </div>
           </div>

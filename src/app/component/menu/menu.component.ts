@@ -800,6 +800,7 @@ export class MenuComponent {
           break;
         case 'listagem-usuario':
           this.home.listagemUsuario.open();
+          break;
         case 'listagem-fechar-os-projeto':
           this.home.listagemfecharOsProjeto.open()
           break;

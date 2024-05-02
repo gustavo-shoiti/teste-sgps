@@ -129,7 +129,7 @@
                 getValue(row, coluna.field)}}</td>
             </ng-container>
             <td class="ellipsisText">
-              <button type="button" *ngIf="row.suptec.codticket != null && this.ticketAlterar"
+              <button type="button" *ngIf="row.suptec.codticket && this.ticketAlterar"
                 class="btnImages border-0" title="Abrir Ticket" (click)="this.abreTicket(row)">
                 <i class="icofont icofont-paw border-0"></i>
               </button>
