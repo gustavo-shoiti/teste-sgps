@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { AmfUtil } from 'src/app/util/amf-util';
 import { Filtro } from 'src/app/model/filtro/filtro';
@@ -10,7 +10,6 @@ import { Feriado } from 'src/app/model/web/feriado';
 import { UsuarioStorageService } from 'src/app/storage/web/usuario-storage.service';
 import { Equipe } from 'src/app/model/web/equipe';
 import { Usuario } from 'src/app/model/web/usuario';
-import { Router } from '@angular/router';
 import { NotificationConst } from 'src/app/const/notification-const';
 import { NotificationService } from 'src/app/service/shared/notification.service';
 import { environment } from 'src/environments/environment';
@@ -23,10 +22,6 @@ import { HomeComponent } from 'src/app/component/home/home.component';
 })
 
 export class TelaFiltroApontamentoProjetoComponent {
-  // @ViewChild('modal') modal;
-  // @ViewChild('ctdTabset') ctdTabset;
-  // @ViewChild('modalApPro') modalApPro: ApontamentoProjetoComponent
-
   @Output() close = new EventEmitter();
 
   formulario!: FormGroup;
@@ -92,9 +87,6 @@ export class TelaFiltroApontamentoProjetoComponent {
   }
 
   popularCmbEquipes() {
-    // let equipeAdd: Equipe = new Equipe(0, null, null, null, null, "Apontamento Mes", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, [])
-    // const equipeApontamentoMes: UsuarioEquipe = new UsuarioEquipe(0, equipeAdd, null, null);
-    // this.selectEquipes.push(equipeApontamentoMes);
     for (let equipe of this.equipes) {
       this.selectEquipes.push(equipe);
     }

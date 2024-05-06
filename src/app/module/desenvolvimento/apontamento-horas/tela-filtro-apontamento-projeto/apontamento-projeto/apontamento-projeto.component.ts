@@ -192,6 +192,7 @@ export class ApontamentoProjetoComponent {
           this.montarDadosTela(this.dataInicio, this.dataFim);
         }
       }
+      this.visible = true
     } catch (error: any) {
       console.error(error);
       this._notificacaoService.error(NotificationConst.TITLE_DEFAULT, error.message);
@@ -694,7 +695,6 @@ export class ApontamentoProjetoComponent {
     this.dataInicio = new Date(this.ano, this.mes);
     this.dataFim = new Date(this.ano, this.mes + 1, 0);
 
-    this.visible = true
     this.listarAtividades();
   }
 

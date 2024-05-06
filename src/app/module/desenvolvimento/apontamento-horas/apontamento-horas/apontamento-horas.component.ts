@@ -857,12 +857,10 @@ export class ApontamentoHorasComponent {
 
   private async listarFeriados() {
     try {
-      let feriados = new Array();
       let res = await this._feriadoService.listar(new Array);
 
       if (AmfUtil.validarResponse(res)) {
-        feriados = res.data.body;
-        this.doisDiasAtras = this._utilitarioService.calcularUltimoDiaTrabalhado(feriados, this.dataAtual);
+        this.doisDiasAtras = this._utilitarioService.calcularUltimoDiaTrabalhado(res.data.body, this.dataAtual);
       }
     } catch (e: any) {
       console.error(e);
