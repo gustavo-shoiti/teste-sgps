@@ -192,6 +192,9 @@ export class ApontamentoProjetoComponent {
           this.montarDadosTela(this.dataInicio, this.dataFim);
         }
       }
+      
+      console.log('feriados ', this.listaDiasFeriados);
+      
       this.visible = true
     } catch (error: any) {
       console.error(error);
