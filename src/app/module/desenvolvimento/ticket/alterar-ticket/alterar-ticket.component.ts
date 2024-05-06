@@ -1156,7 +1156,9 @@ export class AlterarTicketComponent{
           return;
         }
 
-        if (ticketDetalhesForm.pontosRetrabalho < 0) {
+        console.log('ticketDetalhesForm.pontosRetrabalho ', ticketDetalhesForm.pontosRetrabalho);
+        
+        if (!ticketDetalhesForm.pontosRetrabalho) {
           this.tabSelecionada = 'detalhes';
           await this._notificationService.warning("Atenção", "Ponto de retrabalho obrigatório quando o tipo do ticket for de erro");
           return;
