@@ -1831,9 +1831,6 @@ export class OrdemServicoComponent {
     if (!this.validarSla(automatico, fecharTelaOrdemServico)) {
       return false;
     }
-    if (!this.validarTecnicoGravacaoAutomatica(automatico)) {
-      return false;
-    }
     if (!this.validarOrdemServicoTestada(automatico, fecharTelaOrdemServico)) {
       return false;
     }
@@ -2319,12 +2316,6 @@ export class OrdemServicoComponent {
     if (!this.abrirTelaMotivoOSNaoAceita(automatico, fecharTelaOrdemServico)) {
       return false;
     }
-    // if (!this.abrirTelaSla(automatico, fecharTelaOrdemServico)) {
-    //   return false;
-    // }
-    // if (!this.abrirTelaTestado(false, automatico, fecharTelaOrdemServico)) {
-    //   return false;
-    // }
     if (!this.abrirTelaRetornoProgramado(automatico, fecharTelaOrdemServico)) {
       return false;
     }
@@ -2337,10 +2328,6 @@ export class OrdemServicoComponent {
     if (!this.abrirTelaInformacoesTrac(automatico, eventoF3, imprimirEmSeguida)) {
       return false;
     }
-    // if (!this.abrirTelaReabrirRetorno()) {
-    //   return false;
-    // }
-
     return true;
   }
 
@@ -2566,7 +2553,6 @@ export class OrdemServicoComponent {
 
       if (this.alterouSLA && this.slaValido(automatico)) {
         this.ordemServico.sla = this.formularioOs.controls['txtPrioridadeSLA'].value.toString();
-        // this.buscarTipoPrazoPrevisao();
         this.alterouSLA = false;
       }
 
@@ -2985,7 +2971,6 @@ export class OrdemServicoComponent {
   }
 
   async abrirTelaAlterarOrdemDeServico(id: number = 0, apenasVisualizar: boolean = false, origem = null) {
-    // this.origem = origem
     this.abrirOrdemServico();
     if (id != 0) {
       await this.alterarRegistro(id.toString());
@@ -3002,8 +2987,6 @@ export class OrdemServicoComponent {
   }
 
   private async fecharTela(verifica: boolean) {
-    // clearTimeout(idTimeout);
-
     if (this.ordemServico.ultimoHistorico != null) {
       if (this.ordemServico.ultimoHistorico.tipoAtendimento == TipoAtendimento.VALOR_RETORNO && this.ultimaSolicitacaoTicketHistorico) {
         this.ordemServico.ultimoHistorico.solicitaLigacao = this.ultimaSolicitacaoTicketHistorico;
@@ -3019,13 +3002,6 @@ export class OrdemServicoComponent {
     if (this.alterarOS && verifica) {
       this.abrirTelaAlterarOrdemDeServico();
     }
-
-    // if(telaCadastroListagemOrdemServicoTestado.isPopUp){
-    //   telaCadastroListagemOrdemServicoTestado.close();
-    // }
-    // if(telaCadastroDetalheAtendimento.isPopUp){
-    //   telaCadastroDetalheAtendimento.close();
-    // }
   }
 
   abrirOSRetorno() {
