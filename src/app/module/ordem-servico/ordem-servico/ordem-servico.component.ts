@@ -1831,9 +1831,6 @@ export class OrdemServicoComponent {
     if (!this.validarSla(automatico, fecharTelaOrdemServico)) {
       return false;
     }
-    if (!this.validarTecnicoGravacaoAutomatica(automatico)) {
-      return false;
-    }
     if (!this.validarOrdemServicoTestada(automatico, fecharTelaOrdemServico)) {
       return false;
     }
@@ -2319,12 +2316,6 @@ export class OrdemServicoComponent {
     if (!this.abrirTelaMotivoOSNaoAceita(automatico, fecharTelaOrdemServico)) {
       return false;
     }
-    // if (!this.abrirTelaSla(automatico, fecharTelaOrdemServico)) {
-    //   return false;
-    // }
-    // if (!this.abrirTelaTestado(false, automatico, fecharTelaOrdemServico)) {
-    //   return false;
-    // }
     if (!this.abrirTelaRetornoProgramado(automatico, fecharTelaOrdemServico)) {
       return false;
     }
@@ -2337,10 +2328,6 @@ export class OrdemServicoComponent {
     if (!this.abrirTelaInformacoesTrac(automatico, eventoF3, imprimirEmSeguida)) {
       return false;
     }
-    // if (!this.abrirTelaReabrirRetorno()) {
-    //   return false;
-    // }
-
     return true;
   }
 
@@ -2459,6 +2446,14 @@ export class OrdemServicoComponent {
 
   //--------
 
+  private formatarTexto70caracteres(texto: string){
+    let descricaoFormatada = '';
+    for (let i = 0; i < texto.length; i += 70) {
+      descricaoFormatada += texto.slice(i, i + 70) + '\n';
+    }    
+    return descricaoFormatada.trim();
+  }
+
   async salvar(automatico: boolean = false, imprimirEmSeguida: boolean = false, eventoF3: boolean = false, logDeOndeEstaSalvando: String = "Não definido") {
     try {
       this.ordemServico.usuarioLogado = this._usuario.id;
@@ -2488,8 +2483,8 @@ export class OrdemServicoComponent {
       this.ordemServico.suptec.codord = this.ordemServico.id;
       this.ordemServico.suptec.codprodsg = Number(this.formularioProduto.controls['cmbProduto'].value);
       this.ordemServico.suptec.codcat = Number(this.formularioProduto.controls['cmbCategoria'].value);
-      this.ordemServico.suptec.codsitant = Number(this.formularioOs.controls['cmbSitAtual'].value);
-      this.ordemServico.suptec.descricaoOS = this.txtDescricaoServico.toString();
+      this.ordemServico.suptec.codsitant = Number(this.formularioOs.controls['cmbSitAtual'].value);    
+      this.ordemServico.suptec.descricaoOS = this.formatarTexto70caracteres(this.txtDescricaoServico.toString());
       this.ordemServico.suptec.observacao = this.txtObservacao.toString();
       this.ordemServico.suptec.data = this.formularioOs.controls['txtData'].value;
       this.ordemServico.suptec.hora = this.formularioOs.controls['txtHorario'].value;
@@ -2566,7 +2561,6 @@ export class OrdemServicoComponent {
 
       if (this.alterouSLA && this.slaValido(automatico)) {
         this.ordemServico.sla = this.formularioOs.controls['txtPrioridadeSLA'].value.toString();
-        // this.buscarTipoPrazoPrevisao();
         this.alterouSLA = false;
       }
 
@@ -2985,7 +2979,6 @@ export class OrdemServicoComponent {
   }
 
   async abrirTelaAlterarOrdemDeServico(id: number = 0, apenasVisualizar: boolean = false, origem = null) {
-    // this.origem = origem
     this.abrirOrdemServico();
     if (id != 0) {
       await this.alterarRegistro(id.toString());
@@ -3002,8 +2995,6 @@ export class OrdemServicoComponent {
   }
 
   private async fecharTela(verifica: boolean) {
-    // clearTimeout(idTimeout);
-
     if (this.ordemServico.ultimoHistorico != null) {
       if (this.ordemServico.ultimoHistorico.tipoAtendimento == TipoAtendimento.VALOR_RETORNO && this.ultimaSolicitacaoTicketHistorico) {
         this.ordemServico.ultimoHistorico.solicitaLigacao = this.ultimaSolicitacaoTicketHistorico;
@@ -3019,13 +3010,6 @@ export class OrdemServicoComponent {
     if (this.alterarOS && verifica) {
       this.abrirTelaAlterarOrdemDeServico();
     }
-
-    // if(telaCadastroListagemOrdemServicoTestado.isPopUp){
-    //   telaCadastroListagemOrdemServicoTestado.close();
-    // }
-    // if(telaCadastroDetalheAtendimento.isPopUp){
-    //   telaCadastroDetalheAtendimento.close();
-    // }
   }
 
   abrirOSRetorno() {
@@ -3217,7 +3201,7 @@ export class OrdemServicoComponent {
     if (this.ordemServico) {
       switch (campo) {
         case "descricao":
-          this.ordemServicoAlterada.descricaoOS = this.txtDescricaoServico.toString();
+          this.ordemServicoAlterada.descricaoOS = this.formatarTexto70caracteres(this.txtDescricaoServico.toString());
           this.focosCompo = campo;
           this.txtDescricaoHTML.nativeElement.style.borderColor = "black";
           break;
