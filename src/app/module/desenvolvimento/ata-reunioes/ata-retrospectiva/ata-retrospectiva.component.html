@@ -206,10 +206,10 @@
                 <tbody>
                   <tr *ngFor="let row of _acaoCorretiva">
                     <td><input type="date" class="form-control form-control-sm condensed" value="{{row.dataAcaoCorretiva}}" disabled></td>
-                    <td><input type="text" #event class="form-control form-control-sm condensed" value="{{row.fonte}}" (keyup)="salvaNoArray(row, 'fonte', event.value)"></td>
-                    <td><input type="text" #event class="form-control form-control-sm condensed" value="{{row.acao}}" (keyup)="salvaNoArray(row, 'acao', event.value)"></td>
-                    <td><input type="text" #event class="form-control form-control-sm condensed" value="{{row.ocorrencia}}" (keyup)="salvaNoArray(row, 'ocorrencia', event.value)"></td>
-                    <td><select name="" #event class="form-control form-control-sm condensed" [(ngModel)]="row.status" (change)="salvaNoArray(row, 'status', event.value)" [disabled]="!row.disable">
+                    <td><input type="text" #eventFont class="form-control form-control-sm condensed" value="{{row.fonte}}" (keyup)="salvaNoArray(row, 'fonte', eventFont.value)"></td>
+                    <td><input type="text" #eventAcao class="form-control form-control-sm condensed" value="{{row.acao}}" (keyup)="salvaNoArray(row, 'acao', eventAcao.value)"></td>
+                    <td><input type="text" #eventOcorrencia class="form-control form-control-sm condensed" value="{{row.ocorrencia}}" (keyup)="salvaNoArray(row, 'ocorrencia', eventOcorrencia.value)"></td>
+                    <td><select name="" #eventStatus class="form-control form-control-sm condensed" [(ngModel)]="row.status" (change)="salvaNoArray(row, 'status', eventStatus.value)" [disabled]="!row.disable">
                       <option *ngFor="let status of statusOption" [ngValue]="status.value"
                         [selected]="row.status == status.value">
                         {{status.value}}
@@ -266,11 +266,11 @@
             </div>
           </div>
           <div class="tab-pane fade" id="melhorar" role="tabpanel" aria-labelledby="melhorar">
-            <div style="height: calc(90vh - 480px); overflow: auto;">
+            <div style="height: calc(90vh - 420px); overflow: hidden;">
               <label for="" style="margin: 10px;width: 100%; text-align: center;">O Que Foi Bom e o Que Pode
                 Melhorar:</label>
               <textarea name="txtOQueFoiBom" [(ngModel)]="txtOQueFoiBom" id="txtOQueFoiBom"
-                style="width: 100%; height: calc(90vh - 480px); resize: none"></textarea>
+                style="width: 100%; height: calc(90vh - 500px); resize: none;"></textarea>
             </div>
           </div>
           <div class="tab-pane fade col row" id="anexo" role="tabpanel" aria-labelledby="anexo">

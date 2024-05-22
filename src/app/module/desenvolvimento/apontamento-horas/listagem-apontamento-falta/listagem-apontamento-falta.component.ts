@@ -78,7 +78,7 @@ export class ListagemApontamentoFaltaComponent{
   dtDataDe_change(data: string){
     if( this.dataDe != "" ) {
       if( this.dataAte != "" ) {
-        if( DateField.dateFormat("yyyymmdd", this.dataAte) <  DateField.dateFormat("yyyymmdd", this.dataDe)) {
+        if( DateField.dateFormat("yyyy-mm-dd", this.dataAte) <  DateField.dateFormat("yyyy-mm-dd", this.dataDe)) {
           if(data == "de"){
             this._notificationService.warning(NotificationConst.TITLE_WARNING, "Data De deve ser inferior a data Até")
             this.dataDe = "";

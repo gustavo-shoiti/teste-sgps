@@ -78,7 +78,7 @@
       <input type="date" class="form-control form-control-sm condensed col" [(ngModel)]="dtDataAte">
     </div>
     <div class="mt-4 d-flex align-items-center justify-content-center form-check">
-      <input class="form-check-input" style="border: 1px solid black;" type="checkbox" [(ngModel)]="visualizaOSAcimaTempo">
+      <input class="form-check-input" style="border: 1px solid black;" type="checkbox" (change)="changeCheck($event)">
       <label class="form-check-label" style="margin-left: 8px;">
         Mostrar O.S acima do Tempo Previsto
       </label>
@@ -96,7 +96,7 @@
         </button>
       </div>
       <div class="col">
-        <button class="btn btn-success btn-sm condensed" type="button" (click)="this.gerarRelatorio('xlm')"
+        <button class="btn btn-success btn-sm condensed" type="button" (click)="this.gerarRelatorio('xls')"
           title="Gerar Relatório XLS">
           <span>
             <i class="icofont icofont-file-excel"></i>

@@ -92,7 +92,7 @@
           <button class="nav-link col-auto" data-bs-toggle="tab" data-bs-target="#tabSelecao" type="button" role="tab"
             aria-controls="tabSelecao" aria-selected="false" (click)="changeTabButton('tabSelecao')">Critério de Seleção</button>
           <button class="nav-link col-auto" data-bs-toggle="tab" data-bs-target="#tabSelecionado" type="button" role="tab"
-            aria-controls="tabSelecionado" aria-selected="false" (click)="changeTabButton('tabSelecionado')">Ticket Selecionados</button>
+            aria-controls="tabSelecionado" aria-selected="false" (click)="changeTabButton('tabSelecionado')">Tickets Selecionados</button>
           <button class="nav-link col-auto" data-bs-toggle="tab" data-bs-target="#tabErro" type="button" role="tab"
             aria-controls="tabErro" aria-selected="false" (click)="changeTabButton('tabErro')">Erros e Melhorias</button>
         </div>
@@ -131,7 +131,7 @@
               <input class="col-auto condensed-alinhado" type="checkbox" [checked]="marcarTodosTicketsComprometidos" (change)="marcarTodosCheckTicketsComprometidos()">
               <label class="condensed col-auto condensed-alinhado" style="margin-top: auto; margin-bottom: auto; float: left;"> Marcar
                 todos</label>
-              <input class="form-control form-control-sm condensed col" type="text" (keyup.enter)="pesquisarTicketsComprometidos()" [(ngModel)]="txtPesquisaTicketsComprometidos" >
+              <input class="form-control form-control-sm condensed col" type="text" (keyup.enter)="pesquisarTicketsComprometidos()" [(ngModel)]="txtPesquisaTicketsComprometidos" placeholder="Inserir ID">
               <button class="btnImages col-auto" style="background-color: transparent; border: none;" (click)="pesquisarTicketsComprometidos()">
                 <i class="icofont icofont-search" style="color: #7AA4B9;"></i>
                 </button>
@@ -168,7 +168,7 @@
           </div>
           <div class="tab-pane fade" id="tabSelecionado" role="tabpanel" aria-labelledby="tabSelecionado">
             <div class="row col-4">
-              <input class="col-auto condensed-alinhado" type="checkbox" [checked]="marcarTodosTicketsSelecionados" (change)="marcarTodosCheckTicketsSelecionados()">
+              <input class="col-auto condensed-alinhado" type="checkbox" [checked]="marcarTodosTicketsSelecionados" (change)="marcarTodosCheckTicketsSelecionados()" placeholder="Inserir ID">
               <label class="label-control condensed col-auto" style="margin-top: auto; margin-bottom: auto; float: left;"> Marcar
                 todos</label>
               <input class="form-control form-control-sm condensed col condensed-alinhado" type="text" (window:keyup.enter)="pesquisarTicketsSelecionados()" [(ngModel)]="txtPesquisaTicketsSelecionados" >

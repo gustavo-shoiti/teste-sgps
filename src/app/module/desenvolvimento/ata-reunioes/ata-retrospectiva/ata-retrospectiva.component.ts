@@ -931,6 +931,40 @@ export class AtaRetrospectivaComponent {
   }
 
   salvaNoArray(row: any, coluna: string, value: string) {
+    console.log(value);
+    this._acaoCorretiva.forEach(acao => {
+      if (row.idx == acao.idx) {
+        switch (coluna) {
+          case "dataAcaoCorretiva":
+            acao.dataAcaoCorretiva = value;
+            break;
+          case "fonte":
+            acao.fonte = value;
+            break;
+          case "acao":
+            acao.acao = value;
+            break;
+          case "ocorrencia":
+            acao.ocorrencia = value;
+            break;
+          case "status":
+            let valor = value.substring(3)
+            acao.status = valor;
+            break;
+          case "responsavel":
+            acao.responsavel = value;
+            break;
+          case "dataPrazo":
+            acao.dataPrazo = value;
+            break;
+          default:
+            break;
+        }
+      }
+    });
+  }
+
+  salvaNoArray2(row: any, coluna: string, value: any) {
     this._acaoCorretiva.forEach(acao => {
       if (row.idx == acao.idx) {
         switch (coluna) {
