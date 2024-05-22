@@ -2446,6 +2446,14 @@ export class OrdemServicoComponent {
 
   //--------
 
+  private formatarTexto70caracteres(texto: string){
+    let descricaoFormatada = '';
+    for (let i = 0; i < texto.length; i += 70) {
+      descricaoFormatada += texto.slice(i, i + 70) + '\n';
+    }    
+    return descricaoFormatada.trim();
+  }
+
   async salvar(automatico: boolean = false, imprimirEmSeguida: boolean = false, eventoF3: boolean = false, logDeOndeEstaSalvando: String = "Não definido") {
     try {
       this.ordemServico.usuarioLogado = this._usuario.id;
@@ -2475,8 +2483,8 @@ export class OrdemServicoComponent {
       this.ordemServico.suptec.codord = this.ordemServico.id;
       this.ordemServico.suptec.codprodsg = Number(this.formularioProduto.controls['cmbProduto'].value);
       this.ordemServico.suptec.codcat = Number(this.formularioProduto.controls['cmbCategoria'].value);
-      this.ordemServico.suptec.codsitant = Number(this.formularioOs.controls['cmbSitAtual'].value);
-      this.ordemServico.suptec.descricaoOS = this.txtDescricaoServico.toString();
+      this.ordemServico.suptec.codsitant = Number(this.formularioOs.controls['cmbSitAtual'].value);    
+      this.ordemServico.suptec.descricaoOS = this.formatarTexto70caracteres(this.txtDescricaoServico.toString());
       this.ordemServico.suptec.observacao = this.txtObservacao.toString();
       this.ordemServico.suptec.data = this.formularioOs.controls['txtData'].value;
       this.ordemServico.suptec.hora = this.formularioOs.controls['txtHorario'].value;
@@ -3193,7 +3201,7 @@ export class OrdemServicoComponent {
     if (this.ordemServico) {
       switch (campo) {
         case "descricao":
-          this.ordemServicoAlterada.descricaoOS = this.txtDescricaoServico.toString();
+          this.ordemServicoAlterada.descricaoOS = this.formatarTexto70caracteres(this.txtDescricaoServico.toString());
           this.focosCompo = campo;
           this.txtDescricaoHTML.nativeElement.style.borderColor = "black";
           break;
