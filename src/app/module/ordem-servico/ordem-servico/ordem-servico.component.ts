@@ -2496,7 +2496,7 @@ export class OrdemServicoComponent {
         this.ordemServico.suptec.outroProc = situacao.outro_proc;
       }
 
-      this.ordemServico.suptec.solucaoOS = this.txtSolucao.toString();
+      this.ordemServico.suptec.solucaoOS = this.formatarTexto70caracteres(this.txtSolucao.toString());
       if (this.reabrirOS) {
         this.ordemServico.suptec.solucaoAntigaOS = this.ordemServico.suptec.solucaoOS;
         this.ordemServico.suptec.solucao1 = "";
@@ -3210,7 +3210,7 @@ export class OrdemServicoComponent {
           this.focosCompo = campo;
           break;
         case "solucao":
-          this.ordemServicoAlterada.suptec.solucaoOS = this.txtSolucao.toString();
+          this.ordemServicoAlterada.suptec.solucaoOS = this.formatarTexto70caracteres(this.txtSolucao.toString());
           this.focosCompo = campo;
           this.txtSolucaoHTML.nativeElement.style.borderColor = "black";
           break;

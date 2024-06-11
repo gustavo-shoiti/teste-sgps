@@ -81,21 +81,21 @@
             </td>
             <td>
               <div class="left" *ngFor="let agendamento of el.agendamentosTecnico">
-                <button class="colorBlue" *ngIf="agendamento['tipoAgendamento']=='A'">
-                  <label class="formatLabel" for=""
-                    title="{{agendamento['descricaoTipoAgendamento']}} {{agendamento.horaInicio}} às {{agendamento.horaFim}}">
+                <button class="colorBlue" *ngIf="agendamento['tipoAgendamento']=='A'" (click)="visualizarRegistroAgendamentoTecnico(agendamento.fkIdTecnico)"
+                  title="{{agendamento['descricaoTipoAgendamento']}} {{agendamento.horaInicio}} às {{agendamento.horaFim}}  &#10; {{agendamento.descricao}} &#10; {{agendamento.cliente}}">
+                  <label class="formatLabel">
                     {{agendamento['descricaoTipoAgendamento']}} {{agendamento.horaInicio}} às {{agendamento.horaFim}}
                   </label>
                 </button>
-                <button class="colorYellow" *ngIf="agendamento['tipoAgendamento'] =='I'">
-                  <label class="formatLabel" for=""
-                    title="{{agendamento['descricaoTipoAgendamento']}} {{agendamento.horaInicio}} às {{agendamento.horaFim}}">
+                <button class="colorYellow" *ngIf="agendamento['tipoAgendamento'] =='I'" (click)="visualizarRegistroAgendamentoTecnico(agendamento.fkIdTecnico)"
+                  title="{{agendamento['descricaoTipoAgendamento']}} {{agendamento.horaInicio}} às {{agendamento.horaFim}}  &#10; {{agendamento.descricao}} &#10; {{agendamento.cliente}}">
+                  <label class="formatLabel">
                     {{agendamento['descricaoTipoAgendamento']}} {{agendamento.horaInicio}} às {{agendamento.horaFim}}
                   </label>
                 </button>
-                <button class="colorRed" *ngIf="agendamento['tipoAgendamento']=='E'">
-                  <label class="formatLabel" for=""
-                    title="{{agendamento['descricaoTipoAgendamento']}} {{agendamento.horaInicio}} às {{agendamento.horaFim}}">
+                <button class="colorRed" *ngIf="agendamento['tipoAgendamento']=='E'" (click)="visualizarRegistroAgendamentoTecnico(agendamento.fkIdTecnico)"
+                  title="{{agendamento['descricaoTipoAgendamento']}} {{agendamento.horaInicio}} às {{agendamento.horaFim}}  &#10; {{agendamento.descricao}} &#10; {{agendamento.cliente}}">
+                  <label class="formatLabel">
                     {{agendamento['descricaoTipoAgendamento']}} {{agendamento.horaInicio}} às {{agendamento.horaFim}}
                   </label>
                 </button>
@@ -132,8 +132,7 @@
                     *ngIf="atendimento['tipoAtendimento'] == 'whatsapp'"
                     style="background-color: transparent; border: none; color: green;"><i
                       class="icofont icofont-whatsapp"></i></button>
-                  <label class="formatLabel" for="" title="( {{atendimento.fkIdCodord}} ) {{formatarLabel(atendimento['nomeFantasia'])}} - {{calculaQtdeDiasInverso(atendimento)}} - {{calculaQtdeDias(atendimento)}}
-                    {{atendimento.descricaoOS}}">
+                  <label class="formatLabel" for="" title="( {{atendimento.fkIdCodord}} ) {{formatarLabel(atendimento['nomeFantasia'])}} - {{calculaQtdeDiasInverso(atendimento)}} - {{calculaQtdeDias(atendimento)}} &#10;&#10; {{atendimento.descricaoOS}}">
                     ( {{atendimento.fkIdCodord}} ) {{formatarLabel(atendimento['nomeFantasia'])}} -
                     {{calculaQtdeDiasInverso(atendimento)}} - {{calculaQtdeDias(atendimento)}}
                   </label>
@@ -149,3 +148,5 @@
 <app-modal-atendimento-ordem-servico #modalAtendimentoOS></app-modal-atendimento-ordem-servico>
 <app-opcoes-monitor #opcoes></app-opcoes-monitor>
 <app-tela-senha-suporte #senhaSuporte></app-tela-senha-suporte>
+<app-agendar-tecnico #agendamentoTecnico></app-agendar-tecnico>
+

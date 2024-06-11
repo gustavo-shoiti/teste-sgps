@@ -20,7 +20,6 @@ import { Filtro } from 'src/app/model/filtro/filtro';
 import { NotificationService } from 'src/app/service/shared/notification.service';
 import { NotificationConst } from 'src/app/const/notification-const';
 import { AmfUtil } from 'src/app/util/amf-util';
-import { Anexo } from 'src/app/model/web/anexo';
 
 class ImageSnippet {
   constructor(public src: string, public file: File) {}
@@ -185,6 +184,7 @@ export class SganexoComponent {
       case '.bmp':
       case '.json':
       case '.zip':
+      case '.mp4':
         break;
       default:
         this._alertService.message("Erro", "Formato não suportado");
@@ -228,22 +228,21 @@ export class SganexoComponent {
 
   // EXCLUIR
 
-  async excluirAnexo(id: any, nome: any) {
-    await this._alertService.questionYesNo("Atenção", "Deseja excluir o anexo " + nome +" ?", () => this.excluirAnexoConfirmado(id, nome), () => this)
+  async excluirAnexo(row: any) {
+    await this._alertService.questionYesNo("Atenção", "Deseja excluir o anexo " + row.nome +" ?", () => this.excluirAnexoConfirmado(row), () => this)
   }
 
-  async excluirAnexoConfirmado(id: number, nome: number) {
+  async excluirAnexoConfirmado(row: any) {
   this.setarServiceeModel();
     try {
-      if (id != 0){
-        let index = this._rows_anexo.indexOf(id);
+      if (row.id != 0){
+        let index = this._rows_anexo.indexOf(row);        
         this._rows_anexo.splice(index, 1);
-        await this.service.excluir(id);
-
-      }else{
-        let index = this._rows_anexo.indexOf(id,nome);
-        this._rows_anexo.splice(index, 1);
+        await this.service.excluir(row.id);
+        return;
       }
+      let index = this._rows_anexo.indexOf(row);
+      this._rows_anexo.splice(index, 1);
 
     } catch (error: any) {
       console.error(error);
@@ -289,17 +288,19 @@ export class SganexoComponent {
           case '.jpeg':
           case '.png':
           case '.gif':
-            this.modalVisualizarImagem.open(row, this.diretorio, this.valorFiltro, true);
+            this.modalVisualizarImagem.open(row, this.diretorio, this.valorFiltro, true, this._rows_anexo);
             break;
           case '.pdf':
           case '.txt':
           case '.prn':
           case '.bmp':
           case '.json':
+          case '.mp4':
+          case '.zip':
             if(row.id != 0){
               window.open(environment.urlAnexo + this.diretorio +  this.valorFiltro + "/" + row.nome + row.tipo, row.nome + row.tipo);
             }else{
-              this.modalVisualizarImagem.open(row, this.diretorio, this.valorFiltro, false);
+              this.modalVisualizarImagem.open(row, this.diretorio, this.valorFiltro, false, this._rows_anexo);
             }
         }
       }

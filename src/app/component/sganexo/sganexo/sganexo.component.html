@@ -14,21 +14,21 @@
         <td>{{row.nome}}</td>
         <td>{{row.tipo}}</td>
         <td class="text-md-center">
-          <button type="button" class="btnImages border-0" title="'Abrir'" (click)="buscarAnexos(row,false)" style="color: green;">
+          <button type="button" class="btnImages border-0" title="Abrir" (click)="buscarAnexos(row,false)" style="color: green;">
             <i class="icofont icofont-eye-alt"></i>
           </button>
-          <button type="button" class="btnImages border-0" title="'Baixar'" (click)="buscarAnexos(row,true)" style="color: #0d6efd;">
+          <button type="button" class="btnImages border-0" title="Baixar" (click)="buscarAnexos(row,true)" style="color: #0d6efd;">
             <i class="icofont icofont-arrow-down"></i>
           </button>
-          <button type="button" class="btnImages border-0" title="'Deletar'" (click)="excluirAnexo(row.id,row.nome)"
+          <button type="button" class="btnImages border-0" title="Deletar" (click)="excluirAnexo(row)"
             style="color: red;">
             <i class="icofont icofont-ui-delete border-0"></i>
           </button>
-          <button type="button" class="btnImages border-0" title="'Editar'" (click)="renomearAnexo(row)"
+          <button type="button" class="btnImages border-0" title="Editar" (click)="renomearAnexo(row)"
           style="color:  #0d6efd;">
             <i class="icofont icofont-ui-edit border-0"></i>
           </button>
-          <button type="button" class="btnImages border-0" title="'Abrir em Nova Aba'" (click)="abreAnexo(row)" *ngIf="row.id != 0" style="color: green;">
+          <button type="button" class="btnImages border-0" title="Abrir em Nova Aba" (click)="abreAnexo(row)" *ngIf="row.id != 0" style="color: green;">
             <i class="icofont icofont-location-arrow"></i>
           </button>
         </td>

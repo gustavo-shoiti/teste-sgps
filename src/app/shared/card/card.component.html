@@ -1,15 +1,15 @@
 <div class="centered-container">
     <div class="cardContainer" [ngClass]="dialogClass" #cardDraggable style="margin-top: 10px;" [style.zIndex]="zIndex">
         <div class="col ">
-            <div class="card" style="box-shadow: 1px 1px 20px 5px #003865" #cardHeaderElement>
-                <div class="card-header"  (dblclick)="doubleClick($event)">
+            <div class="card" style="box-shadow: 1px 1px 20px 5px #003865" >
+                <div class="card-header"  (dblclick)="doubleClick($event)" #cardHeaderElement>
                     <ng-content select=".app-card-header">
                     </ng-content>
                 </div>
                 <div class="card-body" id="body">
                     <ng-content select=".app-card-body" ></ng-content>
                 </div>
-                <div class="card-footer">
+                <div class="card-footer" #cardFooterElement>
                   <ng-content select=".app-card-footer" *ngIf="footer"></ng-content>
                 </div>
             </div>
