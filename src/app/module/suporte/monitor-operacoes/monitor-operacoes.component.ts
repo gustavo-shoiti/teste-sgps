@@ -24,6 +24,7 @@ import { OpcoesMonitorComponent } from './opcoes-monitor/opcoes-monitor.componen
 import { TicketHistorico } from 'src/app/model/web/ticket-historico';
 import { TelaSenhaSuporteComponent } from '../../ordem-servico/ordem-servico/tela-senha-suporte/tela-senha-suporte.component';
 import { map, share, Subscription, timer } from 'rxjs';
+import { AgendarTecnicoComponent } from '../agendamento/agendar-tecnico/agendar-tecnico.component';
 
 @Component({
   selector: 'app-monitor-operacoes',
@@ -36,6 +37,8 @@ export class MonitorOperacoesComponent implements OnInit {
   @ViewChild('opcoes') opcoes !: OpcoesMonitorComponent;
   @ViewChild('modalSenhaSuporte') modalSenhaSuporte!: TelaSenhaSuporteComponent;
   @ViewChild('senhaSuporte') senhaSuporte!: TelaSenhaSuporteComponent;
+  @ViewChild('agendamentoTecnico') agendamentoTecnico !: AgendarTecnicoComponent;
+
 
   usuario: Usuario;
 
@@ -458,5 +461,10 @@ export class MonitorOperacoesComponent implements OnInit {
 
   closed() {
     this.visible = false
+  }
+
+  async visualizarRegistroAgendamentoTecnico(idTecnico: number) {
+    this.agendamentoTecnico.alterarRegistro(idTecnico)
+
   }
 }

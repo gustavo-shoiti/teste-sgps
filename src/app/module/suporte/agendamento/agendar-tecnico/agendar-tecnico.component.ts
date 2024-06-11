@@ -76,7 +76,7 @@ export class AgendarTecnicoComponent {
     private _alertService: AlertService,
     private _notificationService: NotificationService,
     private _homeComponent: HomeComponent,
-    private _parametroStorageServe: ParametroStorageService) {
+    _parametroStorageServe: ParametroStorageService) {
 
     this._parametro = _parametroStorageServe.get();
     this.carregaFormulario();
@@ -495,6 +495,15 @@ export class AgendarTecnicoComponent {
     this.formulario.controls["dataFim"].setValue(dataAtualFormatada);
     this.formulario.controls["fkIdTecnico"].setValue(this._usuario.fkIdVendedor);
     this.formulario.controls["diasSemana"].setValue(true);
+  }
+
+  async alterarRegistro(idTecnico: number){
+    this._usuario = Object.assign(new Usuario(), this._usuarioStorage.get());
+    this._usuario.fkIdVendedor = idTecnico
+    this.carregaFormulario();
+    this.loadDataAtualServidor();
+    this.loadTecnicos();
+    this.visible = true;
   }
 
   onGetMessages(): any {
