@@ -35,7 +35,8 @@ export class CardComponent implements OnInit{
   setElementDraggable() {
     const draggableElement = this.cardDraggable.nativeElement;
     const cardHeaderElement = this.cardHeaderElement.nativeElement;
-
+    const cardFooterElement = this.cardFooterElement.nativeElement;
+    
     cardHeaderElement.addEventListener('mousedown', (event: any) => {
       if(event.target.localName == "div"){
         this.dragging = true;
@@ -43,7 +44,14 @@ export class CardComponent implements OnInit{
         this.initialY = event.clientY - draggableElement.offsetTop;
         this.zIndex = CardComponent.zIndexCounter ++
       }
+    });
 
+    cardFooterElement.addEventListener('mousedown', (event: any) => {
+      this.dragging = true;
+      this.initialX = event.clientX - draggableElement.offsetLeft;
+      this.initialY = event.clientY - draggableElement.offsetTop;
+      this.zIndex = CardComponent.zIndexCounter ++
+      
     });
 
     document.addEventListener('mousemove', (event: MouseEvent) => {

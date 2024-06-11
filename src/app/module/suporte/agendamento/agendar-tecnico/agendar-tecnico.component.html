@@ -1,4 +1,4 @@
-<app-card #card [hidden]="!visible" [dialogClass]="'w-75'">
+<app-card *ngIf="visible" [dialogClass]="'w-75'">
   <div class="app-card-header col row">
     <div class="col">
       <label class="col">Agendamento Técnico</label>

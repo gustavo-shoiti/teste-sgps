@@ -1,5 +1,5 @@
 import { environment } from './../../../../../../environments/environment';
-import { Component, ViewChild } from '@angular/core';
+import { Component, HostListener, Input, ViewChild } from '@angular/core';
 import { ModalBasicComponent } from 'src/app/shared/modal-basic/modal-basic.component';
 
 @Component({
@@ -11,31 +11,64 @@ export class VisualizarImagemComponent {
 
   @ViewChild('modalVisualizarImagem') modalVisualizarImagem!: ModalBasicComponent;
 
-  diretorio: string = "";
-  titulo: string = "";
+  directorys: string[] = [];
+  title: string = "";
+  indexImage: number = 0
 
-  imagem: boolean = false;
-
-  constructor() { }
+  @Input() images: string[] = [];
+  @Input() currentImageIndex = 0;
+  @Input() showViewer = false;
 
   hide() {
-    this.modalVisualizarImagem.hide();
+    this.showViewer = false;
   }
 
-  open(row: any, diretorio: string, valorFiltro: string, img: boolean) {
-    if(row.id != 0){
-        this.diretorio = environment.urlAnexo + diretorio + valorFiltro + "/" + row.nome + row.tipo;
-      this.titulo = row.nome;
-      this.modalVisualizarImagem.show();
-    }else{
-      if(img){
-        this.diretorio = 'data:image/'+ row.tipo.slice(-3) +';base64,'+ row.arquivo.arquivo;
-        this.titulo = row.nome;
-        this.modalVisualizarImagem.show();
-      }else{
-        let pdfWindow = window.open("")!;
-        pdfWindow.document.write(
-            "<iframe width='100%' height='100%' src='data:application/" + row.tipo.slice(-3) + ";base64, " + row.arquivo.arquivo + "'></iframe>")
+  show() {
+    this.showViewer = true
+  }
+
+  open(row: any, diretorio: string, valorFiltro: string, img: boolean, anexos: any[]) {
+    this.directorys = []
+    this.indexImage = 0
+    if (img) {
+      anexos.forEach(anexo => {
+        switch (anexo.tipo.toLowerCase()) {
+          case '.jpg':
+          case '.jpeg':
+          case '.png':
+          case '.gif':
+            this.directorys.push(environment.urlAnexo + diretorio + valorFiltro + "/" + anexo.nome + anexo.tipo)
+        }
+      });
+      this.indexImage = this.directorys.indexOf(environment.urlAnexo + diretorio + valorFiltro + "/" + row.nome + row.tipo)
+      this.title = row.nome
+      this.showViewer = true
+      return
+    } 
+    let pdfWindow = window.open("")!
+    pdfWindow.document.write("<iframe width='100%' height='100%' src='data:application/" + row.tipo.slice(-3) + ";base64, " + row.arquivo.arquivo + "'></iframe>")
+    
+  }
+
+  next() {
+    if (this.directorys.length > this.indexImage + 1)
+      this.indexImage++
+  }
+
+  previous() {
+    if (this.indexImage > 0)
+      this.indexImage--
+  }
+
+  @HostListener('window:keydown', ['$event'])
+  handleKeydown(event: KeyboardEvent) {
+    if (this.showViewer) {
+      if (event.key === 'ArrowLeft') {
+        this.previous();
+      } else if (event.key === 'ArrowRight') {
+        this.next();
+      } else if (event.key === 'Escape') {
+        this.hide()
       }
     }
   }

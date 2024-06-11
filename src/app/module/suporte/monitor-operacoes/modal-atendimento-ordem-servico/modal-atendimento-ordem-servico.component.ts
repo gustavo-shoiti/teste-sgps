@@ -198,17 +198,24 @@ export class ModalAtendimentoOrdemServicoComponent {
   async salvar() {
     this.loadSave = true
     let dataAtual: String;
-    dataAtual = DateField.dateToString(new Date(), "YYYYMMDD");
-    if (this.formularioAtendimento.controls['rdGroupTiposAtendimento'].value == TipoAtendimento.VALOR_RETORNOPROGRAMADO) {
+    dataAtual = DateField.dateToString(new Date(), "YYYYMMDD");    
 
+    if (this.formularioAtendimento.controls['rdGroupTiposAtendimento'].value == TipoAtendimento.VALOR_RETORNOPROGRAMADO) {
       if ((this.formularioAtendimento.controls['dtDataRetorno'].value == null || this.formularioAtendimento.controls['dtDataRetorno'].value == "")) {
         this._notificacaoService.warning(NotificationConst.TITLE_ATENCAO, "Existem campos inválidos!");
+        this.loadSave = false
         return;
       } else if ((this.formularioAtendimento.controls['txtHorarioRetorno'].value == null || this.formularioAtendimento.controls['txtHorarioRetorno'].value == "")) {
         this._notificacaoService.warning(NotificationConst.TITLE_ATENCAO, "Existem campos inválidos!");
+        this.loadSave = false
         return;
-      } else if (dataAtual >= this.formularioAtendimento.controls['dtDataRetorno'].value.toString().replace(/-/g, "")) {
+      } else if (dataAtual > this.formularioAtendimento.controls['dtDataRetorno'].value.toString().replace(/-/g, "")) {
         this._notificacaoService.warning(NotificationConst.TITLE_ATENCAO, "Data de retorno deve ser maior que a data atual");
+        this.loadSave = false
+        return;
+      }else if (this.horaFimAtualServidor >= this.formularioAtendimento.controls['txtHorarioRetorno'].value.toString()) {
+        this._notificacaoService.warning(NotificationConst.TITLE_ATENCAO, "Digite um horário de rotorno posterior ao atual");
+        this.loadSave = false
         return;
       }
     }
@@ -221,6 +228,7 @@ export class ModalAtendimentoOrdemServicoComponent {
           this._alertService.questionYesNo(NotificationConst.TITLE_ATENCAO, "O usuário " + this.formularioAtendimento.controls['cmbTecnico'].value + " está com agendamento " + result.descTipoAgendamento + ". Deseja transferir/abrir O.S ?", () => {
             this.confirmarSalvar();
           }, () => {
+            this.loadSave = false
             return;
           });
         }
@@ -229,6 +237,7 @@ export class ModalAtendimentoOrdemServicoComponent {
       }
     } catch (error: any) {
       console.error(error);
+      this.loadSave = false
       this._notificacaoService.error(NotificationConst.TITLE_DEFAULT, error);
     }
   }
@@ -245,11 +254,13 @@ export class ModalAtendimentoOrdemServicoComponent {
 
     if (!FunctionsUtil.verificarAcaoUsuarioComplemento(this.ordemServico.codigoTecnico, UsuarioAcaoConst.USUARIO_FINALIZAR_TRANSFERIR_OS, this.usuario, this.usuarioAcao)) {
       this._notificacaoService.warning(NotificationConst.TITLE_ATENCAO, "Sem permissão de Transferir O.S para usuario");
+      this.loadSave = false
       return;
     }
 
     if (this.formularioAtendimento.controls['txtOS'].value == "") {
       this._notificacaoService.warning(NotificationConst.TITLE_ATENCAO, "Código da Ordem de Serviço é campo Obrigatório.");
+      this.loadSave = false
       return;
     }
 
