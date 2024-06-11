@@ -4,7 +4,6 @@ import { Filtro } from 'src/app/model/filtro/filtro';
 import { FiltroConst } from 'src/app/const/filtro-const';
 import { OrdemServicoComponent } from '../ordem-servico/ordem-servico.component';
 import { ExportaGrid } from 'src/app/util/exporta-gid';
-import { Router } from '@angular/router';
 import { TabVenService } from 'src/app/service/sgps/tabven.service';
 import { AmfUtil } from 'src/app/util/amf-util';
 import { NotificationConst } from 'src/app/const/notification-const';
@@ -36,9 +35,7 @@ import { TicketHistoricoService } from 'src/app/service/web/ticket-historico.ser
 })
 
 export class ListagemOrdemServicoComponent {
-  // @ViewChild('ctdTabset') ctdTabset;
   @ViewChild('telaOrdemServico') telaOrdemServico!: OrdemServicoComponent;
-  // @ViewChild('alterarTicket') alterarTicket: AlterarTicketComponent;
   @ViewChild('modalFormatoArquivoOrdemServico') modalFormatoArquivoOrdemServico!: TelaFormatoArquivoOrdemServicoComponent;
   @ViewChild('modalAtendimentoOrdemServico') modalAtendimentoOrdemServico!: ModalAtendimentoOrdemServicoComponent;
 
@@ -205,7 +202,7 @@ export class ListagemOrdemServicoComponent {
     private _tabMunService: TabMunService,
     private _ordemServicoService: OrdemServicoService,
     private _usuarioFiltroService: UsuarioFiltroService,
-    private _homeComponet: HomeComponent,
+    private _homeComponent: HomeComponent,
     private _ticketHistoricoService: TicketHistoricoService) { }
 
   open() {
@@ -421,7 +418,7 @@ export class ListagemOrdemServicoComponent {
   }
 
   visualizaRegistro(row: any, visualizaRegistro: string) {
-    this._homeComponet.openOrdemServico(row.id.toString(), true, (visualizaRegistro == "S" ? true : false))
+    this._homeComponent.openOrdemServico(row.id.toString(), true, (visualizaRegistro == "S" ? true : false))
   }
 
   imprimirRegistro(row: any) {
@@ -438,7 +435,7 @@ export class ListagemOrdemServicoComponent {
   }
 
   abreTicket(row: any) {
-    this._homeComponet.openTicket(row.id.toString())
+    this._homeComponent.openTicket(row.id.toString())
   }
 
   getValorCampo(filtro: number) {
@@ -1026,5 +1023,13 @@ export class ListagemOrdemServicoComponent {
 
   closed() {
     this.visible = false;
+  }
+
+  novaOrdemServico(){
+    this._homeComponent.novaOrdemServico.open()
+  }
+
+  ordemServico(){
+    this._homeComponent.openOrdemServico()
   }
 }

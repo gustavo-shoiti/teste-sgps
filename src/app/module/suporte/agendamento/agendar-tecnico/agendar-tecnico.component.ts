@@ -35,6 +35,7 @@ export class AgendarTecnicoComponent {
   formulario!: FormGroup;
 
   private _usuario = new Usuario;
+  dataAtual = new Date;
 
   tecnicosSelectOptions = new Array();
   tecnicos = new Array();
@@ -57,10 +58,9 @@ export class AgendarTecnicoComponent {
   numeroDaProspeccao: string = "";
   numeroProspeccaoValido: string = "";
 
-  dataAtual = new Date;
   HoraAtual: string = "";
-
   lblDias: string = "";
+  titulo: string = "Agendamento Técnico"
 
   selectAtivida: AtividadeGeral = new AtividadeGeral();
 
@@ -473,6 +473,7 @@ export class AgendarTecnicoComponent {
   }
 
   tecnico_change() {
+    this.titulo = "Agendamento Técnico"
     let dataAtualFormatada = DateField.dateToString(this.dataAtual, "yyyy-mm-dd")
     this.loadAgendamentoDoDia(dataAtualFormatada);
     this.loadAtividasGeral();
@@ -595,6 +596,14 @@ export class AgendarTecnicoComponent {
     if (this.formulario.controls["dataFim"].value != "") {
       this.formulario.controls["diasSemana"].setValue(true)
     }
+  }
+
+  gdAgendamentosDia_clickHandler(row: any){
+    if(row.agendadoPor){
+      this.titulo = "Agendamento Técnico" + " - " + "Última Alteração: " + row.ultimaAlteracao + " - " + "Agendado Por: " + row.agendadoPor;
+      return
+    }
+    this.titulo = "Agendamento Técnico" + " - " + "Última Alteração: " + row.ultimaAlteracao;
   }
 }
 
