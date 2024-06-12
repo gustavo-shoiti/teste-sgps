@@ -10,7 +10,7 @@ import { TicketChangeService } from 'src/app/service/web/ticket-change.service';
 import { UsuarioService } from 'src/app/service/web/usuario.service';
 import { UsuarioStorageService } from 'src/app/storage/web/usuario-storage.service';
 import { AmfUtil } from 'src/app/util/amf-util';
-import { TableUtil } from 'src/app/util/table-util';
+
 
 export class UsuarioAta {
   nome: string;
@@ -47,7 +47,7 @@ export class ListaParcipantesAtasComponent {
   loading: boolean = false;
   visible: boolean = false;
 
-  tableConfig = TableUtil.getConfig();
+  
 
   atasOption: Option[] = [{ value: 'SP1/2', label: "Ata-SP1/SP2" },
   { value: 'RETROSPECTIVA', label: "Ata-Retrospectiva" },
@@ -83,10 +83,6 @@ export class ListaParcipantesAtasComponent {
     this.sprint = "";
     this.participantesAta = new Array();
     this.visible = false;
-  }
-
-  onGetMessages() {
-    return TableUtil.getMessagesDefault();
   }
 
   async localizarAtaProjeto() {

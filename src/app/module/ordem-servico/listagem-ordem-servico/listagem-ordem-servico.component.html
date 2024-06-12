@@ -92,6 +92,9 @@
             style="margin-right: 10px;"></span>
           <i class="icofont icofont-search" *ngIf="!this.carregando"></i> Procurar</button>
       </div>
+      <div class="col row justify-content-end">
+        <label class="col-auto condensed-alinhado">Qtde O.S listadas: {{_gdOrdemServico.length}}</label>
+      </div>
     </div>
 
     <div class="row col-12 mt-3" *ngIf="expandirConfigColuna" style="border: solid 1px; border-radius: 5px;">
@@ -115,7 +118,11 @@
           <tr>
             <td></td>
             <ng-container *ngFor="let coluna of colunas">
-              <td *ngIf="coluna.visivel" style="font-weight: bold;">{{coluna.header}}</td>
+              <td *ngIf="coluna.visivel" style="font-weight: bold;" (click)="ordenar(coluna.field)">{{coluna.header}} 
+                <i *ngIf="ascDesc && colunaSelecionada == coluna.field" class="icofont icofont-caret-up"></i>
+                <i *ngIf="!ascDesc && colunaSelecionada == coluna.field" class="icofont icofont-caret-down"></i>
+                <i *ngIf="colunaSelecionada != coluna.field" class="icofont icofont-sort"></i>
+              </td>
             </ng-container>
             <td style="font-weight: bold;">Opções</td>
           </tr>

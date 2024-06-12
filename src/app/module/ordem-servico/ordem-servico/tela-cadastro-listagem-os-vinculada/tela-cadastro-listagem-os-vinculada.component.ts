@@ -6,17 +6,16 @@ import { NotificationService } from 'src/app/service/shared/notification.service
 import { OrdemServicoService } from 'src/app/service/web/ordem-servico.service';
 import { ModalBasicComponent } from 'src/app/shared/modal-basic/modal-basic.component';
 import { AmfUtil } from 'src/app/util/amf-util';
-import { TableUtil } from 'src/app/util/table-util';
+
 
 @Component({
   selector: 'app-tela-cadastro-listagem-os-vinculada',
   templateUrl: './tela-cadastro-listagem-os-vinculada.component.html',
   styleUrls: ['./tela-cadastro-listagem-os-vinculada.component.scss']
 })
-export class TelaCadastroListagemOsVinculadaComponent implements OnInit {
+export class TelaCadastroListagemOsVinculadaComponent {
 
   @ViewChild('modal') modal!: ModalBasicComponent;
-  _tableConfig = TableUtil.getConfig();
 
   txtVinculo: string = "";
   txtNumConsulta: string = "";
@@ -39,9 +38,6 @@ export class TelaCadastroListagemOsVinculadaComponent implements OnInit {
     private _ordemServicoService: OrdemServicoService,
     private _alertService: AlertService) { }
 
-  ngOnInit() {
-  }
-
   open(callback?: any, callbackbtn?: any) {
     this.callback = callback;
     this.callbackBtn = callbackbtn;
@@ -52,10 +48,6 @@ export class TelaCadastroListagemOsVinculadaComponent implements OnInit {
 
   hide() {
     this.modal.hide();
-  }
-
-  onGetMessages() {
-    return TableUtil.getMessagesDefault();
   }
 
   private async listar() {

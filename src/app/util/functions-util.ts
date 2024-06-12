@@ -1,10 +1,7 @@
-import { tick } from '@angular/core/testing';
 import { Ticket } from 'src/app/model/trac/ticket';
 import { StringUtil } from './string-util';
 import { AlertService } from '../service/shared/alert.service';
-import { UsuarioStorageService } from '../storage/web/usuario-storage.service';
 import { UsuarioAcao } from '../model/web/usuario-acao';
-import { UsuarioAcaoStorageService } from '../storage/web/usuario-acao-storage.service';
 import { Usuario } from '../model/web/usuario';
 
 export class FunctionsUtil {
@@ -488,5 +485,38 @@ export class FunctionsUtil {
 
 
   }
-}
 
+  private static getValueByPath(obj: any, path: any) {
+    return path.split('.').reduce((acc: any, part: any) => acc && acc[part], obj);
+  }
+
+  static ordenarAsc(coluna: string, array: any[]){
+    array.sort((a, b) => {
+    let valorA = this.getValueByPath(a, coluna)
+    let valorB = this.getValueByPath(b, coluna)
+
+    if (valorA < valorB) {
+      return -1
+    }
+    if (valorA > valorB) {
+      return 1
+    }
+    return 0
+    });  
+  }
+
+  static ordenarDesc(coluna: string, array: any[]){
+    array.sort((a, b) => {
+    let valorA = this.getValueByPath(a, coluna)
+    let valorB = this.getValueByPath(b, coluna)
+
+    if (valorA < valorB) {
+      return 1
+    }
+    if (valorA > valorB) {
+      return -1
+    }
+    return 0
+    });  
+  }
+}

@@ -14,7 +14,7 @@ import { TreinamentoService } from 'src/app/service/web/treinamento.service';
 import { NotificationConst } from 'src/app/const/notification-const';
 import { AmfUtil } from 'src/app/util/amf-util';
 import { OrdemServico } from 'src/app/model/web/ordem-servico';
-import { TableUtil } from 'src/app/util/table-util';
+
 import { Usuario } from 'src/app/model/web/usuario';
 import { Cliente } from 'src/app/model/sgps/cliente';
 import { UsuarioService } from 'src/app/service/web/usuario.service';
@@ -1213,11 +1213,6 @@ export class NovoControleVisitaComponent {
     else {
       this.tipoVisita = false;
     }
-  }
-
-
-  onGetMessages(): any {
-    return TableUtil.getMessagesDefault();
   }
 
   carregarFormulario() {

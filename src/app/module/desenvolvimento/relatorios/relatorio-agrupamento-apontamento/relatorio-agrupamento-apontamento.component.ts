@@ -7,7 +7,7 @@ import { NotificationService } from 'src/app/service/shared/notification.service
 import { EquipeService } from 'src/app/service/web/equipe.service';
 import { ModalBasicComponent } from 'src/app/shared/modal-basic/modal-basic.component';
 import { AmfUtil } from 'src/app/util/amf-util';
-import { TableUtil } from 'src/app/util/table-util';
+
 import { environment } from 'src/environments/environment';
 
 @Component({
@@ -30,8 +30,6 @@ export class RelatorioAgrupamentoApontamentoComponent implements OnInit {
   anoInicio: number = 0
 
   marcarTodasEquipes: boolean = false;
-
-  _tableConfig = TableUtil.getConfig();
 
   usuario = new Usuario;
 
@@ -58,10 +56,6 @@ export class RelatorioAgrupamentoApontamentoComponent implements OnInit {
     this.anoFimSelecionado = "";
     this.marcarTodasEquipes = true;
     this.marcarCheckTodasEquipes();
-  }
-
-  onGetMessages(): any {
-    return TableUtil.getMessagesDefault();
   }
 
   marcarCheckTodasEquipes() {

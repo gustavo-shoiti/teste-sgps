@@ -27,6 +27,7 @@ import { OrdemServicoService } from 'src/app/service/web/ordem-servico.service';
 import { OrdemServico } from 'src/app/model/web/ordem-servico';
 import { HomeComponent } from 'src/app/component/home/home.component';
 import { TicketHistoricoService } from 'src/app/service/web/ticket-historico.service';
+import { FunctionsUtil } from 'src/app/util/functions-util';
 
 @Component({
   selector: 'app-listagem-ordem-servico',
@@ -168,6 +169,7 @@ export class ListagemOrdemServicoComponent {
   status: string = "";
   dtDataDe: string = "";
   dtDataAte: string = "";
+  colunaSelecionada = ""
 
   ckbConsideraDataFinal: boolean = false;
   filtroPrimeiroTecnico: Boolean = false;
@@ -187,10 +189,10 @@ export class ListagemOrdemServicoComponent {
   ordemServicoAlterarOutros: boolean = false;
   marcarTodos: boolean = false;
   salvarFiltroSelecionado: boolean = true;
+  ascDesc = false
 
   selected: any[] = [];
-
-
+  
   constructor(private _usuarioStorageService: UsuarioStorageService,
     private _tabvenService: TabVenService,
     private _notificacaoService: NotificationService,
@@ -213,6 +215,22 @@ export class ListagemOrdemServicoComponent {
     let dataInicio = new Date(new Date().setMonth(new Date().getMonth() - 6))
     this.dtDataDe = DateField.dateToString(dataInicio, "yyyy-mm-dd");
     this.selecionarFiltroPadraoDoUsuario();
+  }
+
+  ordenar(coluna: string){
+    if(!this.ascDesc && this.colunaSelecionada == coluna){
+      this.ascDesc = true
+      this.colunaSelecionada = coluna      
+      FunctionsUtil.ordenarAsc(coluna, this._gdOrdemServico)
+    }else if(this.ascDesc && this.colunaSelecionada == coluna){
+      this.ascDesc = false
+      this.colunaSelecionada = coluna      
+      FunctionsUtil.ordenarDesc(coluna, this._gdOrdemServico)
+    }else{
+      this.ascDesc = true
+      this.colunaSelecionada = coluna
+      FunctionsUtil.ordenarAsc(coluna, this._gdOrdemServico)
+    }
   }
 
   getValue(obj: any, field: string): string {

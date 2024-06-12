@@ -14,7 +14,7 @@ import { AtividadeGeral } from 'src/app/model/web/atividade-geral';
 import { Usuario } from 'src/app/model/web/usuario';
 import { NotificationService } from 'src/app/service/shared/notification.service';
 import { AmfUtil } from 'src/app/util/amf-util';
-import { TableUtil } from 'src/app/util/table-util';
+
 import { NotificationConst } from 'src/app/const/notification-const';
 import { DateField } from 'src/app/util/date-field-util';
 import { AlertConst } from 'src/app/const/alert-const';
@@ -63,8 +63,6 @@ export class AgendarTecnicoComponent {
   titulo: string = "Agendamento Técnico"
 
   selectAtivida: AtividadeGeral = new AtividadeGeral();
-
-  _tableConfig = TableUtil.getConfig();
 
   _parametro: Parametro[] = []
 
@@ -505,10 +503,6 @@ export class AgendarTecnicoComponent {
     this.loadDataAtualServidor();
     this.loadTecnicos();
     this.visible = true;
-  }
-
-  onGetMessages(): any {
-    return TableUtil.getMessagesDefault();
   }
 
   async limpar(buscarData: Boolean = true) {

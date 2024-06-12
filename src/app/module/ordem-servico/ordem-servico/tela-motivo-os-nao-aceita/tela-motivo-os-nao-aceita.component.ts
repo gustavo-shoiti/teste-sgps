@@ -12,7 +12,7 @@ import { MotivoOsNaoAceitaService } from 'src/app/service/web/motivo-os-nao-acei
 import { ModalBasicComponent } from 'src/app/shared/modal-basic/modal-basic.component';
 import { UsuarioStorageService } from 'src/app/storage/web/usuario-storage.service';
 import { AmfUtil } from 'src/app/util/amf-util';
-import { TableUtil } from 'src/app/util/table-util';
+
 import { OrdemServicoComponent } from '../ordem-servico.component';
 
 @Component({
@@ -24,7 +24,7 @@ export class TelaMotivoOsNaoAceitaComponent {
   @ViewChild('modal') modal!: ModalBasicComponent;
 
   _row = [];
-  _tableConfig = TableUtil.getConfig();
+  
   _gdMotivos = new Array();
   _motivosSemAlteracao = new Array();
   _motivosOS = new Array();

@@ -8,7 +8,7 @@ import { NotificationService } from 'src/app/service/shared/notification.service
 import { TicketHistoricoService } from 'src/app/service/web/ticket-historico.service';
 import { ModalBasicComponent } from 'src/app/shared/modal-basic/modal-basic.component';
 import { AmfUtil } from 'src/app/util/amf-util';
-import { TableUtil } from 'src/app/util/table-util';
+
 
 @Component({
   selector: 'app-tela-listagem-atendimento-historico-pesquisa',
@@ -27,8 +27,6 @@ export class TelaListagemAtendimentoHistoricoPesquisaComponent implements OnInit
   cmbFiltros: string = "";
 
   ticketHistorico: TicketHistorico = new TicketHistorico();
-
-  _tableConfig = TableUtil.getConfig();
 
   editarAtendimento = false;
 

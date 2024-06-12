@@ -19,7 +19,7 @@ import { DateField } from 'src/app/util/date-field-util';
 import { Filtro } from 'src/app/model/filtro/filtro';
 import { Option } from 'src/app/model/shared/option';
 import { Usuario } from 'src/app/model/web/usuario';
-import { TableUtil } from 'src/app/util/table-util';
+
 import { Equipe } from 'src/app/model/web/equipe';
 import { AmfUtil } from 'src/app/util/amf-util';
 import { AtaAcaoCorretivaService } from 'src/app/service/web/ata-acao-corretiva.service';
@@ -110,8 +110,6 @@ export class AtaRetrospectivaComponent {
     { value: "Finalizada" }
   ];
 
-  _tableConfig = TableUtil.getConfig();
-
   constructor(private _ataAcaoCorretivaService: AtaAcaoCorretivaService,
     private _ataAnaliseRiscoService: AtaAnaliseRiscoService,
     private _notificationService: NotificationService,
@@ -170,10 +168,6 @@ export class AtaRetrospectivaComponent {
     this.habilitarSalvar = false;
     this.telaPreview = false;
     this.vbAbas = true;
-  }
-
-  onGetMessages(): any {
-    return TableUtil.getMessagesDefault();
   }
 
   async loadEquipes() {

@@ -9,7 +9,7 @@ import { PesquisaChecklistValidacaoVendaAnexoService } from './../../../service/
 import { AlertService } from './../../../service/shared/alert.service';
 import { environment } from './../../../../environments/environment';
 import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
-import { TableUtil } from 'src/app/util/table-util';
+
 import { VisualizarImagemComponent } from './modal/visualizar-imagem/visualizar-imagem.component';
 import { RenomearAnexoComponent } from './modal/renomear-anexo/renomear-anexo.component';
 import { OrdemServicoAnexoService } from 'src/app/service/web/ordem-servico-anexo.service';
@@ -36,8 +36,6 @@ export class SganexoComponent {
   @ViewChild('modalRenomearAnexo') modalRenomearAnexo!: RenomearAnexoComponent;
 
   base64: string = "";
-
-  _tableConfig = TableUtil.getConfig();
 
   @Input() serviceEntidade: ServiceConst = new ServiceConst;
 
@@ -88,10 +86,6 @@ export class SganexoComponent {
 
   open(valor: any) {
     this.valorFiltro = valor;
-  }
-
-  onGetMessages(): any {
-    return TableUtil.getMessagesDefault();
   }
 
   setarServiceeModel() {

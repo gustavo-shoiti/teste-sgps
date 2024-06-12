@@ -19,7 +19,7 @@ import { UsuarioStorageService } from 'src/app/storage/web/usuario-storage.servi
 import { AmfUtil } from 'src/app/util/amf-util';
 import { DateField } from 'src/app/util/date-field-util';
 import { FunctionsUtil } from 'src/app/util/functions-util';
-import { TableUtil } from 'src/app/util/table-util';
+
 import { NotificationConst } from 'src/app/const/notification-const';
 import { UsuarioAcao } from 'src/app/model/web/usuario-acao';
 import { UsuarioAcaoStorageService } from 'src/app/storage/web/usuario-acao-storage.service';
@@ -77,8 +77,6 @@ export class ApontamentoHorasComponent {
   _usuario: Usuario = new Usuario;
   usuarioSelecionado: Usuario = new Usuario
   _usuarioAcao = new Array<UsuarioAcao>();
-
-  _tableConfig = TableUtil.getConfig();
 
   apontamentoDesenvolvimentoAlterarOutros: boolean = false;
   apontamentoDesenvolvimentoExcluirOutros: boolean = false;

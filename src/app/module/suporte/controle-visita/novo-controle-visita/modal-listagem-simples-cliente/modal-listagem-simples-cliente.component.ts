@@ -4,7 +4,7 @@ import { NotificationConst } from 'src/app/const/notification-const';
 import { Filtro } from 'src/app/model/filtro/filtro';
 import { ClienteService } from 'src/app/service/web/cliente.service';
 import { AmfUtil } from 'src/app/util/amf-util';
-import { TableUtil } from 'src/app/util/table-util';
+
 import { ModalBasicComponent } from 'src/app/shared/modal-basic/modal-basic.component';
 import { NotificationService } from 'src/app/service/shared/notification.service';
 
@@ -81,11 +81,11 @@ import { NotificationService } from 'src/app/service/shared/notification.service
   `,
   styleUrls: ['./modal-listagem-simples-cliente.component.scss']
 })
-export class ModalListagemSimplesClienteComponent implements OnInit {
+export class ModalListagemSimplesClienteComponent {
 
   @Output() selected: EventEmitter<any> = new EventEmitter();
   @ViewChild('modal') modal!: ModalBasicComponent;
-  tableConfig = TableUtil.getConfig();
+  
   loading: boolean = false;
   rows: any[] = [];
   selectedRow: any;
@@ -127,9 +127,6 @@ export class ModalListagemSimplesClienteComponent implements OnInit {
     private _notificationService: NotificationService
   ) { }
 
-  ngOnInit() {
-  }
-
   open() { // cpfcnpj: string
     this.rows = [];
     this.modal.show();
@@ -139,10 +136,6 @@ export class ModalListagemSimplesClienteComponent implements OnInit {
 
   close() {
     this.modal.hide();
-  }
-
-  onGetMessages(): any {
-    return TableUtil.getMessagesDefault();
   }
 
   getVisibleColumns() {
