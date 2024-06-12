@@ -80,26 +80,32 @@
         <div class="row mt-1">
           <div class="col-md-3">
             <label class="">Produto:</label>
-            <ng-select id="cmbProduto" class="form-control-sm condensed-select" formControlName="cmbProduto"
-              [items]="_cmbProduto" bindLabel="label" bindValue="value" (ngModelChange)="cmbProduto_change()">
+            <ng-select #cmbProduto id="cmbProduto" class="form-control-sm condensed-select" formControlName="cmbProduto"
+              [items]="_cmbProduto" bindLabel="label" bindValue="value" (ngModelChange)="cmbProduto_change()" 
+              (keyup.enter)="enterNext('cmbProduto')">
             </ng-select>
 
           </div>
           <div class="col-md-3">
             <label class="">Módulos:</label>
-            <ng-select id="cmbModulos" class="form-control-sm condensed-select" formControlName="cmbModulos"
-              [items]="_cmbModulos" bindLabel="label" bindValue="value"></ng-select>
+            <ng-select #cmbModulos id="cmbModulos" class="form-control-sm condensed-select" formControlName="cmbModulos"
+              [items]="_cmbModulos" bindLabel="label" bindValue="value"
+              (keyup.enter)="enterNext('cmbModulos')">
+            </ng-select>
           </div>
           <div class="col-md-3">
             <label class="">Categoria:</label>
-            <ng-select id="cmbCategoria" class="form-control-sm condensed-select" formControlName="cmbCategoria"
+            <ng-select #cmbCategoria id="cmbCategoria" class="form-control-sm condensed-select" formControlName="cmbCategoria"
               [items]="_cmbCategoria" bindLabel="label" bindValue="value"
-              (ngModelChange)="[localizarSLACategoria(),mostrarIconeMotivoResultadoAlteracaoOS()]"></ng-select>
+              (ngModelChange)="[localizarSLACategoria(),mostrarIconeMotivoResultadoAlteracaoOS()]" 
+              (keyup.enter)="enterNext('cmbCategoria')">
+            </ng-select>
           </div>
           <div class="col-md-3 ">
             <label class="">Técnico:</label>
-            <ng-select id="cmbTecnicos" class="form-control-sm condensed-select" formControlName="cmbTecnicos"
-              [items]="_cmbTecnicos" bindLabel="label" bindValue="value" (ngModelChange)="cmbTecnico_change()">
+            <ng-select #cmbTecnicos id="cmbTecnicos" class="form-control-sm condensed-select" formControlName="cmbTecnicos"
+              [items]="_cmbTecnicos" bindLabel="label" bindValue="value" (ngModelChange)="cmbTecnico_change()"
+              (keyup.enter)="enterNext('cmbTecnicos')">
             </ng-select>
           </div>
 
@@ -109,8 +115,9 @@
         <div class="row mt-1">
           <div class="col-md-3">
             <label class="">Situação:</label>
-            <ng-select id="cmbSitAtual" class="form-control-sm condensed-select" formControlName="cmbSitAtual"
-              [items]="_cmbSitAtual" bindLabel="label" bindValue="value" (ngModelChange)="cmbSitAtual_change()">
+            <ng-select #cmbSitAtual id="cmbSitAtual" class="form-control-sm condensed-select" formControlName="cmbSitAtual"
+              [items]="_cmbSitAtual" bindLabel="label" bindValue="value" (ngModelChange)="cmbSitAtual_change()"
+              (keyup.enter)="enterNext('cmbSitAtual')">
             </ng-select>
           </div>
           <div class="col-md-2">
@@ -118,7 +125,7 @@
               <label class="col-md-12">Prioridade:</label>
             </div>
             <div class="row">
-              <button class="btn btn-primary btn-block condensed-alinhado col" [disabled]="btnAlterarPrioridadeDisabled"
+              <button #btnSLA type="button" class="btn btn-primary btn-block condensed-alinhado col" [disabled]="btnAlterarPrioridadeDisabled"
                 (click)="abrirTelaSlaOS(false,false)">SLA</button>
               <input readonly id="txtPrioridadeSLA" type="text"
                 class="form-control form-control-sm condensed-alinhado col" formControlName="txtPrioridadeSLA" />

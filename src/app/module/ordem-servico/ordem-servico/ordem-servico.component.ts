@@ -1,4 +1,4 @@
-import { Component, ElementRef, EventEmitter, Input, Output, ViewChild } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, Output, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { AngularEditorConfig } from '@kolkov/angular-editor';
 import { HomeComponent } from 'src/app/component/home/home.component';
@@ -75,6 +75,7 @@ import { TelaSLAComponent } from './tela-sla/tela-sla.component';
 import { timeout } from 'rxjs';
 import { CardComponent } from 'src/app/shared/card/card.component';
 import { ModalListagemClientePesquisaComponent } from 'src/app/component/modal-listagem-cliente-pesquisa/modal-listagem-cliente-pesquisa.component';
+import { NgSelectComponent } from '@ng-select/ng-select';
 
 
 export class TipoDeAtendimento {
@@ -122,6 +123,12 @@ export class OrdemServicoComponent {
 
   @ViewChild("tabDescricao") tabDescricao!: ElementRef;
   @ViewChild("cvCadastroCliente") cvCadastroCliente!: ElementRef;
+  @ViewChild('cmbProduto') cmbProduto!: NgSelectComponent;
+  @ViewChild('cmbModulos') cmbModulos!: NgSelectComponent;
+  @ViewChild('cmbCategoria') cmbCategoria!: NgSelectComponent;
+  @ViewChild('cmbTecnicos') cmbTecnicos!: NgSelectComponent;
+  @ViewChild('cmbSitAtual') cmbSitAtual!: NgSelectComponent;
+  @ViewChild('btnSLA') btnSLA!: ElementRef;
 
   @Output() close = new EventEmitter();
   @Input() abrirModal = "S";
@@ -947,8 +954,7 @@ export class OrdemServicoComponent {
           this.formularioOs.controls['cmbSitAtual'].setValue("");
           this.apenasVisualizar = false;
           this.habilitarComboBox();
-        }
-
+        }                
       } else {
         await this._alertService.message(NotificationConst.TITLE_ATENCAO, "Ordem de servico não cadastrada!");
         this.carregando = false;
@@ -3931,5 +3937,30 @@ export class OrdemServicoComponent {
     if (event.type == 'click') {
       this.gbComentariosTrac_itemClick(event.row.comentario);
     }
+  }
+
+  enterNext(id: string){
+    switch (id) {
+      case "cmbProduto":        
+        if(!this.cmbProduto.isOpen)
+          this.cmbModulos.focus()
+      break;
+      case "cmbModulos":
+        if(!this.cmbModulos.isOpen)
+          this.cmbCategoria.focus()
+      break;
+      case "cmbCategoria":
+        if(!this.cmbCategoria.isOpen)
+          this.cmbTecnicos.focus()
+      break;
+      case "cmbTecnicos":
+        if(!this.cmbTecnicos.isOpen)
+          this.cmbSitAtual.focus()
+      break;
+      case "cmbSitAtual":
+        if(!this.cmbSitAtual.isOpen)
+          this.btnSLA.nativeElement.focus()
+      break;
+    }    
   }
 }
