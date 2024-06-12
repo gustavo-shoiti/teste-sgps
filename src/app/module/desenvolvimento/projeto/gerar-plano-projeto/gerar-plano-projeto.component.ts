@@ -1,6 +1,6 @@
 import { NotificationService } from 'src/app/service/shared/notification.service';
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
-import { TableUtil } from 'src/app/util/table-util';
+
 import { EquipeService } from 'src/app/service/web/equipe.service';
 import { ProjetoService } from 'src/app/service/web/projeto.service';
 import { AgendamentoGeralDesenvolvimentoService } from 'src/app/service/web/agendamento-geral-desenvolvimento.service';
@@ -76,8 +76,6 @@ export class GerarPlanoProjetoComponent implements OnInit {
 
   tabSelecionada: string = "";
   dataAtual: string = "";
-
-  _tableConfig = TableUtil.getConfig();
 
   formulario!: FormGroup;
   formularioRevisao!: FormGroup;
@@ -155,14 +153,6 @@ export class GerarPlanoProjetoComponent implements OnInit {
     this.formularioPaginaGerada = new FormGroup({
       paginaGerada: new FormControl('')
     })
-  }
-
-  hide() {
-    // this.modalGerarPlanoProjeto.hide();
-  }
-
-  onGetMessages(): any {
-    return TableUtil.getMessagesDefault();
   }
 
   async buscarDataServidor() {

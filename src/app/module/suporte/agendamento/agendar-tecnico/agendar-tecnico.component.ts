@@ -14,7 +14,7 @@ import { AtividadeGeral } from 'src/app/model/web/atividade-geral';
 import { Usuario } from 'src/app/model/web/usuario';
 import { NotificationService } from 'src/app/service/shared/notification.service';
 import { AmfUtil } from 'src/app/util/amf-util';
-import { TableUtil } from 'src/app/util/table-util';
+
 import { NotificationConst } from 'src/app/const/notification-const';
 import { DateField } from 'src/app/util/date-field-util';
 import { AlertConst } from 'src/app/const/alert-const';
@@ -35,6 +35,7 @@ export class AgendarTecnicoComponent {
   formulario!: FormGroup;
 
   private _usuario = new Usuario;
+  dataAtual = new Date;
 
   tecnicosSelectOptions = new Array();
   tecnicos = new Array();
@@ -57,14 +58,11 @@ export class AgendarTecnicoComponent {
   numeroDaProspeccao: string = "";
   numeroProspeccaoValido: string = "";
 
-  dataAtual = new Date;
   HoraAtual: string = "";
-
   lblDias: string = "";
+  titulo: string = "Agendamento Técnico"
 
   selectAtivida: AtividadeGeral = new AtividadeGeral();
-
-  _tableConfig = TableUtil.getConfig();
 
   _parametro: Parametro[] = []
 
@@ -473,6 +471,7 @@ export class AgendarTecnicoComponent {
   }
 
   tecnico_change() {
+    this.titulo = "Agendamento Técnico"
     let dataAtualFormatada = DateField.dateToString(this.dataAtual, "yyyy-mm-dd")
     this.loadAgendamentoDoDia(dataAtualFormatada);
     this.loadAtividasGeral();
@@ -504,10 +503,6 @@ export class AgendarTecnicoComponent {
     this.loadDataAtualServidor();
     this.loadTecnicos();
     this.visible = true;
-  }
-
-  onGetMessages(): any {
-    return TableUtil.getMessagesDefault();
   }
 
   async limpar(buscarData: Boolean = true) {
@@ -595,6 +590,14 @@ export class AgendarTecnicoComponent {
     if (this.formulario.controls["dataFim"].value != "") {
       this.formulario.controls["diasSemana"].setValue(true)
     }
+  }
+
+  gdAgendamentosDia_clickHandler(row: any){
+    if(row.agendadoPor){
+      this.titulo = "Agendamento Técnico" + " - " + "Última Alteração: " + row.ultimaAlteracao + " - " + "Agendado Por: " + row.agendadoPor;
+      return
+    }
+    this.titulo = "Agendamento Técnico" + " - " + "Última Alteração: " + row.ultimaAlteracao;
   }
 }
 

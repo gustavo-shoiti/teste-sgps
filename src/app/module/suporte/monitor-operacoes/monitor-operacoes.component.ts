@@ -467,4 +467,8 @@ export class MonitorOperacoesComponent implements OnInit {
     this.agendamentoTecnico.alterarRegistro(idTecnico)
 
   }
+
+  novaOrdemServico(){
+    this._homeComponent.novaOrdemServico.open()
+  }
 }

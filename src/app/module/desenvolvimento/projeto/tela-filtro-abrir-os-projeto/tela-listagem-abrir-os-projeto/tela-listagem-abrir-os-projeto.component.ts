@@ -11,7 +11,7 @@ import { FeriadoService } from 'src/app/service/web/feriado.service';
 import { OrdemServicoService } from 'src/app/service/web/ordem-servico.service';
 import { DateField } from 'src/app/util/date-field-util';
 import { StringUtil } from 'src/app/util/string-util';
-import { TableUtil } from 'src/app/util/table-util';
+
 
 @Component({
   selector: 'app-tela-listagem-abrir-os-projeto',
@@ -33,7 +33,6 @@ export class TelaListagemAbrirOsProjetoComponent {
   loadSave: boolean = false
   visible: boolean = false;
 
-  _tableConfig = TableUtil.getConfig();
   constructor(private _feriadoService: FeriadoService,
     private _ordemServicoService: OrdemServicoService,
     private _alertService: AlertService,
@@ -151,10 +150,6 @@ export class TelaListagemAbrirOsProjetoComponent {
       this._alertService.message(`Confirmação`, `Ordens de Serviços abertas com sucesso!`);
       this.hide();
     }
-  }
-
-  onGetMessages() {
-    return TableUtil.getMessagesDefault();
   }
 
   hide() {

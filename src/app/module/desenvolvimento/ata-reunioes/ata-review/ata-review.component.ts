@@ -22,7 +22,7 @@ import { UsuarioService } from 'src/app/service/web/usuario.service';
 import { UsuarioStorageService } from 'src/app/storage/web/usuario-storage.service';
 import { AmfUtil } from 'src/app/util/amf-util';
 import { DateField } from 'src/app/util/date-field-util';
-import { TableUtil } from 'src/app/util/table-util';
+
 
 @Component({
   selector: 'app-ata-review',
@@ -108,7 +108,6 @@ export class AtaReviewComponent {
     { name: 'Descrição', prop: 'description', width: '800' },
   ];
 
-  _tableConfig = TableUtil.getConfig();
   ataPreenchida: TicketChange = new TicketChange();
   usuario: Usuario;
 
@@ -131,10 +130,6 @@ export class AtaReviewComponent {
     this.tituloJanela = this.tituloBase;
     this.loadEquipes();
     this.visible = true;
-  }
-
-  onGetMessages(): any {
-    return TableUtil.getMessagesDefault();
   }
 
   select(event: any) {

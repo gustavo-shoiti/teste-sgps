@@ -1,7 +1,11 @@
 <app-card [dialogClass]="'w-100'" *ngIf="visible" [footer]="false">
   <div class="app-card-header col row">
     <div class="col">
-      <label class="col">Listagem Ordem de Serviço </label>
+      <button class="btnImages col-auto" style="background-color: transparent; border: none; color: green;"
+      title="Nova ordem de serviço" (click)="novaOrdemServico()"><i class="icofont icofont-plus-circle"></i></button>
+      <button class="btnImages col-auto" style="background-color: transparent; border: none; color: #0d6efd; margin-right: 5px;"
+      title="Ordem de serviço" (click)="ordemServico()"><i class="icofont icofont-list"></i></button>
+      <label class="col-auto">Listagem Ordem de Serviço </label>
     </div>
     <div class="col-auto align-content-end">
       <button type="button" aria-hidden="true" class="col border-0" style="width: 20px; background-color: transparent;"
@@ -14,43 +18,42 @@
     <div class="row">
       <div class="col-md-3 row">
         <label class="col-auto condensed-alinhado">Filtrar por:</label>
-        <ng-select id="cmbFiltrarPor1" class="form-control-sm condensed-select col" [items]="_cmbFiltrarPorOption"
+        <ng-select id="cmbFiltrarPor1" class="form-control-sm condensed-ngselect col" [items]="_cmbFiltrarPorOption"
           [(ngModel)]="cmbFiltrarPor1" bindLabel="label" bindValue="value" (ngModelChange)="filtroPorFiltroChange(1)">
         </ng-select>
       </div>
       <div class="col-md-2 row">
-        <ng-select *ngIf="campoValor1 == 1" id="selectValueFiltro1" class="form-control-sm condensed-select col-md-12"
+        <ng-select *ngIf="campoValor1 == 1" id="selectValueFiltro1" class="form-control-sm condensed-ngselect col-md-12"
           [items]="selectCampoFiltro1" [(ngModel)]="selectValueFiltro1" bindLabel="label" bindValue="value">
         </ng-select>
         <input *ngIf="campoValor1 == 2" type="text" id="inputTextValueFiltro1" [(ngModel)]="inputTextValueFiltro1"
-          class="form-control-sm condensed col-md-12">
+          class="form-control-sm condensed-ngselect col-md-12">
         <input *ngIf="campoValor1 == 3" type="number" id="inputNumberValueFiltro1" [(ngModel)]="inputNumberValueFiltro1"
-          class="form-control-sm condensed col-md-12">
+          class="form-control-sm condensed-ngselect col-md-12">
         <app-select-checkbox *ngIf="campoValor1 == 4" class="col-md-12"
-          [_filtroValue]="this.selectCampoFiltro1"></app-select-checkbox>
+          [_filtroValue]="this.selectCampoFiltro1" class="condensed-ngselect"></app-select-checkbox>
       </div>
-      <div class="col-md-2 row">
-        <ng-select id="cmbStatus" class="form-control-sm condensed-select col" [items]="_cmbStatusOption"
+      <div class="col-md-2">
+        <ng-select id="cmbStatus" class="form-control-sm condensed-ngselect col" [items]="_cmbStatusOption"
           [(ngModel)]="status" placeholder="{{this.status}}" bindLabel="label" bindValue="value">
         </ng-select>
       </div>
       <div class="col-md-2 row">
         <label class="col-auto">De:</label>
-        <input type="date" class="form-control form-control-sm condensed col" [(ngModel)]="dtDataDe">
+        <input type="date" class="form-control form-control-sm condensed-ngselect col" [(ngModel)]="dtDataDe">
       </div>
-      <div class="col-md-2 row">
-        <input type="checkbox" class="form-control-sm col-auto condensed-alinhado" [(ngModel)]="ckbConsideraDataFinal">
-        <label class="col condensed-alinhado">Consi. Data Final</label>
+      <div class="col-md-2 d-flex align-items-end">
+        <input type="checkbox" class="form-control-sm col-auto condensed-ngselect" [(ngModel)]="ckbConsideraDataFinal">
+        <label class="col-auto condensed-ngselect">Consi. Data Final</label>
       </div>
-      <div class="col row">
-
-        <button class="btnImages col" style="background-color: transparent; border: none; color: green;"
+      <div class="col row justify-content-end">
+        <button class="btnImages col-auto" style="background-color: transparent; border: none; color: green;"
           (click)="exportarListagemParaXLS()"><i class="icofont icofont-file-excel"></i></button>
-        <button type="button" class="btnImages col" style="background-color: transparent; border: none;"
+        <button type="button" class="btnImages col-auto" style="background-color: transparent; border: none;"
           title="Imprimir Varias Ordens de Serviço" (click)="this.imprimeOrdensServicoSelecionadas()">
           <i class="icofont icofont-print"></i>
         </button>
-        <button class="btnImages col" style="background-color: transparent; border: none;"
+        <button class="btnImages col-auto" style="background-color: transparent; border: none;"
           (click)="imgConfiguracao_click()"><i class="icofont icofont-gears"></i></button>
       </div>
     </div>
@@ -58,30 +61,29 @@
     <div class="row">
       <div class="col-md-3 row">
         <label class="col-auto condensed-alinhado">Filtrar por:</label>
-        <ng-select id="cmbFiltrarPor2" class="form-control-sm condensed-select col" [items]="_cmbFiltrarPorOption"
+        <ng-select id="cmbFiltrarPor2" class="form-control-sm condensed-ngselect col" [items]="_cmbFiltrarPorOption"
           [(ngModel)]="cmbFiltrarPor2" (ngModelChange)="filtroPorFiltroChange(2)" bindLabel="label" bindValue="value">
         </ng-select>
       </div>
       <div class="col-md-2 row">
-        <ng-select *ngIf="campoValor2 == 1" id="selectValueFiltro2" class="form-control-sm condensed-select col-md-12"
+        <ng-select *ngIf="campoValor2 == 1" id="selectValueFiltro2" class="form-control-sm condensed-ngselect col-md-12"
           [items]="selectCampoFiltro2" [(ngModel)]="selectValueFiltro2" bindLabel="label" bindValue="value">
         </ng-select>
         <input *ngIf="campoValor2 == 2" type="text" id="inputTextValueFiltro2" [(ngModel)]="inputTextValueFiltro2"
-          class="form-control form-control-sm condensed col-md-12">
+          class="form-control form-control-sm condensed-ngselect col-md-12">
         <input *ngIf="campoValor2 == 3" type="number" id="inputNumberValueFiltro2" [(ngModel)]="inputNumberValueFiltro2"
-          class="form-control form-control-sm condensed col-md-12">
+          class="form-control form-control-sm condensed-ngselect col-md-12">
         <app-select-checkbox *ngIf="campoValor2 == 4" class="col-md-12"
-          [_filtroValue]="this.selectCampoFiltro2"></app-select-checkbox>
+          [_filtroValue]="this.selectCampoFiltro2" class="condensed-ngselect"></app-select-checkbox>
       </div>
-      <div class="col-md-2 row">
-        <label class="col-auto condensed-alinhado">Qtde OS:</label>
-        <input class="form-control form-control-sm condensed col" type="number" [(ngModel)]="nsQuantidadeListagem"
-          min='0'
+      <div class="col-md-2 d-flex align-items-end">
+        <label class="col-auto condensed">Qtde OS:</label>
+        <input class="form-control form-control-sm col condensed-ngselect" type="number" [(ngModel)]="nsQuantidadeListagem" min='0'
           [ngClass]="this.nsQuantidadeListagem <= 0 || this.nsQuantidadeListagem > 99999 || this.nsQuantidadeListagem == null ? 'is-invalid' : 'is-valid'">
       </div>
       <div class="col-md-2 row">
         <label class="col-auto condensed-alinhado">Até:</label>
-        <input type="date" class="form-control form-control-sm condensed col" [(ngModel)]="dtDataAte">
+        <input type="date" class="form-control form-control-sm condensed-ngselect col" [(ngModel)]="dtDataAte">
       </div>
       <div class="col-md-2 row">
         <button id="btnSalvar" class="btn btn-primary condensed-alinhado col-md-12" type="button" value="Salvar"
@@ -90,10 +92,13 @@
             style="margin-right: 10px;"></span>
           <i class="icofont icofont-search" *ngIf="!this.carregando"></i> Procurar</button>
       </div>
+      <div class="col row justify-content-end">
+        <label class="col-auto condensed-alinhado">Qtde O.S listadas: {{_gdOrdemServico.length}}</label>
+      </div>
     </div>
 
-    <div class="row col-12 mt-3" *ngIf="expandirConfigColuna" style="border: solid 1px ;">
-      <div *ngFor="let coluna of colunas" class="col-auto text-left mt-1">
+    <div class="row col-12 mt-3" *ngIf="expandirConfigColuna" style="border: solid 1px; border-radius: 5px;">
+      <div *ngFor="let coluna of colunas" class="col-2 text-left mt-1 ellipsisText" title="{{ coluna.header }}">
         <input type="checkbox" [checked]="coluna.visivel" (change)="setVisivel(coluna.id)" />
         <label>&nbsp;{{ coluna.header }}</label>
       </div>
@@ -108,12 +113,16 @@
     </div>
 
     <div class="col-md-12 mt-3" style="height: calc(90vh - 300px); overflow: auto;">
-      <table class="table table-hover table-ligh  ">
+      <table class="table table-hover table-striped">
         <thead>
           <tr>
             <td></td>
             <ng-container *ngFor="let coluna of colunas">
-              <td *ngIf="coluna.visivel" style="font-weight: bold;">{{coluna.header}}</td>
+              <td *ngIf="coluna.visivel" style="font-weight: bold;" (click)="ordenar(coluna.field)">{{coluna.header}} 
+                <i *ngIf="ascDesc && colunaSelecionada == coluna.field" class="icofont icofont-caret-up"></i>
+                <i *ngIf="!ascDesc && colunaSelecionada == coluna.field" class="icofont icofont-caret-down"></i>
+                <i *ngIf="colunaSelecionada != coluna.field" class="icofont icofont-sort"></i>
+              </td>
             </ng-container>
             <td style="font-weight: bold;">Opções</td>
           </tr>

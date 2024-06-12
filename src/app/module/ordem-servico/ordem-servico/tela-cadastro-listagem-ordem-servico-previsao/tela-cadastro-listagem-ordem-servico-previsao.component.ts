@@ -13,7 +13,7 @@ import { UsuarioStorageService } from 'src/app/storage/web/usuario-storage.servi
 import { AmfUtil } from 'src/app/util/amf-util';
 import { DateField } from 'src/app/util/date-field-util';
 import { PermissionUtil } from 'src/app/util/permission-util';
-import { TableUtil } from 'src/app/util/table-util';
+
 
 @Component({
   selector: 'app-tela-cadastro-listagem-ordem-servico-previsao',
@@ -23,8 +23,6 @@ import { TableUtil } from 'src/app/util/table-util';
 export class TelaCadastroListagemOrdemServicoPrevisaoComponent implements OnInit {
 
   @ViewChild('modal') modal!: ModalBasicComponent;
-
-  _tableConfig = TableUtil.getConfig();
 
   ordprev = new Ordprev();
 
@@ -240,10 +238,6 @@ export class TelaCadastroListagemOrdemServicoPrevisaoComponent implements OnInit
       this.lblAlertaDataPrevisao = "A data prevista é feriado";
     }
     this.dtPrevisao = DateField.dateToString(dataPrevisao, "yyyy-MM-dd") || '';
-  }
-
-  onGetMessages(): any {
-    return TableUtil.getMessagesDefault();
   }
 
 }

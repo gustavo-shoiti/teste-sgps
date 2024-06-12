@@ -14,7 +14,7 @@ import { DateField } from 'src/app/util/date-field-util';
 import { FiltroConst } from 'src/app/const/filtro-const';
 import { Filtro } from 'src/app/model/filtro/filtro';
 import { Option } from 'src/app/model/shared/option';
-import { TableUtil } from 'src/app/util/table-util';
+
 import { Usuario } from 'src/app/model/web/usuario';
 import { Ticket } from 'src/app/model/trac/ticket';
 import { Component } from '@angular/core';
@@ -104,8 +104,6 @@ export class AtaSp1Sp2Component {
   bntNovaMelhoria: boolean = false;
   bntNovoTreinamento: boolean = false;
   visible: boolean = false;
-
-  _tableConfig = TableUtil.getConfig();
 
   constructor(
     private _tracService: TracService,
@@ -775,10 +773,6 @@ export class AtaSp1Sp2Component {
     //realiza sort com collation numérico do array de strings
     this.idEquipes.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
     this.idEquipesString = this.idEquipes.join(",");
-  }
-
-  onGetMessages(): any {
-    return TableUtil.getMessagesDefault();
   }
 
   onClose() {

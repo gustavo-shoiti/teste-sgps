@@ -9,7 +9,7 @@ import { ProjetoService } from 'src/app/service/web/projeto.service';
 import { NotificationConst } from 'src/app/const/notification-const';
 import { UsuarioService } from 'src/app/service/web/usuario.service';
 import { NotificationService } from 'src/app/service/shared/notification.service';
-import { TableUtil } from 'src/app/util/table-util';
+
 import { Option } from 'src/app/model/shared/option';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { FiltroConst } from 'src/app/const/filtro-const';
@@ -34,7 +34,6 @@ export class AtaAlteracoesTicketComponent {
   @ViewChild('ordemServico', { static: true }) ordemServico!: OrdemServicoComponent;
 
   formulario!: FormGroup;
-  _tableConfig = TableUtil.getConfig();
 
   _equipes = new Array<Equipe>();
   _equipesSelectOptions = new Array();
@@ -731,11 +730,7 @@ export class AtaAlteracoesTicketComponent {
       impacto: new FormControl(''),
     });
   }
-
-  onGetMessages(): any {
-    return TableUtil.getMessagesDefault();
-  }
-
+  
   onCloseModal(){
     this.cancelar();
     this.visible = false;

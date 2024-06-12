@@ -15,7 +15,7 @@ import { UsuarioStorageService } from 'src/app/storage/web/usuario-storage.servi
 import { AmfUtil } from 'src/app/util/amf-util';
 import { DateField } from 'src/app/util/date-field-util';
 import { PermissionUtil } from 'src/app/util/permission-util';
-import { TableUtil } from 'src/app/util/table-util';
+
 import { OrdemServicoComponent } from '../ordem-servico.component';
 
 @Component({
@@ -46,7 +46,7 @@ export class TelaCadastroListagemOrdemServicoTestadoComponent implements OnInit 
   idOrdemServico: string = "";
   btnMsg: string = "";
   tabSelecionada: string = "";
-  _tableConfig = TableUtil.getConfig();
+
 
   cmbVersao: string = "";
   txtTesteAutomatizado: string = "";
@@ -402,10 +402,6 @@ export class TelaCadastroListagemOrdemServicoTestadoComponent implements OnInit 
     this.cmbStatus = "";
     this.cmbVersao = "";
     this.jaFoiAberta = false;
-  }
-
-  onGetMessages(): any {
-    return TableUtil.getMessagesDefault();
   }
 
 }

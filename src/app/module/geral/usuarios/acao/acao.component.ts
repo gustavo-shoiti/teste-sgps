@@ -10,7 +10,7 @@ import { FiltroConst } from 'src/app/const/filtro-const';
 import { InstrucaoUsuarioAcaoConst } from 'src/app/const/instrucao-usuario-acao-const';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { ListarSGPSService } from 'src/app/service/sgps/listar-sgps.service';
-import { TableUtil } from 'src/app/util/table-util';
+
 import { UsuarioAcaoService } from 'src/app/service/web/usuario-acao.service';
 import { UsuarioAcao } from 'src/app/model/web/usuario-acao';
 import { PermissionUtil } from 'src/app/util/permission-util';
@@ -53,7 +53,7 @@ export class AcaoComponent {
   usuarioAcaoInserir: boolean = false;
   visible: boolean = false;
 
-  tableConfig = TableUtil.getConfig();
+  
 
   acoesUsuarioOptions = [{ value: UsuarioAcaoConst.SLA_OBRIGATORIO, label: "SLA Obrigatória" },
   { value: UsuarioAcaoConst.USUARIO_PASSAR_OS, label: "Usuário para passar O.S" },
@@ -516,10 +516,6 @@ export class AcaoComponent {
       console.error(error);
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, error.message);
     }
-  }
-
-  private  onGetMessages(): any {
-    return TableUtil.getMessagesDefault();
   }
 
 }

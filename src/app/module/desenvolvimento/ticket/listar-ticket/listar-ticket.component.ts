@@ -8,7 +8,7 @@ import { NotificationConst } from 'src/app/const/notification-const';
 import { AmfUtil } from 'src/app/util/amf-util';
 import { Filtro } from 'src/app/model/filtro/filtro';
 import { FiltroConst } from 'src/app/const/filtro-const';
-import { TableUtil } from 'src/app/util/table-util';
+
 import { ExportaGrid } from 'src/app/util/exporta-gid';
 import { PermissionUtil } from 'src/app/util/permission-util';
 import { UsuarioFiltro } from 'src/app/model/web/usuario-filtro';
@@ -23,8 +23,6 @@ import { HomeComponent } from 'src/app/component/home/home.component';
   styleUrls: ['./listar-ticket.component.scss']
 })
 export class ListarTicketComponent {
-  _tableConfig = TableUtil.getConfig();
-
   valorFiltroEquipe: string = "";
   valorFiltroMilestone: string = "";
   valorFiltroSprint: string = "";

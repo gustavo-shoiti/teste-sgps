@@ -5,7 +5,7 @@ import { NotificationService } from 'src/app/service/shared/notification.service
 import { ModalBasicComponent } from 'src/app/shared/modal-basic/modal-basic.component';
 import { AmfUtil } from 'src/app/util/amf-util';
 import { DateField } from 'src/app/util/date-field-util';
-import { TableUtil } from 'src/app/util/table-util';
+
 import { environment } from 'src/environments/environment';
 
 @Component({
@@ -25,8 +25,6 @@ export class RelatorioIndicadoresErroProdutoModuloComponent{
   dataFimSelecionado: string = "";
 
   marcarTodosProdutos: boolean = false;
-
-  _tableConfig = TableUtil.getConfig();
 
   constructor(private _notificationService: NotificationService,
               private _listarSGPSService: ListarSGPSService) { }
@@ -48,11 +46,7 @@ export class RelatorioIndicadoresErroProdutoModuloComponent{
     this.marcarTodosProdutos = true;
     this.marcarCheckTodosProdutos();
   }
-
-  onGetMessages(): any {
-    return TableUtil.getMessagesDefault();
-  }
-
+  
   marcarCheckTodosProdutos() {
     if (this.marcarTodosProdutos) {
       this.marcarTodosProdutos = false;

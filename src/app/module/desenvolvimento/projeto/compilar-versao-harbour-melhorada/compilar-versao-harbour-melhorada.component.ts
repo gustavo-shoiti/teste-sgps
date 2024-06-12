@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { TableUtil } from 'src/app/util/table-util';
+
 import { FiltroConst } from 'src/app/const/filtro-const';
 import { Filtro } from 'src/app/model/filtro/filtro';
 import { AlertService } from 'src/app/service/shared/alert.service';
@@ -24,7 +24,7 @@ export class CompilarVersaoHarbourMelhoradaComponent {
 
   rowsVersaoHarbour = new Array<any>();
 
-  tableConfig = TableUtil.getConfig();
+  
   selectAberto: boolean = false;
 
   filtros = new Array();
@@ -126,10 +126,6 @@ export class CompilarVersaoHarbourMelhoradaComponent {
         linha.rebuild = 1;
       });
     }
-  }
-
-  private onGetMessages(): any {
-    return TableUtil.getMessagesDefault();
   }
 
   private botaoMarcarTodos(marcar: boolean) {

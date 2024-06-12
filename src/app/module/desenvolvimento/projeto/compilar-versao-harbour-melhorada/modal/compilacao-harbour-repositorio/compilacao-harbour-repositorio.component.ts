@@ -4,20 +4,18 @@ import { Filtro } from 'src/app/model/filtro/filtro';
 import { AlertService } from 'src/app/service/shared/alert.service';
 import { CompilacaoHarbourService } from 'src/app/service/web/compilacao-harbour.service';
 import { ModalBasicComponent } from 'src/app/shared/modal-basic/modal-basic.component';
-import { TableUtil } from 'src/app/util/table-util';
+
 
 @Component({
   selector: 'app-compilacao-harbour-repositorio',
   templateUrl: './compilacao-harbour-repositorio.component.html',
   styleUrls: ['./compilacao-harbour-repositorio.component.scss']
 })
-export class CompilacaoHarbourRepositorioComponent implements OnInit {
+export class CompilacaoHarbourRepositorioComponent {
 
   @ViewChild('modalCompilacaoHarbourRepositorio') modalCompilacaoHarbourRepositorio!: ModalBasicComponent;
 
   _gdCompilacao = new Array();
-
-  public tableConfig = TableUtil.getConfig();
 
   marcarTodos = false;
 
@@ -31,12 +29,6 @@ export class CompilacaoHarbourRepositorioComponent implements OnInit {
   constructor(private _compilacaoHarbourService: CompilacaoHarbourService,
     private _alertService: AlertService) { }
 
-  ngOnInit() {
-  }
-
-  onGetMessages(): any {
-    return TableUtil.getMessagesDefault();
-  }
 
   marcarTodosCheck() {
     if (this.marcarTodos) {
