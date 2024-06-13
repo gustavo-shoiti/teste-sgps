@@ -15,7 +15,8 @@
       <div class="col-md-6" style="border-right: solid 1px;">
         <div class="col row">
           <label class="col-2">O.S:</label>
-          <input class="col form-control form-control-sm" formControlName="txtOS" type="number" [disabled]="true">
+          <input class="col form-control form-control-sm" #txtOSInput formControlName="txtOS" type="number" [disabled]="true" 
+          (keyup.enter)="alterarTipoAtendimento(txtOSInput.value)">
         </div>
         <div class="col">
           <label class="col-md-2">Tipo:</label>

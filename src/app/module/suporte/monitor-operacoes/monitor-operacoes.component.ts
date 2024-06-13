@@ -471,4 +471,12 @@ export class MonitorOperacoesComponent implements OnInit {
   novaOrdemServico(){
     this._homeComponent.novaOrdemServico.open()
   }
+
+  novoAgendamentoTecnico(){
+    this._homeComponent.agendamentoTecnico.open()
+  }
+
+  reabrirAgendamento(){
+    this.modalAtendimentoOS.open(()=>{})
+  }
 }

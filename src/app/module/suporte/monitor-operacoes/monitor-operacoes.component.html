@@ -4,9 +4,9 @@
       <button class="btnImages col-auto" style="background-color: transparent; border: none; color: green;"
         title="Nova ordem de serviço" (click)="novaOrdemServico()"><i class="icofont icofont-plus-circle"></i></button>
       <button class="btnImages col-auto" style="background-color: transparent; border: none;"
-        title="Novo agendamento técnico"><i class="icofont icofont-file-alt"></i></button>
+        title="Novo agendamento técnico" (click)="novoAgendamentoTecnico()"><i class="icofont icofont-file-alt"></i></button>
       <button class="btnImages col-auto" style="background-color: transparent; border: none; color: green;"
-        title="Reabrir atendimento"><i class="icofont icofont-undo"></i></button>
+        title="Reabrir atendimento" (click)="reabrirAgendamento()"><i class="icofont icofont-undo"></i></button>
       <button class="btnImages col-auto" style="background-color: transparent; border: none;"
         (click)="gerarSenhaSuporte()" title="Gerar senha de suporte"><i class="icofont icofont-key"></i></button>
       <label class="col ms-3">{{title}} - {{ rxTime }}</label>

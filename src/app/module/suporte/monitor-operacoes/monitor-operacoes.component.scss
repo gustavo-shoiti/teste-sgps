@@ -22,7 +22,8 @@ th {
 }
 
 thead tr {
-  background-color: #0e82c8;
+  background-color: #0077c2;
+  color: #fff;
 }
 
 tr {
@@ -78,8 +79,6 @@ td:first-child {
     box-shadow: 3px 3px rgba(0, 0, 0, 0.2);
     transform: translateY(-2px);
   }
-
-  ;
 
   &:active {
     box-shadow: 2px 2px rgba(0, 0, 0, 0.2);

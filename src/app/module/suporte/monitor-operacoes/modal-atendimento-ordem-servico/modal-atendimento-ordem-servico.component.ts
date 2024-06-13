@@ -113,11 +113,11 @@ export class ModalAtendimentoOrdemServicoComponent {
   }
 
 
-  async alterarTipoAtendimento(codord: number) {
+  async alterarTipoAtendimento(codord: number | string) {
     this.modalAtendimentoOS.show();
     await this.carregarFormulario();
     this.formularioAtendimento.controls['txtOS'].setValue(codord);
-    await this.localizarOrdemServico(codord);
+    await this.localizarOrdemServico(Number(codord));
   }
 
   private async localizarOrdemServico(codord: number) {
