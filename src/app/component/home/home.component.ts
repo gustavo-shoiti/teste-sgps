@@ -104,7 +104,6 @@ export class HomeComponent {
   @ViewChild('listagemTreinamento', {static: false}) listagemTreinamento!: ListagemTreinamentoComponent;
 
   public consideraMonitorOperacoes: boolean = false;
-  usuario = new Usuario;
   parametro: Parametro[] = [];
   isSuporte = false
 
@@ -127,7 +126,6 @@ export class HomeComponent {
       ordemServicoRef.instance.alterarOS = alterarOS;
       ordemServicoRef.instance.atualizaCamposTela = atualizaCamposTela;
       ordemServicoRef.instance.situacaoGeraOutroProcedimento = situacaoGeraOutroProcedimento;
-
   }
 
   openReabrirOs(){    
@@ -135,23 +133,22 @@ export class HomeComponent {
     ordemServicoRef.instance.reabrirOS = true;
     ordemServicoRef.instance.buscarOrdemServico('0')
     ordemServicoRef.instance.tituloOS = "Reabrir O.S:"
-
   }
 
   loadUsuario() {
-    this.usuario = Object.assign(new Usuario(), this._usuarioStorage.get());
-    this.isSuporte = this.usuario.departamento.nome == "Suporte" ? true: false
+    let usuario = Object.assign(new Usuario(), this._usuarioStorage.get());
+    this.isSuporte = usuario.departamento.nome == "Suporte" ? true: false
     this.parametro = this._parametroStorage.get()
-    if (this.usuario.consideraMonitorOperacoes == "S" && (this.usuario.fkIdRamal == 0 || this.usuario.fkIdRamal == null)){
+    if (usuario.consideraMonitorOperacoes == "S" && (usuario.fkIdRamal == 0 || usuario.fkIdRamal == null)){
       this.consideraMonitorOperacoes = true;
-      this.usuario.fkIdEstacao = 0;
-      this._usuarioStorage.set(this.usuario);
+      usuario.fkIdEstacao = 0;
+      this._usuarioStorage.set(usuario);
     }
 
     let parametroIdDepartamentoDesenvolvimento = this.parametro.find((parametro: any) => parametro.nomeParametro == ParametroConst.PARAMETRO_DEPARTAMENTO_DESENVOLVIMENTO) || new Parametro;
     let idDepartamentoQualidadeInovacao = this.parametro.find((parametro) => parametro.nomeParametro == ParametroConst.PARAMETRO_DEPARTAMENTO_QUALIDADE_INOVACAO) || new Parametro;
 
-    if(this.usuario.departamento.id == Number(parametroIdDepartamentoDesenvolvimento.valorParametro) || this.usuario.departamento.id == Number(idDepartamentoQualidadeInovacao.valorParametro)){
+    if(usuario.departamento.id == Number(parametroIdDepartamentoDesenvolvimento.valorParametro) || usuario.departamento.id == Number(idDepartamentoQualidadeInovacao.valorParametro)){
       this.consideraMonitorOperacoes = false;
     }else{
       this.consideraMonitorOperacoes = true;
