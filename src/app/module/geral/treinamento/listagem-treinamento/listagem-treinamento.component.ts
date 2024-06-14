@@ -166,7 +166,7 @@ export class ListagemTreinamentoComponent {
 
   async listar() {
 
-    // this.isLoading = true;
+    this.isLoading = true;
     let filtros: Filtro[] = [];
 
     if(this.filtroPor){
@@ -221,6 +221,7 @@ export class ListagemTreinamentoComponent {
       console.error(error)
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, error.message)
     }
+    this.isLoading = false
   }
 
   private async salvarFiltro(){

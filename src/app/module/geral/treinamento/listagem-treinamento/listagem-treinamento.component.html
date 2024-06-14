@@ -40,8 +40,10 @@
                     [(ngModel)]="nsQuantidadeListagem">
             </div>
             <div class="col-auto">
-                <button type="button" class="condensed btn btn-primary col" (click)="listar()">
-                    <i class="icofont icofont-search"></i><label> Pesquisar</label>
+                <button type="button" class="condensed btn btn-primary col" (click)="listar()" [disabled]="this.isLoading">
+                    <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true" *ngIf="this.isLoading"
+                    style="margin-right: 10px;"></span>
+                    <i class="icofont icofont-search" *ngIf="!this.isLoading"></i> Pesquisar
                 </button>
             </div>
             <div class="col row justify-content-end">
