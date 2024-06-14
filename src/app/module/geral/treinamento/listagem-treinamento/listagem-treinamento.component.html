@@ -1,0 +1,106 @@
+<app-card *ngIf="visible" [dialogClass]="'w-100'">
+    <div class="app-card-header col row">
+        <div class="col">
+            <button class="btnImages col-auto" style="background-color: transparent; border: none; color: green;"
+                title="Novo Treinamento" (click)="cadastrarNovoTreinamento()">
+                <i class="icofont icofont-plus-circle"></i></button> Listagem de Treinamento
+        </div>
+        <div class="col-auto align-content-end">
+            <button type="button" aria-hidden="true" class="col border-0"
+                style="width: 20px; background-color: transparent;" (click)="this.closed()">
+                <i class="icofont icofont-error"></i>
+            </button>
+        </div>
+    </div>
+    <div class="app-card-body">
+        <div class="col row">
+            <div class="col row">
+                <label class="col-auto condensed-alinhado"> Filtro por:</label>
+                <ng-select id="cmbDepartamento" class="form-control-md condensed-ngselect col" [(ngModel)]="filtroPor"
+                    (ngModelChange)="cmbFiltrarPor_changeHandler()" [items]="_opcoesFiltro" bindLabel="text"
+                    bindValue="value" [appendTo]="'div'">
+                </ng-select>
+            </div>
+            <div class="col row" *ngIf="txtProcurarPor || txtProcurarPorCnpj || cmbProcurarPor">
+                <input class="form-control condensed-ngselect col" type="text" *ngIf="txtProcurarPor" [(ngModel)]="filtroPorValores">
+                <input appCpfCnpjMask class="form-control condensed-ngselect col" type="text" *ngIf="txtProcurarPorCnpj" [(ngModel)]="filtroPorValores">
+                <ng-select id="cmbDepartamento" class="form-control-md condensed-ngselect col" [(ngModel)]="filtroPorValores"
+                    [items]="_filtrarPorValores" bindLabel="label" bindValue="value" [appendTo]="'div'" *ngIf="cmbProcurarPor">
+                </ng-select>
+            </div>
+            <div class="col-auto row">
+                <label class="col-auto condensed-alinhado">De:</label>
+                <input type="date" class="form-control form-control-md condensed col" [(ngModel)]="dtDataDe">
+                <label class="col-auto condensed-alinhado">Até:</label>
+                <input type="date" class="form-control condensed form-control-md col" [(ngModel)]="dtDataAte">
+            </div>
+            <div class="col-md-2 row">
+                <label class="col-auto condensed-alinhado">Qtde Registros:</label>
+                <input class="form-control form-control-md condensed-select col" type="number" min="0"
+                    [(ngModel)]="nsQuantidadeListagem">
+            </div>
+            <div class="col-auto">
+                <button type="button" class="condensed btn btn-primary col" (click)="listar()">
+                    <i class="icofont icofont-search"></i><label> Pesquisar</label>
+                </button>
+            </div>
+            <div class="col row justify-content-end">
+                <button class="btn btn-default btnImages condensed col-auto" type="button"
+                    title="Exportar para um arquivo Excel" (click)="exportarListagemParaXLS()" style="color: green;">
+                    <span class="text-center"><i class="icofont icofont-file-excel"></i></span>
+                </button>
+                <button class="btn btn-default btnImages condensed col-auto" type="button" (click)="showConfiguracao()"
+                    style="margin-left: 5px;">
+                    <span class="text-center"><i class="icofont icofont-settings-alt"></i></span>
+                </button>
+            </div>
+        </div>
+        <div class="col mt-3 row" *ngIf="visibleColumn" style="border: solid 1px; border-radius: 5px;">
+            <div *ngFor="let coluna of colunas" class="col-2 text-left mt-1 ellipsisText" title="{{ coluna.header }}">
+              <input type="checkbox" [checked]="coluna.visible" (change)="setVisivel(coluna.field)" />
+              <label>&nbsp;{{ coluna.header }}</label>
+            </div>
+        </div>
+        <div class="col mt-3" style="height: calc(90vh - 250px); overflow: auto;">
+            <table class="table table-hover table-ligh" *ngIf="!isLoading">
+                <thead>
+                    <tr>
+                        <ng-container *ngFor="let coluna of colunas">
+                            <td *ngIf="coluna.visible" style="font-weight: bold;"
+                                [ngStyle]="{'min-width.px': coluna.width}">{{coluna.header}}</td>
+                        </ng-container>
+                        <td style="font-weight: bold;">Opções</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let row of _gdTreinamento; let i = index">
+                        <ng-container *ngFor="let coluna of colunas">
+                            <td [hidden]="!coluna.visible" class="ellipsisText" title="{{getValue(row, coluna.field)}}">
+                                {{getValue(row, coluna.field)}}
+                            </td>
+                        </ng-container>
+                        <td class="ellipsisText">
+                            <button type="button" class="btnImages border-0 col-auto" title="Avaliação Treinamento" (click)="imprimirAvaliacao(row)">
+                                <i class="icofont icofont-printer border-0"></i>
+                            </button>
+                            <!-- <button type="button" class="btnImages border-0 col-auto">
+                                <i class="icofont icofont-copy border-0" title="copiar"></i>
+                            </button> -->
+                            <!-- <button type="button" class="btnImages border-0 col-auto" title="Avaliação Treinamento">
+                                <i class="icofont icofont-eye border-0"></i>
+                            </button> -->
+                            <!-- <button type="button" class="btnImages border-0 col-auto" title="Alterar" >
+                                <i class="icofont icofont-ui-edit border-0"></i>
+                            </button> -->
+                            <button type="button" class="btnImages border-0 col-auto" title="Excluir" (click)="excluir(row)"
+                                style="color: #ff0000">
+                                <i class="icofont icofont-trash border-0"></i>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <label *ngIf="_gdTreinamento.length <= 0">Nenhum Registro Encontrado</label>
+        </div>
+    </div>
+</app-card>

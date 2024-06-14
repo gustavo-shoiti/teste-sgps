@@ -16,7 +16,12 @@ export class TreinamentoService extends AmfAbstractService<ResponseAmf>{
     super(TreinamentoService.name, ServiceConst.TREINAMENTO,new TokenCookieService(_cookieService));
    }
 
-   listar(filtros: Filtro[]){
-    return super.invoke('listar',[filtros])
+   listar(filtros: Filtro[], qtdregistros: number = 100){
+    return super.invoke('listar',[filtros, qtdregistros])
    }
+
+   excluir(id: number) {
+    return super.invoke('excluir',[id])
+   }
+
 }
