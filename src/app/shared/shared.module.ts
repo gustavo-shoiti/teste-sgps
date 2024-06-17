@@ -135,6 +135,7 @@ import { ListagemUsuarioComponent } from '../module/geral/usuarios/listagem-usua
 import { ListagemAcessosRapidosComponent } from '../module/geral/usuarios/listagem-acessos-rapidos/listagem-acessos-rapidos.component';
 import { ListagemFecharOsProjetoComponent } from '../module/desenvolvimento/projeto/listagem-fechar-os-projeto/listagem-fechar-os-projeto.component';
 import { CadastroSolucaoTicketComponent } from '../module/desenvolvimento/projeto/listagem-fechar-od-projeto/cadastro-solucao-ticket/cadastro-solucao-ticket.component';
+import { ListagemTreinamentoComponent } from '../module/geral/treinamento/listagem-treinamento/listagem-treinamento.component';
 
 @NgModule({
   declarations: [
@@ -265,7 +266,8 @@ import { CadastroSolucaoTicketComponent } from '../module/desenvolvimento/projet
     ListagemAcessosRapidosComponent,
     ListagemUsuarioComponent,
     ListagemFecharOsProjetoComponent,
-    CadastroSolucaoTicketComponent
+    CadastroSolucaoTicketComponent,
+    ListagemTreinamentoComponent
   ],
   imports: [
     CommonModule,

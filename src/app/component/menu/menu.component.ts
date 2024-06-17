@@ -151,6 +151,15 @@ export class MenuComponent {
                 item: "inserir",
               },
             },
+            {
+              state: "listagem-treinamento",
+              name: "Listagem de Treinamento",
+              type: "link",
+              permission: {
+                rotina: "Treinamento",
+                item: "listar",
+              },
+            },
           ]
         },
         {
@@ -806,6 +815,9 @@ export class MenuComponent {
           break;
         case 'listagem-acessos-rapidos':
           this.home.listagemAcessosRapidos.open();
+          break;
+        case 'listagem-treinamento':
+          this.home.listagemTreinamento.open();
           break;
         default:
           break;
