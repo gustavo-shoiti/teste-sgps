@@ -72,10 +72,10 @@ import { TelaMotivoOsNaoAceitaComponent } from './tela-motivo-os-nao-aceita/tela
 import { TelaOrdemServicoInformacoesTracComponent } from './tela-ordem-servico-informacoes-trac/tela-ordem-servico-informacoes-trac.component';
 import { TelaSenhaSuporteComponent } from './tela-senha-suporte/tela-senha-suporte.component';
 import { TelaSLAComponent } from './tela-sla/tela-sla.component';
-import { timeout } from 'rxjs';
 import { CardComponent } from 'src/app/shared/card/card.component';
 import { ModalListagemClientePesquisaComponent } from 'src/app/component/modal-listagem-cliente-pesquisa/modal-listagem-cliente-pesquisa.component';
 import { NgSelectComponent } from '@ng-select/ng-select';
+import { SubirVersaoOsService } from '../../../service/web/subir-versao-os.service';
 
 
 export class TipoDeAtendimento {
@@ -437,7 +437,9 @@ export class OrdemServicoComponent {
     private _ordemServicoNotificacaoService: OrdemServicoNotificacaoService,
     private _agendamentoGeralSuporteService: AgendamentoGeralSuporteService,
     private _notificacaoGloboService: NotificacaoGloboService,
-    private _homeComponent: HomeComponent) {
+    private _homeComponent: HomeComponent,
+    private _subirVersaoOsService: SubirVersaoOsService,
+  ) {
     this.carregarFormulario();
     this.loadPermissao();
   }
@@ -2464,7 +2466,7 @@ export class OrdemServicoComponent {
     try {
       this.ordemServico.usuarioLogado = this._usuario.id;
       let fecharTelaOrdemServico = this.fecharTelaOrdemServicoAposSalvarTelaFilha(automatico, eventoF3);
-
+      let isSubirVersao = true;
       if (!this.validarAgregado(automatico, eventoF3, fecharTelaOrdemServico)) {
         return;
       }
@@ -2472,6 +2474,14 @@ export class OrdemServicoComponent {
       if (!this.abrirTelaAgregado(this.apenasVisualizar, automatico, fecharTelaOrdemServico, imprimirEmSeguida, eventoF3)) {
         return;
       }
+
+      await this.validacaoSubirVersao().then(res => {
+          isSubirVersao = res
+      })
+  
+      if(!isSubirVersao){
+        return
+      }      
 
       if (this.atualizarProtec(this.ordemServico)) {
         this.ordemServico.atualizaProtec = "S";
@@ -3962,5 +3972,49 @@ export class OrdemServicoComponent {
           this.btnSLA.nativeElement.focus()
       break;
     }    
+  }
+
+  private async validacaoSubirVersao(): Promise<boolean>{   
+    if(this.ordemServico.suptec.codsitant == 83 && (this.formularioOs.controls["cmbSitAtual"].value != 83 || this.formularioProduto.controls["cmbTecnicos"].value != this.ordemServico.codigoTecnico)){
+      return await this.listarVersoes();
+    }
+    return true
+  }
+
+  private async listarVersoes(): Promise<boolean>{
+    try {     
+      let res = await this._subirVersaoOsService.listar(this.ordemServico.id.toString());
+      if(AmfUtil.validarResponse(res)){
+        let versoes = Object.assign(new Array(), res.data.body);        
+        if(versoes.find((v: any) => v.status == "Autorizado" || v.status == "Negado")){          
+          return true
+        }
+      }
+      this._notificationService.warning(NotificationConst.TITLE_ATENCAO, "A situação anterior 'Subir versão' requer um status 'autorizado' ou 'negado' na tela de 'Testados' -> 'Subir Versão', para conseguir fazer a movimentação de situação ou técnico.")
+      this.abrirSubirVersao()
+      return false
+    } catch (error: any) {
+      console.error(error.message);
+      this._notificationService.error(NotificationConst.TITLE_DEFAULT, error.message);
+    }
+    return false
+  }
+
+  abrirSubirVersao(){
+    this.modalCadastroListagemOrdemServicoTestado.irParaAbaSubirVersao = this.ordemServicoTestada;
+    this.modalCadastroListagemOrdemServicoTestado.imprimirOSEmSeguida = false;
+    this.modalCadastroListagemOrdemServicoTestado.ticketPossuiRevisao = this.ticketPossuiRevisao;
+    this.modalCadastroListagemOrdemServicoTestado.fecharTelaOrdemServico = true;
+    this.modalCadastroListagemOrdemServicoTestado.ticketFoiTestado = this.ordemServicoTestada;
+    this.modalCadastroListagemOrdemServicoTestado.idOrdemServico = this.ordemServico.id.toString();
+    this.modalCadastroListagemOrdemServicoTestado.telaAnterior = this;
+
+    if (this.ordemServico.suptec.codsit != 0) {
+      this.modalCadastroListagemOrdemServicoTestado.apenasVisualizar = true;
+    }
+
+    this.modalCadastroListagemOrdemServicoTestado.listarTicketTestado();
+    this.modalCadastroListagemOrdemServicoTestado.open((testado: any) => this.tratarResultadoTeste(testado));
+    this.habilitaSalvar(true);
   }
 }

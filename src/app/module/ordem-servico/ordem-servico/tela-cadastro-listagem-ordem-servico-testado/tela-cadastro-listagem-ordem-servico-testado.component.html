@@ -13,17 +13,12 @@
   <div class="app-modal-body">
     <nav>
       <div class="nav nav-tabs" id="nav-tab" role="tablist">
-        <button class="nav-link col active" data-bs-toggle="tab"
-          data-bs-target="#cvTeste" type="button" role="tab" aria-controls="cvTeste"
-          aria-selected="false">Teste</button>
-        <button class="nav-link col" data-bs-toggle="tab"
-          data-bs-target="#cvSubirVersao" type="button" role="tab" aria-controls="cvSubirVersao"
-          aria-selected="false" [disabled]="_gdOrdemServicoTestado.length <= 0">Subir Versão</button>
+        <button (click)="mudarAba('cvTeste')" class="nav-link col active" type="button"  data-bs-toggle="tab" type="button" role="tab" #cvTeste>Teste</button>
+        <button (click)="mudarAba('cvSubirVersao')" class="nav-link col" type="button" data-bs-toggle="tab" type="button" role="tab" #cvSubirVersao [disabled]="_gdOrdemServicoTestado.length <= 0">Subir Versão</button>
       </div>
       <div class="tab-content" id="nav-tabContent">
         <!-- ------------------Aba Teste------------------- -->
-        <div class="tab-pane fade show active" id="cvTeste" role="tabpanel" aria-labelledby="cvDescricao">
-
+        <div [hidden]="!(this.abaSelecionada === ('cvTeste'))">
           <div class="col">
             <div class="row mt-3">
               <label class="col-md-2" style="text-align: center;">Tamanho:</label>
@@ -97,12 +92,12 @@
             <button class="btn btn-danger condensed-alinhado col" (click)="this.modal.hide()">
               <i class="icofont icofont-minus-circle"></i> Cancelar</button>
             <button class="btn btn-success condensed-alinhado col" (click)="perguntarAnexoTeste()">
-              <i class="icofont icofont-plus-circle"></i> Salvar</button>
+              <i class="icofont icofont-check-circled"></i> Salvar</button>
           </div>
 
         </div>
         <!-- ------------------Aba Subir Versão------------------- -->
-        <div class="tab-pane fade" id="cvSubirVersao" role="tabpanel" aria-labelledby="cvSubirVersao">
+        <div [hidden]="!(this.abaSelecionada === ('cvSubirVersao'))">
           <div class="col row mt-3">
             <div class="col-md-6" >
               <label class="col-md-12">Status:</label>
@@ -158,8 +153,11 @@
             </table>
           </div>
           <div class="col mt-3">
-            <button class="btn btn-success btn-block condensed col-12" (click)="salvarSubirVersao()">
-              <i class="icofont icofont-plus-circle"></i> Salvar</button>
+            <button class="btn btn-success btn-block condensed col-12" (click)="salvarSubirVersao()" [disabled]="salvando">
+              <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true" *ngIf="salvando"
+                style="margin-right: 10px;">
+              </span>
+              <i *ngIf="!salvando" class="icofont icofont-check-circled"> </i> Salvar</button>
           </div>
         </div>
       </div>
