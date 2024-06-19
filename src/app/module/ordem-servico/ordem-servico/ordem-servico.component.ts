@@ -2452,11 +2452,12 @@ export class OrdemServicoComponent {
 
   //--------
 
-  private formatarTexto70caracteres(texto: string){
+  private formatarTexto70caracteres(texto: string) {
+    texto = texto.replace(/\n/g, '');
     let descricaoFormatada = '';
     for (let i = 0; i < texto.length; i += 70) {
       descricaoFormatada += texto.slice(i, i + 70) + '\n';
-    }    
+    }
     return descricaoFormatada.trim();
   }
 
