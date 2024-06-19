@@ -56,6 +56,7 @@ import { AlertConst } from 'src/app/const/alert-const';
 import { TicketCustomService } from 'src/app/service/web/ticket-custom.service';
 import { UsuarioHistoricoTicket } from 'src/app/model/web/usuario-historico-ticket';
 import { TelaCadastroQuestionarioDeAlteracaoDeOutraEquipeComponent } from './tela-cadastro-questionario-de-alteracao-de-outra-equipe/tela-cadastro-questionario-de-alteracao-de-outra-equipe.component';
+import { ListagemTicketsPesquisaComponent } from './listagem-tickets-pesquisa/listagem-tickets-pesquisa.component';
 
 @Component({
   selector: 'app-alterar-ticket',
@@ -68,6 +69,7 @@ export class AlterarTicketComponent{
   @ViewChild('modalMotivoPontoAlterado') modalMotivoPontoAlterado!: ModalMotivoPontoAlteradoComponent;
   @ViewChild("txtTicketHTML") txtTicketHTML!: ElementRef<HTMLInputElement>;
   @ViewChild("modalQuestionarioAlteracaoOutraEquipe") modalQuestionarioAlteracaoOutraEquipe!: TelaCadastroQuestionarioDeAlteracaoDeOutraEquipeComponent;
+  @ViewChild("modalListagemTicketsPesquisa") modalListagemTicketsPesquisa!: ListagemTicketsPesquisaComponent;
 
   isErro: boolean = false;
   isNp: boolean = false;
@@ -133,6 +135,7 @@ export class AlterarTicketComponent{
   ticketType: number = 0;
   prazosCliente: number = 0;
   transferirTecnico: number = 0;
+  totalDePontos: number = 0;
 
   _atribuirPara: Array<Usuario> = new Array();
   _reabrirPara: Array<Usuario> = new Array();
@@ -159,6 +162,8 @@ export class AlterarTicketComponent{
   objetoAnexosReleaseNote = new Array<Anexo>();
   idsAnexos = new Array<Filtro>();
   tecnicos: Option[] = [];
+  _arrayGridTicket = new Array();
+
   ticketOrigemRetorno: string = '';
   revisaoOrigem: string = '';
   _revisaoOrigemRetorno: string = '';
@@ -173,9 +178,11 @@ export class AlterarTicketComponent{
   numeroRevisaoTicket: String = '';
   tabSelecionada: string = 'requisitos';
   prazoOS: string = "";
-  txtRequisitos: String = "";
-  txtTarefa: String = "";
+  txtRequisitos: string = "";
+  txtTarefa: string = "";
   novoTecnico: string = '';
+  hbTotalPontos: string = "";
+  lnkTotalPontos: string = "Total de Pontos: 0"
 
   dataAtual: Date = new Date();
   horaAtual: Date = new Date();
@@ -770,13 +777,13 @@ export class AlterarTicketComponent{
       ticketRequisitoImportar: new FormControl(''),
     });
 
-    this.txtRequisitos = FunctionsUtil.converterXhtmlParaRtf(this.ticket.requisito) == null ? "" : FunctionsUtil.converterXhtmlParaRtf(this.ticket.requisito);
+    this.txtRequisitos = FunctionsUtil.converterXhtmlParaRtf(this.ticket.requisito) == null ? "" : FunctionsUtil.converterXhtmlParaRtf(this.ticket.requisito).toString();
 
     this.formularioAbaTarefa = new FormGroup({
       ticketTarefaImportar: new FormControl(''),
     });
 
-    this.txtTarefa = FunctionsUtil.converterXhtmlParaRtf(this.ticket.tarefa) == null ? "" : FunctionsUtil.converterXhtmlParaRtf(this.ticket.tarefa);
+    this.txtTarefa = FunctionsUtil.converterXhtmlParaRtf(this.ticket.tarefa) == null ? "" : FunctionsUtil.converterXhtmlParaRtf(this.ticket.tarefa).toString();
 
 
     this.ticket.tipoRetrabalho == null ? this.isTipoRetrabalhoNull = true : this.isTipoRetrabalhoNull = false;
@@ -803,6 +810,8 @@ export class AlterarTicketComponent{
     this.formularioAbaDetalheTicket.controls['txtMotivoPontoAlterado'].disable();
     this.btnSalvar = false
     this.loading = false;
+    this.listaTickets();
+
   }
 
   iniciarFormulario() {
@@ -1155,8 +1164,6 @@ export class AlterarTicketComponent{
           await this._notificationService.warning("Atenção", "Campo tipo de retrabalho obrigatório quando o tipo do ticket for de erro");
           return;
         }
-
-        console.log('ticketDetalhesForm.pontosRetrabalho ', ticketDetalhesForm.pontosRetrabalho);
         
         if (!ticketDetalhesForm.pontosRetrabalho) {
           this.tabSelecionada = 'detalhes';
@@ -2079,6 +2086,43 @@ export class AlterarTicketComponent{
 
     this.homeComponent.openOrdemServico(this.codOrd, true, true);
 
+  }
+
+  private async   listaTickets(){
+    let milestone: string = this.formularioDados.controls['cmbMilestone'].value
+    let versao: string = this.formularioDados.controls['cmbVersao'].value
+    let sprint: string = this.formularioDados.controls['cmbSprint'].value
+    let filtros  = new Array()
+    this._arrayGridTicket = []
+
+    if(milestone && Number(sprint) > 0){
+      filtros.push(new Filtro( FiltroConst.TICKET_MILESTONE, milestone))
+      filtros.push(new Filtro( FiltroConst.TICKET_SPRINT, sprint))
+      filtros.push(new Filtro( FiltroConst.TICKET_TIPOIN, "^" + Ticket.TIPO_TAREFA + "$|^" + Ticket.TIPO_NP + "$" + "$|^" + Ticket.TIPO_ERRO + "$|^" + Ticket.TIPO_ERRO_PARADA + "$|^" + Ticket.TIPO_ERRO_RETORNO))
+      this.hbTotalPontos = "- Milestone: " + milestone + "\n- Versão: " + versao + "\n- Sprint: " + sprint
+    }else {
+      this.lnkTotalPontos = "Total de Pontos: 0";
+      return;
+    }
+
+    try {
+      let res = await this._ticketService.listar(filtros)
+      this.totalDePontos = 0
+      if(AmfUtil.validarResponse(res)){
+       this._arrayGridTicket = res.data.body       
+       this._arrayGridTicket.forEach(ticket => {
+          this.totalDePontos += Number(ticket.pontos)
+       });
+      }
+      this.lnkTotalPontos = "Total de Pontos: " + this.totalDePontos.toString();
+    } catch (e: any) {
+      console.error(e);
+      this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
+    }
+  }
+
+  abrirModalListagemTicketsPesqusia(){
+    this.modalListagemTicketsPesquisa.preencherGrid( this._arrayGridTicket, this.lnkTotalPontos)
   }
 
   desfazer(){

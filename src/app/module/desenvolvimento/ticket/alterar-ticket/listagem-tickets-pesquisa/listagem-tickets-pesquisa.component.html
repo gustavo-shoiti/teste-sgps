@@ -1,0 +1,63 @@
+<app-modal-basic #modalListagemTicketsPesquisa [dialogClass]="'modal-xl'">
+    <div class="app-modal-header col row">
+      <div class="col">
+        <label class="col">Listagem de Tickets</label>
+      </div>
+      <div class="col-auto align-content-end">
+        <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;" (click)="this.closed()">
+          <i class="icofont icofont-error"></i>
+        </button>
+      </div>
+    </div>
+    <div class="app-modal-body row">
+      <div class="d-flex justify-content-center" *ngIf="carregando">
+        <span class="spinner-border text-primary" role="status"></span>
+      </div>
+      <div class="col-md-7" *ngIf="!carregando" style="overflow: auto; width: 70%; height: 300px;">
+        <table class="table table-hover">
+          <thead>
+            <th scope="col">Ordem</th>
+            <th scope="col">Ticket #</th>
+            <th scope="col">Técnico</th>
+            <th scope="col">Descrição</th>
+            <th scope="col">Tipo</th>
+            <th scope="col">Pontos</th>
+            <th scope="col">S.P.2</th>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of _gdTickets" >
+              <td [ngClass]="{'color-red': row.status === 'closed'}">{{row.ordemPrioridade}}</td>
+              <td [ngClass]="{'color-red': row.status === 'closed'}">{{row.id}}</td>
+              <td [ngClass]="{'color-red': row.status === 'closed'}" class="ellipsisText">{{row.owner}}</td>
+              <td [ngClass]="{'color-red': row.status === 'closed'}" class="ellipsisText">{{row.summary}}</td>
+              <td [ngClass]="{'color-red': row.status === 'closed'}">{{row.type}}</td>
+              <td [ngClass]="{'color-red': row.status === 'closed'}">{{row.pontos ? row.pontos : 0}}</td>
+              <td [ngClass]="{'color-red': row.status === 'closed'}">{{verificarStatusSP2(row.tarefa)}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="col-md-5" *ngIf="!carregando" style="overflow: auto; width: 30%; height: 300px; border-left: 1px solid;">
+        <table class="table table-hover table-ligh">
+            <thead>
+              <th scope="col">Produto</th>
+              <th scope="col">Pontos</th>
+            </thead>
+            <tbody>
+              <tr *ngFor="let row of _gdPontosPorProduto">
+                <td class="ellipsisText">{{row.produto}}</td>
+                <td>{{row.pontos ? row.pontos : 0}}</td>
+              </tr>
+            </tbody>
+          </table>
+      </div>
+    </div>
+  
+    <div class="app-modal-footer col">
+        <div class="col-md-6 row" >
+        </div>
+        <div class="col-md-6 row" >
+        </div>
+    </div>
+  </app-modal-basic>
+  
