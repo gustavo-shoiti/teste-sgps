@@ -211,7 +211,7 @@
                 <label>Descrição dos Serviços:</label>
                 <textarea #txtDescricaoHTML [disabled]="apenasVisualizar" id="txtDescricaoServico" class="condensed"
                   style="width: 100%; height: 150px; resize: none" [(ngModel)]="txtDescricaoServico" (click)="focoCampo('descricao')"
-                  (ngModelChange)="focoCampo('descricao')"></textarea>
+                  (ngModelChange)="focoCampo('descricao')" maxlength="560"></textarea>
               </div>
               <div class="col-md-6">
                 <label>Detalhes do Atendimento:</label>
