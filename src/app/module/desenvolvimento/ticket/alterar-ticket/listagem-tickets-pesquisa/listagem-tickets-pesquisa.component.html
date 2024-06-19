@@ -14,18 +14,18 @@
         <span class="spinner-border text-primary" role="status"></span>
       </div>
       <div class="col-md-7" *ngIf="!carregando" style="overflow: auto; width: 70%; height: 300px;">
-        <table class="table table-hover">
+        <table class="table table-hover table-ligh">
           <thead>
-            <th scope="col">Ordem</th>
-            <th scope="col">Ticket #</th>
-            <th scope="col">Técnico</th>
-            <th scope="col">Descrição</th>
-            <th scope="col">Tipo</th>
-            <th scope="col">Pontos</th>
-            <th scope="col">S.P.2</th>
+            <th>Ordem</th>
+            <th>Ticket #</th>
+            <th>Técnico</th>
+            <th>Descrição</th>
+            <th>Tipo</th>
+            <th>Pontos</th>
+            <th>S.P.2</th>
           </thead>
           <tbody>
-            <tr *ngFor="let row of _gdTickets" >
+            <tr *ngFor="let row of _gdTickets" (dblclick)="buscarTicket(row)">
               <td [ngClass]="{'color-red': row.status === 'closed'}">{{row.ordemPrioridade}}</td>
               <td [ngClass]="{'color-red': row.status === 'closed'}">{{row.id}}</td>
               <td [ngClass]="{'color-red': row.status === 'closed'}" class="ellipsisText">{{row.owner}}</td>
@@ -40,8 +40,8 @@
       <div class="col-md-5" *ngIf="!carregando" style="overflow: auto; width: 30%; height: 300px; border-left: 1px solid;">
         <table class="table table-hover table-ligh">
             <thead>
-              <th scope="col">Produto</th>
-              <th scope="col">Pontos</th>
+              <th>Produto</th>
+              <th>Pontos</th>
             </thead>
             <tbody>
               <tr *ngFor="let row of _gdPontosPorProduto">
@@ -53,10 +53,12 @@
       </div>
     </div>
   
-    <div class="app-modal-footer col">
-        <div class="col-md-6 row" >
+    <div class="app-modal-footer col row">
+        <div class="col-md-8 row">
+          <label for="">Quantidade de tickets: {{_gdTickets.length}}</label>
         </div>
-        <div class="col-md-6 row" >
+        <div class="col-md-4">
+          <label class="col-auto row justify-content-end">Total de pontos: {{_gdTickets.length}}</label>
         </div>
     </div>
   </app-modal-basic>

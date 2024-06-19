@@ -1,4 +1,5 @@
 import { Component, ViewChild } from '@angular/core';
+import { HomeComponent } from 'src/app/component/home/home.component';
 import { NotificationConst } from 'src/app/const/notification-const';
 import { Ticket } from 'src/app/model/trac/ticket';
 import { NotificationService } from 'src/app/service/shared/notification.service';
@@ -23,7 +24,8 @@ export class ListagemTicketsPesquisaComponent {
   lblTotalPontos: string = ""
   lblTotalTicket: string = ""
 
-  constructor(private _notificationService: NotificationService){}
+  constructor(private _notificationService: NotificationService,
+              private _homeComponent: HomeComponent){}
 
   closed(){
     this.modalListagemTicketsPesquisa.hide()
@@ -83,5 +85,10 @@ export class ListagemTicketsPesquisaComponent {
 
   statusRowClass(status: string): string {
     return status === 'closed' ? 'closed-row' : '';
+  }
+
+  buscarTicket(row: any){
+    this._homeComponent.openTicket(row.id)
+    this.modalListagemTicketsPesquisa.hide()
   }
 }
