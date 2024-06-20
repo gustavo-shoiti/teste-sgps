@@ -117,13 +117,13 @@ export class TelaCadastroListagemOrdemServicoPrevisaoComponent implements OnInit
 
 
     try {
-      let res = await this._tipoPrazoPrevisaoService.localizar(filtros);
+      let res = await this._tipoPrazoPrevisaoService.localizar(filtros);      
       if (!listarPermitirExcluir) {
 
         if (AmfUtil.validarResponse(res)) {
-          this.ordprev.dataversao = DateField.dateFormat("yyyy-mm-dd", this.dtPrevisao);
+          this.ordprev.dataversao = DateField.dateFormat("dd/mm/yyyy", this.dtPrevisao);
           this.ordprev.justificat = this.txtJustificativa.toString();
-          this.ordprev.fkTipPrazo = Object.assign(new TipoPrazoPrevisao(), res.data.body).id          
+          this.ordprev.fkTipPrazo = Object.assign(new TipoPrazoPrevisao(), res.data.body).id;
           let resOrdprev = await this._ordPrevService.salvar(this.ordprev)
 
           if (AmfUtil.validarResponse(resOrdprev)) {
@@ -142,7 +142,7 @@ export class TelaCadastroListagemOrdemServicoPrevisaoComponent implements OnInit
     }
   }
 
-  salvar() {
+  salvar() {   
     if (this.dtPrevisao == "") {
       this._notificationService.warning(NotificationConst.TITLE_ATENCAO, "Data de previsão é campo obrigatório.");
       return;

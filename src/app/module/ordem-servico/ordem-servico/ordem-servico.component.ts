@@ -1300,7 +1300,7 @@ export class OrdemServicoComponent {
 
     //msgRetorno
     if (this.ordemServico.suptec.codordorig != null) {
-      tituloRetornoDa = this.titleText + `<label style="height: 0px; color: #000000"> - Retorno da<label>`;
+      tituloRetornoDa = this.titleText + `<label style="height: 0px; color: #000000"> - Retorno da <label>`;
       linkButtonText = "";
       this.tituloButtonRetorno = true;
       codOrdRetornoDa = this.ordemServico.suptec.codordorig ? this.ordemServico.suptec.codordorig.toString() : "";
@@ -1313,7 +1313,7 @@ export class OrdemServicoComponent {
 
     //msgOriginouRetorno
     if (this.ordemServico.retorno != "N") {
-      tituloOrigemretorno = this.titleText + `<label style="height: 0px; color: #000000"> - Originou Retorno<label>`;
+      tituloOrigemretorno = this.titleText + `<label style="height: 0px; color: #000000"> - Originou Retorno <label>`;
       linkButtonText = "";
       this.tituloButtonOrigenRetorno = true;
       codOrdOrigemRetorno = this.ordemServico.retorno;
@@ -2077,7 +2077,7 @@ export class OrdemServicoComponent {
 
   }
 
-  private validarAcaoPassarOS(): boolean {
+  private validarAcaoPassarOS(): boolean {   
     if (this.ordemServico.codigoTecnico != this.formularioProduto.controls['cmbTecnicos'].value) {      
       if (!this.verificarAcaoUsuarioComplemento(this.formularioProduto.controls['cmbTecnicos'].value, UsuarioAcaoConst.USUARIO_PASSAR_OS)) {
         this._notificationService.warning(NotificationConst.TITLE_WARNING, "Sem permissão de transferir O.S para usuario");

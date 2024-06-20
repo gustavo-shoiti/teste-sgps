@@ -7,7 +7,6 @@ import { NotificationConst } from 'src/app/const/notification-const';
 import { UsuarioService } from 'src/app/service/web/usuario.service';
 import { Filtro } from 'src/app/model/filtro/filtro';
 import { FiltroConst } from 'src/app/const/filtro-const';
-import { InstrucaoUsuarioAcaoConst } from 'src/app/const/instrucao-usuario-acao-const';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { ListarSGPSService } from 'src/app/service/sgps/listar-sgps.service';
 
@@ -16,8 +15,6 @@ import { UsuarioAcao } from 'src/app/model/web/usuario-acao';
 import { PermissionUtil } from 'src/app/util/permission-util';
 import { UsuarioStorageService } from 'src/app/storage/web/usuario-storage.service';
 import { Usuario } from 'src/app/model/web/usuario';
-import { AlertService } from 'src/app/service/shared/alert.service';
-import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-acao',
@@ -76,11 +73,11 @@ export class AcaoComponent {
     private _listarSgpsService: ListarSGPSService,
     private _usuarioAcaoService: UsuarioAcaoService,
     private _usuarioStorageService: UsuarioStorageService) {
-    this.initForm();
   }
 
   open() {
     this.usuario = this._usuarioStorageService.get();
+    this.initForm();
     this.permissoes();
     this.cmbAcaoUsuario_change();
     this.listarDepartamento()
@@ -168,7 +165,7 @@ export class AcaoComponent {
 
   private async listarDepartamento() {
     try {
-      let res = await this._departamentoService.listar(new Array);
+      let res = await this._departamentoService.listar(new Array());
       if (AmfUtil.validarResponse(res)) {
         let departamentoResult = res.data.body;
         this._cmbDepartamentos = departamentoResult.map(
@@ -268,21 +265,21 @@ export class AcaoComponent {
     usuarioAcao.complementoAcao = 0;
 
     if( this.usarComplementoAcao ){
-      if ( this.formGroup.controls['cmbAcaoUsuario'].value.value == UsuarioAcaoConst.USUARIO_PASSAR_OS ){
+      if ( this.formGroup.controls['cmbAcaoUsuario'].value== UsuarioAcaoConst.USUARIO_PASSAR_OS ){
         usuarioAcao.complementoAcao = this.formGroup.controls['cmbUsuarioComplementoAcao'].value;
-      } else if ( this.formGroup.controls['cmbAcaoUsuario'].value.value == UsuarioAcaoConst.USUARIO_FINALIZAR_TRANSFERIR_OS ){
+      } else if ( this.formGroup.controls['cmbAcaoUsuario'].value == UsuarioAcaoConst.USUARIO_FINALIZAR_TRANSFERIR_OS ){
         usuarioAcao.complementoAcao = this.formGroup.controls['cmbUsuarioComplementoAcao'].value;
-      } else if ( this.formGroup.controls['cmbAcaoUsuario'].value.value == UsuarioAcaoConst.ALTERAR_CATEGORIA_OS ) {
+      } else if ( this.formGroup.controls['cmbAcaoUsuario'].value == UsuarioAcaoConst.ALTERAR_CATEGORIA_OS ) {
         usuarioAcao.complementoAcao = this.formGroup.controls['cmbCategoriaComplementoAcao'].value;
-      } else if ( this.formGroup.controls['cmbAcaoUsuario'].value.value == UsuarioAcaoConst.ALTERAR_PRODUTO_OS ) {
+      } else if ( this.formGroup.controls['cmbAcaoUsuario'].value == UsuarioAcaoConst.ALTERAR_PRODUTO_OS ) {
         usuarioAcao.complementoAcao = this.formGroup.controls['cmbProdutoComplementoAcao'].value
-      } else if ( this.formGroup.controls['cmbAcaoUsuario'].value.value == UsuarioAcaoConst.RECEBER_ALERTA_OS_OUTRO_USUARIO ) {
+      } else if ( this.formGroup.controls['cmbAcaoUsuario'].value == UsuarioAcaoConst.RECEBER_ALERTA_OS_OUTRO_USUARIO ) {
         usuarioAcao.complementoAcao = this.formGroup.controls['cmbUsuarioComplementoAcao'].value;
-      } else if ( this.formGroup.controls['cmbAcaoUsuario'].value.value == UsuarioAcaoConst.FINALIZAR_TRANSFERIR_OS_CATEGORIA) {
+      } else if ( this.formGroup.controls['cmbAcaoUsuario'].value == UsuarioAcaoConst.FINALIZAR_TRANSFERIR_OS_CATEGORIA) {
         usuarioAcao.complementoAcao = this.formGroup.controls['cmbCategoriaComplementoAcao'].value;
-      } else if (this.formGroup.controls['cmbAcaoUsuario'].value.value == UsuarioAcaoConst.TRANSFERIR_OS_CATEGORIA) {
+      } else if (this.formGroup.controls['cmbAcaoUsuario'].value == UsuarioAcaoConst.TRANSFERIR_OS_CATEGORIA) {
         usuarioAcao.complementoAcao = this.formGroup.controls['cmbCategoriaComplementoAcao'].value;
-      } else if (this.formGroup.controls['cmbAcaoUsuario'].value.value == UsuarioAcaoConst.ALTERAR_OS_CATEGORIA) {
+      } else if (this.formGroup.controls['cmbAcaoUsuario'].value == UsuarioAcaoConst.ALTERAR_OS_CATEGORIA) {
         usuarioAcao.complementoAcao = this.formGroup.controls['cmbCategoriaComplementoAcao'].value;
       }
     }
@@ -474,6 +471,7 @@ export class AcaoComponent {
       let filtros = new Array;
       filtros.push(new Filtro(FiltroConst.USUARIO_ACAO_ACAO, this.formGroup.controls['cmbAcaoUsuario'].value));
       filtros.push(new Filtro(FiltroConst.USUARIO_ACAO_COMPLEMENTO_ACAO, this.formGroup.controls['cmbUsuarioComplementoAcao'].value));
+      
       this.listarUsuariosAcoes(filtros);
       this.listarUsuarioAcao();
     }
@@ -488,7 +486,7 @@ export class AcaoComponent {
 
     filtros.push(new Filtro(FiltroConst.USUARIO_ACAO_ACAO, this.formGroup.controls['cmbAcaoUsuario'].value));
 
-    if ( this.formGroup.controls['cmbAcaoUsuario'].value == UsuarioAcaoConst.USUARIO_PASSAR_OS ) {
+    if ( this.formGroup.controls['cmbAcaoUsuario'].value == UsuarioAcaoConst.USUARIO_PASSAR_OS ) {      
       filtros.push( new Filtro( FiltroConst.USUARIO_ACAO_COMPLEMENTO_ACAO, this.formGroup.controls['cmbUsuarioComplementoAcao'].value));
     } else if ( this.formGroup.controls['cmbAcaoUsuario'].value == UsuarioAcaoConst.USUARIO_FINALIZAR_TRANSFERIR_OS ) {
       filtros.push( new Filtro( FiltroConst.USUARIO_ACAO_COMPLEMENTO_ACAO, this.formGroup.controls['cmbUsuarioComplementoAcao'].value));
@@ -506,9 +504,11 @@ export class AcaoComponent {
       filtros.push( new Filtro( FiltroConst.USUARIO_ACAO_COMPLEMENTO_ACAO, this.formGroup.controls['cmbCategoriaComplementoAcao'].value));
     }
 
-    try {
+    try {     
       let res = await this._usuarioAcaoService.salvar(this._gdUsuariosAcoes,filtros)
       if(AmfUtil.validarResponse(res)){
+        this._gdUsuariosAcoes = []
+        this.initForm()
         this.formGroup.controls['cmbAcaoUsuario'].setValue("");
         await this.listarDepartamento();
       }

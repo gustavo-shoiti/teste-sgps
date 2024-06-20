@@ -100,7 +100,9 @@
   </div>
   <div class="app-card-footer col row justify-content-end">
     <button type="button" class="btn btn-success condensed-button col-auto" (click)="this.salvar()"
-      [disabled]="this._gdUsuariosAcoes.length <= 0" [ngClass]="this._gdUsuariosAcoes.length <= 0? 'disabled' : ''"><i
-        class="icofont icofont-check-circled"></i> Salvar</button>
+      [disabled]="this._gdUsuariosAcoes.length <= 0 && !this.formGroup.controls['cmbAcaoUsuario'].value" 
+      [ngClass]="this._gdUsuariosAcoes.length <= 0 && !this.formGroup.controls['cmbAcaoUsuario'].value? 'disabled' : ''"><i
+      class="icofont icofont-check-circled"></i> Salvar
+    </button>
   </div>
 </app-card>
