@@ -101,8 +101,10 @@ export class TelaCadastroListagemOrdemServicoPrevisaoComponent implements OnInit
 
   private criarNovoRegistro() {
     this.ordprev = new Ordprev();
+    this.txtDiasPrevisao = ""
     this.ordprev.codord = this.codord;
     this.ordprev.usuario = this._usuarioStorageService.get().tabven.nome;
+    this.ordprev.dataversao = DateField.dateFormat("dd/mm/yyyy", this.dtPrevisao);
     this.txtCodord = this.codord.toString();
     this.txtUsuario = this.ordprev.usuario;
     this.txtJustificativa = "";
@@ -120,8 +122,7 @@ export class TelaCadastroListagemOrdemServicoPrevisaoComponent implements OnInit
       let res = await this._tipoPrazoPrevisaoService.localizar(filtros);      
       if (!listarPermitirExcluir) {
 
-        if (AmfUtil.validarResponse(res)) {
-          this.ordprev.dataversao = DateField.dateFormat("dd/mm/yyyy", this.dtPrevisao);
+        if (AmfUtil.validarResponse(res)) {          
           this.ordprev.justificat = this.txtJustificativa.toString();
           this.ordprev.fkTipPrazo = Object.assign(new TipoPrazoPrevisao(), res.data.body).id;
           let resOrdprev = await this._ordPrevService.salvar(this.ordprev)
@@ -161,7 +162,7 @@ export class TelaCadastroListagemOrdemServicoPrevisaoComponent implements OnInit
       filtros.push(filtroGeral);
     }
 
-    try {
+    try {      
       let res = await this._ordPrevService.listar(filtros);
       if (AmfUtil.validarResponse(res)) {
         this._gdPrevisao = res.data.body;
@@ -215,6 +216,7 @@ export class TelaCadastroListagemOrdemServicoPrevisaoComponent implements OnInit
     this.txtUsuario = ordprev.usuario;
     this.txtJustificativa = ordprev.justificat;
     this.dtPrevisao = DateField.dateToString(new Date(ordprev.dataversao), "YYYY-MM-DD") || '';
+    this.ordprev.dataversao = DateField.dateFormat("yyyy/mm/dd", this.dtPrevisao);
 
     this.criarNovo = false;
   }
