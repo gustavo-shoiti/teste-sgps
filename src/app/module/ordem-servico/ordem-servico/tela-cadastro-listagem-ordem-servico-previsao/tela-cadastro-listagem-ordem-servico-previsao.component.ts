@@ -14,7 +14,6 @@ import { AmfUtil } from 'src/app/util/amf-util';
 import { DateField } from 'src/app/util/date-field-util';
 import { PermissionUtil } from 'src/app/util/permission-util';
 
-
 @Component({
   selector: 'app-tela-cadastro-listagem-ordem-servico-previsao',
   templateUrl: './tela-cadastro-listagem-ordem-servico-previsao.component.html',
@@ -92,6 +91,7 @@ export class TelaCadastroListagemOrdemServicoPrevisaoComponent implements OnInit
   }
 
   mostrarCadastro(criarNovo: Boolean = true, forcarAbrir: Boolean = false) {
+
     this.isNovoRegistro = this.isNovoRegistro ? false : true;
 
     if (criarNovo) {
@@ -102,9 +102,9 @@ export class TelaCadastroListagemOrdemServicoPrevisaoComponent implements OnInit
   private criarNovoRegistro() {
     this.ordprev = new Ordprev();
     this.txtDiasPrevisao = ""
+    this.lblAlertaDataPrevisao = ""
     this.ordprev.codord = this.codord;
     this.ordprev.usuario = this._usuarioStorageService.get().tabven.nome;
-    this.ordprev.dataversao = DateField.dateFormat("dd/mm/yyyy", this.dtPrevisao);
     this.txtCodord = this.codord.toString();
     this.txtUsuario = this.ordprev.usuario;
     this.txtJustificativa = "";
@@ -122,12 +122,18 @@ export class TelaCadastroListagemOrdemServicoPrevisaoComponent implements OnInit
       let res = await this._tipoPrazoPrevisaoService.localizar(filtros);      
       if (!listarPermitirExcluir) {
 
-        if (AmfUtil.validarResponse(res)) {          
+        if (AmfUtil.validarResponse(res)) {  
           this.ordprev.justificat = this.txtJustificativa.toString();
           this.ordprev.fkTipPrazo = Object.assign(new TipoPrazoPrevisao(), res.data.body).id;
+          if(!this.ordprev.dataversao){
+            this.ordprev.dataversao = DateField.dateFormat("dd/mm/yyyy",this.dtPrevisao)
+          }else{
+            this.ordprev.dataversao = this.dtPrevisao
+          }         
+
           let resOrdprev = await this._ordPrevService.salvar(this.ordprev)
 
-          if (AmfUtil.validarResponse(resOrdprev)) {
+          if (AmfUtil.validarResponse(resOrdprev)) {            
             this.ordprev = new Ordprev();
             this.mostrarCadastro();
             this.listar(this.codord);
@@ -139,6 +145,7 @@ export class TelaCadastroListagemOrdemServicoPrevisaoComponent implements OnInit
         }
       }
     } catch (error: any) {
+      console.log(error)
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, error.message);
     }
   }
@@ -154,7 +161,6 @@ export class TelaCadastroListagemOrdemServicoPrevisaoComponent implements OnInit
 
   async listar(codord: number = this.codord) {
     this.codord = codord;
-
 
     let filtros = new Array(new Filtro(FiltroConst.ORDPREV_CODORD, codord.toString()));
     if (this.txtProcurarPor != "") {
@@ -209,19 +215,16 @@ export class TelaCadastroListagemOrdemServicoPrevisaoComponent implements OnInit
   }
 
   async editarRegistro(ordprev: Ordprev) {
-    this.mostrarCadastro(false, false);
-
+    this.mostrarCadastro(false, false);    
     this.ordprev = ordprev;
     this.txtCodord = ordprev.codord.toString();
     this.txtUsuario = ordprev.usuario;
     this.txtJustificativa = ordprev.justificat;
     this.dtPrevisao = DateField.dateToString(new Date(ordprev.dataversao), "YYYY-MM-DD") || '';
-    this.ordprev.dataversao = DateField.dateFormat("yyyy/mm/dd", this.dtPrevisao);
-
     this.criarNovo = false;
   }
 
-  somarDiasDataPrevisao() { 
+  somarDiasDataPrevisao() {     
     let dataAtual = new Date();
     dataAtual.setDate(dataAtual.getDate() + Number(this.txtDiasPrevisao));
     let dataPrevisao: Date = dataAtual;
