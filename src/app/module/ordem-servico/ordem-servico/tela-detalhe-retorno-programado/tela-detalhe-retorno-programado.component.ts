@@ -6,6 +6,7 @@ import { UtilitarioService } from 'src/app/service/web/utilitario.service';
 import { ModalBasicComponent } from 'src/app/shared/modal-basic/modal-basic.component';
 import { AmfUtil } from 'src/app/util/amf-util';
 import { OrdemServicoComponent } from '../ordem-servico.component';
+import { DateField } from 'src/app/util/date-field-util';
 
 @Component({
   selector: 'app-tela-detalhe-retorno-programado',
@@ -71,22 +72,22 @@ export class TelaDetalheRetornoProgramadoComponent implements OnInit {
         return;
       }
 
-    let dataRetorno: Date;
-    let dataHoje: Date;
+    let dataRetorno: string = "";
+    let dataHoje: string = "";
 
-    dataRetorno = new Date(this.dtDataRetorno);
-    dataHoje = this.dataAtual;
+    dataRetorno = this.dtDataRetorno.replace(/-/g, "")
+    dataHoje = DateField.dateToString(this.dataAtual,"yyyymmdd")    
 
-    if(this.dataAtual > dataRetorno){
+    if(dataHoje > dataRetorno){
       this._notificationService.warning(NotificationConst.TITLE_WARNING, "Data de retorno menor que a data atual");
       this.dtDataRetornoHTML.nativeElement.focus()
       return;
-    } else if( dataHoje > dataRetorno){
-      if(Number(this.txtHorarioRetorno) <= Number(this.horaFimAtualServidor)){
-        this._notificationService.warning(NotificationConst.TITLE_WARNING, "Digite um horário de retorno posterior ao atual.");
-        this.txtHorarioRetornoHTML.nativeElement.focus();
-        return;
-      }
+    } 
+    
+    if(Number(this.txtHorarioRetorno.replace(/:/g, "")) <= Number(this.horaFimAtualServidor)){
+      this._notificationService.warning(NotificationConst.TITLE_WARNING, "Digite um horário de retorno posterior ao atual.");
+      this.txtHorarioRetornoHTML.nativeElement.focus();
+      return;
     }
 
     this.ticketHistorico.dataRetornoProgramado = this.dtDataRetorno.toString();
