@@ -2273,7 +2273,7 @@ export class OrdemServicoComponent {
   }
 
   private motivoOSNaoAceitaValido(automatico: boolean): boolean {
-    let parametro = this.parametro.find((parametro) => parametro.nomeParametro == ParametroConst.PARAMETRO_SITUACAO_OS_SOLICITA_MOTIVO_NAO_ACEITA);
+    let parametro = this.parametro.find((parametro) => parametro.nomeParametro == ParametroConst.PARAMETRO_SITUACAO_OS_SOLICITA_MOTIVO_NAO_ACEITA);    
     let situacaoOSMotivoNaoAceita = parametro ? parametro.valorParametro : "";
     return automatico || this.telaMotivoOSNaoAceitaValidar != null || situacaoOSMotivoNaoAceita != this.formularioOs.controls['cmbSitAtual'].value;
   }
