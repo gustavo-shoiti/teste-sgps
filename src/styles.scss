@@ -129,14 +129,6 @@ body {
   transform: scale(2);
 }
 
-$altura-atalho: 65px;
-
-.card-body{
-  max-height: calc(100vh - 140px - $altura-atalho) !important;
-  overflow: auto;
-  overflow-x: hidden;
-}
-
 .ellipsisText{
   max-width: 30vh;
   text-overflow: ellipsis;
