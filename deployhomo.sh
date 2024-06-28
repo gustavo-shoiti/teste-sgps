@@ -7,6 +7,7 @@ SERVIDOR_USUARIO="web"
 SERVIDOR_IP="192.168.1.250"
 CAMINHO_DESTINO_SERVIDOR="/var/www/html/"
 NODE=$(node -v | cut -d'v' -f2 | cut -d'.' -f1);
+SENHA_SERVIDOR="Web@Erp"
 
 echo ">>>>> Limpando arquivos do diretorio dist"
 cd "$CAMINHO_DIST"
@@ -27,10 +28,11 @@ if [ "$NODE" == "18" ]; then
     tar -czvf "$NOME_DIST.tar.gz" "$NOME_DIST"
 
     echo ">>>>> Enviando para servidor"
-    scp "$NOME_DIST.tar.gz" "$SERVIDOR_USUARIO@$SERVIDOR_IP:~/"
+    sshpass -p "$SENHA_SERVIDOR" scp "$NOME_DIST.tar.gz" "$SERVIDOR_USUARIO@$SERVIDOR_IP:~/"
+
 
     echo ">>>>> Descompactando SGPSWeb-Angular no servidor"
-    ssh "$SERVIDOR_USUARIO@$SERVIDOR_IP" << EOF
+    sshpass -p "$SENHA_SERVIDOR" ssh "$SERVIDOR_USUARIO@$SERVIDOR_IP" << EOF
         tar -xzvf "$NOME_DIST.tar.gz" -C "$CAMINHO_DESTINO_SERVIDOR"
         rm "$NOME_DIST.tar.gz"
 EOF
