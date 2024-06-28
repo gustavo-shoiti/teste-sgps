@@ -15,8 +15,6 @@ import { Router } from '@angular/router';
 import { UtilitarioService } from 'src/app/service/web/utilitario.service';
 import { AlertService } from 'src/app/service/shared/alert.service';
 import { SelectOption } from '@kolkov/angular-editor';
-import { CardComponent } from 'src/app/shared/card/card.component';
-import { DateField } from 'src/app/util/date-field-util';
 import { AlertConst } from 'src/app/const/alert-const';
 
 export class ItemTreinamento {
@@ -95,8 +93,7 @@ export class GerarPlanoProjetoComponent implements OnInit {
     private _projetoService: ProjetoService,
     private _agendamentoGeralDesenvolvimentoService: AgendamentoGeralDesenvolvimentoService,
     private _alertService: AlertService,
-    private _notificationService: NotificationService,
-    private _router: Router) {
+    private _notificationService: NotificationService) {
     this.carregarForm();
   }
 

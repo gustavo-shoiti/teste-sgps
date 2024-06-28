@@ -480,7 +480,7 @@ export class AtaSp1Sp2Component {
       valorMilestone = valorMilestone.toLowerCase();
 
       let projetoTextoMilestone: string = valorMilestone.substring(0, valorMilestone.length - 6);
-      valorMilestone = projetoTextoMilestone + "-" + valorMilestone.substring(valorMilestone.length - 6, 6);
+      valorMilestone = projetoTextoMilestone + "-" + valorMilestone.substring(valorMilestone.length - 6, valorMilestone.length );
       texto = texto + " * Apresentado Plano do Projeto a equipe: [http://projetos.sgsistemas.com.br/sgsistemas/wiki/planos/" + valorMilestone + " Plano do Projeto]\n\n";
     }
 

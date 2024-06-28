@@ -1,5 +1,4 @@
-import { formatDate } from '@angular/common';
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { NotificationConst } from 'src/app/const/notification-const';
 import { MotivoOsNaoAceita } from 'src/app/model/web/motivo-os-nao-aceita';
 import { MotivoOSNaoAceitaOrdemServico } from 'src/app/model/web/motivo-os-nao-aceita-ordem-servico';
@@ -14,6 +13,7 @@ import { UsuarioStorageService } from 'src/app/storage/web/usuario-storage.servi
 import { AmfUtil } from 'src/app/util/amf-util';
 
 import { OrdemServicoComponent } from '../ordem-servico.component';
+import { DateField } from '../../../../util/date-field-util';
 
 @Component({
   selector: 'app-tela-motivo-os-nao-aceita',
@@ -234,7 +234,7 @@ export class TelaMotivoOsNaoAceitaComponent {
       let res = await this._motivoOsNaoAceitaService.salvarObservacaoMotivoOsNaoAceita(this.observacaoMotivoOSNaoAceita);
       if (AmfUtil.validarResponse(res)) {
         let data: Date = new Date();
-        let dataFormatada: String = formatDate(data, "dd-MM-yyyy HH:mm:ss", 'pt-br')
+        let dataFormatada: String = DateField.dateToString(data, "dd-MM-yyyy") + " " + data.getHours() + ":" + data.getMinutes() + ":" + data.getSeconds()
         if (this.txtObservacaoMotivoOsNaoAceita.length > 0 && this.observacaoMotivoOsNaoAceitaAnterior.length > 0 && (this.txtObservacaoMotivoOsNaoAceita != this.observacaoMotivoOsNaoAceitaAnterior.toString())) {
           if (this.telaAnterior.txtDetalhesDoAtendimento.length > 0) {
             this.telaAnterior.txtDetalhesDoAtendimento = "<strong>" + this.usuario.login + ": (" + dataFormatada + ") </strong>\n" + this.txtObservacaoMotivoOsNaoAceita + "\n\n" + this.telaAnterior.txtDetalhesDoAtendimento;
@@ -261,8 +261,11 @@ export class TelaMotivoOsNaoAceitaComponent {
 
   fecharJanela() {
     this.modal.hide();
+    this.txtHoras = "";
+    this.txtObservacaoMotivoOsNaoAceita = "";
+    this.observacaoMotivoOsNaoAceitaAnterior = "";
     if (this.fecharTelaOrdemServico) {
-      this.telaAnterior.salvar(false)
+      this.telaAnterior.salvar(true)
     }
   }
 
@@ -274,7 +277,7 @@ export class TelaMotivoOsNaoAceitaComponent {
 
     if (this.observacaoMotivoOsNaoAceitaAnterior != this.txtObservacaoMotivoOsNaoAceita) {
       usuarioImpedimento = this.usuario.login;
-      dataImpedimento = formatDate(dataAtual, "yyy-MM-dd HH:mm:ss", 'pt-br');
+      dataImpedimento = DateField.dateToString(dataAtual, "yyyy-MM-dd") + " " + dataAtual.getHours() + ":" + dataAtual.getMinutes() + ":" + dataAtual.getSeconds();
     }
 
     this._gdMotivos.forEach(motivo => {
@@ -285,7 +288,7 @@ export class TelaMotivoOsNaoAceitaComponent {
       this._motivosSemAlteracao.forEach(motivoSemAlteracao => {
         if (motivo.id == motivoSemAlteracao.id && motivo.new) {
           usuarioImpedimento = this.usuario.login;
-          dataImpedimento = formatDate(dataAtual, "yyy-MM-dd HH:mm:ss", 'pt-br');
+          dataImpedimento = DateField.dateToString(dataAtual, "yyyy-MM-dd") + " " + dataAtual.getHours() + ":" + dataAtual.getMinutes() + ":" + dataAtual.getSeconds();
         }
       });
 
