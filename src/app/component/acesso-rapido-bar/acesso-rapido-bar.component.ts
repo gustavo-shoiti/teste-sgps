@@ -1,14 +1,13 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit, Renderer2 } from "@angular/core";
 import { Router } from "@angular/router";
 import { TokenCookieService } from "src/app/cookie/token-cookie.service";
-import { OrdemServico } from "src/app/model/web/ordem-servico";
 import { UsuarioAcessoRapido } from "src/app/model/web/usuario-acesso-rapido";
 import { UsuarioPermissao } from "src/app/model/web/usuario-permissao";
 import { ParametroStorageService } from "src/app/storage/web/parametro-storage.service";
 import { UsuarioStorageService } from "src/app/storage/web/usuario-storage.service";
 import { environment } from "src/environments/environment";
 import { HomeComponent } from "../home/home.component";
-import { MenuComponent } from "../menu/menu.component";
+import { AlturaAtalho } from "src/app/service/util/altura-atalho";
 
 interface AcessoRapido{
     icon: string;
@@ -29,7 +28,8 @@ export class AcessoRapidoBarComponent implements OnInit{
         private _tokenCookie: TokenCookieService,
         private _parametroStorage: ParametroStorageService,
         private _router: Router,
-        private _home: HomeComponent
+        private _home: HomeComponent,
+        private _alturaAtalho: AlturaAtalho
     ){}
     
     ngOnInit(){
@@ -218,7 +218,13 @@ export class AcessoRapidoBarComponent implements OnInit{
                 default:
                     break;
             }
-        });        
+
+        });   
+        this._alturaAtalho.alturaAtalho = false
+        if(this.acessosRapidos.length > 0){
+            this._alturaAtalho.alturaAtalho = true
+            return
+        }      
     }
 
     onLogout() {

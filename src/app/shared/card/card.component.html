@@ -6,10 +6,10 @@
                     <ng-content select=".app-card-header">
                     </ng-content>
                 </div>
-                <div class="card-body" id="body">
+                <div class="card-body" id="body" #cardBody>
                     <ng-content select=".app-card-body" ></ng-content>
                 </div>
-                <div class="card-footer" #cardFooterElement>
+                <div class="card-footer">
                   <ng-content select=".app-card-footer" *ngIf="footer"></ng-content>
                 </div>
             </div>

@@ -1,4 +1,5 @@
 import { Component, ElementRef, Input, OnInit, ViewChild} from '@angular/core';
+import { AlturaAtalho } from 'src/app/service/util/altura-atalho';
 
 @Component({
   selector: 'app-card',
@@ -9,7 +10,7 @@ import { Component, ElementRef, Input, OnInit, ViewChild} from '@angular/core';
 export class CardComponent implements OnInit{
   @ViewChild('cardDraggable', { static: true }) cardDraggable!: ElementRef;
   @ViewChild('cardHeaderElement', { static: true }) cardHeaderElement!: ElementRef;
-  @ViewChild('cardFooterElement', { static: true }) cardFooterElement!: ElementRef;
+  @ViewChild('cardBody', { static: true }) cardBody!: ElementRef;
 
   @Input() footer = true;
   @Input() dialogClass = "";
@@ -23,19 +24,22 @@ export class CardComponent implements OnInit{
   private static zIndexCounter = 1;
   zIndex: number;
 
+  alturaAtalho: AlturaAtalho;
+
   constructor(){
+    this.alturaAtalho = new AlturaAtalho();
     this.zIndex = CardComponent.zIndexCounter ++;
   }
 
   ngOnInit(): void {
     this.zIndex = CardComponent.zIndexCounter ++;
     this.setElementDraggable();
+    this.definirAlturaBody()
   }
 
   setElementDraggable() {
     const draggableElement = this.cardDraggable.nativeElement;
     const cardHeaderElement = this.cardHeaderElement.nativeElement;
-    const cardFooterElement = this.cardFooterElement.nativeElement;
     
     cardHeaderElement.addEventListener('mousedown', (event: any) => {
       if(event.target.localName == "div"){
@@ -44,14 +48,6 @@ export class CardComponent implements OnInit{
         this.initialY = event.clientY - draggableElement.offsetTop;
         this.zIndex = CardComponent.zIndexCounter ++
       }
-    });
-
-    cardFooterElement.addEventListener('mousedown', (event: any) => {
-      this.dragging = true;
-      this.initialX = event.clientX - draggableElement.offsetLeft;
-      this.initialY = event.clientY - draggableElement.offsetTop;
-      this.zIndex = CardComponent.zIndexCounter ++
-      
     });
 
     document.addEventListener('mousemove', (event: MouseEvent) => {
@@ -72,6 +68,16 @@ export class CardComponent implements OnInit{
     this.zIndex = CardComponent.zIndexCounter ++;
   }
 
+  definirAlturaBody(){
+    const alturaCardBody: number = this.cardBody.nativeElement.offsetHeight;
+
+    this.cardBody.nativeElement.style.overflow = `auto`
+    this.cardBody.nativeElement.style.overflowX = `hidden`
+    this.cardBody.nativeElement.style.setProperty('max-height', `calc(100vh - 145px)`, 'important')
+    if(this.alturaAtalho.alturaAtalho){
+      this.cardBody.nativeElement.style.setProperty('max-height', `calc(100vh - 140px - 65px)`, 'important')
+    }
+  }
 
   doubleClick(event: any){
     if(event.target.localName == "div")
