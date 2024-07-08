@@ -131,7 +131,14 @@ export class ListagemTicketsPesquisaComponent {
     return FunctionsUtil.verificarAcaoUsuario(UsuarioAcaoConst.ALTERAR_ORDEM_PRIORIDADE_TICKET_LISTAGEM, this._usuarioAcao, this._usuario.id)
   }
 
-  //-------------
+  btnLimparPrioridade_clickHandler(){
+    this._gdTickets.forEach(ticket => {
+      ticket.ordemPrioridade = 0
+    });
+    this._gdTickets = [... this._gdTickets]
+  }
+
+  //----move table rows---------
 
   onDragStart(event: DragEvent, index: number) {
     if (!this.verificarAcaoUsuario())
@@ -159,8 +166,10 @@ export class ListagemTicketsPesquisaComponent {
     const movedItem = this._gdTickets.splice(fromIndex, 1)[0];
     this._gdTickets.splice(toIndex, 0, movedItem);
 
+    this._gdTickets[toIndex].ordemPrioridade = toIndex + 1
     this._gdTickets.forEach((item, index) => {
-      item.ordemPrioridade = index + 1;
+      if(item.ordemPrioridade > 0)
+        item.ordemPrioridade = index + 1;
     });
   }
 

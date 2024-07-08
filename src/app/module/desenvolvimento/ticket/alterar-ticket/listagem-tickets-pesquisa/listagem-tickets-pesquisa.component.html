@@ -62,10 +62,11 @@
   
     <div class="app-modal-footer col row">
         <div class="col-md-8 row">
-          <label for="">Quantidade de tickets: {{_gdTickets.length}}</label>
+          <button class="btn btn-primary condensed-alinhado col-md-2" *ngIf="verificarAcaoUsuario()" (click)="btnLimparPrioridade_clickHandler()">Limpar</button>
+          <label class="col-auto condensed-alinhado">Quantidade de tickets: {{_gdTickets.length}}</label>
         </div>
         <div class="col-md-4">
-          <label class="col-auto row justify-content-end">Total de pontos: {{_gdTickets.length}}</label>
+          <label class="col-auto row justify-content-end condensed-alinhado">Total de pontos: {{_gdTickets.length}}</label>
         </div>
         <div class="col row" *ngIf="verificarAcaoUsuario()">
           <Button id="btnSalvar" class="btn btn-success condensed-alinhado col-md-12" type="button" value="Salvar" (click)="salvarOrdemPrioridadeTickets()">
