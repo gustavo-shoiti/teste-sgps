@@ -33,7 +33,8 @@
       </div>
       <div class="col-auto condensed-alinhado" style="text-align: start;" *ngIf="atualizaMonitor">
         <button class="btnImages col-auto" style="background-color: transparent; border: none; color: blue"
-          (click)="onClickAtualizarMonitor()" title="Atualizar monitor"><i class="icofont icofont-refresh"></i></button>
+          (click)="onClickAtualizarMonitor()" *ngIf="!btnDisableAtualizarMonitor" title="Atualizar monitor"><i class="icofont icofont-refresh"></i></button>
+        <label *ngIf="btnDisableAtualizarMonitor" style="font-weight: bold;">Aguarde {{tempoRestante}} segundos para atualizar novamente</label>
       </div>
     </div>
     <div class="tabela col mt-3" style="max-height: calc(90vh - 220px ); overflow: auto;">
