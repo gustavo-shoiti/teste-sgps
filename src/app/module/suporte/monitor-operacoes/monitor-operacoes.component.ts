@@ -58,6 +58,9 @@ export class MonitorOperacoesComponent implements OnInit {
   visible: boolean = false;
   atualizaMonitor: boolean = false;
   ckAtualizaMonitor: boolean = false;
+  btnDisableAtualizarMonitor: boolean = false;
+
+  tempoRestante: number = 0;
 
   intervalo: any;
   cmbDepartamentos: any = "";
@@ -216,8 +219,18 @@ export class MonitorOperacoesComponent implements OnInit {
   }
 
   onClickAtualizarMonitor() {
+    this.btnDisableAtualizarMonitor =  true;
+    this.tempoRestante = 30;
     this._notificacaoService.success("Sucesso", "Monitor Atualizado");
     this.listaAgendamentoTecnico()
+
+    let interval = setInterval(() => {
+      this.tempoRestante --
+      if(this.tempoRestante == 0){
+        clearInterval(interval)
+        this.btnDisableAtualizarMonitor =  false
+      }
+    }, 1000)
   }
 
   async listaAgendamentoTecnico() {
@@ -242,7 +255,7 @@ export class MonitorOperacoesComponent implements OnInit {
       try {
         let res = await this._monitorOperacoesAgendamentoServicer.listar(filtros);
         this.fazendoChamada = true;
-        if (AmfUtil.validarResponse(res)) {
+        if (AmfUtil.validarResponse(res)) {          
           this._gdAgendamentos = res.data.body;
         }
         this.listaTecnicoOS();
@@ -274,7 +287,7 @@ export class MonitorOperacoesComponent implements OnInit {
       }
 
       try {
-        let res = await this._monitorOperacaoAtendimentoService.listar(filtros, "MOP");
+        let res = await this._monitorOperacaoAtendimentoService.listar(filtros, "MOP");        
         this.fazendoChamada = false;
         if (AmfUtil.validarResponse(res)) {
           this.resultListTecnico(res.data.body);
@@ -408,9 +421,7 @@ export class MonitorOperacoesComponent implements OnInit {
     this.modalAtendimentoOS.open(() => this.listaAgendamentoTecnico());
   }
 
-  async editarOrdemServico(codigoOS: number) {
-    console.log(codigoOS);
-    
+  async editarOrdemServico(codigoOS: number) {    
     this._homeComponent.openOrdemServico(codigoOS, true, false)
   }
 
