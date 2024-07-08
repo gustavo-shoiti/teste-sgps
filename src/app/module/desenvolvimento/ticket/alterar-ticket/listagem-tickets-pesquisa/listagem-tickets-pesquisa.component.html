@@ -1,0 +1,78 @@
+<app-modal-basic #modalListagemTicketsPesquisa [dialogClass]="'modal-xl'">
+    <div class="app-modal-header col row">
+      <div class="col">
+        <label class="col">Listagem de Tickets</label>
+      </div>
+      <div class="col-auto align-content-end">
+        <button type="button" aria-hidden="true" class="col border-0" style="width: 30px; background-color: transparent;" (click)="this.closed()">
+          <i class="icofont icofont-error"></i>
+        </button>
+      </div>
+    </div>
+    <div class="app-modal-body row">
+      <div class="d-flex justify-content-center" *ngIf="carregando">
+        <span class="spinner-border text-primary" role="status"></span>
+      </div>
+      <div class="col-md-7" *ngIf="!carregando" style="overflow: auto; width: 70%; height: 300px;">
+        <table class="table table-hover table-light">
+          <thead>
+            <tr>
+              <th>Ordem</th>
+              <th>Ticket #</th>
+              <th>Técnico</th>
+              <th>Descrição</th>
+              <th>Tipo</th>
+              <th>Pontos</th>
+              <th>S.P.2</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of _gdTickets; let i = index"
+                draggable="true"
+                (dragstart)="onDragStart($event, i)"
+                (dragover)="onDragOver($event)"
+                (drop)="onDrop($event, i)"
+                [ngClass]="{'drag-over': dragOverIndex === i}">
+              <td [ngClass]="{'color-red': row.status === 'closed'}">{{row.ordemPrioridade}}</td>
+              <td [ngClass]="{'color-red': row.status === 'closed'}">{{row.id}}</td>
+              <td [ngClass]="{'color-red': row.status === 'closed'}" class="ellipsisText">{{row.owner}}</td>
+              <td [ngClass]="{'color-red': row.status === 'closed'}" class="ellipsisText">{{row.summary}}</td>
+              <td [ngClass]="{'color-red': row.status === 'closed'}">{{row.type}}</td>
+              <td [ngClass]="{'color-red': row.status === 'closed'}">{{row.pontos ? row.pontos : 0}}</td>
+              <td [ngClass]="{'color-red': row.status === 'closed'}">{{verificarStatusSP2(row.tarefa)}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="col-md-5" *ngIf="!carregando" style="overflow: auto; width: 30%; height: 300px; border-left: 1px solid;">
+        <table class="table table-hover table-ligh">
+            <thead>
+              <th>Produto</th>
+              <th>Pontos</th>
+            </thead>
+            <tbody>
+              <tr *ngFor="let row of _gdPontosPorProduto">
+                <td class="ellipsisText">{{row.produto}}</td>
+                <td>{{row.pontos ? row.pontos : 0}}</td>
+              </tr>
+            </tbody>
+          </table>
+      </div>
+    </div>
+  
+    <div class="app-modal-footer col row">
+        <div class="col-md-8 row">
+          <button class="btn btn-primary condensed-alinhado col-md-2" *ngIf="verificarAcaoUsuario()" (click)="btnLimparPrioridade_clickHandler()">Limpar</button>
+          <label class="col-auto condensed-alinhado">Quantidade de tickets: {{_gdTickets.length}}</label>
+        </div>
+        <div class="col-md-4">
+          <label class="col-auto row justify-content-end condensed-alinhado">Total de pontos: {{_gdTickets.length}}</label>
+        </div>
+        <div class="col row" *ngIf="verificarAcaoUsuario()">
+          <Button id="btnSalvar" class="btn btn-success condensed-alinhado col-md-12" type="button" value="Salvar" (click)="salvarOrdemPrioridadeTickets()">
+            <i class="icofont icofont-check-circled"></i> Salvar
+          </Button>
+        </div>
+    </div>
+  </app-modal-basic>
+  

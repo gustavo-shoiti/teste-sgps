@@ -1,5 +1,4 @@
-import { formatDate } from '@angular/common';
-import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, ElementRef, ViewChild } from '@angular/core';
 import { NotificationConst } from 'src/app/const/notification-const';
 import { OSTestada } from 'src/app/model/web/ostestada';
 import { OSTestadaObservacao } from 'src/app/model/web/ostestada-observacao';
@@ -23,9 +22,11 @@ import { OrdemServicoComponent } from '../ordem-servico.component';
   templateUrl: './tela-cadastro-listagem-ordem-servico-testado.component.html',
   styleUrls: ['./tela-cadastro-listagem-ordem-servico-testado.component.scss']
 })
-export class TelaCadastroListagemOrdemServicoTestadoComponent implements OnInit {
+export class TelaCadastroListagemOrdemServicoTestadoComponent {
 
   @ViewChild('modal') modal!: ModalBasicComponent;
+  @ViewChild("cvTeste") cvTeste!: ElementRef;
+  @ViewChild("cvSubirVersao") cvSubirVersao!: ElementRef;
 
   telaAnterior!: OrdemServicoComponent;
 
@@ -36,6 +37,7 @@ export class TelaCadastroListagemOrdemServicoTestadoComponent implements OnInit 
   ticketPossuiRevisao: boolean = false;
   ticketFoiTestado: boolean = false;
   apenasVisualizar: boolean = false;
+  salvando: boolean = false;
 
   btnVisible: boolean = false;
   btnDisable: boolean = false;
@@ -45,7 +47,7 @@ export class TelaCadastroListagemOrdemServicoTestadoComponent implements OnInit 
 
   idOrdemServico: string = "";
   btnMsg: string = "";
-  tabSelecionada: string = "";
+  abaSelecionada: string = "";
 
 
   cmbVersao: string = "";
@@ -78,10 +80,6 @@ export class TelaCadastroListagemOrdemServicoTestadoComponent implements OnInit 
               private _tracService: TracService,
               private _ordemServicoService: OrdemServicoService,
               private _pesoTesteOSService: PesoTesteOsService) { }
-
-  ngOnInit() {
-  }
-
   open(callback?: Function){
     this.modal.show();
 
@@ -108,10 +106,13 @@ export class TelaCadastroListagemOrdemServicoTestadoComponent implements OnInit 
     this.permissaoExcluirSubirOS = PermissionUtil.hasPermission(this._usuarioStorage.get().permissoes, 'situacaoOSSubirVersao', 'excluir') && this.permissaoVisualizarSubirOS;
 
     if(this.irParaAbaSubirVersao){
-      this.tabSelecionada = "cvSubirVersao";
-    }else{
-      this.tabSelecionada = "cvTeste";
+      this.abaSelecionada = "cvSubirVersao";
+      this.cvSubirVersao.nativeElement.click();
+      return
     }
+
+    this.abaSelecionada = "cvTeste";
+    this.cvTeste.nativeElement.click();
 
   }
 
@@ -375,6 +376,7 @@ export class TelaCadastroListagemOrdemServicoTestadoComponent implements OnInit 
   }
 
   async salvarSubirVersao(){
+    this.salvando = true;
     if(this._gdSubirVersaoOs.length > 0 || this.subirVersaoOSRemovidos.length > 0){
       try {
         await this._subirVersaoOsService.salvar(this._gdSubirVersaoOs, this.subirVersaoOSRemovidos);
@@ -391,6 +393,7 @@ export class TelaCadastroListagemOrdemServicoTestadoComponent implements OnInit 
       this.modal.hide();
     }
     this.limpar()
+    this.salvando = false;
   }
 
   responderSolicitacaoSubirVersaoOs(versao: string){
@@ -402,6 +405,10 @@ export class TelaCadastroListagemOrdemServicoTestadoComponent implements OnInit 
     this.cmbStatus = "";
     this.cmbVersao = "";
     this.jaFoiAberta = false;
+  }
+
+  mudarAba(aba: string){
+    this.abaSelecionada = aba
   }
 
 }

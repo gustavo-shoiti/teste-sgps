@@ -26,4 +26,8 @@ export class TicketCustomService extends AmfAbstractService<ResponseAmf>{
    salvar(ticketCustom: any[]){
     return super.invoke('salvar',[ticketCustom])
    }
+
+   alterarPrioridadeTicket(tickets: any[]){
+    return super.invoke('alterarPrioridadeTicket',[tickets])
+   }
 }

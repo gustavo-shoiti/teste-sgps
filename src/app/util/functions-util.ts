@@ -348,7 +348,7 @@ export class FunctionsUtil {
   }
 
   static verificarAcaoUsuario(acaoUsuario: String, _acoes: UsuarioAcao[], usuarioId: number){
-    let permitirAcao: Boolean = false;
+    let permitirAcao: boolean = false;
     _acoes.forEach(usuarioAcao => {
       if (usuarioAcao.acao == acaoUsuario && usuarioAcao.fkIdUsuario == usuarioId){
         permitirAcao = true;
