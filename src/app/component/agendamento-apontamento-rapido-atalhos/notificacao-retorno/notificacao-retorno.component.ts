@@ -31,8 +31,8 @@ export class NotificacaoRetornoComponent {
               private _monitorOperacoesAtendimentoService: MonitorOperacaoAtendimentoService,
               private _utilitarioService: UtilitarioService){}
 
-  open() {
-    this.notificacaRetorno =  true
+  open(status: boolean) {    
+    this.notificacaRetorno =  status
     this.lista()
     this.atualizaRelogio()
   }

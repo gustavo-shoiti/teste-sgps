@@ -104,7 +104,7 @@ export class EstacaoComponent implements OnInit {
         this.usuario.estacao.ramal = this.usuario.estacao.ramal == null ? 0 : this.usuario.estacao.ramal;
         this.usuario.estacao.semRamal = this.usuario.estacao.semRamal == null ? 'N' : this.usuario.estacao.semRamal;
         this.usuario.fkIdEspecialidadeTecnico = this.usuario.fkIdEspecialidadeTecnico  == null ? 0 : this.usuario.fkIdEspecialidadeTecnico;
-
+        this.usuario.fkIdEquipePadrao = this.usuario.fkIdEquipePadrao ? this.usuario.fkIdEquipePadrao : 0;
         await this.salvarUsuario();
       }
     } catch (error: any) {
@@ -114,8 +114,9 @@ export class EstacaoComponent implements OnInit {
   }
 
   private async salvarUsuario(){
-    try {
+    try {     
       await this._usuarioService.salvar(this.usuario,false);
+      
       this.estacaoAtual = this.usuario.estacao;
       if( !this.estacaoAtual.id || this.estacaoAtual.id == 0) {
         this.identificacao = false;
