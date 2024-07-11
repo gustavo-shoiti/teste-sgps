@@ -208,7 +208,7 @@ export class AlterarTicketComponent{
   formularioAbaDetalheTicket!: FormGroup;
   active = 1;
 
-  _serviceAnexo = ServiceConst.ORDEM_SERVICO_ANEXO;
+  _serviceAnexo = ServiceConst.TICKET_ANEXO;
   _tipoFiltro: string = FiltroConst.ORDEM_SERVICO_ANEXO_ID_ORDEM_SERVICO;
   diretorioAnexo = ArquivoConst.DIRETORIO_ORDEM_SERVICO_ANEXO.toString();
   diretorioAnexoReleaseNote = ArquivoConst.DIRETORIO_RELEASE_NOTES_OS_ANEXO.toString();
@@ -257,7 +257,7 @@ export class AlterarTicketComponent{
   }
 
   async abrirTelaTicket() {
-    this.objetoAnexos = [];
+    this.objetoAnexos = new Array<Anexo>();
     this.visible = true;
     await this.dadosUsuario();
     this.dadosParametro();
@@ -304,6 +304,7 @@ export class AlterarTicketComponent{
   }
 
   private verificaAnexo(anexos: any[]) {
+    this.objetoAnexos = new Array<Anexo>()
     anexos.forEach(anexo => {
       if (anexo.tipoAnexo == "R") {
         this.objetoAnexosReleaseNote.push(anexo);
@@ -2125,16 +2126,8 @@ export class AlterarTicketComponent{
     this.modalListagemTicketsPesquisa.preencherGrid( this._arrayGridTicket, this.lnkTotalPontos)
   }
 
-  desfazer(){
+  desfazer(){}
 
-  }
-
-  refazer(){
-
-  }
-
-  ativarAba(aba: string){
-
-  }
+  refazer(){}
 
 }

@@ -126,17 +126,20 @@
         <nav>
           <div class="nav nav-tabs" id="nav-tab" role="tablist">
             <button class="nav-link col active" data-bs-toggle="tab" data-bs-target="#requisitos" type="button"
-              (click)="ativarAba('requisitos')" role="tab" aria-controls="requisitos"
-              aria-selected="false">Requisitos</button>
+              role="tab" aria-controls="requisitos"aria-selected="false">Requisitos
+            </button>
             <button class="nav-link col" data-bs-toggle="tab" data-bs-target="#tarefas" type="button" role="tab"
-              (click)="ativarAba('tarefas')" aria-controls="tarefas" aria-selected="false">Tarefas</button>
+              aria-controls="tarefas" aria-selected="false">Tarefas
+            </button>
             <button class="nav-link col" data-bs-toggle="tab" data-bs-target="#situacao" type="button" role="tab"
-              (click)="ativarAba('situacao')" aria-controls="situacao" aria-selected="false">Situação</button>
+              aria-controls="situacao" aria-selected="false">Situação
+            </button>
             <button class="nav-link col ellipsisText" data-bs-toggle="tab" data-bs-target="#detalhes" type="button" role="tab"
-              (click)="ativarAba('detalhes')" aria-controls="detalhes" aria-selected="false">Detalhes do Ticket</button>
+              aria-controls="detalhes" aria-selected="false">Detalhes do Ticket
+            </button>
             <button class="nav-link col" data-bs-toggle="tab" data-bs-target="#anexos" type="button" role="tab"
-              (click)="ativarAba('anexos')" aria-controls="anexos"
-              aria-selected="false">Anexos({{this.objetoAnexos.length}})</button>
+              aria-controls="anexos" aria-selected="false">Anexos <span *ngIf="this.objetoAnexos.length > 0">({{this.objetoAnexos.length}})</span>
+            </button>
           </div>
           <div class="tab-content" id="nav-tabContent">
             <!-- ------------------Aba Requisitos------------------- -->
@@ -532,9 +535,8 @@
             <!-- ------------------Aba Anexos------------------- -->
             <div class="tab-pane fade" id="anexos" role="tabpanel" aria-la0belledby="anexos">
               <div class="col mt-3">
-                <app-sganexo [serviceEntidade]="_serviceAnexo" [tipoFiltro]="_tipoFiltro"
-                  [valorFiltro]="this.ordemServico.id" [diretorio]="this.diretorioAnexo"
-                  [entidadeAnexo]="this._ordemServicoAnexo" [visivel]="this.apenasVisualizar"
+                <app-sganexo [serviceEntidade]="_serviceAnexo" [tipoFiltro]="_tipoFiltro" [valorFiltro]="this.ordemServico.id" 
+                  [diretorio]="this.diretorioAnexo" [entidadeAnexo]="this._ordemServicoAnexo" [visivel]="this.apenasVisualizar"
                   [_rows_anexo]="this.objetoAnexos" [releaseNotes]="false" [height]="34">
                 </app-sganexo>
               </div>

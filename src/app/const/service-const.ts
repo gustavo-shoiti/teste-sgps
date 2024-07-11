@@ -115,6 +115,7 @@ export class ServiceConst {
 	public static NOTIFICACAO: string = "web.NotificacaoService";
 	public static NOTIFICACAO_GLOBO: string = "web.NotificacaoGloboService";
 	public static ORDEM_SERVICO_ANEXO: string = "web.OrdemServicoAnexoService";
+	public static TICKET_ANEXO: string = "web.TicketAnexoService";
 	public static ORDEM_SERVICO_CHECKLIST: string = "web.OrdemServicoChecklistService";
 	public static ORDEM_SERVICO_NOTIFICACAO: string = "web.OrdemServicoNotificacaoService";
 	public static ORDEM_SERVICO: string = "web.OrdemServicoService";

@@ -453,7 +453,7 @@ export class OrdemServicoComponent {
     return this.idOrdemServico;
   }
 
-  async buscarOrdemServico(idCodOrd: string) {
+  async buscarOrdemServico(idCodOrd: string) {    
     const regex = new RegExp('^[0-9]+$');    
     
     if (!regex.test(idCodOrd))

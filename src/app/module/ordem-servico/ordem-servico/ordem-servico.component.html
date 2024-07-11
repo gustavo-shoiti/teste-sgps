@@ -185,7 +185,7 @@
             aria-selected="false">Movimentação</button>
           <button (click)="mudaAbaSelecionada('cvAnexoOrdemServico')" class="nav-link col" data-bs-toggle="tab"
             type="button" role="tab" [disabled]="!this.txtReabrirOS"
-            aria-selected="false">Anexos</button>
+            aria-selected="false">Anexos <span *ngIf="this.objetoAnexos.length > 0">({{this.objetoAnexos.length}})</span></button>
           <button (click)="mudaAbaSelecionada('cvCadastroCliente')" class="nav-link col ellipsisText" data-bs-toggle="tab"
             type="button" role="tab" [disabled]="!this.txtReabrirOS"
             aria-selected="false">Cadastro cliente</button>
@@ -342,8 +342,7 @@
 
           </div>
           <!-- ------------------Aba Anexos------------------- -->
-          <div class="mt-3" [hidden]="!(this.abaSelecionada === ('cvAnexoOrdemServico' + this.idOrdemServico))"
-            aria-labelledby="cvAnexoOrdemServico">
+          <div class="mt-3" [hidden]="!(this.abaSelecionada === ('cvAnexoOrdemServico' + this.idOrdemServico))">
             <app-sganexo [serviceEntidade]="_serviceAnexo" [tipoFiltro]="_tipoFiltro" [valorFiltro]="this.codord"
               [diretorio]="this.diretorioAnexo" [entidadeAnexo]="this.entidadeAnexo" [visivel]="this.apenasVisualizar"
               [_rows_anexo]="this.objetoAnexos" [releaseNotes]="false" [height]="20">
