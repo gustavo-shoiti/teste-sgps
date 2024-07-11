@@ -355,7 +355,8 @@ export class TelaFiltroAbrirOsProjetoComponent {
     dataBaselineString = DateField.dateToString(new Date(datasBaseline[datasBaseline.length - 1]), this.FORMATO_DATA_DDMMYYYY_BARRA);
 
     while (FunctionsUtil.diasDeDiferenca(new Date(dataInicial), new Date(dataFinal)) >= 0) {
-      dataAtual = (DateField.dateToString(new Date(dataInicial), this.FORMATO_DATA_YYYYMMDD_BARRA));
+      dataAtual = (DateField.dateToString(new Date(dataInicial), this.FORMATO_DATA_DDMMYYYY_BARRA));     
+      
       if (dataInicial.getDay() == diaRetrospectiva) {
         arrayRetrospectiva.push(this.criarOrdemServico(SprintAtual, FunctionsUtil.removeAcentos("RETROSPECTIVA - " + this.projeto.milestoneAtivo + " - BASELINE " + baselineAtual + " - "), dataBaselineString, dataAtual));
         arrayAlteracaoTicket.push(this.criarOrdemServico(SprintAtual, FunctionsUtil.removeAcentos("ALTERACAO TICKET-" + this.projeto.milestoneAtivo + " - BASELINE " + baselineAtual + " - "), dataBaselineString, dataAtual));
@@ -397,6 +398,11 @@ export class TelaFiltroAbrirOsProjetoComponent {
   }
 
   private criarOrdemServico(sprint: number, descricao: string, dataVersao: string, descricao2: string = ""): OrdemServico {
+    console.log('sprint', sprint);
+    console.log('descricao123', descricao);
+    console.log('dataVersao', dataVersao);
+    console.log('descricao23', descricao2);
+
     let descricaoFormatada = descricao;
     let descricao2Formatada = descricao2;
     if (descricao2.length <= 0) {
@@ -407,6 +413,10 @@ export class TelaFiltroAbrirOsProjetoComponent {
       let descricao2Ano = descricao2.split("/")[2].substring(2, 4)
       descricao2Formatada = descricao2.substring(0, descricao2.length - 4) + descricao2Ano;
     }
+
+    console.log('descricaoFormatada ',descricaoFormatada);
+    console.log('descricao2Formatada ',descricao2, descricao2Formatada);
+
 
     let ordemServico: OrdemServico = new OrdemServico();
     let suptec: Suptec = new Suptec();
@@ -461,6 +471,9 @@ export class TelaFiltroAbrirOsProjetoComponent {
       ticket.sprint = sprint;
     }
 
+    console.log('ticket.summary', ticket.summary);
+    
+
     ordemServico.descricaoOS = descricaoFormatada.toUpperCase() + descricao2Formatada.toUpperCase();
     ordemServico.tipoAtendimento = TipoAtendimento.VALOR_NENHUM.toString();
     ordemServico.ticket = ticket;
@@ -497,6 +510,11 @@ export class TelaFiltroAbrirOsProjetoComponent {
   }
 
   private abrirTelaListagemOSProjeto() {
+
+    console.log('this.projeto', this.projeto);
+    console.log(' this.arrayOrdensServico', this.arrayOrdensServico);
+    
+
     this.telaListagemAbrirOsProjeto.open(this.projeto, this.arrayOrdensServico)
     this.arrayOrdensServico = new Array();
     this.closed()
