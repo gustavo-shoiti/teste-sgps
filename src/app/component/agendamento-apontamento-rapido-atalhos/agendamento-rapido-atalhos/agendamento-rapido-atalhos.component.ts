@@ -50,6 +50,7 @@ export class AgendamentoRapidoAtalhosComponent implements OnInit {
   qdtRetorno = 0 
   intervalo: any;
 
+  visivelRetorno = false
   constructor(private _alertService: AlertService,
     private _notificationService: NotificationService,
     private _usuarioServiceStorage: UsuarioStorageService,
@@ -386,11 +387,14 @@ export class AgendamentoRapidoAtalhosComponent implements OnInit {
   }
 
   onClickRetorno(eventButton: MouseEvent){
-    this.observacao.hBoxRodapeObservacao = false
     this.eventButton = eventButton
+    this.observacao.hBoxRodapeObservacao = false
+
+    this.visivelRetorno = this.visivelRetorno ? false : true
+
     this.eventButton.preventDefault()
     this.notificacaoRetorno.posicionar(this.eventButton.pageX, this.eventButton.pageY)
-    this.notificacaoRetorno.open()
+    this.notificacaoRetorno.open(this.visivelRetorno)
   }
 
    async contarRetornos(){
