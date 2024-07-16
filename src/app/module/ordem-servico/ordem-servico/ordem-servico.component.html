@@ -1,4 +1,4 @@
-<app-card #card *ngIf="visible" [dialogClass]="'w-75'" >
+<app-card #card *ngIf="visible" [dialogClass]="'w-75'" (click)="onFocus()">
   <div class="app-card-header col row">
     <div class="col-auto align-content-end" style="position: absolute; right: 0;">
       <button type="button" aria-hidden="true" class="border-0" style="width: 20px; background-color: transparent;" (click)="onClose()">

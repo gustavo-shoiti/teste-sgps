@@ -69,14 +69,12 @@ export class CardComponent implements OnInit{
   }
 
   definirAlturaBody(){
-    const alturaCardBody: number = this.cardBody.nativeElement.offsetHeight;
-
     this.cardBody.nativeElement.style.overflow = `auto`
     this.cardBody.nativeElement.style.overflowX = `hidden`
     this.cardBody.nativeElement.style.setProperty('max-height', `calc(100vh - 145px)`, 'important')
-    if(this.alturaAtalho.alturaAtalho){
-      this.cardBody.nativeElement.style.setProperty('max-height', `calc(100vh - 140px - 65px)`, 'important')
-    }
+    // if(this.alturaAtalho.alturaAtalho){
+      // this.cardBody.nativeElement.style.setProperty('max-height', `calc(100vh - 140px - 65px)`, 'important')
+    // }
   }
 
   doubleClick(event: any){
@@ -86,9 +84,6 @@ export class CardComponent implements OnInit{
           this.dialogClass = 'w-75'
           break;
         case 'w-75':
-          this.dialogClass = 'w-50'
-          break;
-        default:
           this.dialogClass = 'w-100'
           break;
       }
