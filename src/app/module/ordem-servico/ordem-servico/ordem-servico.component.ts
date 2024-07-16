@@ -4021,7 +4021,6 @@ export class OrdemServicoComponent {
     this.habilitaSalvar(true);
   }
 
-
   onFocus(){    
     this._screenService.setActiveScreen(this.txtReabrirOS)      
   }
@@ -4034,4 +4033,7 @@ export class OrdemServicoComponent {
     }
   }
 
+  abrirOrdemServicoSGSCLI(os: number){
+    this._homeComponent.openOrdemServico(os)
+  }
 }

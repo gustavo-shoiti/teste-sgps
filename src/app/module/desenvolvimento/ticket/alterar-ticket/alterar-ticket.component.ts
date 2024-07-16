@@ -1853,7 +1853,7 @@ export class AlterarTicketComponent{
       return;
     }
 
-    if (ticketDetalhesForm.cmbTipo == TicketConst.TIPO_NP && (ticketDetalhesForm.txtMotivo == "" || ticketDetalhesForm.txtMotivo.length < 10)) {
+    if (ticketDetalhesForm.cmbTipo == TicketConst.TIPO_NP && (!ticketDetalhesForm.txtMotivo || ticketDetalhesForm.txtMotivo.length < 10)) {
       await this._notificationService.warning("ATENÇÃO", "O Campo Motivo deve ser preenchido com no minimo 10 caracteres.");
       return;
     }

@@ -825,7 +825,7 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr *ngFor="let row of gdOrdemServico">
+                  <tr *ngFor="let row of gdOrdemServico" (click)="abrirOrdemServicoSGSCLI(row.id)">
                     <td>{{row.id}}</td>
                     <td>{{row.descricaoOS}}</td>
                     <td>{{row.nomeTecnico}}</td>
