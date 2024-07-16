@@ -4018,4 +4018,8 @@ export class OrdemServicoComponent {
     this.modalCadastroListagemOrdemServicoTestado.open((testado: any) => this.tratarResultadoTeste(testado));
     this.habilitaSalvar(true);
   }
+
+  abrirOrdemServicoSGSCLI(os: number){
+    this._homeComponent.openOrdemServico(os)
+  }
 }
