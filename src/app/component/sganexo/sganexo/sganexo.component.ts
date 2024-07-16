@@ -12,7 +12,6 @@ import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core
 import { VisualizarImagemComponent } from './modal/visualizar-imagem/visualizar-imagem.component';
 import { RenomearAnexoComponent } from './modal/renomear-anexo/renomear-anexo.component';
 import { OrdemServicoAnexoService } from 'src/app/service/web/ordem-servico-anexo.service';
-import { UtilitarioService } from 'src/app/service/web/utilitario.service';
 import { PesquisaMotivoInativacaoAnexo } from 'src/app/model/web/pesquisa-motivo-inativacao-anexo';
 import { PesquisaMotivoInativacaoAnexoService } from 'src/app/service/web/pesquisa-motivo-inativacao-anexo.service';
 import { Filtro } from 'src/app/model/filtro/filtro';
@@ -21,9 +20,10 @@ import { NotificationConst } from 'src/app/const/notification-const';
 import { AmfUtil } from 'src/app/util/amf-util';
 import { Arquivo } from '../../../model/web/arquivo';
 import { TicketAnexoService } from 'src/app/service/web/ticket_anexos_service';
+import { DateField } from 'src/app/util/date-field-util';
 
 class ImageSnippet {
-  constructor(public src: string, public file: File) {}
+  constructor(public src: string, public file: File) { }
 }
 
 @Component({
@@ -76,14 +76,13 @@ export class SganexoComponent {
   columns = [{ prop: 'data' }, { name: 'nome' }, { name: 'ext' }];
 
   constructor(public _alertService: AlertService,
-              private _utilitarioService: UtilitarioService,
-              private _notificacaoService: NotificationService,
-              private _pesquisaChecklistValidacaoVendaAnexoService: PesquisaChecklistValidacaoVendaAnexoService,
-              private _ordemServicoAnexoService: OrdemServicoAnexoService,
-              private _ticketAnexoService: TicketAnexoService,
-              private _pesquisaFinalizacaoImplantacaoAnexoService: PesquisaFinalizacaoImplantacaoAnexoService,
-              private _pesquisaMotivoInativacaoAnexoService: PesquisaMotivoInativacaoAnexoService) {                
-              }
+    private _notificacaoService: NotificationService,
+    private _pesquisaChecklistValidacaoVendaAnexoService: PesquisaChecklistValidacaoVendaAnexoService,
+    private _ordemServicoAnexoService: OrdemServicoAnexoService,
+    private _ticketAnexoService: TicketAnexoService,
+    private _pesquisaFinalizacaoImplantacaoAnexoService: PesquisaFinalizacaoImplantacaoAnexoService,
+    private _pesquisaMotivoInativacaoAnexoService: PesquisaMotivoInativacaoAnexoService) {
+  }
 
   open(valor: any) {
     this.valorFiltro = valor;
@@ -108,130 +107,115 @@ export class SganexoComponent {
         this.model = new PesquisaFinalizacaoImplantacaoAnexo;
         break;
       case "web.PesquisaMotivoInativacaoAnexoService":
-      this.service = this._pesquisaMotivoInativacaoAnexoService;
-      this.model = new PesquisaMotivoInativacaoAnexo;
-      break;
+        this.service = this._pesquisaMotivoInativacaoAnexoService;
+        this.model = new PesquisaMotivoInativacaoAnexo;
+        break;
     };
   }
 
   // ADICIONAR
 
   async validarAnexo(event: any) {
-    await this.setarServiceeModel();
-    let file = event.target.files[0];
-    let type = file.name.slice(file.name.indexOf("."));
-    if (event.target.files) {
-      if (type.toLowerCase() != ".pdf" && this.releaseNotes){
-        this._notificacaoService.error("Atenção", "Somente arquivos PDF podem ser anexados");
-        return;
-      }if ( this.releaseNotes && this._rows_anexo.length == 1){
-        this._notificacaoService.error("Atenção", "Apenas 1 arquivo pode ser anexado");
-        return;
-      }
-      if (event.target.files[0].size > 5 * SganexoComponent.MEGABYTE) {
-        this._alertService.message("Atenção", "O tamanho maximo do arquivo para upload é de 5MB.");
+    await this.setarServiceeModel();    
+    let arquivos: File[] = Array.from(event.target.files)
+    arquivos.forEach((arquivo: File) => {      
+      let file = arquivo;
+      let type = file.name.slice(file.name.indexOf("."));
+      if (arquivo) {
+        if (type.toLowerCase() != ".pdf" && this.releaseNotes) {
+          this._notificacaoService.error("Atenção", "Somente arquivos PDF podem ser anexados");
+          return;
+        } if (this.releaseNotes && this._rows_anexo.length == 1) {
+          this._notificacaoService.error("Atenção", "Apenas 1 arquivo pode ser anexado");
+          return;
+        }
+        if (arquivo.size > 5 * SganexoComponent.MEGABYTE) {
+          this._alertService.message("Atenção", "O tamanho maximo do arquivo para upload é de 5MB.");
+        } else {
+          this.uploadImagem(arquivo, event);
+        }
       } else {
-        await this.uploadImagem(event);
-      }
-    } else {
-      return;
-    }
-  }
-
-  async uploadImagem(event: any) {
-    const file: File = event.target.files[0];
-    const reader = new FileReader();
-    let base64;
-    reader.addEventListener('load', async (dados: any) => {
-      base64 = new ImageSnippet(dados.target.result, file);
-      this.base64 = base64.src.split(',')[1];
-      await this.adicionarAnexo(event);
-    });
-
-    reader.readAsDataURL(file);
-  }
-
-  async buscarDataServidor() {
-
-    try {
-      let res = await this._utilitarioService.dataAtual("YYYY-MM-DD");
-      let dataAtual: Date = Object.assign(new Date, res.data.body);
-      this.dataAtualFormatada = dataAtual.getFullYear() + "-" + (dataAtual.getMonth() + 1 > 9 ? dataAtual.getMonth() : "0" + (dataAtual.getMonth() + 1).toString()) + "-" + (dataAtual.getDate() > 9 ? dataAtual.getDate().toString() : "0" + dataAtual.getDate().toString());
-
-    } catch (error: any) {
-      console.error(error);
-      this._notificacaoService.error(NotificationConst.TITLE_DEFAULT, error.message);
-
-    }
-  }
-
-  async adicionarAnexo(event: any) {
-    await this.buscarDataServidor();
-
-    let arquivo = new Arquivo();
-
-    let file = event.target.files[0];
-    let type = file.name.slice(file.name.lastIndexOf("."));
-    
-    switch (type.toLowerCase()) {
-      case '.jpg':
-      case '.jpeg':
-      case '.png':
-      case '.gif':
-      case '.pdf':
-      case '.txt':
-      case '.prn':
-      case '.bmp':
-      case '.json':
-      case '.zip':
-      case '.mp4':
-        break;
-      default:
-        this._alertService.message("Erro", "Formato não suportado");
         return;
-    }
-    this.model;
-    this.valorFiltro = this.valorFiltro ? this.valorFiltro : 0;
-    this.model.fkIdOrigem = this.valorFiltro.toString();
-    this.model.fkIdWebOrdemServico = this.valorFiltro.toString();
-    this.model.nome = FunctionsUtil.slugify(file.name.slice(0, file.name.indexOf("."))).toString();
-    this.model.tipo = type.toLowerCase();
-    this.model.data = this.dataAtualFormatada;
-    this.model.id = 0;
+      }
+    });
+  }
 
-    arquivo.diretorio = "../../" + this.diretorio + this.valorFiltro.toString();
-    arquivo.arquivo = this.base64;
-    arquivo.nome = FunctionsUtil.slugify(file.name.replace(type.toLowerCase(), type.toLowerCase())).toString();
-    arquivo.nomePasta = this.valorFiltro.toString();
-    if(this.releaseNotes){
-      this.model.setTipoAnexoGenerico = "R"
-    }
-    this.caminhoAnexoLocal.push({"nome":this.model.nome,"caminho":event.target.value})
-    let fileAnexoModel = [];
-    this.model.arquivo = arquivo;
-    fileAnexoModel.push(this.model);
-    this._rows_anexo.push(this.model)
-    try {
-      this.rowsAnexo.emit(this._rows_anexo);
-      this.salvarAnexo(fileAnexoModel);
-    } catch (error: any) {
-      console.error(error);
-      this._notificacaoService.error(NotificationConst.TITLE_DEFAULT, error.message);
+  async uploadImagem(arquivo: File, event: any) {   
+      const file: File = arquivo;
+      const reader = new FileReader();
+      let base64;
+      reader.addEventListener('load', async (dados: any) => {
+        base64 = new ImageSnippet(dados.target.result, file);
+        this.base64 = base64.src.split(',')[1];
+        await this.adicionarAnexo(arquivo, event);
+      });
 
-    }
+      reader.readAsDataURL(file);
+  }
+
+  async adicionarAnexo(arq: File, event: any) {
+      let arquivo = new Arquivo();
+      let file = arq;
+      let type = file.name.slice(file.name.lastIndexOf("."));
+      switch (type.toLowerCase()) {
+        case '.jpg':
+        case '.jpeg':
+        case '.png':
+        case '.gif':
+        case '.pdf':
+        case '.txt':
+        case '.prn':
+        case '.bmp':
+        case '.json':
+        case '.zip':
+        case '.mp4':
+        case '.pfx':
+          break;
+        default:
+          this._alertService.message("Erro", "Formato não suportado");
+          return;
+      }
+      let dataAtual = new Date()
+      this.model;
+      this.valorFiltro = this.valorFiltro ? this.valorFiltro : 0;
+      this.model.fkIdOrigem = this.valorFiltro.toString();
+      this.model.fkIdWebOrdemServico = this.valorFiltro.toString();
+      this.model.nome = FunctionsUtil.slugify(file.name.slice(0, file.name.indexOf("."))).toString();
+      this.model.tipo = type.toLowerCase();
+      this.model.data = DateField.dateToString(dataAtual, "yyyy-mm-dd") + " " + dataAtual.getHours() + ":" + dataAtual.getMinutes() + ":" + dataAtual.getSeconds() 
+      this.model.id = 0;      
+
+      arquivo.diretorio = "../../" + this.diretorio + this.valorFiltro.toString();
+      arquivo.arquivo = this.base64;
+      arquivo.nome = FunctionsUtil.slugify(file.name.replace(type.toLowerCase(), type.toLowerCase())).toString();
+      arquivo.nomePasta = this.valorFiltro.toString();     
+      if (this.releaseNotes) {
+        this.model.setTipoAnexoGenerico = "R"
+      }
+      let fileAnexoModel = [];
+      this.model.arquivo = arquivo;
+      fileAnexoModel.push(this.model);
+      this._rows_anexo.push(this.model)
+      try {
+        this.rowsAnexo.emit(this._rows_anexo);
+        this.salvarAnexo(fileAnexoModel);
+      } catch (error: any) {
+        console.error(error);
+        this._notificacaoService.error(NotificationConst.TITLE_DEFAULT, error.message);
+      }
   }
 
   // EXCLUIR
 
   async excluirAnexo(row: any) {
-    await this._alertService.questionYesNo("Atenção", "Deseja excluir o anexo " + row.nome +" ?", () => this.excluirAnexoConfirmado(row), () => this)
+    await this._alertService.questionYesNo("Atenção", "Deseja excluir o anexo " + row.nome + " ?", () => this.excluirAnexoConfirmado(row), () => this)
   }
 
   async excluirAnexoConfirmado(row: any) {
-  this.setarServiceeModel();
+    this.setarServiceeModel();
     try {
-      if (row.id != 0){
-        let index = this._rows_anexo.indexOf(row);        
+      if (row.id != 0) {
+        let index = this._rows_anexo.indexOf(row);
         this._rows_anexo.splice(index, 1);
         await this.service.excluir(row.id);
         return;
@@ -260,16 +244,16 @@ export class SganexoComponent {
   // EXIBE OU FAZ DOWNLOAD DE UM ANEXO
 
 
-  async fazerDownload(caminho: RequestInfo, nome: string){
-      fetch(caminho)
+  async fazerDownload(caminho: RequestInfo, nome: string) {
+    fetch(caminho)
       .then(response => response.blob())
       .then(blob => {
         const link = document.createElement("a");
         link.href = URL.createObjectURL(blob);
         link.download = nome;
         link.click();
-    })
-    .catch(console.error);
+      })
+      .catch(console.error);
   }
 
   buscarAnexos(row: any, download: boolean) {
@@ -291,9 +275,10 @@ export class SganexoComponent {
           case '.json':
           case '.mp4':
           case '.zip':
-            if(row.id != 0){
-              window.open(environment.urlAnexo + this.diretorio +  this.valorFiltro + "/" + row.nome + row.tipo, row.nome + row.tipo);
-            }else{
+          case '.pfx':
+            if (row.id != 0) {
+              window.open(environment.urlAnexo + this.diretorio + this.valorFiltro + "/" + row.nome + row.tipo, row.nome + row.tipo);
+            } else {
               this.modalVisualizarImagem.open(row, this.diretorio, this.valorFiltro, false, this._rows_anexo);
             }
         }
@@ -303,7 +288,7 @@ export class SganexoComponent {
   }
 
   abreAnexo(row: any) {
-    if(row.id != 0){
+    if (row.id != 0) {
       window.open(environment.urlAnexo + this.diretorio + this.valorFiltro + "/" + row.nome + row.tipo);
     }
   }
@@ -316,32 +301,32 @@ export class SganexoComponent {
     let rowAnexoRenomear = "";
 
     this._rows_anexo.forEach(anexo => {
-      if(anexo.nome == row.nome && anexo.id == row.id){
+      if (anexo.nome == row.nome && anexo.id == row.id) {
         rowAnexoRenomear = anexo;
         nomeUtilizados.push(anexo.nome);
 
         this.modalRenomearAnexo.open(row, nomeUtilizados, this.service, (novoNome: string) => {
-          if(novoNome){
+          if (novoNome) {
             anexo.nome = novoNome;
             this.modalRenomearAnexo.hide();
-          }else{
-            this._alertService.message("Atenção","não foi possivel renomear o arquivo " + nomeUtilizados + " !");
+          } else {
+            this._alertService.message("Atenção", "não foi possivel renomear o arquivo " + nomeUtilizados + " !");
             this.modalRenomearAnexo.hide()
           }
         });
       }
     });
   }
-   //Zip
+  //Zip
 
-  async downloadAnexosZip(){
+  async downloadAnexosZip() {
     this.setarServiceeModel();
     let filtros = new Array();
-    filtros.push( new Filtro( this.tipoFiltro, this.valorFiltro.toString()));
+    filtros.push(new Filtro(this.tipoFiltro, this.valorFiltro.toString()));
     try {
       let res = await this.service.listar(filtros);
-      if(AmfUtil.validarResponse(res)){
-        this.anexosComArquivos =  res.data.body;
+      if (AmfUtil.validarResponse(res)) {
+        this.anexosComArquivos = res.data.body;
         this.anexosComArquivos = this.carregaDadosGridAnexos(this.anexosComArquivos);
 
         this._alertService.questionYesNo(NotificationConst.TITLE_WARNING, "Deseja fazer o download do(s) arquivo(s) no formato .zip?", () => this.downloadAnexoZip(), () => this);
@@ -353,17 +338,17 @@ export class SganexoComponent {
     }
   }
 
-  async downloadAnexoZip(){
+  async downloadAnexoZip() {
     try {
       let res = await this.service.baixarTodosAnexos(this.diretorio, this.valorFiltro);
 
-      if(AmfUtil.validarResponse(res)){
-          const link = document.createElement("a");
-          link.href = environment.urlAnexo + this.diretorio + this.valorFiltro + ".zip";
-          link.download = this.valorFiltro+".zip";
-          link.click();
+      if (AmfUtil.validarResponse(res)) {
+        const link = document.createElement("a");
+        link.href = environment.urlAnexo + this.diretorio + this.valorFiltro + ".zip";
+        link.download = this.valorFiltro + ".zip";
+        link.click();
 
-          await this.service.deletarAnexoZip(this.diretorio, this.valorFiltro);
+        await this.service.deletarAnexoZip(this.diretorio, this.valorFiltro);
 
       }
     } catch (error: any) {
@@ -372,9 +357,9 @@ export class SganexoComponent {
     }
   }
 
-  carregaDadosGridAnexos( array: any[] ) {
-    for( let i: number = 0 ; i < array.length; i++){
-      if( array[i].tipoAnexo == "R") {
+  carregaDadosGridAnexos(array: any[]) {
+    for (let i: number = 0; i < array.length; i++) {
+      if (array[i].tipoAnexo == "R") {
         array.splice(i);
         i--;
       }

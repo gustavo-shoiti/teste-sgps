@@ -1,4 +1,4 @@
-import { Component, ElementRef, EventEmitter, Input, Output, QueryList, ViewChild, ViewChildren } from '@angular/core';
+import { Component, ElementRef, EventEmitter, HostListener, Input, Output, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { AngularEditorConfig } from '@kolkov/angular-editor';
 import { HomeComponent } from 'src/app/component/home/home.component';
@@ -76,6 +76,7 @@ import { CardComponent } from 'src/app/shared/card/card.component';
 import { ModalListagemClientePesquisaComponent } from 'src/app/component/modal-listagem-cliente-pesquisa/modal-listagem-cliente-pesquisa.component';
 import { NgSelectComponent } from '@ng-select/ng-select';
 import { SubirVersaoOsService } from '../../../service/web/subir-versao-os.service';
+import { ScreenService } from 'src/app/service/util/screen.service';
 
 
 export class TipoDeAtendimento {
@@ -174,6 +175,7 @@ export class OrdemServicoComponent {
   tituloButtonRetorno: boolean = false;
   tituloButtonContDa: boolean = false;
   tituloButtonContNa: boolean = false;
+  clickAtalho: boolean = false
 
   codCatAnterior: number = 0;
   historicoTecnico: number = 0;
@@ -439,6 +441,7 @@ export class OrdemServicoComponent {
     private _notificacaoGloboService: NotificacaoGloboService,
     private _homeComponent: HomeComponent,
     private _subirVersaoOsService: SubirVersaoOsService,
+    private _screenService: ScreenService
   ) {
     this.carregarFormulario();
     this.loadPermissao();
@@ -477,7 +480,6 @@ export class OrdemServicoComponent {
 
     this.txtReabrirOS = idCodOrd;
     this.apenasVisualizar = false;
-    
     this.habilitaSalvar(true);
     await this.alterarRegistro(idCodOrd);
   }
@@ -4018,4 +4020,18 @@ export class OrdemServicoComponent {
     this.modalCadastroListagemOrdemServicoTestado.open((testado: any) => this.tratarResultadoTeste(testado));
     this.habilitaSalvar(true);
   }
+
+
+  onFocus(){    
+    this._screenService.setActiveScreen(this.txtReabrirOS)      
+  }
+
+  @HostListener('window:keydown', ['$event'])
+  atalhos(event: KeyboardEvent){
+    if ((event.key === 'F3' || (event.ctrlKey && event.key === 's')) && this.visible && this._screenService.getActiveScreen() == this.txtReabrirOS ) {
+      event.preventDefault();
+      this.salvar(false) 
+    }
+  }
+
 }

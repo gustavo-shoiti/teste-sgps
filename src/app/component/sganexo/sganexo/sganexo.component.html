@@ -10,7 +10,7 @@
     </thead>
     <tbody>
       <tr *ngFor="let row of _rows_anexo">
-        <td>{{row.data}}</td>
+        <td>{{row.data | date: 'dd/MM/yyyy hh:mm:ss' }}</td>
         <td>{{row.nome}}</td>
         <td>{{row.tipo}}</td>
         <td class="text-md-center">
@@ -40,7 +40,7 @@
   <div class="col row justify-content-md-end">
     <div class="col-auto">
       <label class="col btn btn-primary" for='customFile{{serviceEntidade}}{{valorFiltro}}{{releaseNotes}}' (click)="this.setarServiceeModel()">Selecionar arquivo</label>
-      <input class="col" type="file" id="customFile{{serviceEntidade}}{{valorFiltro}}{{releaseNotes}}" (change)="validarAnexo($event)" [readonly]="this.visivel">
+      <input class="col" type="file" id="customFile{{serviceEntidade}}{{valorFiltro}}{{releaseNotes}}" (change)="validarAnexo($event)" [readonly]="this.visivel" multiple>
     </div>
     <div class="col-auto">
       <button class="col btn btn-primary" (click)="downloadAnexosZip()" [disabled]="this._rows_anexo.length == 0">Baixar todos</button>
