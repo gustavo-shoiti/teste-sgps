@@ -1413,7 +1413,7 @@ export class OrdemServicoComponent {
 
         this._gdPrevisao.forEach(ordprev => {
           if (ordprev.tipoPrazoPrevisao.nome == "C") {
-            this.prazoOS = "Prazo de Entrega: " + ordprev.dataversao + " - " + ordprev.justificat;
+            this.prazoOS = "Prazo de Entrega: " + DateField.dateFormat("dd/mm/yyy", ordprev.dataversao) + " - " + ordprev.justificat;
           }
         });
       }
