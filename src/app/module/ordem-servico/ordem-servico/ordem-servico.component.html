@@ -233,7 +233,7 @@
                 <label class="" style="color: transparent;">novo detalhe</label>
                 <button [disabled]="apenasVisualizar" id="btnAbrirTelaDetalheAtendimento" type="button"
                   class="btn btn-primary col-md-12 condensed-button" (click)="abrirTelaCadastroDetalheAtendimento()"
-                  style="white-space: nowrap;"><i class="icofont icofont-pencil-alt-2 "></i>Novo
+                  style="white-space: nowrap;"><i class="icofont icofont-pencil-alt-2 "></i> Novo
                   Detalhe</button>
               </div>
             </div>
@@ -1011,7 +1011,10 @@
     </div>
 
   </div>
-  <div class="app-card-footer">
+  <div class="app-card-footer row">
+    <div class="col-auto" *ngIf="this.mostrarPrazoOS">
+      <label class="col" style="color: #0a58ca; font-weight: bold;">{{prazoOS}}</label>
+    </div>
     <div class="col text-end" *ngIf="cvBotoes">
       <div class="col-md-12"></div>
       <img *ngIf="hBoxMotivoResultadoAlteracaoOS"
