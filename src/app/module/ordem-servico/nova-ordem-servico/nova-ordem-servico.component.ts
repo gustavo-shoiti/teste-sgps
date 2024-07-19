@@ -724,10 +724,12 @@ export class NovaOrdemServicoComponent {
         try {
             let res = await this._agendamentoGeralSuporteService.listar(filtros);
             if (AmfUtil.validarResponse(res)) {
-                let agendamentos = Object.assign(new Array(), res.data.body);
+                let agendamentos = res.data.body;
+                console.log(agendamentos[0]);
+                
                 if (agendamentos.length > 0) {
-                    if (agendamentos[0].tipoAgendamentoTecnico.notificacaoTransfAbertura == "S") {
-                        this._alertService.questionYesNo(AlertConst.TITLE_WARNING, "O usuário " + tecnico.nome + " está com agendamento " + agendamentos.getItemAt(0).atividadeGeral.nome + ". Deseja transferir/abrir O.S ?", this, () => {
+                    if (agendamentos[0].atividadeGeral.notificacaoTransfAbertura == "S") {
+                        this._alertService.questionYesNo(AlertConst.TITLE_WARNING, "O usuário " + tecnico.nome + " está com agendamento " + agendamentos[0].atividadeGeral.nome + ". Deseja transferir/abrir O.S ?", this, () => {
                             this.formulario.controls['cmbTecnico'].setValue("");
                             this.formulario.controls['cmbTecnico'].markAsTouched();
                         })
@@ -738,7 +740,7 @@ export class NovaOrdemServicoComponent {
                     let parametroidAgendamentoPlantao = this._parametro.find((parametro) => parametro.nomeParametro == ParametroConst.PARAMETRO_AGENDAMENTO_PLANTAO) || new Parametro;
                     this.idAgendamentoPlantao = parametroidAgendamentoPlantao.valorParametro;
 
-                    if (agendamentos[0].atividadeGeral.id.toString() == this.idAgendamentoAtendimento || agendamentos.getItemAt(0).atividadeGeral.id.toString() == this.idAgendamentoPlantao) {
+                    if (agendamentos[0].atividadeGeral.id.toString() == this.idAgendamentoAtendimento || agendamentos[0].atividadeGeral.id.toString() == this.idAgendamentoPlantao) {
                         this.lblTecnicoAgendamentoExterno = false;
                         this.lblTecnicoAgendamentoAusente = false;
                         this.lblTecnicoAgendamentoInterno = false;
@@ -748,7 +750,7 @@ export class NovaOrdemServicoComponent {
                         return;
                     }
 
-                    switch (agendamentos.getItemAt(0).atividadeGeral.tipoAgendamento) {
+                    switch (agendamentos[0].atividadeGeral.tipoAgendamento) {
                         case AtividadeGeral.INTERNO:
                             this.lblTecnicoAgendamentoExterno = false;
                             this.lblTecnicoAgendamentoAusente = false;

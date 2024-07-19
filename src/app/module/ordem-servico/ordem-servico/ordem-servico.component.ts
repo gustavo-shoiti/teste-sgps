@@ -4027,10 +4027,15 @@ export class OrdemServicoComponent {
 
   @HostListener('window:keydown', ['$event'])
   atalhos(event: KeyboardEvent){
-    if ((event.key === 'F3' || (event.ctrlKey && event.key === 's')) && this.visible && this._screenService.getActiveScreen() == this.txtReabrirOS ) {
+    if (this._screenService.getActiveScreen() == this.txtReabrirOS && this.visible) {
       event.preventDefault();
-      this.salvar(false) 
+      if ((event.ctrlKey && event.key === 's')) {
+        this.salvar(false) 
+      } else if (event.key === 'F3' ) {
+        this.salvar(true) 
+      } 
     }
+   
   }
 
   abrirOrdemServicoSGSCLI(os: number){
