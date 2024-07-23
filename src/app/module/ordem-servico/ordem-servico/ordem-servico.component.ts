@@ -4028,10 +4028,11 @@ export class OrdemServicoComponent {
   @HostListener('window:keydown', ['$event'])
   atalhos(event: KeyboardEvent){
     if (this._screenService.getActiveScreen() == this.txtReabrirOS && this.visible) {
-      event.preventDefault();
       if ((event.ctrlKey && event.key === 's')) {
+        event.preventDefault();
         this.salvar(false) 
       } else if (event.key === 'F3' ) {
+        event.preventDefault();
         this.salvar(true) 
       } 
     }
