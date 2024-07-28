@@ -32,7 +32,8 @@
                 (dragstart)="onDragStart($event, i)"
                 (dragover)="onDragOver($event)"
                 (drop)="onDrop($event, i)"
-                [ngClass]="{'drag-over': dragOverIndex === i}">
+                [ngClass]="{'drag-over': dragOverIndex === i}"
+                (click)="buscarTicket(row)">
               <td [ngClass]="{'color-red': row.status === 'closed'}">{{row.ordemPrioridade}}</td>
               <td [ngClass]="{'color-red': row.status === 'closed'}">{{row.id}}</td>
               <td [ngClass]="{'color-red': row.status === 'closed'}" class="ellipsisText">{{row.owner}}</td>
