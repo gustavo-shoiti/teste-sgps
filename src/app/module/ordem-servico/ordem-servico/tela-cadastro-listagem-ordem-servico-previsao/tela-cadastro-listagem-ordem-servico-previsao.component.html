@@ -21,7 +21,7 @@
         <label for="" class="col-md-3 condensed-alinhado">Texto:</label>
         <input class="form-control form-control-sm condensed-alinhado col" type="text" [(ngModel)]="txtProcurarPor" (keyup.enter)="listar()">
       </div>
-      <div class="row col">
+      <div class="row col" *ngIf="ordemServicoPrevisaoAlterar">
         <button class="btn btn-primary condensed-alinhado col" (click)="mostrarCadastro()">
           <i class="icofont icofont-plus-circle size-icon-button"></i> Novo Registro
         </button>

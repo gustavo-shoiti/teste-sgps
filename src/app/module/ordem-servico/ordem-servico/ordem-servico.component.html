@@ -207,29 +207,29 @@
           <!-- ------------------Aba Descricao------------------- -->
           <div [hidden]="!(this.abaSelecionada === ('cvDescricao' + this.idOrdemServico))">
             <div class="row mt-3">
-              <div class="col-md-6">
+              <div class="col-md-7">
                 <label>Descrição dos Serviços:</label>
                 <textarea #txtDescricaoHTML [disabled]="apenasVisualizar" id="txtDescricaoServico" class="condensed"
-                  style="width: 100%; height: 150px; resize: none" [(ngModel)]="txtDescricaoServico" (click)="focoCampo('descricao')"
+                  style="width: 100%; height: 150px; resize: none; font-size: 12px;" [(ngModel)]="txtDescricaoServico" (click)="focoCampo('descricao')"
                   (ngModelChange)="focoCampo('descricao')" maxlength="560"></textarea>
               </div>
-              <div class="col-md-6">
+              <div class="col-md-5">
                 <label>Detalhes do Atendimento:</label>
                 <div style="width: 100%; height: 150px; z-index: 0;">
                   <angular-editor class="angular-editor" [config]="editorConfig" id="txtDetalhesDoAtendimento"
                     [(ngModel)]="txtDetalhesDoAtendimento" (click)="focoCampo('detalhesAtendimento')"
-                    (ngModelChange)="focoCampo('detalhesAtendimento')"></angular-editor>
+                    (ngModelChange)="focoCampo('detalhesAtendimento')" style="font-size: 12px;"></angular-editor>
                 </div>
               </div>
             </div>
             <div class="row mt-3">
-              <div class="col-md-6">
+              <div class="col-md-7">
                 <label class="">Observação:</label>
                 <input [disabled]="apenasVisualizar || cvDescricao" id="txtObservacao"
                   class="form-control form-control-sm" [(ngModel)]="txtObservacao" (click)="focoCampo('observacao')"
                   (ngModelChange)="focoCampo('observacao')" />
               </div>
-              <div class="col-md-6">
+              <div class="col-md-5">
                 <label class="" style="color: transparent;">novo detalhe</label>
                 <button [disabled]="apenasVisualizar" id="btnAbrirTelaDetalheAtendimento" type="button"
                   class="btn btn-primary col-md-12 condensed-button" (click)="abrirTelaCadastroDetalheAtendimento()"
@@ -238,13 +238,13 @@
               </div>
             </div>
             <div class="row mt-3">
-              <div class="col-md-6">
+              <div class="col-md-7">
                 <label class="">Solução:</label>
                 <textarea #txtSolucaoHTML [disabled]="txtSolucaoDisabled" id="txtSolucao"
                   style="width: 100%; height: 100px; resize: none" [(ngModel)]="txtSolucao" (click)="focoCampo('solucao')"
                   (ngModelChange)="focoCampo('solucao')" class="condensed"></textarea>
               </div>
-              <div class="col-md-6">
+              <div class="col-md-5">
                 <label class="">Detalhes do Cliente:</label>
                 <textarea [disabled]="txtDetalhesDoClienteDisabled" id="txtDetalhesDoCliente"
                   style="width: 100%; height: 100px; resize: none" [(ngModel)]="txtDetalhesDoCliente" class="condensed"></textarea>

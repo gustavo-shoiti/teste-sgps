@@ -2673,6 +2673,7 @@ export class OrdemServicoComponent {
     } else if (eventoF3) {
       this.onResultSalvarEventoF3(res);
     } else {
+      this._notificationService.success(NotificationConst.TITLE_SUCCESS, "Ordem de serviço salva com sucesso")
       this.onClose();
     }
     this.tituloOS = "O.S:"
@@ -2716,6 +2717,8 @@ export class OrdemServicoComponent {
           }
         }, () => this)
       }
+
+      this._notificationService.success(NotificationConst.TITLE_SUCCESS, "Ordem de serviço salva com sucesso.")
     }
     this.habilitaSalvar(true);
   }
@@ -3025,6 +3028,8 @@ export class OrdemServicoComponent {
         }
       }
     }
+
+    this._notificationService.success(NotificationConst.TITLE_SUCCESS, "Ordem de serviço salva com sucesso")
 
     if (this.alterarOS && verifica) {
       this.abrirTelaAlterarOrdemDeServico();
@@ -4028,14 +4033,17 @@ export class OrdemServicoComponent {
   @HostListener('window:keydown', ['$event'])
   atalhos(event: KeyboardEvent){
     if (this._screenService.getActiveScreen() == this.txtReabrirOS && this.visible) {
-      event.preventDefault();
-      if ((event.ctrlKey && event.key === 's')) {
+      if (event.ctrlKey && event.key === 's') {
+        event.preventDefault();
         this.salvar(false) 
       } else if (event.key === 'F3' ) {
+        event.preventDefault();
         this.salvar(true) 
-      } 
+      } else if(event.key === 'Escape'){
+        event.preventDefault();
+        this.onClose()
+      }
     }
-   
   }
 
   abrirOrdemServicoSGSCLI(os: number){

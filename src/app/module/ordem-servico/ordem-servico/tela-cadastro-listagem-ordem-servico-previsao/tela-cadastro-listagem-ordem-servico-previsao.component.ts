@@ -32,6 +32,7 @@ export class TelaCadastroListagemOrdemServicoPrevisaoComponent implements OnInit
   imgeditar: boolean = false;
   previsaoEntregaOSExcluir: boolean = false;
   previsaoEntregaOSAlterar: boolean = false;
+  ordemServicoPrevisaoAlterar: boolean = false
 
   _cmbFiltrarPorArray: any = ([
     { value: FiltroConst.ORDPREV_TECNICO, label: "Técnico" },
@@ -70,7 +71,7 @@ export class TelaCadastroListagemOrdemServicoPrevisaoComponent implements OnInit
     this.listar(this.codord);
     this.previsaoEntregaOSExcluir = PermissionUtil.hasPermission(this._usuarioStorageService.get().permissoes, 'PrevisaoEntregaOS', 'excluir');
     this.previsaoEntregaOSAlterar = PermissionUtil.hasPermission(this._usuarioStorageService.get().permissoes, 'PrevisaoEntregaOS', 'alterar');
-
+    this.ordemServicoPrevisaoAlterar = PermissionUtil.hasPermission(this._usuarioStorageService.get().permissoes, 'OrdemDeServicoPrevisao', 'alterar');
   }
 
   onClosed() {

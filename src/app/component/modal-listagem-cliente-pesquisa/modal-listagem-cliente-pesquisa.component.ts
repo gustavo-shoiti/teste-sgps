@@ -120,4 +120,8 @@ export class ModalListagemClientePesquisaComponent {
     return val = val == obj.cadcli.endcli10? obj.cadcli.endcli10 + ', n. ' + obj.cadcli.numendcl10:val;
   }
 
+  updateDisplayList(row: any){
+    return row.sgscli.srvcentr != 'Sim' && row.qtdeEmpresa > 1 && row.situacao != 'Inativo'
+  }
+
 }

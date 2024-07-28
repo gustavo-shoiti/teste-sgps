@@ -120,7 +120,7 @@ export class SganexoComponent {
     let arquivos: File[] = Array.from(event.target.files)
     arquivos.forEach((arquivo: File) => {      
       let file = arquivo;
-      let type = file.name.slice(file.name.indexOf("."));
+      let type = file.name.slice(file.name.lastIndexOf("."));
       if (arquivo) {
         if (type.toLowerCase() != ".pdf" && this.releaseNotes) {
           this._notificacaoService.error("Atenção", "Somente arquivos PDF podem ser anexados");
@@ -180,7 +180,7 @@ export class SganexoComponent {
       this.valorFiltro = this.valorFiltro ? this.valorFiltro : 0;
       this.model.fkIdOrigem = this.valorFiltro.toString();
       this.model.fkIdWebOrdemServico = this.valorFiltro.toString();
-      this.model.nome = FunctionsUtil.slugify(file.name.slice(0, file.name.indexOf("."))).toString();
+      this.model.nome = FunctionsUtil.slugify(file.name.slice(0, file.name.lastIndexOf("."))).toString();
       this.model.tipo = type.toLowerCase();
       this.model.data = DateField.dateToString(dataAtual, "yyyy-mm-dd") + " " + dataAtual.getHours() + ":" + dataAtual.getMinutes() + ":" + dataAtual.getSeconds() 
       this.model.id = 0;      

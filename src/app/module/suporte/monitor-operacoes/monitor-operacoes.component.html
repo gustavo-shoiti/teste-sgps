@@ -82,24 +82,30 @@
             </td>
             <td>
               <div class="left" *ngFor="let agendamento of el.agendamentosTecnico">
-                <button class="colorBlue" *ngIf="agendamento['tipoAgendamento']=='A'" (click)="visualizarRegistroAgendamentoTecnico(agendamento.fkIdTecnico)"
+                <button class="colorBlue" *ngIf="agendamento['tipoAgendamento']=='A' && !validar(agendamento)" (click)="visualizarRegistroAgendamentoTecnico(agendamento.fkIdTecnico)"
                   title="{{agendamento['descricaoTipoAgendamento']}} {{agendamento.horaInicio}} às {{agendamento.horaFim}}  &#10; {{agendamento.descricao}} &#10; {{agendamento.cliente}}">
                   <label class="formatLabel">
                     {{agendamento['descricaoTipoAgendamento']}} {{agendamento.horaInicio}} às {{agendamento.horaFim}}
                   </label>
                 </button>
-                <button class="colorYellow" *ngIf="agendamento['tipoAgendamento'] =='I'" (click)="visualizarRegistroAgendamentoTecnico(agendamento.fkIdTecnico)"
+                <button class="colorYellow" *ngIf="agendamento['tipoAgendamento'] =='I' && !validar(agendamento)" (click)="visualizarRegistroAgendamentoTecnico(agendamento.fkIdTecnico)"
                   title="{{agendamento['descricaoTipoAgendamento']}} {{agendamento.horaInicio}} às {{agendamento.horaFim}}  &#10; {{agendamento.descricao}} &#10; {{agendamento.cliente}}">
                   <label class="formatLabel">
                     {{agendamento['descricaoTipoAgendamento']}} {{agendamento.horaInicio}} às {{agendamento.horaFim}}
                   </label>
                 </button>
-                <button class="colorRed" *ngIf="agendamento['tipoAgendamento']=='E'" (click)="visualizarRegistroAgendamentoTecnico(agendamento.fkIdTecnico)"
+                <button class="colorRed" *ngIf="agendamento['tipoAgendamento']=='E' && !validar(agendamento)" (click)="visualizarRegistroAgendamentoTecnico(agendamento.fkIdTecnico)"
                   title="{{agendamento['descricaoTipoAgendamento']}} {{agendamento.horaInicio}} às {{agendamento.horaFim}}  &#10; {{agendamento.descricao}} &#10; {{agendamento.cliente}}">
                   <label class="formatLabel">
                     {{agendamento['descricaoTipoAgendamento']}} {{agendamento.horaInicio}} às {{agendamento.horaFim}}
                   </label>
                 </button>
+                <button class="colorGreen" *ngIf="validar(agendamento)" (click)="visualizarRegistroAgendamentoTecnico(agendamento.fkIdTecnico)"
+                title="{{agendamento['descricaoTipoAgendamento']}} {{agendamento.horaInicio}} às {{agendamento.horaFim}}  &#10; {{agendamento.descricao}} &#10; {{agendamento.cliente}}">
+                <label class="formatLabel">
+                  {{agendamento['descricaoTipoAgendamento']}} {{agendamento.horaInicio}} às {{agendamento.horaFim}}
+                </label>
+              </button>
               </div>
               <div class="left" *ngFor="let atendimento of el.ticketsHistorico">
                 <button class="row "

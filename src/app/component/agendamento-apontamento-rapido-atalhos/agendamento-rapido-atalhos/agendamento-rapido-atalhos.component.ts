@@ -16,6 +16,7 @@ import { ObservacaoAgendamentoRapidoComponent } from "../observacao-agendamento-
 import { UtilitarioService } from "src/app/service/web/utilitario.service"
 import { NotificacaoRetornoComponent } from "../notificacao-retorno/notificacao-retorno.component"
 import { MonitorOperacaoAtendimentoService } from "src/app/service/web/monitor-operacao-atendimento.service"
+import { TipoAtendimento } from "src/app/const/tipo-atendimento"
 
 
 @Component({
@@ -398,9 +399,23 @@ export class AgendamentoRapidoAtalhosComponent implements OnInit {
   }
 
    async contarRetornos(){
-    this.qdtRetorno = (await this._monitorOperacoesAtendimentoService.listarOSTipoRetorno()).data.body[0].ticketsHistorico.length
+
     this.intervalo = setInterval(async () => {
-      this.qdtRetorno = (await this._monitorOperacoesAtendimentoService.listarOSTipoRetorno()).data.body[0].ticketsHistorico.length
+      let res = await this._monitorOperacoesAtendimentoService.listarOSTipoRetorno()
+        
+      if(AmfUtil.validarResponse(res)){
+        let arrayGridAdicionado = new Array();
+        let retorno = res.data.body        
+        if(retorno.length > 0){
+            let arrayGrid: any[] = retorno[0].ticketsHistorico
+            for (let i = 0; i < arrayGrid.length; i++) {
+              if(arrayGrid[i].tipoAtendimento == TipoAtendimento.VALOR_RETORNO || arrayGrid[i].tipoAtendimento == TipoAtendimento.VALOR_RETORNOPROGRAMADO) {
+                arrayGridAdicionado.push(arrayGrid[i]);
+              }
+            }
+        }
+        this.qdtRetorno = arrayGridAdicionado.length ;
+      }
     }, 10000);
   }
 
