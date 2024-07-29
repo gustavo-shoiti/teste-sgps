@@ -14,7 +14,7 @@ import { ClienteService } from '../../../service/web/cliente.service';
 import { AmfUtil } from '../../../util/amf-util';
 import { OrdemServico } from '../../../model/web/ordem-servico';
 import { NotificationService } from '../../../service/shared/notification.service';
-import { Component, ViewChild } from '@angular/core';
+import { Component, ElementRef, ViewChild } from '@angular/core';
 import { Usuario } from '../../../model/web/usuario';
 import { UsuarioStorageService } from '../../../storage/web/usuario-storage.service';
 import { FormGroup, Validators } from '@angular/forms';
@@ -46,6 +46,7 @@ import { NotificacaoGlobo } from 'src/app/model/web/notificacao-globo';
 import { NotificacaoGloboService } from 'src/app/service/web/notificacao-globo.service';
 import { AgendamentoGeral } from 'src/app/model/web/agendamento-geral';
 import { RedirectRelatorio } from 'src/app/service/util/redirect-relatorio';
+import { NgSelectComponent } from '@ng-select/ng-select';
 
 @Component({
     selector: 'app-nova-ordem-servico',
@@ -56,6 +57,13 @@ import { RedirectRelatorio } from 'src/app/service/util/redirect-relatorio';
 export class NovaOrdemServicoComponent {
 
     @ViewChild('modalListagem') modalListagem!: ModalListagemClientePesquisaComponent;
+    @ViewChild("txtNomeHTML", { static: false }) txtNomeHTML!: ElementRef;
+    @ViewChild("txtContatoHTML", { static: false }) txtContatoHTML!: ElementRef;
+    @ViewChild("txtDescricaoHTML", { static: false }) txtDescricaoHTML!: ElementRef;
+    
+    @ViewChild('cmbTecnico') cmbTecnico!: NgSelectComponent;
+    @ViewChild('cmbCategoria') cmbCategoria!: NgSelectComponent;
+    @ViewChild('cmbTipoAtendimento') cmbTipoAtendimento!: NgSelectComponent;
 
     _cliente: Cliente = new Cliente();
     formulario!: FormGroup;
@@ -72,9 +80,9 @@ export class NovaOrdemServicoComponent {
     notificacaoGlobo: NotificacaoGlobo = new NotificacaoGlobo();
     agendamentoGeral: AgendamentoGeral = new AgendamentoGeral();
 
-    cmbCategoria = new Array();
+    cmbCategorias = new Array();
     modalidadeAtendimento = new Array();
-    cmbTecnico = new Array();
+    cmbTecnicos = new Array();
     gdDados = new Array();
 
     tipoDeAtendimento = [
@@ -208,11 +216,15 @@ export class NovaOrdemServicoComponent {
                 this.ocultarVisualizarLigacaoCliente();
             }
         }
+
+        setTimeout(() => {
+            this.txtNomeHTML.nativeElement.focus();
+        }, 100);
     }
 
     closed() {
-        this.visible = false;
         this.formulario.reset();
+        this.visible = false;
     }
 
     salvar_KeyDown() {
@@ -274,6 +286,7 @@ export class NovaOrdemServicoComponent {
 
     onCloseModal() {
         this.openListagemCliente(this.modalListagem.afterBuscar);
+        this.txtContatoHTML.nativeElement.focus();
     }
 
 
@@ -282,7 +295,7 @@ export class NovaOrdemServicoComponent {
         this.categoriaOSSolicitarMotivo = parametroCategoriaOSSolicitarMotivo.valorParametro;
         let valorParam = this.categoriaOSSolicitarMotivo.split(",");
         valorParam.forEach(parametro => {
-            if (this.cmbCategoria && this.formulario.controls['cmbCategoria'].value == parametro) {
+            if (this.cmbCategorias && this.formulario.controls['cmbCategoria'].value == parametro) {
                 this.hbxMotivoAlteracao = true;
                 this.hbxResultadoAlteracao = true;
                 this.formulario.controls['txtAlteracao'].setValue("");
@@ -718,7 +731,7 @@ export class NovaOrdemServicoComponent {
         filtros.push(filtroTecnico);
         filtros.push(filtroDataIntervalo);
 
-        let tecnico = this.cmbTecnico.find(t => t.codigo == this.formulario.controls['cmbTecnico'].value);
+        let tecnico = this.cmbTecnicos.find(t => t.codigo == this.formulario.controls['cmbTecnico'].value);
 
         try {
             let res = await this._agendamentoGeralSuporteService.listar(filtros);
@@ -1034,7 +1047,7 @@ export class NovaOrdemServicoComponent {
             filtros.push(new Filtro(FiltroConst.TABVEN_DATA_SITUACAO, "null"));
             let res = await this._tabVenService.listarAtivo(filtros);
             if (AmfUtil.validarResponse(res)) {
-                this.cmbTecnico = res.data.body.map((tec: any) => ({ "label": tec.codigo + " - " + tec.nome, "value": tec.codigo }));
+                this.cmbTecnicos = res.data.body.map((tec: any) => ({ "label": tec.codigo + " - " + tec.nome, "value": tec.codigo }));
                 this.formulario.controls['txtNome'].markAsTouched();
             }
         } catch (error: any) {
@@ -1049,7 +1062,7 @@ export class NovaOrdemServicoComponent {
             if (AmfUtil.validarResponse(res)) {
                 let resultado = Object.assign(new Array(), res.data.body)
                 let resultadoCategoria = resultado[1];
-                this.cmbCategoria = resultadoCategoria["DADOS"].map((cat: any) => ({ "label": cat.codigo + " " + cat.descricao, "value": cat.codigo }));
+                this.cmbCategorias = resultadoCategoria["DADOS"].map((cat: any) => ({ "label": cat.codigo + " " + cat.descricao, "value": cat.codigo }));
             }
         } catch (error: any) {
             console.error(error)
@@ -1098,5 +1111,27 @@ export class NovaOrdemServicoComponent {
             chkOSReclamacao: new FormControl(false)
         });
 
+    }
+
+    enterNext(id: string){
+        console.log(id);
+        
+        switch (id) {
+            case "txtContatoHTML":        
+                this.cmbTecnico.focus()
+            break;
+            case "cmbTecnico":
+            if(!this.cmbTecnico.isOpen)
+                this.cmbCategoria.focus()
+            break;
+            case "cmbCategoria":
+            if(!this.cmbCategoria.isOpen)
+                this.cmbTipoAtendimento.focus()
+            break;
+            case "cmbTipoAtendimento":
+            if(!this.cmbTipoAtendimento.isOpen)
+                this.txtDescricaoHTML.nativeElement.focus()
+            break
+        }    
     }
 }

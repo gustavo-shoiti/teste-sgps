@@ -128,6 +128,7 @@ export class OrdemServicoComponent {
   @ViewChild('cmbModulos') cmbModulos!: NgSelectComponent;
   @ViewChild('cmbCategoria') cmbCategoria!: NgSelectComponent;
   @ViewChild('cmbTecnicos') cmbTecnicos!: NgSelectComponent;
+  @ViewChild('cmbTipoAtendimento') cmbTipoAtendimento!: NgSelectComponent;
   @ViewChild('cmbSitAtual') cmbSitAtual!: NgSelectComponent;
   @ViewChild('btnSLA') btnSLA!: ElementRef;
 
@@ -1615,8 +1616,12 @@ export class OrdemServicoComponent {
     if (this.formularioOs.controls['cmbSitAtual'].value != "") {
       let situacao = this._situacaoAtual.find(situacao => situacao.codsit == this.formularioOs.controls['cmbSitAtual'].value);
       let parceiroSituacaoPassarOSSG: Parametro = this.parametro.find((parametro) => parametro.nomeParametro == ParametroConst.PARAMETRO_PARCEIRO_SITUACAO_PASSAR_OS_SG) || new Parametro;
+      
+      if(!situacao){
+        return
+      }
 
-      if (situacao.outro_proc != null && situacao.outro_proc == "S") {
+      if (situacao.outro_proc && situacao.outro_proc == "S") {
         this.txtSolucaoDisabled = true;
         this.formularioOs.controls['cmbTipoAtendimento'].enable();
       } else if (situacao.outro_proc == null && this.formularioOs.controls['cmbTipoAtendimento'].value == TipoAtendimento.VALOR_NENHUM) {
@@ -1874,7 +1879,7 @@ export class OrdemServicoComponent {
 
   private validarSolucao(automatico: boolean): boolean {
     let situacao = this._situacaoAtual.find(situacao => situacao.codsit == this.formularioOs.controls['cmbSitAtual'].value);
-    if (automatico && situacao.outro_proc == null) {
+    if (automatico && !situacao.outro_proc) {
       return false;
     }
 
@@ -2287,25 +2292,31 @@ export class OrdemServicoComponent {
       case "arrayValidacoes":
         if (this.formularioProduto.controls['cmbProduto'].value == null) {
           this._notificationService.warning(NotificationConst.TITLE_WARNING, "Preencha o campo Produto!");
+          this.cmbProduto.focus()
           return false;
         } else if (this.formularioProduto.controls['cmbModulos'].value == "") {
           this._notificationService.warning(NotificationConst.TITLE_WARNING, "Preencha o campo Módulos!");
+          this.cmbModulos.focus()
           return false;
         } else if (this.formularioProduto.controls['cmbTecnicos'].value == "") {
           this._notificationService.warning(NotificationConst.TITLE_WARNING, "Preencha o campo Técnico!");
+          this.cmbTecnicos.focus()
           return false;
         } else if (this.formularioOs.controls['cmbTipoAtendimento'].value == "") {
           this._notificationService.warning(NotificationConst.TITLE_WARNING, "Preencha o campo Atendimento!");
+          this.cmbTipoAtendimento.focus()
           return false;
         } else if (this.txtDescricaoServico == "") {
           this._notificationService.warning(NotificationConst.TITLE_WARNING, "Preencha o campo descrição dos serviços!");
           this.txtDescricaoHTML.nativeElement.style.borderColor = "red";
+          this.txtDescricaoHTML.nativeElement.focus()
           return false;
         }
         return true;
       case "arrayValidacoesCategoria":
         if (this.formularioProduto.controls['cmbCategoria'].value == 0) {
           this._notificationService.warning(NotificationConst.TITLE_WARNING, "Preencha o campo Categoria!");
+          this.cmbCategoria.focus()
           return false;
         }
         return true;
@@ -2313,6 +2324,7 @@ export class OrdemServicoComponent {
         if (this.txtSolucao == "") {
           this._notificationService.warning(NotificationConst.TITLE_WARNING, "Preencha o campo solução!");
           this.txtSolucaoHTML.nativeElement.style.borderColor = "red";
+          this.txtSolucaoHTML.nativeElement.focus()
           return false;
         }
         return true;
