@@ -131,6 +131,27 @@ td:first-child {
 
 }
 
+.colorGreen { 
+  @extend .monitor__caixa;
+  background-color: #99FF99;
+  font-weight: bold;
+  color: rgb(0, 0, 0);
+  border: solid 1px #99FF99;
+  width: 250px;
+
+  &:hover {
+    background-color: #E6FFE6;
+    border-color: #E6FFE6;
+    box-shadow: 3px 3px rgba(0, 0, 0, 0.2);
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    box-shadow: 2px 2px rgba(0, 0, 0, 0.2);
+    transform: translateY(-2px);
+  }
+}
+
 .left {
   float: left;
   margin-left: 1px;

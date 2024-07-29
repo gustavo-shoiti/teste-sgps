@@ -8,7 +8,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let item of _gdNotificacoes; let i = index " (click)="abrirAtendimento(item)">
+          <tr *ngFor="let item of _gdNotificacoes; let i = index " (click)="abrirAtendimento(item)" title="( {{item.fkIdCodord}} ) {{formatarLabel(item.nomeFantasia)}} - {{calculaQtdeDiasInverso(item)}} - {{calculaQtdeDias(item)}} &#10;&#10; {{item.descricaoOS}}">
             <td>{{item.fkIdCodord}}</td>
             <td>{{item.nomeFantasia}}</td>
             <td>{{item.HoraInicio}}</td>

@@ -9,7 +9,7 @@ export class RedirectRelatorio {
   public static getEmpresa(): string {
     let produto = this.getProduto().toLowerCase();
     let empresa = '';
-    if(produto === 'sgpsweb'){
+    if(produto === 'sgpsweb-angular'){
 			empresa = 'http://sgps.sgsistemas.com.br/SGPSWeb';
 		}else if(produto === 'rjkweb'){
 			empresa = 'http://sgps.sgsistemas.com.br/RJKWeb';

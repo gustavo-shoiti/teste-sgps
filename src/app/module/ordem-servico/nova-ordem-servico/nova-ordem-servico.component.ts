@@ -227,9 +227,9 @@ export class NovaOrdemServicoComponent {
         this._homeComponent.openOrdemServico(Number(this.btnOrdemdeServicoLabel), true, false)
     }
 
-    keyDownListagemClientePesqusa(value: string) { //parou aqui
+    keyDownListagemClientePesqusa(value: string) {
         switch (value) {
-            case "clineteSgsCli":
+            case "clienteSgsCli":
                 this.modalListagem.filtroSelecionado = FiltroConst.CLIENTE_PESQUISA_CODIGO_SGS;
                 this.modalListagem.textoFiltro = this.formulario.controls['txtCodigoClienteSgsCli'].value;
                 this.modalListagem.loadClienteService();
@@ -260,7 +260,6 @@ export class NovaOrdemServicoComponent {
                 this.modalListagem.open();
                 break;
         }
-
     }
 
     async formularioBuilderCliente(buscar?: any) {

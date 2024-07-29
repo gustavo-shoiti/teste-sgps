@@ -11,7 +11,7 @@
           <ul class="submenu">
             <li class="submenu-item" *ngFor="let itenSub of item.children" >
               <a class="submenu-item-label" (click)="open(itenSub, itenSub.type == 'link')" *ngIf="itenSub.children.length > 0 || itenSub.type == 'link'">{{itenSub.name}} <i *ngIf="itenSub.children.length > 0" class="icofont icofont-caret-right"></i></a>
-              <ul class="submenu-subitem" >
+              <ul class="submenu-subitem">
                 <li  *ngFor="let itenSub2 of itenSub.children " (click)="open(itenSub2, itenSub2.type == 'link')">
                   <a >{{itenSub2.name}}</a>
                 </li>

@@ -71,6 +71,9 @@ export class MonitorOperacoesComponent implements OnInit {
   intervalId: any;
   subscription!: Subscription;
 
+  idAgendamentoAtendimento: any
+  idAgendamentoPlantao: any
+
   constructor(private _especialidadeTecnicoService: EspecialidadeTecnicoService,
     private _departamentoService: DepartamentoService,
     private _monitorOperacaoAtendimentoService: MonitorOperacaoAtendimentoService,
@@ -113,7 +116,9 @@ export class MonitorOperacoesComponent implements OnInit {
   private parametros() {
     this.monitorOperacaoListarOutros = PermissionUtil.hasPermission(this._usuarioStorage.get().permissoes, 'MonitorDeOperacoes', 'listarOutros');
     this.ordemServicoAlterar = PermissionUtil.hasPermission(this._usuarioStorage.get().permissoes, 'OrdemDeServico', 'alterar');
-    this.ordemServicoAlterarOutros = PermissionUtil.hasPermission(this._usuarioStorage.get().permissoes, 'OrdemDeServico', 'alterarOutros');
+    this.ordemServicoAlterarOutros = PermissionUtil.hasPermission(this._usuarioStorage.get().permissoes, 'OrdemDeServico', 'alterarOutros'); 
+    this.idAgendamentoAtendimento = this.parametro.find((param: Parametro) => param.nomeParametro == 'idAgendamentoAtendimento')?.valorParametro;
+    this.idAgendamentoPlantao = this.parametro.find((param: Parametro) => param.nomeParametro == 'idAgendamentoPlantao')?.valorParametro
   }
 
   private async listarEspecialidade() {
@@ -255,8 +260,8 @@ export class MonitorOperacoesComponent implements OnInit {
       try {
         let res = await this._monitorOperacoesAgendamentoServicer.listar(filtros);
         this.fazendoChamada = true;
-        if (AmfUtil.validarResponse(res)) {          
-          this._gdAgendamentos = res.data.body;
+        if (AmfUtil.validarResponse(res)) {  
+          this._gdAgendamentos = [...res.data.body];
         }
         this.listaTecnicoOS();
       } catch (error: any) {
@@ -328,7 +333,7 @@ export class MonitorOperacoesComponent implements OnInit {
         } else {
           qtdeOnline++;
         }
-      }
+      }      
     }
     this.fazendoChamada = false;
   }
@@ -489,5 +494,11 @@ export class MonitorOperacoesComponent implements OnInit {
 
   reabrirAgendamento(){
     this.modalAtendimentoOS.open(()=>{})
+  }
+
+  validar(agendamento: any){
+    if(agendamento['fkIdWebAtividadeGeral'] == this.idAgendamentoAtendimento || agendamento['fkIdWebAtividadeGeral'] == this.idAgendamentoPlantao){
+      return true
+    }
   }
 }

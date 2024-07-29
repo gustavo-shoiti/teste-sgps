@@ -3,9 +3,11 @@ import { AlertConst } from 'src/app/const/alert-const';
 import { TipoAtendimento } from 'src/app/const/tipo-atendimento';
 import { ModalAtendimentoOrdemServicoComponent } from 'src/app/module/suporte/monitor-operacoes/modal-atendimento-ordem-servico/modal-atendimento-ordem-servico.component';
 import { NotificationService } from 'src/app/service/shared/notification.service';
+import { ObjetoUtil } from 'src/app/service/util/objeto-util';
 import { MonitorOperacaoAtendimentoService } from 'src/app/service/web/monitor-operacao-atendimento.service';
 import { UtilitarioService } from 'src/app/service/web/utilitario.service';
 import { AmfUtil } from 'src/app/util/amf-util';
+import { FunctionsUtil } from 'src/app/util/functions-util';
 
 @Component({
   selector: 'app-notificacao-retorno',
@@ -43,7 +45,7 @@ export class NotificacaoRetornoComponent {
       
       if(AmfUtil.validarResponse(res)){
         let arrayGridAdicionado = new Array();
-        let retorno = res.data.body
+        let retorno = res.data.body        
         if(retorno.length > 0){
             let arrayGrid: any[] = retorno[0].ticketsHistorico
             for (let i = 0; i < arrayGrid.length; i++) {
@@ -89,6 +91,49 @@ export class NotificacaoRetornoComponent {
   closed(){
     this.notificacaRetorno = false
     this._gdNotificacoes = []
+  }
+
+  formatarLabel(texto: String) {
+    return texto.slice(0, 8)
+  }
+
+  calculaQtdeDiasInverso(atendimento: any) {
+    if (atendimento.tipoAtendimento != TipoAtendimento.VALOR_RETORNOPROGRAMADO) {
+      let dataRetornoProramadoFormat = atendimento.dataInicial.split(/[\/\s]/gm);
+      let dataFormatada = new Date(dataRetornoProramadoFormat[2] + '-' + dataRetornoProramadoFormat[0] + '-' + dataRetornoProramadoFormat[1] + ' ' + dataRetornoProramadoFormat[3]);
+      return FunctionsUtil.calculaQtdeDiasInverso(new Date(), dataFormatada)
+    } else {
+      if (atendimento.dataRetornoProgramado == "" || atendimento.dataRetornoProgramado == null) {
+        let dataRetornoProramadoFormat = atendimento.primeiraDataInicial.split(/[\/\s]/gm);
+        let dataFormatada = new Date(dataRetornoProramadoFormat[2] + '-' + dataRetornoProramadoFormat[0] + '-' + dataRetornoProramadoFormat[1] + ' ' + dataRetornoProramadoFormat[3]);
+        return FunctionsUtil.calculaQtdeDiasInverso(new Date(), dataFormatada)
+      } else {
+        if (atendimento.tipoAtendimento == TipoAtendimento.VALOR_RETORNOPROGRAMADO && this.dateCompare(atendimento.dataRetornoProgramado) > 0) {
+          let dataRetornoProramadoFormat = atendimento.dataRetornoProgramado.split(/[\/\s]/gm);
+          let dataFormatada = new Date(dataRetornoProramadoFormat[2] + '-' + dataRetornoProramadoFormat[0] + '-' + dataRetornoProramadoFormat[1] + ' ' + dataRetornoProramadoFormat[3]);
+          return FunctionsUtil.calculaQtdeDiasInverso(dataFormatada, new Date())
+        } else {
+          let dataRetornoProramadoFormat = atendimento.dataRetornoProgramado.split(/[\/\s]/gm);
+          let dataFormatada = new Date(dataRetornoProramadoFormat[2] + '-' + dataRetornoProramadoFormat[0] + '-' + dataRetornoProramadoFormat[1] + ' ' + dataRetornoProramadoFormat[3]);
+          return FunctionsUtil.calculaQtdeDiasInverso(new Date(), dataFormatada)
+        }
+      }
+    }
+  }
+
+  dateCompare(dataRetornoProgramado: string) {
+    let dataFormatada = new Date("");
+    if (dataRetornoProgramado != null && dataRetornoProgramado != "") {
+      let dataRetornoProramadoFormat = dataRetornoProgramado.split(/[\/\s]/gm);
+      dataFormatada = new Date(dataRetornoProramadoFormat[2] + '-' + dataRetornoProramadoFormat[0] + '-' + dataRetornoProramadoFormat[1] + ' ' + dataRetornoProramadoFormat[3]);
+    }
+    return ObjetoUtil.dateCompare(new Date(), dataFormatada)
+  }
+
+  calculaQtdeDias(atendimento: any) {
+    let dataRetornoProramadoFormat = atendimento.primeiraDataInicial.split(/[\/\s]/gm);
+    let dataFormatada = new Date(dataRetornoProramadoFormat[2] + '-' + dataRetornoProramadoFormat[0] + '-' + dataRetornoProramadoFormat[1] + ' ' + dataRetornoProramadoFormat[3]);
+    return FunctionsUtil.calculaQtdeDiasInverso(new Date(), dataFormatada)
   }
 
   @HostListener('document:keydown', ['$event'])

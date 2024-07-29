@@ -27,7 +27,6 @@ export class MenuComponent {
       children: [
         {
           state: "controle-visita",
-          short_label: "C",
           name: "Controle de visita",
           type: "sub",
           children: [
@@ -91,8 +90,8 @@ export class MenuComponent {
               name: "Novo usuário",
               type: "link",
               permission: {
-                rotina: "",
-                item: "",
+                rotina: "Usuario",
+                item: "inserir",
               },
             },
             {
@@ -160,7 +159,11 @@ export class MenuComponent {
                 item: "listar",
               },
             },
-          ]
+          ],
+          permission: {
+            rotina: "",
+            item: "",
+          },
         },
         {
           state: "cadastro-tabelas",
@@ -185,7 +188,11 @@ export class MenuComponent {
                 item: "listar",
               },
             },
-          ]
+          ],
+          permission: {
+            rotina: "",
+            item: "",
+          },
         }
       ],
       permission: {
@@ -287,7 +294,11 @@ export class MenuComponent {
                 item: "inserir",
               },
             },
-          ]
+          ],
+          permission: {
+            rotina: "",
+            item: "",
+          },
         },
         {
           state: "monitor-operacoes",
@@ -301,7 +312,6 @@ export class MenuComponent {
         },
         {
           state: "controle-visita",
-          short_label: "C",
           name: "Controle de visita",
           type: "sub",
           children: [
@@ -584,14 +594,12 @@ export class MenuComponent {
     },
     {
       state: "sistema",
-      short_label: "S",
       name: "Sistema",
       type: "sub",
       icon: "icofont icofont-world",
       children: [
         {
           state: "versao-sgpsweb",
-          short_label: "VS",
           name: "Sobre",
           type: "link",
           children: [],
@@ -602,7 +610,6 @@ export class MenuComponent {
         },
         {
           state: "cadastro-parametro",
-          short_label: "CP",
           name: "Parâmetros",
           type: "link",
           children: [],
@@ -612,18 +619,7 @@ export class MenuComponent {
           },
         },
         // {
-        //   state: "cadastro-parametro",
-        //   short_label: "CP",
-        //   name: "Parâmetros",
-        //   type: "link",
-        //   permission: {
-        //     rotina: "Parametro",
-        //     item: "listar",
-        //   },
-        // },
-        // {
         //   state: "log-operacoes",
-        //   short_label: "LO",
         //   name: "Log de Operações",
         //   type: "link",
         //   permission: {
@@ -633,7 +629,6 @@ export class MenuComponent {
         // },
         // {
         //   state: "trocar-equipe",
-        //   short_label: "VS",
         //   name: "Trocar equipe",
         //   type: "link",
         //   permission: {
@@ -665,10 +660,10 @@ export class MenuComponent {
     this._tokenCookie = new TokenCookieService(this._cookieService);
     this.usuario = usuarioStorageService.get();
     this.permissoes = this.usuarioStorageService.get().permissoes;
-    this.onResize("")     
+    this.onResize()     
   }
   @HostListener('window:resize', ['$event'])
-  onResize(event: any) {
+  onResize() {
     this.isMobile = window.innerWidth < 768;
     this.getPermissao();    
   }
@@ -827,14 +822,16 @@ export class MenuComponent {
 
   async getPermissao() {
     const MENUITEMSPermissao: any[] = this.isMobile ? JSON.parse(JSON.stringify(this.MENUITEMCV)): JSON.parse(JSON.stringify(this.MENUITEMS));    
+    
     MENUITEMSPermissao.forEach((menu, i) => {
-      if (menu.children) {
-        menu.children.forEach((submenu: any, j: number) => {
-          if (submenu.children) {
+      if (menu.children.length > 0) {
+        menu.children = menu.children.filter((submenu: any) => {
+          if (submenu.children.length > 0) {
             submenu.children = submenu.children.filter((subsubmenu: any) => {
               return this.validaMenu(subsubmenu.permission.rotina, subsubmenu.permission.item);
             });
           }
+          return this.validaMenu(submenu.permission.rotina, submenu.permission.item);
         });
       }
 
@@ -844,10 +841,9 @@ export class MenuComponent {
 
       if (MENUITEMSPermissao[i].children.lenght == 0) {
         MENUITEMSPermissao[i].children.splice(i, 1);
-
       }
     });
-    this.MENU = MENUITEMSPermissao
+    this.MENU = MENUITEMSPermissao    
   }
 
   validaMenu(rotina: string, item: string) {
@@ -855,8 +851,7 @@ export class MenuComponent {
     if (rotina === "") {
       return true;
     }
-    permissao = this.permissoes.find(p => p.permissao.rotina === rotina);
-
+    permissao = this.permissoes.find(p => p.permissao.rotina === rotina);    
     switch (item) {
       case 'inserir':
         return permissao?.inserir == "S";

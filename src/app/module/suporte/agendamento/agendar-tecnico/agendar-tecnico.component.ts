@@ -61,6 +61,7 @@ export class AgendarTecnicoComponent {
   HoraAtual: string = "";
   lblDias: string = "";
   titulo: string = "Agendamento Técnico"
+  horaAtual: string = ""
 
   selectAtivida: AtividadeGeral = new AtividadeGeral();
 
@@ -84,12 +85,12 @@ export class AgendarTecnicoComponent {
     this._usuario = Object.assign(new Usuario(), this._usuarioStorage.get());
 
     this.carregaFormulario();
-    this.loadDataAtualServidor();
-    this.loadTecnicos();
+    this.carregarDataAtualServidor();
+    this.carregarTecnicos();
     this.visible = true
   }
 
-  async loadTecnicos() {
+  async carregarTecnicos() {
     try {
       let filtros = new Array<Filtro>();
       let filtro: Filtro;
@@ -111,7 +112,7 @@ export class AgendarTecnicoComponent {
     }
   }
 
-  async loadAtividasGeral() {
+  async carregarAtividasGeral() {
     let filtros = new Array<Filtro>();
     let fkIdDepartamento;
     let formulario = this.formulario.value;
@@ -126,7 +127,7 @@ export class AgendarTecnicoComponent {
     }
 
     filtros.push(new Filtro(FiltroConst.TIPO_AGENDAMENTO_TECNICO_DATA_INATIVACAO_NULL));
-    filtros.push(new Filtro(FiltroConst.TIPO_AGENDAMENTO_TECNICO_FKIDDEPARTAMENTO, fkIdDepartamento));
+    filtros.push(new Filtro(FiltroConst.TIPO_AGENDAMENTO_TECNICO_FKIDDEPARTAMENTO, fkIdDepartamento));    
 
     try {
 
@@ -142,13 +143,13 @@ export class AgendarTecnicoComponent {
     }
   }
 
-  loadAgendamentoDoDiaChange(event: any) {
+  carregarAgendamentoDoDiaChange(event: any) {
     if (event.target.value) {
-      this.loadAgendamentoDoDia(event.target.value)
+      this.carregarAgendamentoDoDia(event.target.value)
     }
   }
 
-  async loadAgendamentoDoDia(data = "") {
+  async carregarAgendamentoDoDia(data = "") {
     let filtros = new Array<Filtro>();
     let filtroIntervalo: Array<any> = new Array;
     let filtro: Filtro;
@@ -174,13 +175,13 @@ export class AgendarTecnicoComponent {
     }
   }
 
-  async loadDataAtualServidor() {
+  async carregarDataAtualServidor() {
     try {
       let res = await this._utilitarioService.dataAtual("YYYY-MM-DD");
       if (AmfUtil.validarResponse(res)) {
         let dataAtual: Date = Object.assign(new Date(), res.data.body);
         this.dataAtual = dataAtual;
-
+        
         this.setaDadosPorPadrao();
       }
     } catch (e: any) {
@@ -375,7 +376,7 @@ export class AgendarTecnicoComponent {
     } finally {
       this._notificationService.success(NotificationConst.TITLE_SUCCESS, "Agendamento salvo com sucesso.");
       this.editando = false;
-      await this.loadAgendamentoDoDia(formulario.dataInicio);
+      await this.carregarAgendamentoDoDia(formulario.dataInicio);
       await this.limpar();
     }
   }
@@ -387,7 +388,7 @@ export class AgendarTecnicoComponent {
   async excluirAgendamento(agendamento: AgendamentoGeral) {
     try {
       await this._agendamentoGeralSuporte.excluir(agendamento.id);
-      this.loadAgendamentoDoDia(this.formulario.controls["dataInicio"].value);
+      this.carregarAgendamentoDoDia(this.formulario.controls["dataInicio"].value);
     } catch (e: any) {
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
     } finally {
@@ -467,14 +468,13 @@ export class AgendarTecnicoComponent {
         this.lblDias = dias;
       }
     }
-
   }
 
-  tecnico_change() {
+  async tecnico_change() {
     this.titulo = "Agendamento Técnico"
     let dataAtualFormatada = DateField.dateToString(this.dataAtual, "yyyy-mm-dd")
-    this.loadAgendamentoDoDia(dataAtualFormatada);
-    this.loadAtividasGeral();
+    await this.carregarAgendamentoDoDia(dataAtualFormatada);
+    await this.carregarAtividasGeral();
   }
 
   atividade_change(event: any) {
@@ -489,8 +489,10 @@ export class AgendarTecnicoComponent {
 
   async setaDadosPorPadrao() {
     let dataAtualFormatada = await DateField.dateToString(this.dataAtual, "yyyy-mm-dd")
-
+    this.horaAtual = (this.dataAtual.getHours() > 9 ? this.dataAtual.getHours() : '0' + this.dataAtual.getHours()) + ":" + (this.dataAtual.getMinutes() > 9 ? this.dataAtual.getMinutes() : '0' + this.dataAtual.getMinutes());
+    
     this.formulario.controls["dataInicio"].setValue(dataAtualFormatada);
+    this.formulario.controls["horaInicio"].setValue(this.horaAtual)
     this.formulario.controls["dataFim"].setValue(dataAtualFormatada);
     this.formulario.controls["fkIdTecnico"].setValue(this._usuario.fkIdVendedor);
     this.formulario.controls["diasSemana"].setValue(true);
@@ -500,8 +502,8 @@ export class AgendarTecnicoComponent {
     this._usuario = Object.assign(new Usuario(), this._usuarioStorage.get());
     this._usuario.fkIdVendedor = idTecnico
     this.carregaFormulario();
-    this.loadDataAtualServidor();
-    this.loadTecnicos();
+    this.carregarDataAtualServidor();
+    this.carregarTecnicos();
     this.visible = true;
   }
 
@@ -527,7 +529,7 @@ export class AgendarTecnicoComponent {
     });
 
     if (buscarData) {
-      await this.loadDataAtualServidor();
+      await this.carregarDataAtualServidor();
     }
   }
 
@@ -559,8 +561,7 @@ export class AgendarTecnicoComponent {
   }
 
   finalizar() {
-    let horaAtual = (this.dataAtual.getHours() > 9 ? this.dataAtual.getHours() : '0' + this.dataAtual.getHours()) + ":" + (this.dataAtual.getMinutes() > 9 ? this.dataAtual.getMinutes() : '0' + this.dataAtual.getMinutes());
-    this.formulario.controls['horaFim'].setValue(horaAtual)
+    this.formulario.controls['horaFim'].setValue(this.horaAtual)
     this.formulario.controls['dataFim'].setValue(DateField.dateToString(this.dataAtual, "yyyy-mm-dd"))
   }
 

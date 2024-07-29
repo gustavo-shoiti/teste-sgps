@@ -71,20 +71,20 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let row of _rows" (dblclick)="onActivate(row)">
-            <td>{{row.sgscli.empresa}}</td>
-            <td class="ellipsisText">{{row.cadcli.codcli10}}</td>
-            <td class="ellipsisText">{{row.cadcli.nomefan10}}</td>
-            <td class="ellipsisText">{{row.cadcli.razsoc10}}</td>
-            <td>{{row.situacao}}</td>
-            <td>{{row.cadcli.cgccpf10}}</td>
-            <td class="ellipsisText">{{row.cidade}}</td>
-            <td class="ellipsisText">{{row.cadcli.endcli10}}</td>
-            <td class="ellipsisText">{{row.cadcli.bairro10}}</td>
-            <td>{{row.cadcli.cepcli10}}</td>
-            <td class="ellipsisText">{{row.cadcli.fonecli10}}</td>
-            <td class="ellipsisText">{{row.cadcli.emailcli10}}</td>
-            <td class="ellipsisText">{{row.nomeResponsavel}}</td>
+          <tr *ngFor="let row of _rows" (dblclick)="onActivate(row)" >
+              <td [ngStyle]="{'background-color': updateDisplayList(row) ? 'red' : ''}">{{row.sgscli.empresa}}</td>
+              <td class="ellipsisText" [ngStyle]="{'background-color': updateDisplayList(row) ? 'red' : ''}">{{row.cadcli.codcli10}}</td>
+              <td class="ellipsisText" [ngStyle]="{'background-color': updateDisplayList(row) ? 'red' : ''}">{{row.cadcli.nomefan10}}</td>
+              <td class="ellipsisText" [ngStyle]="{'background-color': updateDisplayList(row) ? 'red' : ''}">{{row.cadcli.razsoc10}}</td>
+              <td [ngStyle]="{'background-color': updateDisplayList(row) ? 'red' : ''}">{{row.situacao}}</td>
+              <td [ngStyle]="{'background-color': updateDisplayList(row) ? 'red' : ''}">{{row.cadcli.cgccpf10}}</td>
+              <td class="ellipsisText" [ngStyle]="{'background-color': updateDisplayList(row) ? 'red' : ''}">{{row.cidade}}</td>
+              <td class="ellipsisText" [ngStyle]="{'background-color': updateDisplayList(row) ? 'red' : ''}">{{row.cadcli.endcli10}}</td>
+              <td class="ellipsisText" [ngStyle]="{'background-color': updateDisplayList(row) ? 'red' : ''}">{{row.cadcli.bairro10}}</td>
+              <td [ngStyle]="{'background-color': updateDisplayList(row) ? 'red' : ''}">{{row.cadcli.cepcli10}}</td>
+              <td class="ellipsisText" [ngStyle]="{'background-color': updateDisplayList(row) ? 'red' : ''}">{{row.cadcli.fonecli10}}</td>
+              <td class="ellipsisText" [ngStyle]="{'background-color': updateDisplayList(row) ? 'red' : ''}">{{row.cadcli.emailcli10}}</td>
+              <td class="ellipsisText" [ngStyle]="{'background-color': updateDisplayList(row) ? 'red' : ''}">{{row.nomeResponsavel}}</td>
           </tr>
           <label *ngIf="_rows.length <= 0">Nenhum Registro Encontrado</label>
         </tbody>

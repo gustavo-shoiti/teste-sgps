@@ -96,14 +96,14 @@ export class TelaSenhaSuporteComponent {
   }
 
   async gerarSenha() {
-    let empresa: String = RedirectRelatorio.getProduto().toLowerCase() == "sgpsweb" ? "sg" : "rjk";
+    let empresa: String = RedirectRelatorio.getProduto().toLowerCase() == "sgpsweb-angular" ? "sg" : "rjk";
 
     let url: String = "http://sgps.sgsistemas.com.br:8080/webserviceSG-api/senha/instalacao/"
       + empresa + "?TIPO=SUPORTE"
       + "&CNPJ=" + this.formulario.controls['txtCPF'].value
       + "&EMPRESA=" + this.formulario.controls['txtCodigoClienteSgsCli'].value
       + "&USUARIO=" + this._usuario.login
-      + "&MOTIVO=" + this.formulario.controls['txtMotivo'].value;
+      + "&MOTIVO=" + this.formulario.controls['txtMotivo'].value;      
 
     this.http.get(`${url}`).subscribe((resultado: any) => this.txtSenha = resultado["resposta"]);
 
