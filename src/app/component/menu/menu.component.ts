@@ -207,16 +207,6 @@ export class MenuComponent {
       icon: "icofont icofont-file-exe",
       children: [
         {
-          state: "ordem-servico",
-          name: "Ordem de Serviço",
-          type: "link",
-          children: [],
-          permission: {
-            rotina: "",
-            item: "",
-          },
-        },
-        {
           state: "nova-ordem-servico",
           name: "Nova ordem de serviço",
           type: "link",
@@ -224,6 +214,16 @@ export class MenuComponent {
           permission: {
             rotina: "OrdemDeServico",
             item: "inserir",
+          },
+        },
+        {
+          state: "ordem-servico",
+          name: "Ordem de Serviço",
+          type: "link",
+          children: [],
+          permission: {
+            rotina: "",
+            item: "",
           },
         },
         {
@@ -367,15 +367,6 @@ export class MenuComponent {
           type: "sub",
           children: [
             {
-              state: "alterar-ticket",
-              name: "Alterar ticket",
-              type: "link",
-              permission: {
-                rotina: "Ticket",
-                item: "alterar",
-              },
-            },
-            {
               state: "listar-ticket",
               name: "Listar ticket",
               type: "link",
@@ -383,6 +374,15 @@ export class MenuComponent {
                 rotina: 'Ticket',
                 item: 'listar'
               }
+            },
+            {
+              state: "alterar-ticket",
+              name: "Alterar ticket",
+              type: "link",
+              permission: {
+                rotina: "Ticket",
+                item: "alterar",
+              },
             },
             {
               state: "listagem-ticket-nao-testados",

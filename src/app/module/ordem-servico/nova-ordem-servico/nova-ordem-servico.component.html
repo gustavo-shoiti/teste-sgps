@@ -53,7 +53,7 @@
                     </div>
                     <div class="col-md-3">
                         <label class="condensed">Fantasia</label>
-                        <input formControlName="txtNome" type="search" class="form-control form-control-sm condensed"
+                        <input #txtNomeHTML formControlName="txtNome" type="search" class="form-control form-control-sm condensed"
                             (keyup.enter)="this.keyDownListagemClientePesqusa('fantasiaCliente')" />
                     </div>
                     <div class="col-md-2">
@@ -81,7 +81,7 @@
                     <div class="col-md-3">
                         <label class="condensed">Contato</label>
                         <!-- falta fazer para aceitar somente letras minuscular restrict="A-Z 0-9 ( ) / \- + = . , [ ] _ '" -->
-                        <input formControlName="txtContato" type="text" class="form-control form-control-sm condensed"
+                        <input #txtContatoHTML formControlName="txtContato" type="text" class="form-control form-control-sm condensed" (keyup.enter)="enterNext('txtContatoHTML')"
                             [ngClass]="formulario.controls['txtContato'].touched ? formulario.controls['txtContato'].value == ''?'is-invalid':'is-valid' : 'is-touched'" />
                         <div class="invalid-feedback ">
                             Favor Digitar um nome para Contato.
@@ -170,26 +170,26 @@
                 <div class="row">
                     <div class="col-md-3">
                         <label class="condensed">Técnico</label>
-                        <ng-select formControlName="cmbTecnico" class="form-control-sm condensed-select"
-                            [items]="this.cmbTecnico" (keyup.enter)="cmbTecnico_KeyDown()"
+                        <ng-select #cmbTecnico formControlName="cmbTecnico" class="form-control-sm condensed-select"
+                            [items]="this.cmbTecnicos" (keyup.enter)="cmbTecnico_KeyDown(); enterNext('cmbTecnico')"
                             (ngModelChange)="cmbTecnico_change()" placeholder="Selecione o Técnico" [appendTo]="'div'"
                             bindLabel="label" bindValue="value">
                         </ng-select>
                     </div>
                     <div class="col-md-3">
                         <label class="condensed">Categoria</label>
-                        <ng-select formControlName="cmbCategoria" class="form-control-sm condensed-select"
-                            [items]="this.cmbCategoria" placeholder="Selecione a Categoria" [appendTo]="'div'"
+                        <ng-select #cmbCategoria formControlName="cmbCategoria" class="form-control-sm condensed-select"
+                            [items]="this.cmbCategorias" placeholder="Selecione a Categoria" [appendTo]="'div'"
                             (ngModelChange)="this.mostrarIconeMotivoResultadoAlteracaoOS()" bindLabel="label"
-                            bindValue="value">
+                            bindValue="value" (keyup.enter)="enterNext('cmbCategoria')">
                         </ng-select>
                     </div>
                     <div class="col-md-3">
                         <label class="condensed">Tipo Atendimento</label>
-                        <ng-select formControlName="cmbTipoAtendimento" class="form-control-sm condensed-select"
+                        <ng-select #cmbTipoAtendimento formControlName="cmbTipoAtendimento" class="form-control-sm condensed-select"
                             [items]="this.tipoDeAtendimento" placeholder="Selecione um Atendimento"
                             (ngModelChange)="this.verificaTipoAtendimento()" [appendTo]="'div'" bindLabel="label"
-                            bindValue="value">
+                            bindValue="value" (keyup.enter)="enterNext('cmbTipoAtendimento')">
                         </ng-select>
                     </div>
                     <div class="col-md-3">
@@ -201,9 +201,9 @@
                 <div class="row">
                     <div class="col-md-12">
                         <label class="condensed">Descrição da O.S.</label>
-                        <input formControlName="txtDescricao" type="text"
+                        <input #txtDescricaoHTML formControlName="txtDescricao" type="text"
                             (ngModelChange)="txtSubstituiCaracteresInvalidos_change()"
-                            class="form-control form-control-sm condensed" (keyup.enter)="txtDescricao_KeyDown()" />
+                            class="form-control form-control-sm condensed" (keyup.enter)="txtDescricao_KeyDown(); salvar()" />
                     </div>
                 </div>
                 <div class="row" *ngIf="this.hbxObsDadosRetorno">

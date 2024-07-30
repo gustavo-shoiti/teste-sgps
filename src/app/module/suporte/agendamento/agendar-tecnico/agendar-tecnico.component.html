@@ -14,49 +14,49 @@
     <form [formGroup]="formulario">
       <div class="row m-t-20">
         <div class="col-md-6">
-          <label for="tecnico">Técnico:</label>
-          <ng-select [items]="tecnicosSelectOptions" formControlName="fkIdTecnico" bindLabel="label" bindValue="value"
+          <label>Técnico:</label>
+          <ng-select #fkIdTecnico [items]="tecnicosSelectOptions" formControlName="fkIdTecnico" bindLabel="label" bindValue="value"
             (ngModelChange)="this.tecnico_change()" class="form-control-sm condensed-select"
-            [appendTo]="'div'"></ng-select>
+            [appendTo]="'div'" (keyup.enter)="enterNext('fkIdTecnico')"></ng-select>
 
         </div>
         <div class="col-md-6">
-          <label for="atividadeGeral">Tipo:</label>
-          <ng-select (ngModelChange)="this.atividade_change($event)" bindLabel="label" bindValue="value"
+          <label>Tipo:</label>
+          <ng-select #atividadeGeral (ngModelChange)="this.atividade_change($event)" bindLabel="label" bindValue="value"
             [items]="atividadesSelectOptions" formControlName="atividadeGeral" class="form-control-sm condensed-select"
-            [appendTo]="'div'">
+            [appendTo]="'div'" (keyup.enter)="enterNext('atividadeGeral')">
           </ng-select>
         </div>
       </div>
       <div class="col row mt-2">
         <div class="col row">
           <div class="col-auto">
-            <label for="dataInicio">Data Início:</label>
-            <input id="dataInicio" type="date" class="form-control form-control-sm" formControlName="dataInicio"
-              (blur)="this.carregarAgendamentoDoDiaChange($event)" />
+            <label>Data Início:</label>
+            <input #dataInicioHTML id="dataInicio" type="date" class="form-control form-control-sm" formControlName="dataInicio"
+              (blur)="this.carregarAgendamentoDoDiaChange($event)" (keyup.enter)="enterNext('dataInicioHTML')"/>
           </div>
           <div class="col-auto">
-            <label for="dataFim">Data Fim:</label>
-            <input id="dataFim" type="date" class="form-control form-control-sm" formControlName="dataFim" />
+            <label>Data Fim:</label>
+            <input #dataFimHTML id="dataFim" type="date" class="form-control form-control-sm" formControlName="dataFim" (keyup.enter)="enterNext('dataFimHTML')"/>
           </div>
         </div>
         <div class="col row">
           <div class="col-auto">
-            <label for="horaInicio">Hora Início:</label>
-            <input id="horaInicio" type="time" class="form-control form-control-sm" formControlName="horaInicio" />
+            <label>Hora Início:</label>
+            <input #horaInicioHTML id="horaInicio" type="time" class="form-control form-control-sm" formControlName="horaInicio" (keyup.enter)="enterNext('horaInicioHTML')"/>
           </div>
           <div class="col-auto">
-            <label for="horaIni">Intervalo Início:</label>
-            <input id="intervaloInicio" type="time" class="form-control form-control-sm"
-              formControlName="intervaloInicio" />
+            <label>Intervalo Início:</label>
+            <input #intervaloInicioHTML id="intervaloInicio" type="time" class="form-control form-control-sm"
+              formControlName="intervaloInicio" (keyup.enter)="enterNext('intervaloInicioHTML')"/>
           </div>
           <div class="col-auto">
-            <label for="intervaloFim">Intervalo Fim:</label>
-            <input id="intervaloFim" type="time" class="form-control form-control-sm" formControlName="intervaloFim" />
+            <label>Intervalo Fim:</label>
+            <input #intervaloFimHTML id="intervaloFim" type="time" class="form-control form-control-sm" formControlName="intervaloFim" (keyup.enter)="enterNext('intervaloFimHTML')"/>
           </div>
           <div class="col-auto">
-            <label for="horaFim">Hora Fim:</label>
-            <input id="horaFim" type="time" class="form-control form-control-sm" formControlName="horaFim" />
+            <label>Hora Fim:</label>
+            <input #horaFimHTML id="horaFim" type="time" class="form-control form-control-sm" formControlName="horaFim" (keyup.enter)="enterNext('horaFimHTML')"/>
           </div>
         </div>
       </div>
@@ -72,12 +72,12 @@
       </div>
       <div class="row mt-2">
         <div class="col-md-2">
-          <label for="ticket">Ticket:</label>
-          <input id="ticket" type="text" class="form-control form-control-sm" formControlName="ticket" />
+          <label>Ticket:</label>
+          <input #ticketHTML id="ticket" type="text" class="form-control form-control-sm" formControlName="ticket" (keyup.enter)="enterNext('ticketHTML')"/>
         </div>
         <div class="col-md-10">
-          <label for="descricao">Descrição:</label>
-          <textarea id="descricao" type="text" class="form-control" formControlName="descricao"></textarea>
+          <label>Descrição:</label>
+          <textarea #descricaoHTML id="descricao" type="text" class="form-control" formControlName="descricao" (keyup.enter)="enterNext('descricaoHTML')"></textarea>
         </div>
       </div>
     </form>

@@ -141,7 +141,7 @@
             <label class="" style="color: #ff3333">Atendimento:</label>
             <div class="col row">
               <div class="col-md-9">
-                <ng-select id="cmbTipoAtendimento" class="form-control-sm condensed-select" style="border: 1px solid #ff3333"
+                <ng-select #cmbTipoAtendimento id="cmbTipoAtendimento" class="form-control-sm condensed-select" style="border: 1px solid #ff3333"
                   formControlName="cmbTipoAtendimento" [items]="_tipoDeAtendimento" bindLabel="label" bindValue="value"
                   (ngModelChange)="trocaAtendimento()">
                 </ng-select>

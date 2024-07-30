@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { UsuarioStorageService } from 'src/app/storage/web/usuario-storage.service';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { TabVenService } from 'src/app/service/sgps/tabven.service';
@@ -24,6 +24,7 @@ import { HomeComponent } from 'src/app/component/home/home.component';
 import { ParametroStorageService } from 'src/app/storage/web/parametro-storage.service';
 import { Parametro } from 'src/app/model/web/parametro';
 import { ParametroConst } from 'src/app/const/parametro-const';
+import { NgSelectComponent } from '@ng-select/ng-select';
 
 @Component({
   selector: 'app-agendar-tecnico',
@@ -32,6 +33,19 @@ import { ParametroConst } from 'src/app/const/parametro-const';
 })
 export class AgendarTecnicoComponent {
   @ViewChild('modalDias') modalDias!: ModalDiasComponent;
+
+  @ViewChild("dataInicioHTML", { static: false }) dataInicioHTML!: ElementRef;
+  @ViewChild("dataFimHTML", { static: false }) dataFimHTML!: ElementRef;
+  @ViewChild("horaInicioHTML", { static: false }) horaInicioHTML!: ElementRef;
+  @ViewChild("intervaloInicioHTML", { static: false }) intervaloInicioHTML!: ElementRef;
+  @ViewChild("intervaloFimHTML", { static: false }) intervaloFimHTML!: ElementRef;
+  @ViewChild("horaFimHTML", { static: false }) horaFimHTML!: ElementRef;
+  @ViewChild("ticketHTML", { static: false }) ticketHTML!: ElementRef;
+  @ViewChild("descricaoHTML", { static: false }) descricaoHTML!: ElementRef;
+
+  @ViewChild('fkIdTecnico') fkIdTecnico!: NgSelectComponent;
+  @ViewChild('atividadeGeral') atividadeGeral!: NgSelectComponent;
+  
   formulario!: FormGroup;
 
   private _usuario = new Usuario;
@@ -319,7 +333,7 @@ export class AgendarTecnicoComponent {
     }
 
     if (formulario.horaFim == "") {
-      agendamentoTecnico.dataFim = null || "";
+      agendamentoTecnico.dataFim = "";
     } else {
       agendamentoTecnico.dataFim = DateField.dateFormat("DD/MM/YYYY", formulario.dataFim) + " " + formulario.horaFim + ":00";
       agendamentoTecnico.horaFim = formulario.horaFim + ":00";
@@ -496,6 +510,8 @@ export class AgendarTecnicoComponent {
     this.formulario.controls["dataFim"].setValue(dataAtualFormatada);
     this.formulario.controls["fkIdTecnico"].setValue(this._usuario.fkIdVendedor);
     this.formulario.controls["diasSemana"].setValue(true);
+
+    this.fkIdTecnico.focus()
   }
 
   async alterarRegistro(idTecnico: number){
@@ -600,5 +616,43 @@ export class AgendarTecnicoComponent {
     }
     this.titulo = "Agendamento Técnico" + " - " + "Última Alteração: " + row.ultimaAlteracao;
   }
+
+  enterNext(id: string){
+    switch (id) {
+      case "fkIdTecnico":        
+        if(!this.fkIdTecnico.isOpen)
+          this.atividadeGeral.focus()
+      break;
+      case "atividadeGeral":
+        if(!this.atividadeGeral.isOpen)
+          this.dataInicioHTML.nativeElement.focus()
+      break;
+      case "dataInicioHTML":
+        this.dataFimHTML.nativeElement.focus()
+        break;
+      case "dataFimHTML":
+        this.horaInicioHTML.nativeElement.focus()
+      break;
+      case "horaInicioHTML":
+          this.intervaloInicioHTML.nativeElement.focus()
+      break;
+      case "intervaloInicioHTML":
+        this.intervaloFimHTML.nativeElement.focus()
+      break;
+      case "intervaloFimHTML":
+        this.horaFimHTML.nativeElement.focus()
+      break;
+      case "horaFimHTML":
+        this.ticketHTML.nativeElement.focus()
+      break;
+      case "ticketHTML":
+        this.descricaoHTML.nativeElement.focus()
+      break;
+      case "descricaoHTML":
+        this.validarSalvar()
+      break;
+    }    
+  }
+
 }
 
