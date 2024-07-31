@@ -235,6 +235,24 @@ export class SganexoComponent {
     this.setarServiceeModel();
     try {
       await this.service.salvar(anexo, this.releaseNotes);
+      this.listarAnexos()      
+
+    } catch (error: any) {
+      console.error(error);
+      this._notificacaoService.error(NotificationConst.TITLE_DEFAULT, error.message);
+    }
+  }
+
+  public async listarAnexos() {
+    this._rows_anexo = []
+    let idsAnexos = new Array<Filtro>();
+    idsAnexos.push(new Filtro(this.tipoFiltro, this.valorFiltro.toString()));    
+
+    try {
+      let res = await this._ordemServicoAnexoService.listar(idsAnexos);
+      if (AmfUtil.validarResponse(res)) {
+        this._rows_anexo = Object.assign(res.data.body);
+      }
     } catch (error: any) {
       console.error(error);
       this._notificacaoService.error(NotificationConst.TITLE_DEFAULT, error.message);
@@ -305,7 +323,7 @@ export class SganexoComponent {
         rowAnexoRenomear = anexo;
         nomeUtilizados.push(anexo.nome);
 
-        this.modalRenomearAnexo.open(row, nomeUtilizados, this.service, (novoNome: string) => {
+        this.modalRenomearAnexo.open(row, nomeUtilizados, this.service, (novoNome: string) => {          
           if (novoNome) {
             anexo.nome = novoNome;
             this.modalRenomearAnexo.hide();
