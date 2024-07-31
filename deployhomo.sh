@@ -7,7 +7,7 @@ SERVIDOR_USUARIO="web"
 SERVIDOR_IP="192.168.1.250"
 CAMINHO_DESTINO_SERVIDOR="/var/www/html/"
 NODE=$(node -v | cut -d'v' -f2 | cut -d'.' -f1);
-SENHA_SERVIDOR="Web@Erp"
+SENHA_SERVIDOR="web123"
 
 echo ">>>>> Limpando arquivos do diretorio dist"
 cd "$CAMINHO_DIST"
