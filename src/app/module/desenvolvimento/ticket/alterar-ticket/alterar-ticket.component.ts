@@ -600,16 +600,13 @@ export class AlterarTicketComponent{
     } catch (e: any) {
       console.error(e);
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
-
     }
   }
 
   async buscarAtributosDeRequisito(event: any) {
     let res = await this._ticketService.localizar(event);
-    let ticket = Object.assign(new Ticket(), res.data.body);
-
-    this.txtRequisitos = FunctionsUtil.converterXhtmlParaRtf(this.ticket.requisito) + "\n" + FunctionsUtil.converterXhtmlParaRtf(ticket.requisito)
-
+    let ticket = Object.assign(new Ticket(), res.data.body);    
+    this.txtRequisitos = FunctionsUtil.converterXhtmlParaRtf(this.ticket.requisito ?? "") + "\n" + FunctionsUtil.converterXhtmlParaRtf(ticket.requisito)
   }
 
   async buscarAtributosDeTarefa(event: any) {
