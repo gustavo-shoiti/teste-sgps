@@ -311,7 +311,7 @@ export class NovaOrdemServicoComponent {
     cmbTecnico_change() {
         if (this.formulario.controls['cmbTecnico'].value) {
             if (this.formulario.controls['cmbTecnico'].value == "160") {
-                this.formulario.controls['cmbTecnico'].setValue(TipoAtendimento.VALOR_RETORNO)
+                this.formulario.controls['cmbTipoAtendimento'].setValue(TipoAtendimento.VALOR_RETORNO)
             }
             this.buscarDataHoraServidor();
         }
@@ -319,7 +319,7 @@ export class NovaOrdemServicoComponent {
 
     cmbTecnico_KeyDown() {
         if (this.formulario.controls['cmbTecnico'].value == "160") {
-            this.formulario.controls['cmbTecnico'].setValue(TipoAtendimento.VALOR_RETORNO)
+            this.formulario.controls['cmbTipoAtendimento'].setValue(TipoAtendimento.VALOR_RETORNO)
         }
     }
 
