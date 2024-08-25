@@ -38,7 +38,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let row of _gdosVinculada">
+          <tr *ngFor="let row of _gdosVinculada" (dblclick)="openOrdemServico(row.id)">
             <td>{{row.id}}</td>
             <td>{{row.cliente.cadcli.nomefan10}}</td>
             <td>{{row.data | date:'dd/MM/yyyy'}}</td>

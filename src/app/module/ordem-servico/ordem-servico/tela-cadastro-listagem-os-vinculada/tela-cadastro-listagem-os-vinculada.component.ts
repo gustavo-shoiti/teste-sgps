@@ -1,4 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
+import { HomeComponent } from 'src/app/component/home/home.component';
 import { NotificationConst } from 'src/app/const/notification-const';
 import { OrdemServico } from 'src/app/model/web/ordem-servico';
 import { AlertService } from 'src/app/service/shared/alert.service';
@@ -36,7 +37,8 @@ export class TelaCadastroListagemOsVinculadaComponent {
 
   constructor(private _notificationService: NotificationService,
     private _ordemServicoService: OrdemServicoService,
-    private _alertService: AlertService) { }
+    private _alertService: AlertService,
+    private _homeComponent: HomeComponent) { }
 
   open(callback?: any, callbackbtn?: any) {
     this.callback = callback;
@@ -173,6 +175,11 @@ export class TelaCadastroListagemOsVinculadaComponent {
       this.hide();
     }
 
+  }
+
+  openOrdemServico(os: number){
+    this._homeComponent.openOrdemServico(os, true, false)
+    this.hide()
   }
 
 }

@@ -126,7 +126,7 @@ export class TelaCadastroDetalheAtendimentoComponent implements OnInit {
         this._notificacaoService.warning(NotificationConst.TITLE_ATENCAO, "Por favor, preencha os Detalhes do atendimento.");
         return;
       }
-      this.detalheAtendimentoOS.descricao = "<br>" + this.txtDetalhesDoAtendimento + "<br>";
+      this.detalheAtendimentoOS.descricao = "<br>" + this.txtDetalhesDoAtendimento + "<br><br>";
 
       this.lblSanvandoAutomatico = "";
 

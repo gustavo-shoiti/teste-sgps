@@ -223,7 +223,9 @@ export class NovaOrdemServicoComponent {
     }
 
     closed() {
-        this.formulario.reset();
+        this.formularioBuilder();
+        this.cliente = new Cliente()
+        this.lnkBtnTicketText = ""
         this.visible = false;
     }
 
@@ -599,6 +601,8 @@ export class NovaOrdemServicoComponent {
         this.ordemServico = new OrdemServico();
         this.suptec = new Suptec();
         this.protec = new Protec();
+        this.cliente = new Cliente();
+        this.formularioBuilder();
 
         if (this.formulario.controls['cmbTipoAtendimento'].value && (this.formulario.controls['cmbTipoAtendimento'].value == TipoAtendimento.VALOR_RETORNO || this.formulario.controls['cmbTipoAtendimento'].value == TipoAtendimento.VALOR_RETORNOPROGRAMADO)) {
             this.formulario.controls['txtDescricao'].setValue("RETORNAR LIGACAO - ")
