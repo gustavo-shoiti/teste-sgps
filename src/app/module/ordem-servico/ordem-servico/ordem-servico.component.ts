@@ -77,6 +77,7 @@ import { ModalListagemClientePesquisaComponent } from 'src/app/component/modal-l
 import { NgSelectComponent } from '@ng-select/ng-select';
 import { SubirVersaoOsService } from '../../../service/web/subir-versao-os.service';
 import { ScreenService } from 'src/app/service/util/screen.service';
+import { StringUtil } from 'src/app/util/string-util';
 
 
 export class TipoDeAtendimento {
@@ -887,6 +888,11 @@ export class OrdemServicoComponent {
       console.error(error);
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, error.message);
     }
+  }
+
+  customSearch(term: string, item: Option) {
+    return StringUtil.filterNgSelect(term, item)
+    
   }
 
   alterarOrdemServico() {
@@ -3624,8 +3630,9 @@ export class OrdemServicoComponent {
   * Funções da aba Anexos
   * ****************************************************/
   public async listarAnexos() {
-    this.idsAnexos = new Array<Filtro>();
+    this.idsAnexos = [];
     if (this.ordemServico.fkIdOrdemServicoSG > 0) {
+      this.codord = this.ordemServico.fkIdOrdemServicoSG;
       this.idsAnexos.push(new Filtro(this._tipoFiltro, this.ordemServico.fkIdOrdemServicoSG.toString()));
     } else {
       this.codord = this.ordemServico.id;

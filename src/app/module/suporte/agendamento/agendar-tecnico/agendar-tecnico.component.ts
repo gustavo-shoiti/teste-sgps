@@ -25,6 +25,8 @@ import { ParametroStorageService } from 'src/app/storage/web/parametro-storage.s
 import { Parametro } from 'src/app/model/web/parametro';
 import { ParametroConst } from 'src/app/const/parametro-const';
 import { NgSelectComponent } from '@ng-select/ng-select';
+import { StringUtil } from 'src/app/util/string-util';
+import { Option } from 'src/app/model/shared/option';
 
 @Component({
   selector: 'app-agendar-tecnico',
@@ -652,6 +654,10 @@ export class AgendarTecnicoComponent {
         this.validarSalvar()
       break;
     }    
+  }
+
+  customSearch(term: string, item: Option) {
+    return StringUtil.filterNgSelect(term, item) 
   }
 
 }

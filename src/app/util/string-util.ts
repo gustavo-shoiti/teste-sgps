@@ -1,3 +1,5 @@
+import { Option } from "../model/shared/option";
+
 export class StringUtil {
 
     static capitalizeFirstLetter(str: string): string {
@@ -42,6 +44,17 @@ export class StringUtil {
     public static setCheckBox(checkbox: boolean) {
         const resultado = checkbox ? "S" : "N";
         return resultado;
+    }
+
+    static filterNgSelect(term: string, item: Option){
+        const termLowerCase = term.toLowerCase();
+        const [codigo, ...nome] = item.label.toLowerCase().split(' - ');
+    
+        if(/^\d+$/.test(term)){
+          return codigo === termLowerCase
+        }
+    
+        return item.label.toLowerCase().includes(term.toLowerCase());
     }
 
 }
