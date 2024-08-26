@@ -770,6 +770,9 @@ export class AlterarTicketComponent{
       txtVersaoGitc: new FormControl(versaoGit[2], Validators.required)
     });
 
+    this.formularioDados.controls["txtDescricao"].disable()
+    this.formularioDados.controls["txtComentarios"].disable()
+
     this.formularioAbaRequisito = new FormGroup({
       cmbRevisarManual: new FormControl(this.ticket.revisarManual, Validators.required),
       ticketRequisitoImportar: new FormControl(''),
@@ -884,6 +887,9 @@ export class AlterarTicketComponent{
     this.abaSituacao = false;
     this.isRev = false;
     this._revisaoOrigemRetorno = "";
+
+    this.formularioDados.controls["txtDescricao"].disable()
+    this.formularioDados.controls["txtComentarios"].disable()
 
     this.tabSelecionada = "requisitos";
     this.titulo = "Alterar Ticket"

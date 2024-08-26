@@ -134,7 +134,7 @@
               <td *ngIf="coluna.visivel && coluna.data && !coluna.dataHora">{{ getValue(row, coluna.field)}}</td>
               <td *ngIf="coluna.visivel && !coluna.data && coluna.dataHora">{{ getValue(row, coluna.field) | date: 'dd/MM/yyyy HH:mm:ss'}}</td>
               <td *ngIf="coluna.visivel && !coluna.data && !coluna.dataHora" (dblclick)="visualizaRegistro(row,'N')"
-                style="max-width: 500px; text-overflow: ellipsis; white-space: nowrap; overflow: hidden;">{{
+                style="max-width: 500px; text-overflow: ellipsis; white-space: nowrap; overflow: hidden;" title="{{getValue(row, coluna.field)}}">{{
                 getValue(row, coluna.field)}}</td>
             </ng-container>
             <td class="ellipsisText">
