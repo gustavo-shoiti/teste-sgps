@@ -47,6 +47,8 @@ import { NotificacaoGloboService } from 'src/app/service/web/notificacao-globo.s
 import { AgendamentoGeral } from 'src/app/model/web/agendamento-geral';
 import { RedirectRelatorio } from 'src/app/service/util/redirect-relatorio';
 import { NgSelectComponent } from '@ng-select/ng-select';
+import { StringUtil } from 'src/app/util/string-util';
+import { Option } from 'src/app/model/shared/option';
 
 @Component({
     selector: 'app-nova-ordem-servico',
@@ -1066,7 +1068,7 @@ export class NovaOrdemServicoComponent {
             if (AmfUtil.validarResponse(res)) {
                 let resultado = Object.assign(new Array(), res.data.body)
                 let resultadoCategoria = resultado[1];
-                this.cmbCategorias = resultadoCategoria["DADOS"].map((cat: any) => ({ "label": cat.codigo + " " + cat.descricao, "value": cat.codigo }));
+                this.cmbCategorias = resultadoCategoria["DADOS"].map((cat: any) => ({ "label": cat.codigo + " - " + cat.descricao, "value": cat.codigo }));
             }
         } catch (error: any) {
             console.error(error)
@@ -1137,5 +1139,9 @@ export class NovaOrdemServicoComponent {
                 this.txtDescricaoHTML.nativeElement.focus()
             break
         }    
+    }
+
+    customSearch(term: string, item: Option) {
+        return StringUtil.filterNgSelect(term, item) 
     }
 }

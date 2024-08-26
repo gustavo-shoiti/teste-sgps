@@ -81,7 +81,7 @@
           <div class="col-md-3">
             <label class="">Produto:</label>
             <ng-select #cmbProduto id="cmbProduto" class="form-control-sm condensed-select" formControlName="cmbProduto"
-              [items]="_cmbProduto" bindLabel="label" bindValue="value" (ngModelChange)="cmbProduto_change()" 
+              [items]="_cmbProduto" [searchFn]="customSearch" bindLabel="label" bindValue="value" (ngModelChange)="cmbProduto_change()" 
               (keyup.enter)="enterNext('cmbProduto')">
             </ng-select>
 
@@ -89,14 +89,14 @@
           <div class="col-md-3">
             <label class="">Módulos:</label>
             <ng-select #cmbModulos id="cmbModulos" class="form-control-sm condensed-select" formControlName="cmbModulos"
-              [items]="_cmbModulos" bindLabel="label" bindValue="value"
+              [items]="_cmbModulos" [searchFn]="customSearch" bindLabel="label" bindValue="value"
               (keyup.enter)="enterNext('cmbModulos')">
             </ng-select>
           </div>
           <div class="col-md-3">
             <label class="">Categoria:</label>
             <ng-select #cmbCategoria id="cmbCategoria" class="form-control-sm condensed-select" formControlName="cmbCategoria"
-              [items]="_cmbCategoria" bindLabel="label" bindValue="value"
+              [items]="_cmbCategoria" [searchFn]="customSearch" bindLabel="label" bindValue="value"
               (ngModelChange)="[localizarSLACategoria(),mostrarIconeMotivoResultadoAlteracaoOS()]" 
               (keyup.enter)="enterNext('cmbCategoria')">
             </ng-select>
@@ -104,7 +104,7 @@
           <div class="col-md-3 ">
             <label class="">Técnico:</label>
             <ng-select #cmbTecnicos id="cmbTecnicos" class="form-control-sm condensed-select" formControlName="cmbTecnicos"
-              [items]="_cmbTecnicos" bindLabel="label" bindValue="value" (ngModelChange)="cmbTecnico_change()"
+              [items]="_cmbTecnicos" [searchFn]="customSearch" bindLabel="label" bindValue="value" (ngModelChange)="cmbTecnico_change()"
               (keyup.enter)="enterNext('cmbTecnicos')">
             </ng-select>
           </div>
@@ -116,7 +116,7 @@
           <div class="col-md-3">
             <label class="">Situação:</label>
             <ng-select #cmbSitAtual id="cmbSitAtual" class="form-control-sm condensed-select" formControlName="cmbSitAtual"
-              [items]="_cmbSitAtual" bindLabel="label" bindValue="value" (ngModelChange)="cmbSitAtual_change()"
+              [items]="_cmbSitAtual" [searchFn]="customSearch" bindLabel="label" bindValue="value" (ngModelChange)="cmbSitAtual_change()"
               (keyup.enter)="enterNext('cmbSitAtual')">
             </ng-select>
           </div>
@@ -343,6 +343,7 @@
           </div>
           <!-- ------------------Aba Anexos------------------- -->
           <div class="mt-3" [hidden]="!(this.abaSelecionada === ('cvAnexoOrdemServico' + this.idOrdemServico))">
+            <label for="">{{this.codord}}</label>
             <app-sganexo [serviceEntidade]="_serviceAnexo" [tipoFiltro]="_tipoFiltro" [valorFiltro]="this.codord"
               [diretorio]="this.diretorioAnexo" [entidadeAnexo]="this.entidadeAnexo" [visivel]="this.apenasVisualizar"
               [_rows_anexo]="this.objetoAnexos" [releaseNotes]="false" [height]="20">

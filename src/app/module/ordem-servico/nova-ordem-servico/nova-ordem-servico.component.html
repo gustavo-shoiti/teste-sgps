@@ -171,7 +171,7 @@
                     <div class="col-md-3">
                         <label class="condensed">Técnico</label>
                         <ng-select #cmbTecnico formControlName="cmbTecnico" class="form-control-sm condensed-select"
-                            [items]="this.cmbTecnicos" (keyup.enter)="cmbTecnico_KeyDown(); enterNext('cmbTecnico')"
+                            [items]="this.cmbTecnicos" [searchFn]="customSearch" (keyup.enter)="cmbTecnico_KeyDown(); enterNext('cmbTecnico')"
                             (ngModelChange)="cmbTecnico_change()" placeholder="Selecione o Técnico" [appendTo]="'div'"
                             bindLabel="label" bindValue="value">
                         </ng-select>
@@ -179,7 +179,7 @@
                     <div class="col-md-3">
                         <label class="condensed">Categoria</label>
                         <ng-select #cmbCategoria formControlName="cmbCategoria" class="form-control-sm condensed-select"
-                            [items]="this.cmbCategorias" placeholder="Selecione a Categoria" [appendTo]="'div'"
+                            [items]="this.cmbCategorias" [searchFn]="customSearch" placeholder="Selecione a Categoria" [appendTo]="'div'"
                             (ngModelChange)="this.mostrarIconeMotivoResultadoAlteracaoOS()" bindLabel="label"
                             bindValue="value" (keyup.enter)="enterNext('cmbCategoria')">
                         </ng-select>
@@ -203,7 +203,7 @@
                         <label class="condensed">Descrição da O.S.</label>
                         <input #txtDescricaoHTML formControlName="txtDescricao" type="text"
                             (ngModelChange)="txtSubstituiCaracteresInvalidos_change()"
-                            class="form-control form-control-sm condensed" (keyup.enter)="txtDescricao_KeyDown(); salvar()" />
+                            class="form-control form-control-sm condensed" (keyup.enter)="txtDescricao_KeyDown()" />
                     </div>
                 </div>
                 <div class="row" *ngIf="this.hbxObsDadosRetorno">
