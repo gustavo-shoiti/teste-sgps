@@ -239,6 +239,17 @@ export class ApontamentoHorasComponent {
     }
   }
 
+  validarHorario(horaInicio: string, horaFim: string): boolean {
+    const [horaI, minutosI] = horaInicio.split(':').map(Number)
+    const [horaF, minutosF] = horaFim.split(':').map(Number)
+    let horarioInicial = horaI * 60 + minutosI
+    let horarioFinal = horaF * 60 + minutosF
+    if(horarioInicial >= horarioFinal)
+      this.formulario.controls['txtHorarioInicio'].setErrors({ 'invalido': true });
+
+    return horarioInicial < horarioFinal;
+  }
+
   salvar() {
     if (!this.apontamentoDesenvolvimentoAlterarOutros && !(this._usuario.id == this.formulario.controls['cmbUsuario'].value)) {
       this._notificationService.warning(NotificationConst.TITLE_ATENCAO, "Sem permissão para Alterar Outros.");
