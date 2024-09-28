@@ -51,6 +51,7 @@ import { ListagemUsuarioComponent } from 'src/app/module/geral/usuarios/listagem
 import { ListagemAcessosRapidosComponent } from 'src/app/module/geral/usuarios/listagem-acessos-rapidos/listagem-acessos-rapidos.component';
 import { ListagemFecharOsProjetoComponent } from 'src/app/module/desenvolvimento/projeto/listagem-fechar-os-projeto/listagem-fechar-os-projeto.component';
 import { ListagemTreinamentoComponent } from 'src/app/module/geral/treinamento/listagem-treinamento/listagem-treinamento.component';
+import { AlturaAtalhoSuporte } from 'src/app/service/util/altura-atalho-suporte';
 
 @Component({
   selector: 'app-home',
@@ -109,7 +110,8 @@ export class HomeComponent {
 
   constructor(private _usuarioStorage: UsuarioStorageService,
               private _parametroStorage: ParametroStorageService,
-              private _alertService: AlertService) {
+              private _alertService: AlertService,
+              private _alturaAtalhoSuporte: AlturaAtalhoSuporte) {
     this.loadUsuario();
   }
 
@@ -137,7 +139,13 @@ export class HomeComponent {
 
   loadUsuario() {
     let usuario = Object.assign(new Usuario(), this._usuarioStorage.get());
-    this.isSuporte = usuario.departamento.nome == "Suporte" ? true: false
+    this.isSuporte = false
+    this._alturaAtalhoSuporte.alturaAtalhoSuporte = false
+    if(usuario.departamento.nome == "Suporte"){
+      this.isSuporte = true
+      this._alturaAtalhoSuporte.alturaAtalhoSuporte = true
+    }
+
     this.parametro = this._parametroStorage.get()
     if (usuario.consideraMonitorOperacoes == "S" && (usuario.fkIdRamal == 0 || usuario.fkIdRamal == null)){
       this.consideraMonitorOperacoes = true;

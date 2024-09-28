@@ -378,6 +378,15 @@ export class NovaOrdemServicoComponent {
         }
     }
 
+    private formatarTexto70caracteres(texto: string) {
+        texto = texto.replace(/\n/g, '');
+        let descricaoFormatada = '';
+        for (let i = 0; i < texto.length; i += 70) {
+          descricaoFormatada += texto.slice(i, i + 70) + '\n';
+        }
+        return descricaoFormatada.trim();
+      }
+
     async salvar() {
 
         this.formulario.controls['txtNome'].markAsTouched();
@@ -466,7 +475,7 @@ export class NovaOrdemServicoComponent {
             }
         }
 
-        this.suptec.descricao1 = this.formulario.controls['txtDescricao'].value;
+        this.suptec.descricaoOS = this.formatarTexto70caracteres(this.formulario.controls["txtDescricao"].value);
         this.ordemServico.suptec = this.suptec;
         this.ordemServico.protec = this.protec;
         this.ordemServico.usuarioLogado = this._usuario.id;

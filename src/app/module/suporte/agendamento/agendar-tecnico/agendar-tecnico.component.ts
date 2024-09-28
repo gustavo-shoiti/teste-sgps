@@ -27,6 +27,7 @@ import { ParametroConst } from 'src/app/const/parametro-const';
 import { NgSelectComponent } from '@ng-select/ng-select';
 import { StringUtil } from 'src/app/util/string-util';
 import { Option } from 'src/app/model/shared/option';
+import { UsuarioService } from 'src/app/service/web/usuario.service';
 
 @Component({
   selector: 'app-agendar-tecnico',
@@ -91,19 +92,34 @@ export class AgendarTecnicoComponent {
     private _alertService: AlertService,
     private _notificationService: NotificationService,
     private _homeComponent: HomeComponent,
+    private _usuarioService: UsuarioService,
     _parametroStorageServe: ParametroStorageService) {
 
     this._parametro = _parametroStorageServe.get();
     this.carregaFormulario();
   }
 
-  open() {
-    this._usuario = Object.assign(new Usuario(), this._usuarioStorage.get());
+  async open(idUsuario?: number) {
+    this._usuario = Object.assign(new Usuario(), this._usuarioStorage.get());    
+    
+    if(idUsuario){
+      await this.localizarTecnico(idUsuario)
+    }
 
     this.carregaFormulario();
     this.carregarDataAtualServidor();
     this.carregarTecnicos();
     this.visible = true
+  }
+
+  async localizarTecnico(idUsuario: number){
+    try {
+      let res = await this._usuarioService.localizar(idUsuario);
+      this._usuario = Object.assign(new Usuario(), res.data.body);      
+    } catch (e: any) {
+      console.error(e);
+      this._notificationService.error(AlertConst.TITLE_DEFAULT, e.message);
+    }
   }
 
   async carregarTecnicos() {

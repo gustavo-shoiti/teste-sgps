@@ -170,6 +170,9 @@ export class SganexoComponent {
         case '.zip':
         case '.mp4':
         case '.pfx':
+        case '.mp3':
+        case '.xlsx':
+        case '.xml':
           break;
         default:
           this._alertService.message("Erro", "Formato não suportado");
@@ -294,6 +297,9 @@ export class SganexoComponent {
           case '.mp4':
           case '.zip':
           case '.pfx':
+          case '.mp3':
+          case '.xlsx':
+          case '.xml':
             if (row.id != 0) {
               window.open(environment.urlAnexo + this.diretorio + this.valorFiltro + "/" + row.nome + row.tipo, row.nome + row.tipo);
             } else {

@@ -103,7 +103,7 @@ export class OpcoesMonitorComponent {
     this.podeAgendarParaOutros = PermissionUtil.hasPermission(this._usuarioStorage.get().permissoes, 'AgendamentoDeTecnico', 'alterarOutros');
 
     if (this.podeAgendarParaSiProprio || this.podeAgendarParaOutros) {
-      this.agendamentoTecnico.open();
+      this.agendamentoTecnico.open(this.ticketHistorico.Usuario);
     }
     this.visible = false;
   }

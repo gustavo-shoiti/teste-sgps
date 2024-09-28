@@ -203,7 +203,7 @@
                         <label class="condensed">Descrição da O.S.</label>
                         <input #txtDescricaoHTML formControlName="txtDescricao" type="text"
                             (ngModelChange)="txtSubstituiCaracteresInvalidos_change()"
-                            class="form-control form-control-sm condensed" (keyup.enter)="txtDescricao_KeyDown()" />
+                            class="form-control form-control-sm condensed" (keyup.enter)="txtDescricao_KeyDown()" maxlength="560"/>
                     </div>
                 </div>
                 <div class="row" *ngIf="this.hbxObsDadosRetorno">
