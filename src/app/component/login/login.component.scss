@@ -1,11 +1,13 @@
-.container{
+/* Estilos principais */
+.container {
   width: 50%;
 }
 
 .img-natal-anonovo {
   position: absolute;
   height: 250px;
-  left: 705px;
+  left: 505px;
+  max-width: 100%;
 }
 
 .card {
@@ -13,8 +15,29 @@
   margin-bottom: auto;
 }
 
-.logo{
-  width: 90%;
+.logo {
+  width: 50%;
+}
+
+form label {
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+form .form-control {
+  margin-bottom: 1rem;
+  border-radius: 5px;
+}
+
+/* Cor botão "Entrar" */
+.btn-primary {
+  background-color: #0948a6;
+  border-color: #0948a6;
+}
+
+.btn-primary:hover {
+  background-color: #06307a;
+  border-color: #06307a;
 }
 
 @media screen and (max-width: 768px) {
@@ -24,5 +47,5 @@
 
   .img-natal-anonovo {
     display: none;
-}
+  }
 }
