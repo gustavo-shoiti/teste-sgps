@@ -4,6 +4,7 @@ import { NotificationConst } from 'src/app/const/notification-const';
 import { Filtro } from 'src/app/model/filtro/filtro';
 import { Ordprev } from 'src/app/model/sgps/ordprev';
 import { TipoPrazoPrevisao } from 'src/app/model/web/tipo-prazo-previsao';
+import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 import { NotificationService } from 'src/app/service/shared/notification.service';
 import { FeriadoService } from 'src/app/service/web/feriado.service';
 import { OrdPrevService } from 'src/app/service/web/ordprev.service';
@@ -60,7 +61,8 @@ export class TelaCadastroListagemOrdemServicoPrevisaoComponent implements OnInit
     private _ordPrevService: OrdPrevService,
     private _usuarioStorageService: UsuarioStorageService,
     private _tipoPrazoPrevisaoService: TipoPrazoPrevisaoService,
-    private _feriadoService: FeriadoService) { }
+    private _feriadoService: FeriadoService,
+    private _cardManagerService: CardmanagerService) { }
 
   ngOnInit() { }
 
@@ -72,11 +74,13 @@ export class TelaCadastroListagemOrdemServicoPrevisaoComponent implements OnInit
     this.previsaoEntregaOSExcluir = PermissionUtil.hasPermission(this._usuarioStorageService.get().permissoes, 'PrevisaoEntregaOS', 'excluir');
     this.previsaoEntregaOSAlterar = PermissionUtil.hasPermission(this._usuarioStorageService.get().permissoes, 'PrevisaoEntregaOS', 'alterar');
     this.ordemServicoPrevisaoAlterar = PermissionUtil.hasPermission(this._usuarioStorageService.get().permissoes, 'OrdemDeServicoPrevisao', 'alterar');
+    this._cardManagerService.addCard("modalCadastroListagemOrdemServicoPrevisao");
   }
 
-  onClosed() {
+  onClose() {
     this.limparCampos();
     this.modal.hide()
+    this._cardManagerService.removeCard("modalCadastroListagemOrdemServicoPrevisao");
   }
 
   private limparCampos(){
@@ -120,21 +124,21 @@ export class TelaCadastroListagemOrdemServicoPrevisaoComponent implements OnInit
 
 
     try {
-      let res = await this._tipoPrazoPrevisaoService.localizar(filtros);      
+      let res = await this._tipoPrazoPrevisaoService.localizar(filtros);
       if (!listarPermitirExcluir) {
 
-        if (AmfUtil.validarResponse(res)) {  
+        if (AmfUtil.validarResponse(res)) {
           this.ordprev.justificat = this.txtJustificativa.toString();
           this.ordprev.fkTipPrazo = Object.assign(new TipoPrazoPrevisao(), res.data.body).id;
           if(!this.ordprev.dataversao){
             this.ordprev.dataversao = DateField.dateFormat("dd/mm/yyyy",this.dtPrevisao)
           }else{
             this.ordprev.dataversao = this.dtPrevisao
-          }         
+          }
 
           let resOrdprev = await this._ordPrevService.salvar(this.ordprev)
 
-          if (AmfUtil.validarResponse(resOrdprev)) {            
+          if (AmfUtil.validarResponse(resOrdprev)) {
             this.ordprev = new Ordprev();
             this.mostrarCadastro();
             this.listar(this.codord);
@@ -151,7 +155,7 @@ export class TelaCadastroListagemOrdemServicoPrevisaoComponent implements OnInit
     }
   }
 
-  salvar() {   
+  salvar() {
     if (this.dtPrevisao == "") {
       this._notificationService.warning(NotificationConst.TITLE_ATENCAO, "Data de previsão é campo obrigatório.");
       return;
@@ -169,7 +173,7 @@ export class TelaCadastroListagemOrdemServicoPrevisaoComponent implements OnInit
       filtros.push(filtroGeral);
     }
 
-    try {      
+    try {
       let res = await this._ordPrevService.listar(filtros);
       if (AmfUtil.validarResponse(res)) {
         this._gdPrevisao = res.data.body;
@@ -184,7 +188,7 @@ export class TelaCadastroListagemOrdemServicoPrevisaoComponent implements OnInit
   private async listarferiados() {
     try {
       let res = await this._feriadoService.listar(new Array());
-      if (AmfUtil.validarResponse(res)) {        
+      if (AmfUtil.validarResponse(res)) {
         this.feriados = res.data.body;
       }
     } catch (error: any) {
@@ -195,7 +199,7 @@ export class TelaCadastroListagemOrdemServicoPrevisaoComponent implements OnInit
 
   private ehFeriado(data: Date) {
     let dataConvertida = DateField.dateToString(data, "YYYY/MM/DD");
-    for (let i = 0; i < this.feriados.length; i++) {      
+    for (let i = 0; i < this.feriados.length; i++) {
       if (dataConvertida == this.feriados[i].data) {
         return true;
       }
@@ -204,7 +208,7 @@ export class TelaCadastroListagemOrdemServicoPrevisaoComponent implements OnInit
   }
 
   async excluirRegistro(ordprev: any) {
-    try {      
+    try {
       let res = await this._ordPrevService.excluir(ordprev);
       if (AmfUtil.validarResponse(res)) {
         this.listar(this.codord);
@@ -216,7 +220,7 @@ export class TelaCadastroListagemOrdemServicoPrevisaoComponent implements OnInit
   }
 
   async editarRegistro(ordprev: Ordprev) {
-    this.mostrarCadastro(false, false);    
+    this.mostrarCadastro(false, false);
     this.ordprev = ordprev;
     this.txtCodord = ordprev.codord.toString();
     this.txtUsuario = ordprev.usuario;
@@ -225,12 +229,12 @@ export class TelaCadastroListagemOrdemServicoPrevisaoComponent implements OnInit
     this.criarNovo = false;
   }
 
-  somarDiasDataPrevisao() {     
+  somarDiasDataPrevisao() {
     let dataAtual = new Date();
     dataAtual.setDate(dataAtual.getDate() + Number(this.txtDiasPrevisao));
     let dataPrevisao: Date = dataAtual;
 
-    this.lblAlertaDataPrevisao = "";    
+    this.lblAlertaDataPrevisao = "";
 
     if (dataPrevisao.getDate() == 6) {
       this.lblAlertaDataPrevisao = "A data prevista é sábado";

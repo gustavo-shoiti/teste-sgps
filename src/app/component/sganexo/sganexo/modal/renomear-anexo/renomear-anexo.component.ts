@@ -4,6 +4,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { NotificationService } from 'src/app/service/shared/notification.service';
 import { NotificationConst } from 'src/app/const/notification-const';
 import { ModalBasicComponent } from 'src/app/shared/modal-basic/modal-basic.component';
+import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 
 @Component({
   selector: 'app-renomear-anexo',
@@ -24,7 +25,8 @@ export class RenomearAnexoComponent {
   callback!: Function;
 
   constructor(private _alertService: AlertService,
-              private _notificacaoService: NotificationService) {
+              private _notificacaoService: NotificationService,
+              private _cardManagerService: CardmanagerService) {
     this.carregarForm();
   }
 
@@ -35,8 +37,9 @@ export class RenomearAnexoComponent {
     })
   }
 
-  hide() {
+  onClose() {
     this.modalRenomearAnexo.hide();
+    this._cardManagerService.removeCard("modalRenomearAnexo")
   }
 
   open(row: any, nomeUtilizados: any[], serviceEntidade: any, callback: Function){
@@ -49,6 +52,7 @@ export class RenomearAnexoComponent {
     this.titulo = row.nome;
 
     this.modalRenomearAnexo.show();
+    this._cardManagerService.addCard("modalRenomearAnexo")
   }
 
   async salvar() {
