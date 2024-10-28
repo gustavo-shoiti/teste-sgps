@@ -687,7 +687,7 @@ export class MenuComponent {
   open(tab: any, link: boolean = false) {
     if (link) {
       if (tab.state != "ordem-servico" && tab.state != "reabrir-ordem-servico")
-        this._cardManagerService.moveToLast(tab.state);
+        this._cardManagerService.addCard(tab.state);
 
       switch (tab.state) {
         case 'versao-sistema':

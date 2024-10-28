@@ -1,5 +1,5 @@
 <app-card [dialogClass]="'w-100'" *ngIf="visible" [footer]="false">
-  <div class="app-card-header col row">
+  <div class="app-card-header col row" (click)="onFocus()">
     <div class="col">
       <button class="btnImages col-auto" style="background-color: transparent; border: none; color: green;"
       title="Nova ordem de serviço" (click)="novaOrdemServico()"><i class="icofont icofont-plus-circle"></i></button>
@@ -9,7 +9,7 @@
     </div>
     <div class="col-auto align-content-end">
       <button type="button" aria-hidden="true" class="col border-0" style="width: 20px; background-color: transparent;"
-        (click)="this.closed()">
+        (click)="this.onClose()">
         <i class="icofont icofont-error"></i>
       </button>
     </div>
@@ -118,7 +118,7 @@
           <tr>
             <td></td>
             <ng-container *ngFor="let coluna of colunas">
-              <td *ngIf="coluna.visivel" style="font-weight: bold;" (click)="ordenar(coluna.field)">{{coluna.header}} 
+              <td *ngIf="coluna.visivel" style="font-weight: bold;" (click)="ordenar(coluna.field)">{{coluna.header}}
                 <i *ngIf="ascDesc && colunaSelecionada == coluna.field" class="icofont icofont-caret-up"></i>
                 <i *ngIf="!ascDesc && colunaSelecionada == coluna.field" class="icofont icofont-caret-down"></i>
                 <i *ngIf="colunaSelecionada != coluna.field" class="icofont icofont-sort"></i>

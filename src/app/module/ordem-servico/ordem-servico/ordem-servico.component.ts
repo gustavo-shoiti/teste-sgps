@@ -5641,7 +5641,6 @@ export class OrdemServicoComponent {
       this.visible &&
       this._cardManagerService.getLastCard() === fullCardName
     ) {
-      this.timeOut = setTimeout(() => {
         if (event.ctrlKey && event.key === 's') {
           event.preventDefault();
           this.salvar(false);
@@ -5650,9 +5649,9 @@ export class OrdemServicoComponent {
           this.salvar(true);
         } else if (event.key === 'Escape') {
           event.preventDefault();
+          event.stopImmediatePropagation();
           this.onClose();
         }
-      }, 1);
     }
   }
 

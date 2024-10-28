@@ -1272,7 +1272,6 @@ export class NovaOrdemServicoComponent {
     cadcli: Number,
     modalidade: ModalidadeAtendimento
   ) {
-    // parou aqui
     this._alertService.message('tela aviso', 'tela aviso');
   }
 
@@ -1446,6 +1445,7 @@ export class NovaOrdemServicoComponent {
     if (this.visible && this._cardManagerService.getLastCard() === this.cardName)
       if (event.key === 'Escape') {
         event.preventDefault();
+        event.stopImmediatePropagation();
         this.onClose();
         return;
       }

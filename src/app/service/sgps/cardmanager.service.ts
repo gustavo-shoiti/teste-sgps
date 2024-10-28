@@ -6,8 +6,6 @@ import { Injectable } from '@angular/core';
 export class CardmanagerService {
   private openCards: string[] = [];
 
-  constructor() { }
-
   addCard(cardName: string) {
     this.openCards.push(cardName);
   }
