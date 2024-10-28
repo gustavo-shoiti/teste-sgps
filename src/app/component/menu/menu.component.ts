@@ -5,6 +5,7 @@ import { TokenCookieService } from 'src/app/cookie/token-cookie.service';
 import { Usuario } from 'src/app/model/web/usuario';
 import { UsuarioPermissao } from 'src/app/model/web/usuario-permissao';
 import { AuthService } from 'src/app/service/auth/auth.service';
+import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 import { CardComponent } from 'src/app/shared/card/card.component';
 import { UsuarioStorageService } from 'src/app/storage/web/usuario-storage.service';
 
@@ -656,16 +657,17 @@ export class MenuComponent {
   constructor(private home: HomeComponent,
     private authService: AuthService,
     private usuarioStorageService: UsuarioStorageService,
-    private _cookieService: CookieService) {
+    private _cookieService: CookieService,
+    private _cardManagerService: CardmanagerService) {
     this._tokenCookie = new TokenCookieService(this._cookieService);
     this.usuario = usuarioStorageService.get();
     this.permissoes = this.usuarioStorageService.get().permissoes;
-    this.onResize()     
+    this.onResize()
   }
   @HostListener('window:resize', ['$event'])
   onResize() {
     this.isMobile = window.innerWidth < 768;
-    this.getPermissao();    
+    this.getPermissao();
   }
 
   getMenu(): any[] {
@@ -684,6 +686,9 @@ export class MenuComponent {
 
   open(tab: any, link: boolean = false) {
     if (link) {
+      if (tab.state != "ordem-servico" && tab.state != "reabrir-ordem-servico")
+        this._cardManagerService.moveToLast(tab.state);
+
       switch (tab.state) {
         case 'versao-sistema':
           this.home.versao.open()
@@ -797,7 +802,7 @@ export class MenuComponent {
           this.home.novoTreinamento.open();
           break;
         case 'instituicao-treinamento':
-          this.home.instituicaoTreinamento.open();  
+          this.home.instituicaoTreinamento.open();
           break;
         case 'pessoas':
           this.home.pessoa.open();
@@ -821,8 +826,8 @@ export class MenuComponent {
   }
 
   async getPermissao() {
-    const MENUITEMSPermissao: any[] = this.isMobile ? JSON.parse(JSON.stringify(this.MENUITEMCV)): JSON.parse(JSON.stringify(this.MENUITEMS));    
-    
+    const MENUITEMSPermissao: any[] = this.isMobile ? JSON.parse(JSON.stringify(this.MENUITEMCV)): JSON.parse(JSON.stringify(this.MENUITEMS));
+
     MENUITEMSPermissao.forEach((menu, i) => {
       if (menu.children.length > 0) {
         menu.children = menu.children.filter((submenu: any) => {
@@ -843,7 +848,7 @@ export class MenuComponent {
         MENUITEMSPermissao[i].children.splice(i, 1);
       }
     });
-    this.MENU = MENUITEMSPermissao    
+    this.MENU = MENUITEMSPermissao
   }
 
   validaMenu(rotina: string, item: string) {
@@ -851,7 +856,7 @@ export class MenuComponent {
     if (rotina === "") {
       return true;
     }
-    permissao = this.permissoes.find(p => p.permissao.rotina === rotina);    
+    permissao = this.permissoes.find(p => p.permissao.rotina === rotina);
     switch (item) {
       case 'inserir':
         return permissao?.inserir == "S";

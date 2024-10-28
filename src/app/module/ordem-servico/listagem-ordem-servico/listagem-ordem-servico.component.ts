@@ -1,4 +1,4 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component, HostListener, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Filtro } from 'src/app/model/filtro/filtro';
 import { FiltroConst } from 'src/app/const/filtro-const';
@@ -28,6 +28,7 @@ import { OrdemServico } from 'src/app/model/web/ordem-servico';
 import { HomeComponent } from 'src/app/component/home/home.component';
 import { TicketHistoricoService } from 'src/app/service/web/ticket-historico.service';
 import { FunctionsUtil } from 'src/app/util/functions-util';
+import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 
 @Component({
   selector: 'app-listagem-ordem-servico',
@@ -190,9 +191,11 @@ export class ListagemOrdemServicoComponent {
   marcarTodos: boolean = false;
   salvarFiltroSelecionado: boolean = true;
   ascDesc = false
+  cardName: string = "listagem-ordem-servico";
+
 
   selected: any[] = [];
-  
+
   constructor(private _usuarioStorageService: UsuarioStorageService,
     private _tabvenService: TabVenService,
     private _notificacaoService: NotificationService,
@@ -205,9 +208,12 @@ export class ListagemOrdemServicoComponent {
     private _ordemServicoService: OrdemServicoService,
     private _usuarioFiltroService: UsuarioFiltroService,
     private _homeComponent: HomeComponent,
-    private _ticketHistoricoService: TicketHistoricoService) { }
+    private _ticketHistoricoService: TicketHistoricoService,
+    private _cardManagerService: CardmanagerService) { }
 
   open() {
+    //this._cardManagerService.addCard(this.cardName);
+    this.onFocus;
     this.loadPermissao();
     this.visible = true
     this.usuario = this._usuarioStorageService.get();
@@ -220,11 +226,11 @@ export class ListagemOrdemServicoComponent {
   ordenar(coluna: string){
     if(!this.ascDesc && this.colunaSelecionada == coluna){
       this.ascDesc = true
-      this.colunaSelecionada = coluna      
+      this.colunaSelecionada = coluna
       FunctionsUtil.ordenarAsc(coluna, this._gdOrdemServico)
     }else if(this.ascDesc && this.colunaSelecionada == coluna){
       this.ascDesc = false
-      this.colunaSelecionada = coluna      
+      this.colunaSelecionada = coluna
       FunctionsUtil.ordenarDesc(coluna, this._gdOrdemServico)
     }else{
       this.ascDesc = true
@@ -1043,11 +1049,39 @@ export class ListagemOrdemServicoComponent {
     this.visible = false;
   }
 
+  onClose() {
+    this._cardManagerService.removeCard(this.cardName);
+    this.visible = false;
+    this._gdOrdemServico = [];
+  }
+
   novaOrdemServico(){
     this._homeComponent.novaOrdemServico.open()
   }
 
   ordemServico(){
     this._homeComponent.openOrdemServico()
+  }
+
+  onFocus() {
+    this._cardManagerService.moveToLast(this.cardName);
+  }
+
+
+  onClick() {
+    this.onFocus();
+    console.log('Foco voltou para a listagem de ordem de serviço');
+  }
+
+  @HostListener('window:keydown', ['$event'])
+  atalhos(event: KeyboardEvent) {
+    console.log('Evento principal detectado:', event.key);
+    if (this._cardManagerService.getLastCard() == this.cardName && this.visible) {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        console.log('Fechando card:', this.cardName);
+        this.onClose();
+      }
+    }
   }
 }

@@ -11,6 +11,7 @@ import { ModalBasicComponent } from 'src/app/shared/modal-basic/modal-basic.comp
 import { UsuarioAcaoStorageService } from 'src/app/storage/web/usuario-acao-storage.service';
 import { AmfUtil } from 'src/app/util/amf-util';
 import { OrdemServicoComponent } from '../ordem-servico.component';
+import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 
 @Component({
   selector: 'app-tela-sla',
@@ -44,7 +45,8 @@ export class TelaSLAComponent implements OnInit  {
 
   constructor(private _notificacaoService: NotificationService,
               private _priorizacaoService: PriorizacaoService,
-              private _usuarioAcaoStorageService: UsuarioAcaoStorageService) { }
+              private _usuarioAcaoStorageService: UsuarioAcaoStorageService,
+              private _cardManagerService: CardmanagerService) { }
 
   ngOnInit() {
     this.listar();
@@ -87,10 +89,12 @@ export class TelaSLAComponent implements OnInit  {
     this.callback = callback;
     this.listar();
     this.modal.show();
+    this._cardManagerService.addCard('modalTelaSLA');
   }
 
-  hide() {
+  onClose() {
     this.modal.hide();
+    this._cardManagerService.removeCard('modalTelaSLA');
   }
 
   alteraSla(event: any) {
@@ -116,7 +120,7 @@ export class TelaSLAComponent implements OnInit  {
         let slaArray = this._arrayPrioridade.find(prioridade => prioridade.tipo == this.sla);
         this.telaAnterior.carregaSLA(slaArray)
       }
-     this.hide();
+     this.onClose();
     }
   }
 
