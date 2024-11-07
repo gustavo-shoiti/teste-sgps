@@ -1,5 +1,4 @@
-import { Router } from '@angular/router';
-import { Component, OnInit, Input, ViewEncapsulation, ViewChild, HostListener } from '@angular/core';
+import { Component, Input, ViewEncapsulation, HostListener } from '@angular/core';
 
 @Component({
   selector: 'app-modal-basic',
@@ -7,7 +6,7 @@ import { Component, OnInit, Input, ViewEncapsulation, ViewChild, HostListener } 
   styleUrls: ['./modal-basic.component.scss'],
   encapsulation: ViewEncapsulation.None
 })
-export class ModalBasicComponent implements OnInit {
+export class ModalBasicComponent {
 
   @Input() dialogClass: string = '';
   @Input() hideHeader = false;
@@ -18,11 +17,6 @@ export class ModalBasicComponent implements OnInit {
   screenHeight: number = 0;
   screenWidth: number = 0;
 
-  constructor(private router: Router) {}
-
-  ngOnInit() {
-  }
-
   public show() {
     this.visible = true;
     setTimeout(() => this.visibleAnimate = true, 100);
@@ -32,7 +26,6 @@ export class ModalBasicComponent implements OnInit {
   public hide() {
     this.visibleAnimate = false;
     this.visible = false;
-
   }
 
   //watch screen width and height dinamically

@@ -1,6 +1,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { NotificationConst } from 'src/app/const/notification-const';
 import { Usuario } from 'src/app/model/web/usuario';
+import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 import { NotificationService } from 'src/app/service/shared/notification.service';
 import { RedirectRelatorio } from 'src/app/service/util/redirect-relatorio';
 import { OrdemServicoService } from 'src/app/service/web/ordem-servico.service';
@@ -36,21 +37,19 @@ export class TelaFormatoArquivoOrdemServicoComponent implements OnInit {
 
   constructor(private _usuarioStorageService: UsuarioStorageService,
     private _notificacaoService: NotificationService,
-    private _ordemServicoService: OrdemServicoService) {
+    private _ordemServicoService: OrdemServicoService,
+    private _cardManagerService: CardmanagerService) {
     this.usuario = this._usuarioStorageService.get();
   }
 
   ngOnInit() {
   }
 
-  private hide() {
-    this.modal.hide();
-  }
-
   async open(callback?: any) {
     this.callback = callback;
     this.impressoras = this.usuario.impressoras;
     this.impressoraSelect = this.usuario.impressoras.length > 0 ? this.usuario.impressoras[0].nome : "";
+    this._cardManagerService.addCard("modalFormatoArquivoOrdemServico")
 
     if (this.listaTecnicoImpressao.length == 0) {
       this.rbPdf = this.listaOSImpressao.length != 1;
@@ -63,6 +62,11 @@ export class TelaFormatoArquivoOrdemServicoComponent implements OnInit {
     this.impressoraSelect = this.impressoras.find(imp => imp.id == fkIdImpressoraPadrao).nome;
 
     this.modal.show();
+  }
+
+  onClose() {
+    this.modal.hide()
+    this._cardManagerService.removeCard("modalFormatoArquivoOrdemServico");
   }
 
   async imprimirPrn() {
@@ -132,7 +136,7 @@ export class TelaFormatoArquivoOrdemServicoComponent implements OnInit {
       window.open(link.toString(), "_blank", 'scrollbars=yes, resizable=yes, height=500, width=800, top=0, left=0, scrollbars=2');
     }
 
-    this.hide();
+    this.onClose();
 
     if (this.telaOrdemServico) {
       this.callback(true);

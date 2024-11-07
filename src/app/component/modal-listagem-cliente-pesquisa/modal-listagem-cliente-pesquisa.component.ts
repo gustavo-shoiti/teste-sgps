@@ -11,6 +11,7 @@ import { Filtro } from 'src/app/model/filtro/filtro';
 import { NotificationConst } from 'src/app/const/notification-const';
 import { CpfMascaraPipe } from 'src/app/util/cpf-mascara.pipe';
 import { TelefoneMascaraPipe } from 'src/app/util/telefone-mascara.pipe';
+import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 
 @Component({
   selector: 'app-modal-listagem-cliente-pesquisa',
@@ -62,7 +63,8 @@ export class ModalListagemClientePesquisaComponent {
   ];
 
   constructor(private _notificationService: NotificationService,
-              private _clienteService: ClienteService) {
+              private _clienteService: ClienteService,
+              private _cardManagerService: CardmanagerService) {
   }
 
   onActivate(row: any) {
@@ -75,6 +77,12 @@ export class ModalListagemClientePesquisaComponent {
     this.colunas = false;
     this.modal.show();
     this.textoFiltro!=undefined?this.loadClienteService():null;
+    this._cardManagerService.addCard("modalListagemClientePesquisa");
+  }
+
+  onClose(){
+    this.modal.hide();
+    this._cardManagerService.removeCard("modalListagemClientePesquisa");
   }
 
   async loadClienteService() {
@@ -86,6 +94,10 @@ export class ModalListagemClientePesquisaComponent {
       if (AmfUtil.validarResponse(res)) {
         this._rows = res.data.body;
         this.botaoPesquisa = true;
+
+        if (this._rows.length === 1) {
+          this.onActivate(this._rows[0]);
+        }
       }
     } catch (e: any) {
       console.error(e);

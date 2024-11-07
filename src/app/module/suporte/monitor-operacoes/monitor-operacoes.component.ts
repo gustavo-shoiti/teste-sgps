@@ -116,7 +116,7 @@ export class MonitorOperacoesComponent implements OnInit {
   private parametros() {
     this.monitorOperacaoListarOutros = PermissionUtil.hasPermission(this._usuarioStorage.get().permissoes, 'MonitorDeOperacoes', 'listarOutros');
     this.ordemServicoAlterar = PermissionUtil.hasPermission(this._usuarioStorage.get().permissoes, 'OrdemDeServico', 'alterar');
-    this.ordemServicoAlterarOutros = PermissionUtil.hasPermission(this._usuarioStorage.get().permissoes, 'OrdemDeServico', 'alterarOutros'); 
+    this.ordemServicoAlterarOutros = PermissionUtil.hasPermission(this._usuarioStorage.get().permissoes, 'OrdemDeServico', 'alterarOutros');
     this.idAgendamentoAtendimento = this.parametro.find((param: Parametro) => param.nomeParametro == 'idAgendamentoAtendimento')?.valorParametro;
     this.idAgendamentoPlantao = this.parametro.find((param: Parametro) => param.nomeParametro == 'idAgendamentoPlantao')?.valorParametro
   }
@@ -224,6 +224,14 @@ export class MonitorOperacoesComponent implements OnInit {
   }
 
   onClickAtualizarMonitor() {
+    if (this.usuario.fkIdWebFuncao == 16) {
+      this.atualizarMonitorComTempoDaTelaAtualizar(0);
+      this._notificacaoService.success("Sucesso", "Monitor Atualizado");
+      this.listaAgendamentoTecnico();
+      this.atualizaMonitor = true;
+      return;
+    }
+
     this.btnDisableAtualizarMonitor =  true;
     this.tempoRestante = 30;
     this._notificacaoService.success("Sucesso", "Monitor Atualizado");
@@ -260,7 +268,7 @@ export class MonitorOperacoesComponent implements OnInit {
       try {
         let res = await this._monitorOperacoesAgendamentoServicer.listar(filtros);
         this.fazendoChamada = true;
-        if (AmfUtil.validarResponse(res)) {  
+        if (AmfUtil.validarResponse(res)) {
           this._gdAgendamentos = [...res.data.body];
         }
         this.listaTecnicoOS();
@@ -292,7 +300,7 @@ export class MonitorOperacoesComponent implements OnInit {
       }
 
       try {
-        let res = await this._monitorOperacaoAtendimentoService.listar(filtros, "MOP");        
+        let res = await this._monitorOperacaoAtendimentoService.listar(filtros, "MOP");
         this.fazendoChamada = false;
         if (AmfUtil.validarResponse(res)) {
           this.resultListTecnico(res.data.body);
@@ -333,7 +341,7 @@ export class MonitorOperacoesComponent implements OnInit {
         } else {
           qtdeOnline++;
         }
-      }      
+      }
     }
     this.fazendoChamada = false;
   }
@@ -426,7 +434,7 @@ export class MonitorOperacoesComponent implements OnInit {
     this.modalAtendimentoOS.open(() => this.listaAgendamentoTecnico());
   }
 
-  async editarOrdemServico(codigoOS: number) {    
+  async editarOrdemServico(codigoOS: number) {
     this._homeComponent.openOrdemServico(codigoOS, true, false)
   }
 

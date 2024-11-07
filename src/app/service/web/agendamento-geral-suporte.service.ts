@@ -18,7 +18,7 @@ export class AgendamentoGeralSuporteService extends AmfAbstractService<ResponseA
   }
 
   salvar(agendamento: AgendamentoGeral, _arrayDiasSemanaSelecionado: any[]){
-
+    console.log("service", agendamento)
     return super.invoke('salvar', [agendamento, _arrayDiasSemanaSelecionado]);
   }
 

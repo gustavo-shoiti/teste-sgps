@@ -48,7 +48,7 @@ export class AgendarTecnicoComponent {
 
   @ViewChild('fkIdTecnico') fkIdTecnico!: NgSelectComponent;
   @ViewChild('atividadeGeral') atividadeGeral!: NgSelectComponent;
-  
+
   formulario!: FormGroup;
 
   private _usuario = new Usuario;
@@ -79,6 +79,7 @@ export class AgendarTecnicoComponent {
   lblDias: string = "";
   titulo: string = "Agendamento Técnico"
   horaAtual: string = ""
+  agendamentoGeral = new AgendamentoGeral();
 
   selectAtivida: AtividadeGeral = new AtividadeGeral();
 
@@ -100,8 +101,8 @@ export class AgendarTecnicoComponent {
   }
 
   async open(idUsuario?: number) {
-    this._usuario = Object.assign(new Usuario(), this._usuarioStorage.get());    
-    
+    this._usuario = Object.assign(new Usuario(), this._usuarioStorage.get());
+
     if(idUsuario){
       await this.localizarTecnico(idUsuario)
     }
@@ -115,7 +116,7 @@ export class AgendarTecnicoComponent {
   async localizarTecnico(idUsuario: number){
     try {
       let res = await this._usuarioService.localizar(idUsuario);
-      this._usuario = Object.assign(new Usuario(), res.data.body);      
+      this._usuario = Object.assign(new Usuario(), res.data.body);
     } catch (e: any) {
       console.error(e);
       this._notificationService.error(AlertConst.TITLE_DEFAULT, e.message);
@@ -159,7 +160,7 @@ export class AgendarTecnicoComponent {
     }
 
     filtros.push(new Filtro(FiltroConst.TIPO_AGENDAMENTO_TECNICO_DATA_INATIVACAO_NULL));
-    filtros.push(new Filtro(FiltroConst.TIPO_AGENDAMENTO_TECNICO_FKIDDEPARTAMENTO, fkIdDepartamento));    
+    filtros.push(new Filtro(FiltroConst.TIPO_AGENDAMENTO_TECNICO_FKIDDEPARTAMENTO, fkIdDepartamento));
 
     try {
 
@@ -213,7 +214,7 @@ export class AgendarTecnicoComponent {
       if (AmfUtil.validarResponse(res)) {
         let dataAtual: Date = Object.assign(new Date(), res.data.body);
         this.dataAtual = dataAtual;
-        
+
         this.setaDadosPorPadrao();
       }
     } catch (e: any) {
@@ -329,6 +330,8 @@ export class AgendarTecnicoComponent {
         equipeSelecionada = equipe
       }
     });
+    agendamentoTecnico = this.agendamentoGeral
+
 
     agendamentoTecnico.id = Number(formulario.id);
     agendamentoTecnico.fkIdTecnico = formulario.fkIdTecnico;
@@ -344,6 +347,7 @@ export class AgendarTecnicoComponent {
     agendamentoTecnico.dataInicio = DateField.dateFormat("DD/MM/YYYY", formulario.dataInicio) + " " + formulario.horaInicio + ":01";
 
     agendamentoTecnico.horaInicio = formulario.horaInicio + ":01";
+
 
     if (formulario.intervaloInicio != "") {
       agendamentoTecnico.intervaloInicio = formulario.intervaloInicio;
@@ -447,6 +451,7 @@ export class AgendarTecnicoComponent {
     this.formulario.controls["intervaloFim"].setValue(agendamento.intervaloFim);
     this.formulario.controls["ticket"].setValue(agendamento.ticket);
     this.formulario.controls["descricao"].setValue(agendamento.descricao);
+    this.agendamentoGeral = agendamento
   }
 
   verificaDiaSemana() {
@@ -522,7 +527,7 @@ export class AgendarTecnicoComponent {
   async setaDadosPorPadrao() {
     let dataAtualFormatada = await DateField.dateToString(this.dataAtual, "yyyy-mm-dd")
     this.horaAtual = (this.dataAtual.getHours() > 9 ? this.dataAtual.getHours() : '0' + this.dataAtual.getHours()) + ":" + (this.dataAtual.getMinutes() > 9 ? this.dataAtual.getMinutes() : '0' + this.dataAtual.getMinutes());
-    
+
     this.formulario.controls["dataInicio"].setValue(dataAtualFormatada);
     this.formulario.controls["horaInicio"].setValue(this.horaAtual)
     this.formulario.controls["dataFim"].setValue(dataAtualFormatada);
@@ -607,8 +612,8 @@ export class AgendarTecnicoComponent {
   }
 
   liberarEdicao(exibirFinalizar: boolean = true, row: any) {
-    let idAgendamentoCafe = this._parametro.find((parametro) => parametro.nomeParametro == ParametroConst.PARAMETRO_AGENDAMENTO_CAFE) || new Parametro;    
-    
+    let idAgendamentoCafe = this._parametro.find((parametro) => parametro.nomeParametro == ParametroConst.PARAMETRO_AGENDAMENTO_CAFE) || new Parametro;
+
     if (row.fkIdWebAtividadeGeral == idAgendamentoCafe.valorParametro) {
       this.formulario.controls["dataInicio"].disable()
       this.formulario.controls["dataFim"].disable()
@@ -637,7 +642,7 @@ export class AgendarTecnicoComponent {
 
   enterNext(id: string){
     switch (id) {
-      case "fkIdTecnico":        
+      case "fkIdTecnico":
         if(!this.fkIdTecnico.isOpen)
           this.atividadeGeral.focus()
       break;
@@ -669,11 +674,11 @@ export class AgendarTecnicoComponent {
       case "descricaoHTML":
         this.validarSalvar()
       break;
-    }    
+    }
   }
 
   customSearch(term: string, item: Option) {
-    return StringUtil.filterNgSelect(term, item) 
+    return StringUtil.filterNgSelect(term, item)
   }
 
 }

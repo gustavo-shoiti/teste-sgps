@@ -1,5 +1,5 @@
-<app-card #card *ngIf="visible" [dialogClass]="'w-75'" (click)="onFocus()">
-  <div class="app-card-header col row">
+<app-card #card *ngIf="visible" [dialogClass]="'w-75'" >
+  <div class="app-card-header col row" (click)="onFocus()">
     <div class="col-auto align-content-end" style="position: absolute; right: 0;">
       <button type="button" aria-hidden="true" class="border-0" style="width: 20px; background-color: transparent;" (click)="onClose()">
         <i class="icofont icofont-error"></i>
@@ -20,17 +20,17 @@
           style="font-weight:bold; margin-top: auto;margin-bottom: auto;"
           [ngStyle]="{'color': msgFinalizado ? 'red': ''}"></label>
         <button #tituloAtendimentoAbertoInnerHTML style="border: none; background-color: transparent; font-weight:bold;"
-          [hidden]="!tituloAtendimentoAberto" (click)="clickHeader(5)" class="col-auto condensed-left"></button>
-        <button #tituloButtonOrigenRetornoInnerHTML (click)="clickHeader(4)" [ngStyle]="{'color': msgFinalizado ? 'red': ''}"
+          [hidden]="!tituloAtendimentoAberto" (click)="clickHeader(5, $event)" class="col-auto condensed-left"></button>
+        <button #tituloButtonOrigenRetornoInnerHTML (click)="clickHeader(4, $event)" [ngStyle]="{'color': msgFinalizado ? 'red': ''}"
           style="border: none; background-color: transparent; font-weight:bold;" [hidden]="!tituloButtonOrigenRetorno"
           class="col-auto condensed-left"></button>
-        <button #tituloButtonRetornoDaInnerHTML (click)="clickHeader(3)" [ngStyle]="{'color': msgFinalizado ? 'red': ''}"
+        <button #tituloButtonRetornoDaInnerHTML (click)="clickHeader(3, $event)" [ngStyle]="{'color': msgFinalizado ? 'red': ''}"
           style="border: none; background-color: transparent; font-weight:bold;" [hidden]="!tituloButtonRetorno"
           class="col-auto condensed-left"></button>
-        <button #tituloButtonContDaInnerHTML (click)="clickHeader(1)" [ngStyle]="{'color': msgFinalizado ? 'red': ''}"
+        <button #tituloButtonContDaInnerHTML (click)="clickHeader(1, $event)" [ngStyle]="{'color': msgFinalizado ? 'red': ''}"
           style="border: none; background-color: transparent; font-weight:bold;" [hidden]="!tituloButtonContDa"
           class="col-auto condensed-left"></button>
-        <button #tituloButtonContNaInnerHTML (click)="clickHeader(2)" [ngStyle]="{'color': msgFinalizado ? 'red': ''}"
+        <button #tituloButtonContNaInnerHTML (click)="clickHeader(2, $event)" [ngStyle]="{'color': msgFinalizado ? 'red': ''}"
           style="border: none; background-color: transparent; font-weight:bold;" [hidden]="!tituloButtonContNa"
           class="col-auto condensed-left"></button>
       </div>
@@ -81,7 +81,7 @@
           <div class="col-md-3">
             <label class="">Produto:</label>
             <ng-select #cmbProduto id="cmbProduto" class="form-control-sm condensed-select" formControlName="cmbProduto"
-              [items]="_cmbProduto" [searchFn]="customSearch" bindLabel="label" bindValue="value" (ngModelChange)="cmbProduto_change()" 
+              [items]="_cmbProduto" [searchFn]="customSearch" bindLabel="label" bindValue="value" (ngModelChange)="cmbProduto_change()"
               (keyup.enter)="enterNext('cmbProduto')">
             </ng-select>
 
@@ -97,7 +97,7 @@
             <label class="">Categoria:</label>
             <ng-select #cmbCategoria id="cmbCategoria" class="form-control-sm condensed-select" formControlName="cmbCategoria"
               [items]="_cmbCategoria" [searchFn]="customSearch" bindLabel="label" bindValue="value"
-              (ngModelChange)="[localizarSLACategoria(),mostrarIconeMotivoResultadoAlteracaoOS()]" 
+              (ngModelChange)="[localizarSLACategoria(),mostrarIconeMotivoResultadoAlteracaoOS()]"
               (keyup.enter)="enterNext('cmbCategoria')">
             </ng-select>
           </div>
