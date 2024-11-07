@@ -7,15 +7,7 @@ import { ServiceConst } from './../../../const/service-const';
 import { PesquisaChecklistValidacaoVendaAnexoService } from './../../../service/web/pesquisa-checklist-validacao-venda-anexo.service';
 import { AlertService } from './../../../service/shared/alert.service';
 import { environment } from './../../../../environments/environment';
-import {
-  Component,
-  EventEmitter,
-  HostListener,
-  Input,
-  Output,
-  ViewChild,
-} from '@angular/core';
-
+import { Component, EventEmitter, HostListener, Input, Output, ViewChild} from '@angular/core';
 import { VisualizarImagemComponent } from './modal/visualizar-imagem/visualizar-imagem.component';
 import { RenomearAnexoComponent } from './modal/renomear-anexo/renomear-anexo.component';
 import { OrdemServicoAnexoService } from 'src/app/service/web/ordem-servico-anexo.service';
@@ -92,7 +84,6 @@ export class SganexoComponent {
     private _ticketAnexoService: TicketAnexoService,
     private _pesquisaFinalizacaoImplantacaoAnexoService: PesquisaFinalizacaoImplantacaoAnexoService,
     private _pesquisaMotivoInativacaoAnexoService: PesquisaMotivoInativacaoAnexoService,
-    private _cardManagerService: CardmanagerService
   ) {}
 
   open(valor: any) {
