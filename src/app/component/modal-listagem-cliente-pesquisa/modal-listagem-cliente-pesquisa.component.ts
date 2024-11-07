@@ -94,6 +94,10 @@ export class ModalListagemClientePesquisaComponent {
       if (AmfUtil.validarResponse(res)) {
         this._rows = res.data.body;
         this.botaoPesquisa = true;
+
+        if (this._rows.length === 1) {
+          this.onActivate(this._rows[0]);
+        }
       }
     } catch (e: any) {
       console.error(e);

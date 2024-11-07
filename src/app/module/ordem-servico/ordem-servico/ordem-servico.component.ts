@@ -57,7 +57,6 @@ import { AmfUtil } from 'src/app/util/amf-util';
 import { DateField } from 'src/app/util/date-field-util';
 import { FunctionsUtil } from 'src/app/util/functions-util';
 import { PermissionUtil } from 'src/app/util/permission-util';
-
 import { TelaCadastroDetalheAtendimentoComponent } from './tela-cadastro-detalhe-atendimento/tela-cadastro-detalhe-atendimento.component';
 import { TelaCadastroListagemOrdemServicoPrevisaoComponent } from './tela-cadastro-listagem-ordem-servico-previsao/tela-cadastro-listagem-ordem-servico-previsao.component';
 import { TelaCadastroListagemOrdemServicoTestadoComponent } from './tela-cadastro-listagem-ordem-servico-testado/tela-cadastro-listagem-ordem-servico-testado.component';
@@ -3256,6 +3255,7 @@ export class OrdemServicoComponent {
     this.modalDetalheRetornoProgramado.open();
 
     this.habilitaSalvar(true);
+    this.isModalOpen = true;
     return false;
   }
 
@@ -5619,6 +5619,7 @@ export class OrdemServicoComponent {
       this.modalListagemAtendimentoHistoricoPesquisa.onClose();
       this.telaInformativaAtendtimento.onClose();
       this.modalFormatoArquivoOrdemServico.onClose();
+      this.modalDetalheRetornoProgramado.onClose();
       this.isModalOpen = false;
     }
 

@@ -7,15 +7,7 @@ import { ServiceConst } from './../../../const/service-const';
 import { PesquisaChecklistValidacaoVendaAnexoService } from './../../../service/web/pesquisa-checklist-validacao-venda-anexo.service';
 import { AlertService } from './../../../service/shared/alert.service';
 import { environment } from './../../../../environments/environment';
-import {
-  Component,
-  EventEmitter,
-  HostListener,
-  Input,
-  Output,
-  ViewChild,
-} from '@angular/core';
-
+import { Component, EventEmitter, HostListener, Input, Output, ViewChild} from '@angular/core';
 import { VisualizarImagemComponent } from './modal/visualizar-imagem/visualizar-imagem.component';
 import { RenomearAnexoComponent } from './modal/renomear-anexo/renomear-anexo.component';
 import { OrdemServicoAnexoService } from 'src/app/service/web/ordem-servico-anexo.service';
@@ -92,7 +84,6 @@ export class SganexoComponent {
     private _ticketAnexoService: TicketAnexoService,
     private _pesquisaFinalizacaoImplantacaoAnexoService: PesquisaFinalizacaoImplantacaoAnexoService,
     private _pesquisaMotivoInativacaoAnexoService: PesquisaMotivoInativacaoAnexoService,
-    private _cardManagerService: CardmanagerService
   ) {}
 
   open(valor: any) {
@@ -180,45 +171,39 @@ export class SganexoComponent {
   }
 
   async adicionarAnexo(arq: File, event: any) {
-    let arquivo = new Arquivo();
-    let file = arq;
-    let type = file.name.slice(file.name.lastIndexOf('.'));
-    switch (type.toLowerCase()) {
-      case '.jpg':
-      case '.jpeg':
-      case '.png':
-      case '.gif':
-      case '.pdf':
-      case '.txt':
-      case '.prn':
-      case '.bmp':
-      case '.json':
-      case '.zip':
-      case '.mp4':
-      case '.pfx':
-        break;
-      default:
-        this._alertService.message('Erro', 'Formato não suportado');
-        return;
-    }
-    let dataAtual = new Date();
-    this.model;
-    this.valorFiltro = this.valorFiltro ? this.valorFiltro : 0;
-    this.model.fkIdOrigem = this.valorFiltro.toString();
-    this.model.fkIdWebOrdemServico = this.valorFiltro.toString();
-    this.model.nome = FunctionsUtil.slugify(
-      file.name.slice(0, file.name.lastIndexOf('.'))
-    ).toString();
-    this.model.tipo = type.toLowerCase();
-    this.model.data =
-      DateField.dateToString(dataAtual, 'yyyy-mm-dd') +
-      ' ' +
-      dataAtual.getHours() +
-      ':' +
-      dataAtual.getMinutes() +
-      ':' +
-      dataAtual.getSeconds();
-    this.model.id = 0;
+      let arquivo = new Arquivo();
+      let file = arq;
+      let type = file.name.slice(file.name.lastIndexOf("."));
+      switch (type.toLowerCase()) {
+        case '.jpg':
+        case '.jpeg':
+        case '.png':
+        case '.gif':
+        case '.pdf':
+        case '.txt':
+        case '.prn':
+        case '.bmp':
+        case '.json':
+        case '.zip':
+        case '.mp4':
+        case '.pfx':
+        case '.mp3':
+        case '.xlsx':
+        case '.xml':
+          break;
+        default:
+          this._alertService.message("Erro", "Formato não suportado");
+          return;
+      }
+      let dataAtual = new Date()
+      this.model;
+      this.valorFiltro = this.valorFiltro ? this.valorFiltro : 0;
+      this.model.fkIdOrigem = this.valorFiltro.toString();
+      this.model.fkIdWebOrdemServico = this.valorFiltro.toString();
+      this.model.nome = FunctionsUtil.slugify(file.name.slice(0, file.name.lastIndexOf("."))).toString();
+      this.model.tipo = type.toLowerCase();
+      this.model.data = DateField.dateToString(dataAtual, "yyyy-mm-dd") + " " + dataAtual.getHours() + ":" + dataAtual.getMinutes() + ":" + dataAtual.getSeconds()
+      this.model.id = 0;
 
     arquivo.diretorio = '../../' + this.diretorio + this.valorFiltro.toString();
     arquivo.arquivo = this.base64;
@@ -360,6 +345,9 @@ export class SganexoComponent {
           case '.mp4':
           case '.zip':
           case '.pfx':
+          case '.mp3':
+          case '.xlsx':
+          case '.xml':
             if (row.id != 0) {
               window.open(
                 environment.urlAnexo +

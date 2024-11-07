@@ -1,4 +1,3 @@
-import { ObjetoUtil } from '../../../service/util/objeto-util';
 import { MotivoResultadoAlteracaoOS } from '../../../model/web/motivo-resultado-alteracao-os';
 import { MotivoResultadoAlteracaoOSService } from '../../../service/web/motivo-resultado-alteracao-os.service';
 import { AlertService } from '../../../service/shared/alert.service';
@@ -10,7 +9,6 @@ import { FormControl } from '@angular/forms';
 import { TabVenService } from '../../../service/sgps/tabven.service';
 import { Filtro } from '../../../model/filtro/filtro';
 import { FiltroConst } from '../../../const/filtro-const';
-import { ClienteService } from '../../../service/web/cliente.service';
 import { AmfUtil } from '../../../util/amf-util';
 import { OrdemServico } from '../../../model/web/ordem-servico';
 import { NotificationService } from '../../../service/shared/notification.service';
@@ -20,7 +18,6 @@ import { UsuarioStorageService } from '../../../storage/web/usuario-storage.serv
 import { FormGroup, Validators } from '@angular/forms';
 import { OrdemServicoService } from '../../../service/web/ordem-servico.service';
 import { ClienteLigacaoService } from '../../../service/web/cliente-ligacao.service';
-import { ListarSGPSService } from '../../../service/sgps/listar-sgps.service';
 import { ModalListagemClientePesquisaComponent } from 'src/app/component/modal-listagem-cliente-pesquisa/modal-listagem-cliente-pesquisa.component';
 import { HomeComponent } from 'src/app/component/home/home.component';
 import { TipoAtendimento } from 'src/app/const/tipo-atendimento';

@@ -1,5 +1,6 @@
 import { Component, ElementRef, Input, OnInit, ViewChild} from '@angular/core';
 import { AlturaAtalho } from 'src/app/service/util/altura-atalho';
+import { AlturaAtalhoSuporte } from 'src/app/service/util/altura-atalho-suporte';
 
 @Component({
   selector: 'app-card',
@@ -25,9 +26,11 @@ export class CardComponent implements OnInit{
   zIndex: number;
 
   alturaAtalho: AlturaAtalho;
+  alturaAtalhoSuporte: AlturaAtalhoSuporte;
 
   constructor(){
     this.alturaAtalho = new AlturaAtalho();
+    this.alturaAtalhoSuporte = new AlturaAtalhoSuporte();
     this.zIndex = CardComponent.zIndexCounter ++;
   }
 
@@ -75,6 +78,9 @@ export class CardComponent implements OnInit{
     // if(this.alturaAtalho.alturaAtalho){
       // this.cardBody.nativeElement.style.setProperty('max-height', `calc(100vh - 140px - 65px)`, 'important')
     // }
+    if(this.alturaAtalhoSuporte.alturaAtalhoSuporte){
+      this.cardBody.nativeElement.style.setProperty('max-height', `calc(100vh - 145px - 35px)`, 'important')
+    }
   }
 
   doubleClick(event: any){
