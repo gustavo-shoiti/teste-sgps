@@ -6,6 +6,7 @@ import { ModalListagemClientePesquisaComponent } from 'src/app/component/modal-l
 import { FiltroConst } from 'src/app/const/filtro-const';
 import { NotificationConst } from 'src/app/const/notification-const';
 import { Usuario } from 'src/app/model/web/usuario';
+import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 import { NotificationService } from 'src/app/service/shared/notification.service';
 import { RedirectRelatorio } from 'src/app/service/util/redirect-relatorio';
 import { LogService } from 'src/app/service/web/log.service';
@@ -40,13 +41,15 @@ export class TelaSenhaSuporteComponent {
   constructor(private _notificacaoService: NotificationService,
     private _usuarioStorageService: UsuarioStorageService,
     private http: HttpClient,
-    private _logService: LogService) {
+    private _logService: LogService,
+    private _cardManagerService: CardmanagerService) {
     this.carregarFomulario();
     this._usuario = this._usuarioStorageService.get();
   }
 
   open() {
     this.modalSenhaSuporte.show();
+    this._cardManagerService.addCard("modalSenhaSuporte")
   }
 
   private carregarFomulario() {
@@ -103,7 +106,7 @@ export class TelaSenhaSuporteComponent {
       + "&CNPJ=" + this.formulario.controls['txtCPF'].value
       + "&EMPRESA=" + this.formulario.controls['txtCodigoClienteSgsCli'].value
       + "&USUARIO=" + this._usuario.login
-      + "&MOTIVO=" + this.formulario.controls['txtMotivo'].value;      
+      + "&MOTIVO=" + this.formulario.controls['txtMotivo'].value;
 
     this.http.get(`${url}`).subscribe((resultado: any) => this.txtSenha = resultado["resposta"]);
 
@@ -132,9 +135,10 @@ export class TelaSenhaSuporteComponent {
     this.openListagemCliente(this.modalListagemClientePesquisa.afterBuscar);
   }
 
-  closed(){
+  onclose(){
     this.modalSenhaSuporte.hide()
     this.formulario.reset()
+    this._cardManagerService.removeCard("modalSenhaSuporte")
   }
 
 }

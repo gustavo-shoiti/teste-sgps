@@ -7,6 +7,7 @@ import { TicketHistoricoService } from 'src/app/service/web/ticket-historico.ser
 import { ModalBasicComponent } from 'src/app/shared/modal-basic/modal-basic.component';
 import { AmfUtil } from 'src/app/util/amf-util';
 import { OrdemServicoComponent } from '../ordem-servico.component';
+import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 
 @Component({
   selector: 'app-tela-informativa-atendimento',
@@ -22,7 +23,8 @@ export class TelaInformativaAtendimentoComponent implements OnInit {
   carregando = false;
 
   constructor(private _notificacaoService: NotificationService,
-              private _ticketHistoricoService: TicketHistoricoService) { }
+              private _ticketHistoricoService: TicketHistoricoService,
+              private _cardManagerService: CardmanagerService) { }
 
   ngOnInit() {
   }
@@ -31,6 +33,12 @@ export class TelaInformativaAtendimentoComponent implements OnInit {
     this._atendimentos = new Array();
     this.modal.show();
     this.listarAtendimento(this.codCli)
+    this._cardManagerService.addCard("telaInformativaAtendtimento")
+  }
+
+  onClose() {
+    this.modal.hide()
+    this._cardManagerService.removeCard("telaInformativaAtendtimento");
   }
 
   private async listarAtendimento(codCliente: number){

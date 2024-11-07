@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { RouterOutlet } from '@angular/router';
 import { NotificationConst } from 'src/app/const/notification-const';
@@ -10,7 +10,6 @@ import { AtualizacaoBancoService } from 'src/app/service/web/atualizacao-banco.s
 import { AmfUtil } from 'src/app/util/amf-util';
 import { environment } from 'src/environments/environment';
 import {CookieService} from 'ngx-cookie-service';
-
 
 @Component({
   selector: 'app-login',
@@ -24,16 +23,20 @@ export class LoginComponent implements OnInit {
   login: boolean = true;
   @ViewChild(RouterOutlet) outlet!: RouterOutlet;
 
+  @ViewChild("txtLogin", { static: false }) txtLogin!: ElementRef;
+  @ViewChild("txtSenha", { static: false }) txtSenha!: ElementRef;
+
+  loginInvalid: boolean = false;
+
   readonly VERSION_BUILD = 5;
   version = environment.version;
-  
+
   constructor(private _atualizacaoBancoService: AtualizacaoBancoService,
               private _notificationService: NotificationService,
               private _authService: AuthService,
               private _cookieService: CookieService) {
 
     this._tokenCookie = new TokenCookieService(this._cookieService);
-
     this.formGroup =  new FormGroup({});
     this.initForm();
   }
@@ -54,6 +57,20 @@ export class LoginComponent implements OnInit {
 
   async logar(){
     await this._authService.login(this.formGroup.value);
+  }
+
+
+  enterNextLogin(id: string) {
+    switch (id) {
+      case "txtLogin":
+        if (this.txtLogin.nativeElement.value === '') {
+          this.loginInvalid = true;
+        } else {
+          this.loginInvalid = false;
+          this.txtSenha.nativeElement.focus();
+        }
+        break;
+    }
   }
 
   async onSubmit() {
@@ -129,6 +146,4 @@ export class LoginComponent implements OnInit {
   enviarEmail(){
 
   }
-
-
 }

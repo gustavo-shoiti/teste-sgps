@@ -7,6 +7,7 @@ import { ModalBasicComponent } from 'src/app/shared/modal-basic/modal-basic.comp
 import { AmfUtil } from 'src/app/util/amf-util';
 import { OrdemServicoComponent } from '../ordem-servico.component';
 import { DateField } from 'src/app/util/date-field-util';
+import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 
 @Component({
   selector: 'app-tela-detalhe-retorno-programado',
@@ -30,21 +31,27 @@ export class TelaDetalheRetornoProgramadoComponent implements OnInit {
   ordemServico!: OrdemServicoComponent;
 
   constructor(private _notificationService: NotificationService,
-              private _utilitarioService: UtilitarioService) { }
+    private _utilitarioService: UtilitarioService,
+    private _cardManagerService: CardmanagerService) { }
 
-  ngOnInit() {}
+  ngOnInit() { }
 
-  open(){
+  open() {
     this.modal.show();
-
+    this._cardManagerService.addCard('modalDetalheRetornoProgramado');
     this.horaAtualServidor();
     this.buscarDataServidor();
   }
 
-  private async buscarDataServidor(){
+  onClose() {
+    this._cardManagerService.removeCard('modalDetalheRetornoProgramado');
+    this.modal.hide();
+  }
+
+  private async buscarDataServidor() {
     try {
       let res = await this._utilitarioService.dataAtual("YYYY/MM/DD");
-      if(AmfUtil.validarResponse(res)){
+      if (AmfUtil.validarResponse(res)) {
         this.dataAtual = new Date(res.data.body)
       }
     } catch (error: any) {
@@ -53,10 +60,10 @@ export class TelaDetalheRetornoProgramadoComponent implements OnInit {
     }
   }
 
-  private async horaAtualServidor(){
+  private async horaAtualServidor() {
     try {
       let res = await this._utilitarioService.horarioAtual("HHMM");
-      if(AmfUtil.validarResponse(res)){
+      if (AmfUtil.validarResponse(res)) {
         this.horaFimAtualServidor = res.data.body;
       }
     } catch (error: any) {
@@ -65,37 +72,36 @@ export class TelaDetalheRetornoProgramadoComponent implements OnInit {
     }
   }
 
-  async salvar(){
+  async salvar() {
     try {
-      if(!this.dtDataRetorno || !this.txtHorarioRetorno){
-        this._notificationService.warning(NotificationConst.TITLE_WARNING, "Campo " + (!this.dtDataRetorno ?  "data retorno "  : "" ) + (!this.txtHorarioRetorno ? "hora retorno " : "") + "é obrigatório!")
+      if (!this.dtDataRetorno || !this.txtHorarioRetorno) {
+        this._notificationService.warning(NotificationConst.TITLE_WARNING, "Campo " + (!this.dtDataRetorno ? "data retorno " : "") + (!this.txtHorarioRetorno ? "hora retorno " : "") + "é obrigatório!")
         return;
       }
 
-    let dataRetorno: string = "";
-    let dataHoje: string = "";
+      const dataRetorno = this.dtDataRetorno.replace(/-/g, "");
+      const dataHoje = DateField.dateToString(this.dataAtual, "yyyymmdd");
+      const horaRetorno = Number(this.txtHorarioRetorno.replace(/:/g, ""));
+      const horaAtualServidor = Number(this.horaFimAtualServidor);
 
-    dataRetorno = this.dtDataRetorno.replace(/-/g, "")
-    dataHoje = DateField.dateToString(this.dataAtual,"yyyymmdd")    
+      if (dataHoje > dataRetorno) {
+        this._notificationService.warning(NotificationConst.TITLE_WARNING, "Data de retorno menor que a data atual");
+        this.dtDataRetornoHTML.nativeElement.focus();
+        return;
+      }
 
-    if(dataHoje > dataRetorno){
-      this._notificationService.warning(NotificationConst.TITLE_WARNING, "Data de retorno menor que a data atual");
-      this.dtDataRetornoHTML.nativeElement.focus()
-      return;
-    } 
-    
-    if(Number(this.txtHorarioRetorno.replace(/:/g, "")) <= Number(this.horaFimAtualServidor)){
-      this._notificationService.warning(NotificationConst.TITLE_WARNING, "Digite um horário de retorno posterior ao atual.");
-      this.txtHorarioRetornoHTML.nativeElement.focus();
-      return;
-    }
+      if (dataHoje === dataRetorno && horaRetorno <= horaAtualServidor) {
+        this._notificationService.warning(NotificationConst.TITLE_WARNING, "Digite um horário de retorno posterior ao atual.");
+        this.txtHorarioRetornoHTML.nativeElement.focus();
+        return;
+      }
 
-    this.ticketHistorico.dataRetornoProgramado = this.dtDataRetorno.toString();
-    this.ticketHistorico.horaRetornoProgramado = this.txtHorarioRetorno + ":00";
-    this.ticketHistorico.observacao = !this.txtObservacao ? "" : this.txtObservacao.toString();
-    this.ordemServico.ordemServico.ultimoHistorico = this.ticketHistorico;
-    this.ordemServico.salvar(false);
-    this.modal.hide();
+      this.ticketHistorico.dataRetornoProgramado = this.dtDataRetorno.toString();
+      this.ticketHistorico.horaRetornoProgramado = this.txtHorarioRetorno + ":00";
+      this.ticketHistorico.observacao = !this.txtObservacao ? "" : this.txtObservacao.toString();
+      this.ordemServico.ordemServico.ultimoHistorico = this.ticketHistorico;
+      this.ordemServico.salvar(false);
+      this.modal.hide();
 
     } catch (error: any) {
       console.error(error);

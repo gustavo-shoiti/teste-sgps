@@ -2,6 +2,7 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { HomeComponent } from 'src/app/component/home/home.component';
 import { NotificationConst } from 'src/app/const/notification-const';
 import { OrdemServico } from 'src/app/model/web/ordem-servico';
+import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 import { AlertService } from 'src/app/service/shared/alert.service';
 import { NotificationService } from 'src/app/service/shared/notification.service';
 import { OrdemServicoService } from 'src/app/service/web/ordem-servico.service';
@@ -38,7 +39,8 @@ export class TelaCadastroListagemOsVinculadaComponent {
   constructor(private _notificationService: NotificationService,
     private _ordemServicoService: OrdemServicoService,
     private _alertService: AlertService,
-    private _homeComponent: HomeComponent) { }
+    private _homeComponent: HomeComponent,
+    private _cardManagerService: CardmanagerService) { }
 
   open(callback?: any, callbackbtn?: any) {
     this.callback = callback;
@@ -46,10 +48,12 @@ export class TelaCadastroListagemOsVinculadaComponent {
     this.txtVinculo = "Vincular O.S " + (this.ordemServico ? this.ordemServico.id : 0) + " a O.S:";
     this.listar();
     this.modal.show();
+    this._cardManagerService.addCard('modalListagemOsVinculada');
   }
 
-  hide() {
+  onClose() {
     this.modal.hide();
+    this._cardManagerService.removeCard('modalListagemOsVinculada');
   }
 
   private async listar() {
@@ -172,14 +176,14 @@ export class TelaCadastroListagemOsVinculadaComponent {
     if (evento.type == "dblclick") {
       let call: Object = new Object({ codord: evento.row.id, apenasVisualizar: this.apenasVisualizar, atualizaCamposTela: true })
       this.callback(call);
-      this.hide();
+      this.onClose();
     }
 
   }
 
   openOrdemServico(os: number){
     this._homeComponent.openOrdemServico(os, true, false)
-    this.hide()
+    this.onClose()
   }
 
 }

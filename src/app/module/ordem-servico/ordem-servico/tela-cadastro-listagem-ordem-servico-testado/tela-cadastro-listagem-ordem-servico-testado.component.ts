@@ -16,6 +16,7 @@ import { DateField } from 'src/app/util/date-field-util';
 import { PermissionUtil } from 'src/app/util/permission-util';
 
 import { OrdemServicoComponent } from '../ordem-servico.component';
+import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 
 @Component({
   selector: 'app-tela-cadastro-listagem-ordem-servico-testado',
@@ -79,9 +80,11 @@ export class TelaCadastroListagemOrdemServicoTestadoComponent {
               private _subirVersaoOsService: SubirVersaoOsService,
               private _tracService: TracService,
               private _ordemServicoService: OrdemServicoService,
-              private _pesoTesteOSService: PesoTesteOsService) { }
+              private _pesoTesteOSService: PesoTesteOsService,
+              private _cardManagerService: CardmanagerService) { }
   open(callback?: Function){
     this.modal.show();
+    this._cardManagerService.addCard("modalCadastroListagemOrdemServicoTestado")
 
     this.callback = callback || new Function();
     this.listarTicketTestado();
@@ -394,6 +397,11 @@ export class TelaCadastroListagemOrdemServicoTestadoComponent {
     }
     this.limpar()
     this.salvando = false;
+  }
+
+  onClose(){
+    this.modal.hide();
+    this._cardManagerService.removeCard("modalCadastroListagemOrdemServicoTestado")
   }
 
   responderSolicitacaoSubirVersaoOs(versao: string){

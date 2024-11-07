@@ -1,5 +1,5 @@
 <div *ngIf="showViewer" class="image-viewer" (keydown)="handleKeydown($event)">
-  <button class="close-btn" (click)="this.hide()">
+  <button class="close-btn" (click)="this.onClose()">
     <i class="icofont icofont-error"></i>
   </button>
   <div class="image-container">

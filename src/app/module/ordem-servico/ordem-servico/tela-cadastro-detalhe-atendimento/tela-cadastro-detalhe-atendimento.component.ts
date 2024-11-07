@@ -4,6 +4,7 @@ import { NotificationConst } from 'src/app/const/notification-const';
 import { DetalheAtendimentoOS } from 'src/app/model/web/detalhe-atendimento-os';
 import { OrdemServico } from 'src/app/model/web/ordem-servico';
 import { Usuario } from 'src/app/model/web/usuario';
+import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 import { NotificationService } from 'src/app/service/shared/notification.service';
 import { DetalheAtendimentoOSService } from 'src/app/service/web/detalhe-atendimento-os-service.service';
 import { ModalBasicComponent } from 'src/app/shared/modal-basic/modal-basic.component';
@@ -44,7 +45,8 @@ export class TelaCadastroDetalheAtendimentoComponent implements OnInit {
 
   constructor(private _notificacaoService: NotificationService,
     private _detalheAtendimentoService: DetalheAtendimentoOSService,
-    private _usuarioStorage: UsuarioStorageService) { }
+    private _usuarioStorage: UsuarioStorageService,
+    private _cardManagerService: CardmanagerService) { }
 
   ngOnInit() {
     this._usuario = Object.assign(new Usuario(), this._usuarioStorage.get());
@@ -57,6 +59,7 @@ export class TelaCadastroDetalheAtendimentoComponent implements OnInit {
 
   async localizarDetalhesAtendimento(ticket: number, callback: any) {
     this.open();
+    this._cardManagerService.addCard("Detalhe atendimento");
     this.callback = callback;
     try {
       this.idCodOrd = ticket;
@@ -80,6 +83,7 @@ export class TelaCadastroDetalheAtendimentoComponent implements OnInit {
 
   onClose(){
     this.modalDetalheAtendimento.hide()
+    this._cardManagerService.removeCard("Detalhe atendimento")
   }
 
   salvarAutomaticoComTimeout() {

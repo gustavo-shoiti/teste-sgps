@@ -4,6 +4,7 @@ import { NotificationConst } from 'src/app/const/notification-const';
 import { TipoAtendimento } from 'src/app/const/tipo-atendimento';
 import { Filtro } from 'src/app/model/filtro/filtro';
 import { TicketHistorico } from 'src/app/model/web/ticket-historico';
+import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 import { NotificationService } from 'src/app/service/shared/notification.service';
 import { TicketHistoricoService } from 'src/app/service/web/ticket-historico.service';
 import { ModalBasicComponent } from 'src/app/shared/modal-basic/modal-basic.component';
@@ -42,7 +43,8 @@ export class TelaListagemAtendimentoHistoricoPesquisaComponent implements OnInit
   _gdAtendimentoHistorico = new Array();
 
   constructor(private _ticketHistoricoService: TicketHistoricoService,
-              private _notificacaoService: NotificationService) { }
+              private _notificacaoService: NotificationService,
+              private _cardManagerService: CardmanagerService) { }
 
   ngOnInit() {
   }
@@ -51,6 +53,12 @@ export class TelaListagemAtendimentoHistoricoPesquisaComponent implements OnInit
     this.txtProcurarPor = this.idOS;
     this.lista();
     this.modal.show();
+    this._cardManagerService.addCard("modalListagemAtendimentoHistoricoPesquisa")
+  }
+
+  onClose() {
+    this.modal.hide()
+    this._cardManagerService.removeCard("modalListagemAtendimentoHistoricoPesquisa");
   }
 
   async lista(){
