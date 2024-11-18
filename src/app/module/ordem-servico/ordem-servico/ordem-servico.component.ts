@@ -429,9 +429,9 @@ export class OrdemServicoComponent {
 
   editorConfig: AngularEditorConfig = {
     showToolbar: false,
-    height: '150px',
-    maxHeight: '150px',
-    minHeight: '150px',
+    height: '125px',
+    maxHeight: '125px',
+    minHeight: '125px',
     width: '100%',
     editable: true,
   };

@@ -12,8 +12,7 @@ html {
 
 html,
 body {
-    background: linear-gradient(to left, #0e82c8, #005090);
-    // background: linear-gradient(to left,#ffffff, #7AA4B9);
+    background-color: #d8d8d8;
     background-size: cover;
 }
 
@@ -138,10 +137,18 @@ body {
 
 //----------ajuste label projeto inteiro
 
-label {
-  font-size: 12px !important;
-}
 
+ .row-form {
+  display: flex;
+ }
+
+ @media (max-height: 768px){
+  .card-body {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    font-size: 12px !important;
+  }
+ }
 
 
 

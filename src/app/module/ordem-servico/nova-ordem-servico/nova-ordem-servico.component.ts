@@ -1408,7 +1408,6 @@ export class NovaOrdemServicoComponent {
   }
 
   enterNext(id: string) {
-    console.log(id);
 
     switch (id) {
       case 'txtContatoHTML':
