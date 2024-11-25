@@ -1,5 +1,5 @@
 <app-card *ngIf="visible" [dialogClass]="'w-100'">
-  <div class="app-card-header col row">
+  <div class="app-card-header col row" (click)="onFocus()">
     <div class="col">
       <label class="col">Novo controle de visita</label>
     </div>
@@ -15,19 +15,22 @@
       <div class="row">
         <div class="col-sm-12 col-md-4 col-lg-4">
           <label>Código:</label>
-          <input type="text" class="form-control form-control-sm condensed" readonly formControlName="codigo" />
+          <input type="text" class="form-control form-control-sm condensed" #codigoHTML readonly formControlName="codigo" />
         </div>
         <div class="col-sm-12 col-md-4 col-lg-4">
           <label>Filial:</label>
-          <ng-select name="select" class="form-control-sm condensed-select" formControlName="filial"
-            [items]="this._filial" bindLabel="label" bindValue="value" placeholder="Selecione o Filtro">
+          <ng-select #filialHTML formControlName="filial" class="form-control-sm condensed-select"
+          [items]="this._filial" (keyup.enter)="enterNext('filialHTML')"
+          placeholder="Selecione o Filtro" [appendTo]="'div'"
+          bindLabel="label" bindValue="value" [searchFn]="customSearch">
           </ng-select>
         </div>
         <div class="col-sm-12 col-md-4 col-lg-4">
           <label>Tipo visita:</label>
-          <ng-select name="select" class="form-control-sm condensed-select" formControlName="tipoVisita"
-            [items]="this._tipoVisita" bindLabel="label" bindValue="value" placeholder="Selecione o Filtro"
-            (ngModelChange)="changeTipovisita($event)">
+          <ng-select #tipoVisitaHTML formControlName="tipoVisita" class="form-control-sm condensed-select"
+            [items]="this._tipoVisita"
+            (keyup.enter)="enterNext('tipoVisitaHTML')" bindLabel="label" bindValue="value" placeholder="Selecione o Filtro"
+            (ngModelChange)="changeTipovisita($event)" >
           </ng-select>
         </div>
       </div>
@@ -35,8 +38,9 @@
       <div class="row">
         <div class="col-md-4">
           <label>Técnico:</label>
-          <ng-select name="select" class="form-control-sm condensed-select" formControlName="tecnico"
-            [items]="this._tecnico" bindLabel="label" bindValue="value" placeholder="Selecione o Filtro"
+          <ng-select #tecnicoHTML formControlName="tecnico" class="form-control-sm condensed-select"
+            [items]="this._tecnico"
+            (keyup.enter)="enterNext('tecnicoHTML')"  bindLabel="label" bindValue="value" placeholder="Selecione o Filtro"
             (ngModelChange)="localizarUsuario($event)">
           </ng-select>
         </div>
@@ -44,45 +48,45 @@
           <label class="col">CPF/CNPJ Cliente:</label>
           <div class="col-auto row">
             <input type="text" class="form-control form-control-sm col condensed-alinhado" appCpfCnpjMask
-              formControlName="cpf" (keyup.enter)="pesquisaCpfCnpj()" />
+              #cpfcnpjHTML (keyup.enter)="pesquisaCpfCnpj(); enterNext('cpfcnpjHTML')"  formControlName="cpf" />
             <i class="icofont icofont-search col-auto condensed-alinhado" (click)="pesquisaCpfCnpj()"
               aria-hidden="true"></i>
           </div>
         </div>
         <div class="col-md-4">
           <label>Data visita:</label>
-          <input type="date" class="form-control form-control-sm condensed col-auto" formControlName="dataVisita" />
+          <input #dataVisitaHTML (keyup.enter)="enterNext('dataVisitaHTML')" type="date" class="form-control form-control-sm condensed col-auto" formControlName="dataVisita" />
         </div>
       </div>
 
       <div class="row">
         <div class="col-md-2">
           <label class="col-auto">Desloca. Ini:</label>
-          <input type="text" appHoraMask class="form-control form-control-sm condensed col-auto" maxlength="5"
+          <input #deslocaIniHTML (keyup.enter)="enterNext('deslocaIniHTML')" type="text" appHoraMask class="form-control form-control-sm condensed col-auto" maxlength="5"
             placeholder="--:--" formControlName="deslocamentoInicial" />
         </div>
         <div class="col-md-2">
           <label class="col-auto">Hora Ini. Visita:</label>
-          <input type="text" appHoraMask class="form-control form-control-sm condensed col-auto" maxlength="5"
+          <input #horaIniVisitaHTML (keyup.enter)="enterNext('horaIniVisitaHTML')" type="text" appHoraMask class="form-control form-control-sm condensed col-auto" maxlength="5"
             placeholder="--:--" formControlName="horaInicialVisita" />
         </div>
         <div class="col-md-4">
           <label class="col-auto">Intervalo:</label>
           <div class="auto row">
-            <input type="text" appHoraMask class="form-control form-control-sm condensed-alinhado col" maxlength="5"
+            <input #intervaloIniHTML (keyup.enter)="enterNext('intervaloIniHTML')" type="text" appHoraMask class="form-control form-control-sm condensed-alinhado col" maxlength="5"
               placeholder="--:--" formControlName="intervaloIni" />
-            <input type="text" appHoraMask class="form-control form-control-sm condensed-alinhado col" maxlength="5"
+            <input #intervaloFimHTML (keyup.enter)="enterNext('intervaloFimHTML')" type="text" appHoraMask class="form-control form-control-sm condensed-alinhado col" maxlength="5"
               placeholder="--:--" formControlName="intervaloFim" />
           </div>
         </div>
         <div class="col-md-2">
           <label class="col-auto">Hora Fim Visita:</label>
-          <input type="text" appHoraMask class="form-control form-control-sm condensed col-auto" maxlength="5"
+          <input #horaFimVisitaHTML (keyup.enter)="enterNext('horaFimVisitaHTML')" type="text" appHoraMask class="form-control form-control-sm condensed col-auto" maxlength="5"
             placeholder="--:--" formControlName="horaFimVisita" />
         </div>
         <div class="col-md-2">
           <label class="col-auto">Desloca. Fim:</label>
-          <input type="text" appHoraMask class="form-control form-control-sm condensed col-auto" maxlength="5"
+          <input #deslocamentoFinalHTML (keyup.enter)="enterNext('deslocamentoFinalHTML')" type="text" appHoraMask class="form-control form-control-sm condensed col-auto" maxlength="5"
             placeholder="--:--" formControlName="deslocamentoFinal" />
         </div>
       </div>
@@ -90,15 +94,15 @@
       <div class="row">
         <div class="col-md-4">
           <label>Contato:</label>
-          <input type="text" class="form-control form-control-sm condensed" formControlName="contato" />
+          <input #contatoHTML (keyup.enter)="enterNext('contatoHTML')" type="text" class="form-control form-control-sm condensed" formControlName="contato" />
         </div>
         <div class="col-md-4">
           <label>E-mail contato:</label>
-          <input type="text" class="form-control form-control-sm condensed" formControlName="email" />
+          <input #emailContatoHTML (keyup.enter)="enterNext('emailContatoHTML')" type="text" class="form-control form-control-sm condensed" formControlName="email" />
         </div>
         <div class="col-md-4">
           <label>Assunto:</label>
-          <input type="text" class="form-control form-control-sm condensed" formControlName="assunto" />
+          <input #assuntoHTML (keyup.enter)="enterNext('assuntoHTML')"  type="text" class="form-control form-control-sm condensed" formControlName="assunto" />
         </div>
       </div>
 
@@ -425,7 +429,7 @@
                 </div>
               </div>
             </div>
-            
+
             <div class="mt-3" *ngIf="this.vbPergunta9">
               <div class="col-12">
                 <b for="">{{pergunta9}}</b>

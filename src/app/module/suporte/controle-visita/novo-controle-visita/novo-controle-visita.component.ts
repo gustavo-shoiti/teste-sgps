@@ -1,5 +1,5 @@
 import { Parametro } from 'src/app/model/web/parametro';
-import { Component, Input, ElementRef, ViewChild } from '@angular/core';
+import { Component, ElementRef, ViewChild, HostListener } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Filtro } from 'src/app/model/filtro/filtro';
 import { UtilitarioService } from 'src/app/service/web/utilitario.service';
@@ -35,6 +35,9 @@ import { ModalListagemClientePesquisaComponent } from 'src/app/component/modal-l
 import { HomeComponent } from 'src/app/component/home/home.component';
 import { environment } from 'src/environments/environment';
 import { ParametroConst } from 'src/app/const/parametro-const';
+import { NgSelectComponent } from '@ng-select/ng-select';
+import { Option } from 'src/app/model/shared/option';
+import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 
 @Component({
   selector: 'app-novo-controle-visita',
@@ -46,6 +49,21 @@ export class NovoControleVisitaComponent {
   @ViewChild('modalListagemClientePesquisa') modalListacemClientePesquisa!: ModalListagemClientePesquisaComponent;
   @ViewChild('cvCheckList') cvCheckList!: ElementRef;
   @ViewChild('cvDescricao') cvDescricao!: ElementRef;
+  @ViewChild('filialHTML ', { static: false }) filialHTML!: NgSelectComponent;
+  @ViewChild('tipoVisitaHTML ', { static: false }) tipoVisitaHTML!: NgSelectComponent;
+  @ViewChild('tecnicoHTML ', { static: false }) tecnicoHTML!: NgSelectComponent;
+  @ViewChild('cpfcnpjHTML ', { static: false }) cpfcnpjHTML!: ElementRef;
+  @ViewChild('dataVisitaHTML ', { static: false }) dataVisitaHTML!: ElementRef;
+  @ViewChild('deslocaIniHTML ', { static: false }) deslocaIniHTML!: ElementRef;
+  @ViewChild('horaIniVisitaHTML ', { static: false }) horaIniVisitaHTML!: ElementRef;
+  @ViewChild('intervaloIniHTML ', { static: false }) intervaloIniHTML!: ElementRef;
+  @ViewChild('horaFimVisitaHTML ', { static: false }) horaFimVisitaHTML!: ElementRef;
+  @ViewChild('intervaloFimHTML ', { static: false }) intervaloFimHTML!: ElementRef;
+  @ViewChild('deslocamentoFinalHTML ', { static: false }) deslocamentoFinalHTML!: ElementRef;
+  @ViewChild('contatoHTML ', { static: false }) contatoHTML!: ElementRef;
+  @ViewChild('emailContatoHTML ', { static: false }) emailContatoHTML!: ElementRef;
+  @ViewChild('assuntoHTML ', { static: false }) assuntoHTML!: ElementRef;
+
 
   formulario!: FormGroup;
   formularioAbas!: FormGroup;
@@ -86,8 +104,11 @@ export class NovoControleVisitaComponent {
   carregandoControleVisita: boolean = false;
   vbPergunta9: boolean = false;
   salvando: boolean = false;
+  isModalOpen: boolean = false;
 
   dataAtual = new Date;
+
+  cardName: string = 'novo-controle-visita';
 
   codigoCliente: number = 0;
   codigoSgscli: number = 0;
@@ -128,7 +149,8 @@ export class NovoControleVisitaComponent {
     private _ordemServicoService: OrdemServicoService,
     private _treinamentoService: TreinamentoService,
     private _notificationService: NotificationService,
-    private _homeComponent: HomeComponent) {
+    private _homeComponent: HomeComponent,
+    private _cardManagerService: CardmanagerService) {
     this.carregarFormulario();
     this.dataAtualServidor();
     this.dadosParametro();
@@ -148,6 +170,64 @@ export class NovoControleVisitaComponent {
       this.resultadoBuscaCliente(this.cliente);
     }
     this.abaSelecionada = "cvDescricao" + this.codigoPesquisa
+
+    setTimeout(() => {
+    this.filialHTML.focus();
+    }, 100);
+    console.log("Abrindo novo controle de visita")
+  }
+
+
+  enterNext(id: string) {
+    switch (id) {
+      case 'filialHTML':
+        if (!this.filialHTML.isOpen) this.tipoVisitaHTML.focus();
+        break;
+      case 'tipoVisitaHTML':
+        if (!this.tipoVisitaHTML.isOpen) this.tecnicoHTML.focus();
+        break;
+      case 'tecnicoHTML':
+        if (!this.tecnicoHTML.isOpen) this.cpfcnpjHTML.nativeElement.focus();
+        break;
+      case 'cpfcnpjHTML':
+        if (this.formulario.controls["cpf"].value) this.dataVisitaHTML.nativeElement.focus();
+        break;
+      case 'dataVisitaHTML':
+        this.deslocaIniHTML.nativeElement.focus();
+        break;
+      case 'deslocaIniHTML':
+        this.horaIniVisitaHTML.nativeElement.focus();
+        break;
+      case 'horaIniVisitaHTML':
+        this.intervaloIniHTML.nativeElement.focus();
+        break;
+      case 'intervaloIniHTML':
+        this.intervaloFimHTML.nativeElement.focus();
+        break;
+      case 'intervaloFimHTML':
+        this.horaFimVisitaHTML.nativeElement.focus();
+        break;
+      case 'horaFimVisitaHTML':
+        this.deslocamentoFinalHTML.nativeElement.focus();
+        break;
+      case 'deslocamentoFinalHTML':
+        this.contatoHTML.nativeElement.focus();
+        break;
+      case 'contatoHTML':
+        this.emailContatoHTML.nativeElement.focus();
+        break;
+      case 'emailContatoHTML':
+        this.assuntoHTML.nativeElement.focus();
+        break;
+      case 'assuntoHTML':
+        // Último campo do formulário, nenhuma ação necessária
+        break;
+      default:
+    }
+  }
+
+  customSearch(term: string, item: Option) {
+    return StringUtil.filterNgSelect(term, item);
   }
 
   closed() {
@@ -981,6 +1061,7 @@ export class NovoControleVisitaComponent {
     this.cpfCnpjAtual = this.modalListacemClientePesquisa.afterBuscar.cadcli.cgccpf10;
     this.codigoCliente = this.modalListacemClientePesquisa.afterBuscar.cadcli.codcli10;
     this.codigoSgscli = this.modalListacemClientePesquisa.afterBuscar.sgscli.empresa;
+    this.cpfcnpjHTML.nativeElement.focus();
   }
 
   txtCPF_CNPJ_keyUpHandler() {
@@ -1308,5 +1389,25 @@ export class NovoControleVisitaComponent {
 
   alterarRegistro_dbClick(row: any) {
     this._notificationService.warning(AlertConst.TITLE_WARNING, "Tela em Desenvolvimento");
+  }
+
+  @HostListener('window:keydown', ['$event'])
+  atalhos(event: KeyboardEvent) {
+
+    if (this.visible && this._cardManagerService.getLastCard() === this.cardName)
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        this.onClose();
+        return;
+      }
+  }
+
+  onClose() {
+    this._cardManagerService.removeCard(this.cardName);
+    this.visible = false;  }
+
+  onFocus() {
+    this._cardManagerService.moveToLast(this.cardName);
   }
 }

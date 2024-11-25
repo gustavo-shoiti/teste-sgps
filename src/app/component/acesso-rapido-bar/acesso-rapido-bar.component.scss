@@ -9,7 +9,8 @@ $grey: #0000;
     position: sticky;
     top: 0;
     z-index: 1;
-    background: $grey;
+    background: linear-gradient(to left, #0e82c8, #005090);
+    box-shadow: 0 0px 5px #005090;
     overflow-x: scroll;
 
     ul {
@@ -39,11 +40,6 @@ $grey: #0000;
                 background-color: transparent;
                 color: $dark-blue;
                 transition: all .3s ease;
-
-                img {
-                    filter: grayscale(80%);
-                }
-
             }
 
             :hover {

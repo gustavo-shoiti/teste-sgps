@@ -43,7 +43,7 @@ export class CardComponent implements OnInit{
   setElementDraggable() {
     const draggableElement = this.cardDraggable.nativeElement;
     const cardHeaderElement = this.cardHeaderElement.nativeElement;
-    
+
     cardHeaderElement.addEventListener('mousedown', (event: any) => {
       if(event.target.localName == "div"){
         this.dragging = true;
@@ -74,12 +74,12 @@ export class CardComponent implements OnInit{
   definirAlturaBody(){
     this.cardBody.nativeElement.style.overflow = `auto`
     this.cardBody.nativeElement.style.overflowX = `hidden`
-    this.cardBody.nativeElement.style.setProperty('max-height', `calc(100vh - 145px)`, 'important')
+    this.cardBody.nativeElement.style.setProperty('max-height', `calc(130vh - 145px)`, 'important')
     // if(this.alturaAtalho.alturaAtalho){
       // this.cardBody.nativeElement.style.setProperty('max-height', `calc(100vh - 140px - 65px)`, 'important')
     // }
     if(this.alturaAtalhoSuporte.alturaAtalhoSuporte){
-      this.cardBody.nativeElement.style.setProperty('max-height', `calc(100vh - 145px - 35px)`, 'important')
+      this.cardBody.nativeElement.style.setProperty('max-height', `calc(130h - 145px - 35px)`, 'important')
     }
   }
 

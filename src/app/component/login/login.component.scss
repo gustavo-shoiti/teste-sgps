@@ -1,4 +1,13 @@
 /* Estilos principais */
+
+:host {
+  background: linear-gradient(to left, #0e82c8, #005090);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+}
 .container {
   width: 50%;
 }
