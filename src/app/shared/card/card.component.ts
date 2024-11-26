@@ -79,7 +79,7 @@ export class CardComponent implements OnInit{
       // this.cardBody.nativeElement.style.setProperty('max-height', `calc(100vh - 140px - 65px)`, 'important')
     // }
     if(this.alturaAtalhoSuporte.alturaAtalhoSuporte){
-      this.cardBody.nativeElement.style.setProperty('max-height', `calc(130h - 145px - 35px)`, 'important')
+      this.cardBody.nativeElement.style.setProperty('max-height', `calc(100vh - 145px - 35px)`, 'important')
     }
   }
 

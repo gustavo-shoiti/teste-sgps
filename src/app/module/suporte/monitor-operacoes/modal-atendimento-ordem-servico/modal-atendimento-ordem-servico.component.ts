@@ -213,8 +213,11 @@ export class ModalAtendimentoOrdemServicoComponent {
         this._notificacaoService.warning(NotificationConst.TITLE_ATENCAO, "Data de retorno deve ser maior que a data atual");
         this.loadSave = false
         return;
-      }else if (this.horaFimAtualServidor >= this.formularioAtendimento.controls['txtHorarioRetorno'].value.toString()) {
-        this._notificacaoService.warning(NotificationConst.TITLE_ATENCAO, "Digite um horário de rotorno posterior ao atual");
+      } else if (
+        dataAtual === this.formularioAtendimento.controls['dtDataRetorno'].value.toString().replace(/-/g, "") &&
+        this.horaFimAtualServidor >= this.formularioAtendimento.controls['txtHorarioRetorno'].value.toString()
+      ) {
+        this._notificacaoService.warning(NotificationConst.TITLE_ATENCAO, "Digite um horário de retorno posterior ao atual.");
         this.loadSave = false
         return;
       }
