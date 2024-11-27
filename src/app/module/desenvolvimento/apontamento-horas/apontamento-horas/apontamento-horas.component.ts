@@ -240,14 +240,24 @@ export class ApontamentoHorasComponent {
   }
 
   validarHorario(horaInicio: string, horaFim: string): boolean {
-    const [horaI, minutosI] = horaInicio.split(':').map(Number)
-    const [horaF, minutosF] = horaFim.split(':').map(Number)
-    let horarioInicial = horaI * 60 + minutosI
-    let horarioFinal = horaF * 60 + minutosF
-    if(horarioInicial >= horarioFinal)
-      this.formulario.controls['txtHorarioInicio'].setErrors({ 'invalido': true });
 
-    return horarioInicial < horarioFinal;
+    if (horaInicio.length <= 0 || horaFim.length <= 0)   {
+      this.formulario.controls['txtHorarioInicio'].setErrors({ 'invalido': true });
+      return false;
+    }
+
+    const [horaI, minutosI] = horaInicio.split(':').map(Number);
+    const [horaF, minutosF] = horaFim.split(':').map(Number);
+    const horarioInicial = horaI * 60 + minutosI;
+    const horarioFinal = horaF * 60 + minutosF;
+
+    if (horarioInicial >= horarioFinal) {
+      this.formulario.controls['txtHorarioInicio'].setErrors({ 'invalido': true });
+      return false;
+    } else {
+      this.formulario.controls['txtHorarioInicio'].setErrors(null);
+      return true;
+    }
   }
 
   salvar() {
