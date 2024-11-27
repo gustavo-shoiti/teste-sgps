@@ -33,7 +33,7 @@ export class NotificacaoRetornoComponent {
               private _monitorOperacoesAtendimentoService: MonitorOperacaoAtendimentoService,
               private _utilitarioService: UtilitarioService){}
 
-  open(status: boolean) {    
+  open(status: boolean) {
     this.notificacaRetorno =  status
     this.lista()
     this.atualizaRelogio()
@@ -42,10 +42,10 @@ export class NotificacaoRetornoComponent {
   private async lista(){
     try {
       let res = await this._monitorOperacoesAtendimentoService.listarOSTipoRetorno()
-      
+
       if(AmfUtil.validarResponse(res)){
         let arrayGridAdicionado = new Array();
-        let retorno = res.data.body        
+        let retorno = res.data.body
         if(retorno.length > 0){
             let arrayGrid: any[] = retorno[0].ticketsHistorico
             for (let i = 0; i < arrayGrid.length; i++) {
@@ -76,11 +76,15 @@ export class NotificacaoRetornoComponent {
     }
   }
 
-  posicionar(left: number, top: number) {
-    if (this.alturaTotal < top + 200) {
-      this.top = this.alturaTotal - 330
+  posicionar(left: number, top: number, buttonHeight: number = 40) {
+    this.top = top - 280 - buttonHeight;
+    if (this.top < 0) {
+      this.top = 10;
     }
-    this.left = left
+    this.left = left;
+    if (this.left + 300 > this.larguraTotal) {
+      this.left = this.larguraTotal - 310;
+    }
   }
 
   abrirAtendimento(item: any){
