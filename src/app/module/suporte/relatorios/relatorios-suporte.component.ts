@@ -1,6 +1,6 @@
 import { RelatorioParticipacaoIndicadorEntregaSlaComponent } from './relatorio-participacao-indicador-entrega-sla/relatorio-participacao-indicador-entrega-sla.component';
 import { RelatorioParticipacaoResultadosEquipeComponent } from './relatorio-participacao-resultados-equipe/relatorio-participacao-resultados-equipe.component';
-import { Component, ViewChild } from '@angular/core';
+import { Component, HostListener, ViewChild } from '@angular/core';
 import { RelatorioIndicadoresAtendimentoComponent } from './relatorio-indicadores-atendimento/relatorio-indicadores-atendimento.component';
 import { RelatorioAtendimentoFaixaHorarioComponent } from './relatorio-atendimento-faixa-horario/relatorio-atendimento-faixa-horario.component';
 import { RelatorioTecnicoNaoDisponivelRetornosComponent } from './relatorio-tecnico-nao-disponivel-retornos/relatorio-tecnico-nao-disponivel-retornos.component';
@@ -24,6 +24,7 @@ import { RelatorioTempoAgendamentoExternoControleVisitaComponent } from './relat
 import { RelatorioResumoGeralComponent } from './relatorio-resumo-geral/relatorio-resumo-geral.component';
 import { RelatorioSgbiUsabilidadeClientesComponent } from './relatorio-sgbi-usabilidade-clientes/relatorio-sgbi-usabilidade-clientes.component';
 import { RelatorioSuporteProdutividadeTecnicosComponent } from './relatorio-suporte-produtividade-tecnicos/relatorio-suporte-produtividade-tecnicos.component';
+import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 
 @Component({
   selector: 'app-relatorios-suporte',
@@ -56,7 +57,7 @@ export class RelatoriosSuporteComponent {
   @ViewChild('filtroRelatorioParticipacaoResultadoPorEquipe') filtroRelatorioParticipacaoResultadoPorEquipe!: RelatorioParticipacaoResultadosEquipeComponent
   @ViewChild('filtroIndicadorEntregaSla') filtroIndicadorEntregaSla!: RelatorioParticipacaoIndicadorEntregaSlaComponent
   @ViewChild('filtroProdutividadeTecnicos') filtroProdutividadeTecnicos!: RelatorioSuporteProdutividadeTecnicosComponent
-  
+
   // @ViewChild('filtroSgbiUsabilidadeClientes') filtroSgbiUsabilidadeClientes!: RelatorioSgbiUsabilidadeClientesComponent
   _relatorios = [
     { rotina: "indicadoresAtendimento", tela: "TelaFiltroIndicadoresAtendimento", label: "Indicadores de Atendimento" },
@@ -86,9 +87,15 @@ export class RelatoriosSuporteComponent {
     { rotina: "produtividadeTecnicos", tela: "TelaFIltroProdutividadeTenicos", label: "Produtividade Técnicos" },
   ];
 
+  constructor(
+    private _cardManagerService: CardmanagerService
+  ){}
+
   visible: boolean = false;
   filtro: string = "";
   _relatoriosFiltro = new Array();
+  cardName: string = 'relatorios-suporte';
+  isModalOpen: boolean = false;
 
   open() {
     this.visible = true;
@@ -181,5 +188,35 @@ export class RelatoriosSuporteComponent {
       default:
         break;
     }
+    this.isModalOpen = true;
+  }
+
+  @HostListener('window:keydown', ['$event'])
+  atalhos(event: KeyboardEvent) {
+
+    if (this.isModalOpen && event.key === 'Escape') {
+      event.preventDefault();
+      this.closeModal();
+      return;
+    }
+    if (this.visible && this._cardManagerService.getLastCard() === this.cardName)
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        this.onClose();
+        return;
+      }
+  }
+
+  onClose() {
+    this._cardManagerService.removeCard(this.cardName);
+    this.visible = false;  }
+
+  onFocus() {
+    this._cardManagerService.moveToLast(this.cardName);
+  }
+
+  closeModal(){
+    this.isModalOpen = false;
   }
 }

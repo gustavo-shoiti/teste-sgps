@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, HostListener, OnInit, ViewChild } from '@angular/core';
 import { UsuarioAcaoConst } from 'src/app/const/usuario-acao-const';
 import { DepartamentoService } from 'src/app/service/web/departamento.service';
 import { AmfUtil } from 'src/app/util/amf-util';
@@ -15,6 +15,7 @@ import { UsuarioAcao } from 'src/app/model/web/usuario-acao';
 import { PermissionUtil } from 'src/app/util/permission-util';
 import { UsuarioStorageService } from 'src/app/storage/web/usuario-storage.service';
 import { Usuario } from 'src/app/model/web/usuario';
+import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 
 @Component({
   selector: 'app-acao',
@@ -49,8 +50,9 @@ export class AcaoComponent {
   usarCmbProdutoComplementoAcao: boolean = false;
   usuarioAcaoInserir: boolean = false;
   visible: boolean = false;
+  cardName: string = "acao"
 
-  
+
 
   acoesUsuarioOptions = [{ value: UsuarioAcaoConst.SLA_OBRIGATORIO, label: "SLA Obrigatória" },
   { value: UsuarioAcaoConst.USUARIO_PASSAR_OS, label: "Usuário para passar O.S" },
@@ -72,7 +74,8 @@ export class AcaoComponent {
     private _usuarioService: UsuarioService,
     private _listarSgpsService: ListarSGPSService,
     private _usuarioAcaoService: UsuarioAcaoService,
-    private _usuarioStorageService: UsuarioStorageService) {
+    private _usuarioStorageService: UsuarioStorageService,
+    private _cardManagerService: CardmanagerService) {
   }
 
   open() {
@@ -284,8 +287,8 @@ export class AcaoComponent {
       }
     }
 
-    this._gdUsuariosAcoes.push( usuarioAcao );   
-    
+    this._gdUsuariosAcoes.push( usuarioAcao );
+
     this.cmbTecnico.splice( this.cmbTecnico.indexOf(tecnicoAcao) , 1 );
     this._cmbTecnicoAcao = this.cmbTecnico.map(
       (usrComplAcao) => new Option(`${usrComplAcao.fkIdVendedor} - ${usrComplAcao.nomeTecnico}`, usrComplAcao.id)
@@ -293,7 +296,7 @@ export class AcaoComponent {
 
     this._gdUsuariosAcoes = [... this._gdUsuariosAcoes]
     this.formGroup.controls['cmbTecnicoAcao'].setValue("");
-   
+
   }
 
   btnInserirTecnico_click(){
@@ -308,7 +311,7 @@ export class AcaoComponent {
     if(!this.usuarioAcaoInserir){
       this._notificationService.warning(NotificationConst.TITLE_ATENCAO, "Você não tem as Permissoes Necessárias para Adicionar Ações a Usuários");
       return;
-    }    
+    }
 
     this.cmbTecnico.forEach(usuario => {
       let paraUsuario = false;
@@ -320,18 +323,18 @@ export class AcaoComponent {
           return;
         }
       });
-  
+
       if(paraUsuario){
         return;
       }
-    
+
       let usuarioAcao: UsuarioAcao = new UsuarioAcao();
       usuarioAcao.acao = this.formGroup.controls['cmbAcaoUsuario'].value;
       usuarioAcao.nomeTecnico = usuario.nome;
       usuarioAcao.fkIdUsuario = usuario.id;
       usuarioAcao.fkIdTecnico = usuario.fkIdVendedor;
       usuarioAcao.complementoAcao = 0;
-  
+
       if( this.usarComplementoAcao ){
         if ( this.formGroup.controls['cmbAcaoUsuario'].value.value == UsuarioAcaoConst.USUARIO_PASSAR_OS ){
           usuarioAcao.complementoAcao = this.formGroup.controls['cmbUsuarioComplementoAcao'].value;
@@ -351,8 +354,8 @@ export class AcaoComponent {
           usuarioAcao.complementoAcao = this.formGroup.controls['cmbCategoriaComplementoAcao'].value;
         }
       }
-  
-      this._gdUsuariosAcoes.push( usuarioAcao );   
+
+      this._gdUsuariosAcoes.push( usuarioAcao );
     });
 
     this._gdUsuariosAcoes = [... this._gdUsuariosAcoes]
@@ -462,7 +465,7 @@ export class AcaoComponent {
     this._gdUsuariosAcoes.splice(this._gdUsuariosAcoes.indexOf(row), 1)
     this._gdUsuariosAcoes = [... this._gdUsuariosAcoes]
     this.listarUsuarioAcao();
-  }  
+  }
 
   cmbUsuarioComplementoAcao_change() {
     this._gdUsuariosAcoes = new Array();
@@ -471,7 +474,7 @@ export class AcaoComponent {
       let filtros = new Array;
       filtros.push(new Filtro(FiltroConst.USUARIO_ACAO_ACAO, this.formGroup.controls['cmbAcaoUsuario'].value));
       filtros.push(new Filtro(FiltroConst.USUARIO_ACAO_COMPLEMENTO_ACAO, this.formGroup.controls['cmbUsuarioComplementoAcao'].value));
-      
+
       this.listarUsuariosAcoes(filtros);
       this.listarUsuarioAcao();
     }
@@ -486,7 +489,7 @@ export class AcaoComponent {
 
     filtros.push(new Filtro(FiltroConst.USUARIO_ACAO_ACAO, this.formGroup.controls['cmbAcaoUsuario'].value));
 
-    if ( this.formGroup.controls['cmbAcaoUsuario'].value == UsuarioAcaoConst.USUARIO_PASSAR_OS ) {      
+    if ( this.formGroup.controls['cmbAcaoUsuario'].value == UsuarioAcaoConst.USUARIO_PASSAR_OS ) {
       filtros.push( new Filtro( FiltroConst.USUARIO_ACAO_COMPLEMENTO_ACAO, this.formGroup.controls['cmbUsuarioComplementoAcao'].value));
     } else if ( this.formGroup.controls['cmbAcaoUsuario'].value == UsuarioAcaoConst.USUARIO_FINALIZAR_TRANSFERIR_OS ) {
       filtros.push( new Filtro( FiltroConst.USUARIO_ACAO_COMPLEMENTO_ACAO, this.formGroup.controls['cmbUsuarioComplementoAcao'].value));
@@ -504,7 +507,7 @@ export class AcaoComponent {
       filtros.push( new Filtro( FiltroConst.USUARIO_ACAO_COMPLEMENTO_ACAO, this.formGroup.controls['cmbCategoriaComplementoAcao'].value));
     }
 
-    try {     
+    try {
       let res = await this._usuarioAcaoService.salvar(this._gdUsuariosAcoes,filtros)
       if(AmfUtil.validarResponse(res)){
         this._gdUsuariosAcoes = []
@@ -518,4 +521,23 @@ export class AcaoComponent {
     }
   }
 
+  @HostListener('window:keydown', ['$event'])
+  atalhos(event: KeyboardEvent) {
+
+    if (this.visible && this._cardManagerService.getLastCard() === this.cardName)
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        this.onClose();
+        return;
+      }
+  }
+
+  onClose() {
+    this._cardManagerService.removeCard(this.cardName);
+    this.visible = false;  }
+
+  onFocus() {
+    this._cardManagerService.moveToLast(this.cardName);
+  }
 }

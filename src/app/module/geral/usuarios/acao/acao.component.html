@@ -1,5 +1,5 @@
 <app-card *ngIf="visible" [dialogClass]="'w-50'">
-  <div class="app-card-header col row">
+  <div class="app-card-header col row" (click)="onFocus()">
     <div class="col">
       <label class="col">Cadastro de Ação para Usuário</label>
     </div>
@@ -100,7 +100,7 @@
   </div>
   <div class="app-card-footer col row justify-content-end">
     <button type="button" class="btn btn-success condensed-button col-auto" (click)="this.salvar()"
-      [disabled]="this._gdUsuariosAcoes.length <= 0 && !this.formGroup.controls['cmbAcaoUsuario'].value" 
+      [disabled]="this._gdUsuariosAcoes.length <= 0 && !this.formGroup.controls['cmbAcaoUsuario'].value"
       [ngClass]="this._gdUsuariosAcoes.length <= 0 && !this.formGroup.controls['cmbAcaoUsuario'].value? 'disabled' : ''"><i
       class="icofont icofont-check-circled"></i> Salvar
     </button>

@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { HomeComponent } from 'src/app/component/home/home.component';
 import { FiltroConst } from 'src/app/const/filtro-const';
 import { NotificationConst } from 'src/app/const/notification-const';
 import { Filtro } from 'src/app/model/filtro/filtro';
 import { Usuario } from 'src/app/model/web/usuario';
 import { UsuarioFiltro } from 'src/app/model/web/usuario-filtro';
+import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 import { TabVenService } from 'src/app/service/sgps/tabven.service';
 import { NotificationService } from 'src/app/service/shared/notification.service';
 import { DepartamentoService } from 'src/app/service/web/departamento.service';
@@ -13,6 +14,7 @@ import { EspecialidadeTecnicoService } from 'src/app/service/web/especialidade-t
 import { FuncaoService } from 'src/app/service/web/funcao.service';
 import { UsuarioFiltroService } from 'src/app/service/web/usuario-filtro.service';
 import { UsuarioService } from 'src/app/service/web/usuario.service';
+import { CardComponent } from 'src/app/shared/card/card.component';
 import { UsuarioStorageService } from 'src/app/storage/web/usuario-storage.service';
 import { ExportaGrid } from 'src/app/util/exporta-gid';
 import { PermissionUtil } from 'src/app/util/permission-util';
@@ -68,7 +70,9 @@ export class ListagemUsuarioComponent {
   limiteQuantidade: number = 100;
   getUsuarioStorageService: Usuario = new Usuario();
   buscaPorLogin: boolean = false;
-  
+  cardName: string = 'listagem-usuario';
+
+
   constructor(
     private _departamentoService: DepartamentoService,
     private _equipeService: EquipeService,
@@ -79,7 +83,8 @@ export class ListagemUsuarioComponent {
     private _usuarioFiltroService: UsuarioFiltroService,
     private _home: HomeComponent,
     private _usuarioStorageService: UsuarioStorageService,
-    private _notificationService: NotificationService
+    private _notificationService: NotificationService,
+    private _cardManagerService:CardmanagerService
   ) {}
 
   async open() {
@@ -101,11 +106,11 @@ export class ListagemUsuarioComponent {
     });
   }
 
-  getValue(obj: any, field: string): string {    
+  getValue(obj: any, field: string): string {
     if (field.indexOf(".") == -1){
-      
+
       if(field == "bloqueado") {
-        
+
         if( obj[field] == "N"){
           return 'Ativo';
         }
@@ -114,7 +119,7 @@ export class ListagemUsuarioComponent {
     }
 
     const properties = field.split('.');
-    return properties.reduce((prev, curr) => prev ? prev[curr] : undefined, obj);  
+    return properties.reduce((prev, curr) => prev ? prev[curr] : undefined, obj);
   }
 
   showConfiguracao() {
@@ -133,7 +138,7 @@ export class ListagemUsuarioComponent {
   }
 
   private async listarTecnicos() {
-    const tecnicoFiltro = new Array(new Filtro(FiltroConst.TABVEN_DATA_SITUACAO, "null"));  
+    const tecnicoFiltro = new Array(new Filtro(FiltroConst.TABVEN_DATA_SITUACAO, "null"));
     const tecnico = await this._tabvenService.listarTecnicosAtivo(tecnicoFiltro) || [];
     let tecnicoResult: any = tecnico.map((obj: any) => ({ "nome": obj.nome, "id": obj.codigo }))
     return tecnicoResult;
@@ -154,23 +159,23 @@ export class ListagemUsuarioComponent {
   }
 
   private async selecionarFiltroPadraoDoUsuario() {
-    
+
     if (this.getUsuarioStorageService.filtros) {
       this.getUsuarioStorageService.filtros.forEach(filtro => {
-        this.definirFiltroSalvo(filtro);      
+        this.definirFiltroSalvo(filtro);
       });
     }
     this.alterarSelecaoFiltro();
   }
-  
+
   private definirFiltroSalvo(filtro: UsuarioFiltro) {
-    
+
     if (filtro.nomeTela === UsuarioFiltro.TELA_LISTAGEM_USUARIO && filtro.nomeFiltro === UsuarioFiltro.SITUACAO) {
-      this.cmbSituacao = filtro.valorFiltro;     
+      this.cmbSituacao = filtro.valorFiltro;
     }
 
     if (filtro.nomeTela === UsuarioFiltro.TELA_LISTAGEM_USUARIO && filtro.nomeFiltro === UsuarioFiltro.FILTRAR_POR) {
-      this.cmbFiltrarPor = filtro.valorSelecionado;      
+      this.cmbFiltrarPor = filtro.valorSelecionado;
       this.cmbArrayDados = filtro.valorFiltro == 'null' ? '' : filtro.valorFiltro;
     }
 
@@ -178,15 +183,15 @@ export class ListagemUsuarioComponent {
 
   public async listar() {
     const filtro = new Array();
-        
+
     if (this.cmbArrayDados && this.cmbFiltrarPor) {
       filtro.push(new Filtro(this.cmbFiltrarPor, this.cmbArrayDados || ''));
     }
-    
+
     if (this.cmbSituacao) {
       filtro.push(new Filtro(FiltroConst.USUARIO_BLOQUEADO, this.cmbSituacao));
     }
-    
+
     this._gdDados = await this._usuarioService.listarUsuario(filtro, this.limiteQuantidade);
     this.quantidadeRegistro = this._gdDados ? this._gdDados.length : 0;
 
@@ -222,7 +227,7 @@ export class ListagemUsuarioComponent {
     this.buscaPorLogin = false;
 
     switch (this.cmbFiltrarPor) {
-      
+
       case FiltroConst.USUARIO_ID_DEPARTAMENTO:
         this.arrayDados = await this.listarDepartamentos();
         break;
@@ -252,7 +257,7 @@ export class ListagemUsuarioComponent {
 
     const permissaoAlterarOutros = PermissionUtil.hasPermission(this.getUsuarioStorageService.permissoes, 'Usuario', 'alterarOutros');
     const permissaoAlterar = PermissionUtil.hasPermission(this.getUsuarioStorageService.permissoes, 'Usuario', 'alterar');
-    
+
     if (!permissaoAlterar && this.getUsuarioStorageService.id == id) {
       this._notificationService.warning(NotificationConst.TITLE_ATENCAO, "Você não possui permissão para alterar o seu usuário");
       return;
@@ -299,5 +304,25 @@ export class ListagemUsuarioComponent {
 
     ExportaGrid.exportarListagemParaXLS(colunaSelecionada, arrayDados, "ListagemUsuario.xls", "Listagem de Usuário");
 
+  }
+
+  @HostListener('window:keydown', ['$event'])
+  atalhos(event: KeyboardEvent) {
+
+    if (this.visible && this._cardManagerService.getLastCard() === this.cardName)
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        this.onClose();
+        return;
+      }
+  }
+
+  onClose() {
+    this._cardManagerService.removeCard(this.cardName);
+    this.visible = false;  }
+
+  onFocus() {
+    this._cardManagerService.moveToLast(this.cardName);
   }
 }

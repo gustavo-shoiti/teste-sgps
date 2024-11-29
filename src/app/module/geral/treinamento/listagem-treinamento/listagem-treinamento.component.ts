@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { HomeComponent } from 'src/app/component/home/home.component';
 import { FiltroConst } from 'src/app/const/filtro-const';
 import { NotificationConst } from 'src/app/const/notification-const';
@@ -8,6 +8,7 @@ import { Proatp } from 'src/app/model/sgps/proatp';
 import { Pessoa } from 'src/app/model/web/pessoa';
 import { Usuario } from 'src/app/model/web/usuario';
 import { UsuarioFiltro } from 'src/app/model/web/usuario-filtro';
+import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 import { ModuloService } from 'src/app/service/sgps/modulo.service';
 import { ProatpService } from 'src/app/service/sgps/proatp.service';
 import { AlertService } from 'src/app/service/shared/alert.service';
@@ -74,6 +75,7 @@ export class ListagemTreinamentoComponent {
   usuario: Usuario = new Usuario()
 
   nsQuantidadeListagem: number = 100
+  cardName: string = "listagem-treinamento"
 
   constructor(private _pessoaService: PessoaService,
               private _proatService:ProatpService,
@@ -83,7 +85,8 @@ export class ListagemTreinamentoComponent {
               private _treinamentoService: TreinamentoService,
               private _usuario: UsuarioStorageService,
               private _usuarioFiltroService: UsuarioFiltroService,
-              private _alertService: AlertService
+              private _alertService: AlertService,
+              private _cardManagerService: CardmanagerService
   ){
     this.usuario = _usuario.get()
   }
@@ -133,7 +136,7 @@ export class ListagemTreinamentoComponent {
 
   private async listarPessoa() {
     const res = await this._pessoaService.listar([])
-    const pessoas = res.map((pessoa: Pessoa) => ({ "label": `${pessoa.id} - ${pessoa.nome}`, "value": pessoa.id }))  
+    const pessoas = res.map((pessoa: Pessoa) => ({ "label": `${pessoa.id} - ${pessoa.nome}`, "value": pessoa.id }))
     return pessoas;
   }
 
@@ -194,7 +197,7 @@ export class ListagemTreinamentoComponent {
             this.valorFiltroSelecionado = this.filtroPorValores
           }
           break;
-        default:   
+        default:
           if( this.filtroPorValores ) {
             filtros.push(new Filtro(this.filtroPor, this.filtroPorValores))
             this.valorFiltroSelecionado = this.filtroPorValores
@@ -212,7 +215,7 @@ export class ListagemTreinamentoComponent {
 
     try {
       let res = await this._treinamentoService.listar(filtros, this.nsQuantidadeListagem)
-      if(AmfUtil.validarResponse(res)){        
+      if(AmfUtil.validarResponse(res)){
         this._gdTreinamento = res.data.body
         this.nsQuantidadeListagem = this._gdTreinamento.length
         this.salvarFiltro()
@@ -231,7 +234,7 @@ export class ListagemTreinamentoComponent {
       usuarioFiltro.nomeTela = UsuarioFiltro.TELA_LISTAGEM_TREINAMENTO;
       usuarioFiltro.nomeFiltro = UsuarioFiltro.FILTRAR_POR;
       usuarioFiltro.valorFiltro = this.filtroPor + UsuarioFiltro.SEPARADOR_VALORES + this.filtroPorValores;
-      
+
       try {
         let res = await this._usuarioFiltroService.salvar(usuarioFiltro)
         if(AmfUtil.validarResponse(res)){
@@ -259,15 +262,15 @@ export class ListagemTreinamentoComponent {
     }
   }
 
-  private selecionarFiltroPadraoDoUsuario() {    
+  private selecionarFiltroPadraoDoUsuario() {
     if( this.usuario.filtros ) {
       this.usuario.filtros.forEach(async usuarioFiltro => {
-        if( usuarioFiltro.nomeTela == UsuarioFiltro.TELA_LISTAGEM_TREINAMENTO ) {                            
-          this.filtroPor = usuarioFiltro.valorSelecionado          
+        if( usuarioFiltro.nomeTela == UsuarioFiltro.TELA_LISTAGEM_TREINAMENTO ) {
+          this.filtroPor = usuarioFiltro.valorSelecionado
           switch( usuarioFiltro.valorSelecionado ) {
               case FiltroConst.TREINAMENTO_INSTRUTOR:
               case FiltroConst.TREINAMENTO_PARTICIPANTE:
-                this._filtrarPorValores = await this.listarPessoa()                
+                this._filtrarPorValores = await this.listarPessoa()
                 this.filtroPorValores =  usuarioFiltro.valorFiltro
               break;
               case FiltroConst.TREINAMENTO_CNPJ:
@@ -281,7 +284,7 @@ export class ListagemTreinamentoComponent {
                 this._filtrarPorValores = await this.listarModuloProduto()
                 this.filtroPorValores =  usuarioFiltro.valorFiltro
                 break;
-              default:     
+              default:
                 this.filtroPorValores =  usuarioFiltro.valorFiltro
           }
           this.cmbFiltrarPor_changeHandler(false);
@@ -312,10 +315,10 @@ export class ListagemTreinamentoComponent {
     ExportaGrid.exportarListagemParaXLS(colunaSelecionada, arrayDados, "treinamentosCadastrados.xls", "Treinamentos Cadastrados");
   }
 
-  excluir(row: any) { 
+  excluir(row: any) {
     const messagem = `Deseja realmente excluir o Treinamento ${row.id}`;
 
-    this._alertService.questionYesNo(NotificationConst.TITLE_ATENCAO, messagem, () => this.excluirConfirmado(row.id), 
+    this._alertService.questionYesNo(NotificationConst.TITLE_ATENCAO, messagem, () => this.excluirConfirmado(row.id),
       () => {}
     );
   }
@@ -347,4 +350,23 @@ export class ListagemTreinamentoComponent {
     });
   }
 
+  @HostListener('window:keydown', ['$event'])
+  atalhos(event: KeyboardEvent) {
+
+    if (this.visible && this._cardManagerService.getLastCard() === this.cardName)
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        this.onClose();
+        return;
+      }
+  }
+
+  onClose() {
+    this._cardManagerService.removeCard(this.cardName);
+    this.visible = false;  }
+
+  onFocus() {
+    this._cardManagerService.moveToLast(this.cardName);
+  }
 }

@@ -2,7 +2,7 @@ import { HoraUltils } from 'src/app/util/hora-utils';
 import { NotificationConst } from 'src/app/const/notification-const';
 import { EstacaoHandler } from '../../../../handler/estacao-handler';
 import { Permissao } from './../../../../model/web/permissao';
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { FiltroConst } from 'src/app/const/filtro-const';
 import { Filtro } from 'src/app/model/filtro/filtro';
 import { Departamento } from 'src/app/model/web/departamento';
@@ -30,6 +30,7 @@ import { FuncaoService } from 'src/app/service/web/funcao.service';
 import { Funcao } from 'src/app/model/web/funcao';
 import { UsuarioStorageService } from 'src/app/storage/web/usuario-storage.service';
 import { PermissionUtil } from 'src/app/util/permission-util';
+import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 
 @Component({
   selector: 'app-novo-usuario',
@@ -100,6 +101,7 @@ export class NovoUsuarioComponent {
   callback!: Function;
   visualizar: boolean = false;
   getUsuarioStorageService: Usuario = new Usuario();
+  cardName: string = 'novo-usuario';
 
   constructor(
     private _alertService: AlertService,
@@ -114,6 +116,7 @@ export class NovoUsuarioComponent {
     private _estacaoService: EstacaoService,
     private _funcaoService: FuncaoService,
     private _usuarioStorageService: UsuarioStorageService,
+    private _cardManagerService: CardmanagerService
   ) {}
 
   public async open() {
@@ -144,7 +147,7 @@ export class NovoUsuarioComponent {
   }
 
   public async salvarUsuario() {
-    
+
     this.criaUsuario();
 
     if (this.usuario.bloqueado == 'S') {
@@ -183,7 +186,7 @@ export class NovoUsuarioComponent {
 
 
   public async alterarRegistro(idUsuario: number, callback: Function, visualizar = false) {
-    
+
     this.callback = callback;
     this.editar = true;
 
@@ -193,7 +196,7 @@ export class NovoUsuarioComponent {
     }
     this.naoVisualizarSenha = true;
     this.usuario = await this._usuarioService.localizarUsuario(idUsuario) || new Usuario();
-    
+
     if (!this.usuario) {
       this._notificationService.error(NotificationConst.TITLE_WARNING, "Não foi possível carregar as informações do usuário");
       this.visible = false;
@@ -251,7 +254,7 @@ export class NovoUsuarioComponent {
   public alterarVisualizar(id: number) {
     const permissaoAlterarOutros = PermissionUtil.hasPermission(this.getUsuarioStorageService.permissoes, 'Usuario', 'alterarOutros');
     const permissaoAlterar = PermissionUtil.hasPermission(this.getUsuarioStorageService.permissoes, 'Usuario', 'alterar');
-    
+
     if (!permissaoAlterar && this.getUsuarioStorageService.id == id) {
       this._notificationService.warning(NotificationConst.TITLE_ATENCAO, "Você não possui permissão para alterar o seu usuário");
       return;
@@ -277,13 +280,13 @@ export class NovoUsuarioComponent {
       new Filtro(FiltroConst.USUARIO_PERMISSAO_FK_ID_USUARIO, usuario.id.toString()),
       new Filtro(FiltroConst.USUARIO_PERMISSAO_ABA, aba)
     );
-    
+
     const rotina = await this._usuarioPermissaoService.listarPermissoes(filtro) || [];
     return rotina;
   }
 
   private async listarTodasPermissoes(usuario: Usuario = new Usuario) {
-    
+
     this.permissaoGeral = await this.carregarPermissoesGerais(usuario, Permissao.GERAL);
     this.permissaoOrdemServico = await this.carregarPermissoesGerais(usuario, Permissao.ORDEM_DE_SERVICO);
     this.permissaoGeracaoSenha = await this.carregarPermissoesGerais(usuario, Permissao.GERACAO_DE_SENHA);
@@ -399,7 +402,7 @@ export class NovoUsuarioComponent {
     if (index === -1) {
       this.impressorasSelecionadas.push(impressora);
     } else {
-      this.impressoraPadrao = this.impressorasSelecionadas[index].id.toString() === this.impressoraPadrao ? '' : this.impressoraPadrao; 
+      this.impressoraPadrao = this.impressorasSelecionadas[index].id.toString() === this.impressoraPadrao ? '' : this.impressoraPadrao;
       this.impressorasSelecionadas.splice(index, 1);
     }
 
@@ -550,5 +553,25 @@ export class NovoUsuarioComponent {
     this.permissaoSistema = [];
     this.equipesSelecionadas = [];
     this.impressorasSelecionadas = [];
+  }
+
+  @HostListener('window:keydown', ['$event'])
+  atalhos(event: KeyboardEvent) {
+
+    if (this.visible && this._cardManagerService.getLastCard() === this.cardName)
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        this.onClose();
+        return;
+      }
+  }
+
+  onClose() {
+    this._cardManagerService.removeCard(this.cardName);
+    this.visible = false;  }
+
+  onFocus() {
+    this._cardManagerService.moveToLast(this.cardName);
   }
 }

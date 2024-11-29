@@ -1,5 +1,5 @@
 <app-card *ngIf="visible" [dialogClass]="'w-75'">
-    <div class="app-card-header col row">
+    <div class="app-card-header col row" (click)="onFocus()">
         <div class="col">
             <label class="col">Cadastro de Usuários</label>
         </div>
@@ -255,7 +255,7 @@
                                         <tr *ngFor="let impressora of _gdImpressora">
                                             <td>
                                                 <input class="col-auto condensed-alinhado" type="checkbox" [disabled]="visualizar" [checked]="impressora.selected"
-                                                    (click)="selectedImpressora(impressora)"> 
+                                                    (click)="selectedImpressora(impressora)">
                                             </td>
                                             <td>
                                                 {{impressora.nome}}

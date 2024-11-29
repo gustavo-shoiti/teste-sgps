@@ -1,5 +1,5 @@
 <app-card *ngIf="visible" [dialogClass]="'w-75'">
-    <div class="app-card-header col row">
+    <div class="app-card-header col row" (click)="onFocus()">
         <div class="col">
             <label class="col">Listagem de Acompanhamento de agendamento</label>
         </div>
@@ -27,7 +27,7 @@
             </div>
             <div class="col-md-1">
                 <button class="btn btn-default btnImages condensed" type="button"
-                    title="Exportar para um arquivo Excel" (click)="exportToXLS()"> 
+                    title="Exportar para um arquivo Excel" (click)="exportToXLS()">
                     <span class="text-center"><i class="icofont icofont-file-excel"></i></span>
                 </button>
                 <button class="btn btn-default btnImages condensed" type="button" title="Exportar para um arquivo Excel"

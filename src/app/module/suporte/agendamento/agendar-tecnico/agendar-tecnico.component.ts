@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, HostListener, OnInit, ViewChild } from '@angular/core';
 import { UsuarioStorageService } from 'src/app/storage/web/usuario-storage.service';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { TabVenService } from 'src/app/service/sgps/tabven.service';
@@ -28,6 +28,7 @@ import { NgSelectComponent } from '@ng-select/ng-select';
 import { StringUtil } from 'src/app/util/string-util';
 import { Option } from 'src/app/model/shared/option';
 import { UsuarioService } from 'src/app/service/web/usuario.service';
+import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 
 @Component({
   selector: 'app-agendar-tecnico',
@@ -80,6 +81,8 @@ export class AgendarTecnicoComponent {
   titulo: string = "Agendamento Técnico"
   horaAtual: string = ""
   agendamentoGeral = new AgendamentoGeral();
+  cardName: string = 'agendar-tecnico';
+  isModalOpen: boolean = false;
 
   selectAtivida: AtividadeGeral = new AtividadeGeral();
 
@@ -94,7 +97,8 @@ export class AgendarTecnicoComponent {
     private _notificationService: NotificationService,
     private _homeComponent: HomeComponent,
     private _usuarioService: UsuarioService,
-    _parametroStorageServe: ParametroStorageService) {
+    _parametroStorageServe: ParametroStorageService,
+    private _cardManagerService: CardmanagerService) {
 
     this._parametro = _parametroStorageServe.get();
     this.carregaFormulario();
@@ -681,5 +685,24 @@ export class AgendarTecnicoComponent {
     return StringUtil.filterNgSelect(term, item)
   }
 
+  @HostListener('window:keydown', ['$event'])
+  atalhos(event: KeyboardEvent) {
+
+    if (this.visible && this._cardManagerService.getLastCard() === this.cardName)
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        this.onClose();
+        return;
+      }
+  }
+
+  onClose() {
+    this._cardManagerService.removeCard(this.cardName);
+    this.visible = false;  }
+
+  onFocus() {
+    this._cardManagerService.moveToLast(this.cardName);
+  }
 }
 
