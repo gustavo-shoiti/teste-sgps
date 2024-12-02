@@ -1,7 +1,7 @@
 import { NotificationService } from 'src/app/service/shared/notification.service';
 import { FeriadoService } from 'src/app/service/web/feriado.service';
 import { Ticket } from 'src/app/model/trac/ticket';
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { FiltroConst } from 'src/app/const/filtro-const';
@@ -30,6 +30,7 @@ import { AtividadeGeralService } from 'src/app/service/web/atividade-geral.servi
 import { ObjetoUtil } from 'src/app/service/util/objeto-util';
 import { Projeto } from 'src/app/model/web/projeto';
 import { HomeComponent } from 'src/app/component/home/home.component';
+import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 
 @Component({
   selector: 'app-apontamento-horas',
@@ -82,6 +83,7 @@ export class ApontamentoHorasComponent {
   apontamentoDesenvolvimentoExcluirOutros: boolean = false;
   alterarOutrosusuarios =  false;
   excluirOutrosusuarios = false;
+  cardName: string = "novo-apontamento"
 
   constructor(
     private _activatedRoute: ActivatedRoute,
@@ -96,7 +98,8 @@ export class ApontamentoHorasComponent {
     private _ticketService: TicketService,
     private _notificationService: NotificationService,
     private _usuarioAcaoStorageService: UsuarioAcaoStorageService,
-    private _homeComponent: HomeComponent) {
+    private _homeComponent: HomeComponent,
+    private _cardManagerService: CardmanagerService) {
     this.carregarFormulario();
 
     this._activatedRoute.data.subscribe((res: any) => {
@@ -1081,9 +1084,10 @@ export class ApontamentoHorasComponent {
     this._homeComponent.openOrdemServico(codigoOS, true, false)
   }
 
-  closed() {
+  onClose() {
     this.limparCampos()
     this.visible = false;
+    this._cardManagerService.removeCard(this.cardName);
   }
 
   limparCampos(){
@@ -1109,5 +1113,21 @@ export class ApontamentoHorasComponent {
       console.error(e);
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message)
     }
+  }
+
+  @HostListener('window:keydown', ['$event'])
+  atalhos(event: KeyboardEvent) {
+
+    if (this.visible && this._cardManagerService.getLastCard() === this.cardName)
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        this.onClose();
+        return;
+      }
+  }
+
+  onFocus() {
+    this._cardManagerService.moveToLast(this.cardName);
   }
 }

@@ -1,11 +1,11 @@
 <app-card *ngIf="visible" [dialogClass]="'w-100'">
-  <div class="app-card-header col row">
+  <div class="app-card-header col row" (click)="onFocus()">
     <div class="col">
       <label class="col">Release Notes</label>
     </div>
     <div class="col-auto align-content-end">
       <button type="button" aria-hidden="true" class="col border-0" style="width: 20px; background-color: transparent;"
-        (click)="close()">
+        (click)="onClose()">
         <i class="icofont icofont-error"></i>
       </button>
     </div>

@@ -17,7 +17,7 @@ import { Option } from 'src/app/model/shared/option';
 
 import { Usuario } from 'src/app/model/web/usuario';
 import { Ticket } from 'src/app/model/trac/ticket';
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { AmfUtil } from 'src/app/util/amf-util';
 import { Projeto } from 'src/app/model/web/projeto';
 import { TicketChange } from 'src/app/model/trac/ticket-change';
@@ -25,6 +25,7 @@ import { TracService } from 'src/app/service/web/trac.service';
 import { TicketService } from 'src/app/service/web/ticket.service';
 import { OrdemServicoService } from 'src/app/service/web/ordem-servico.service';
 import { AlertConst } from 'src/app/const/alert-const';
+import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 
 @Component({
   selector: 'app-ata-sp1-sp2',
@@ -104,6 +105,7 @@ export class AtaSp1Sp2Component {
   bntNovaMelhoria: boolean = false;
   bntNovoTreinamento: boolean = false;
   visible: boolean = false;
+  cardName: string = "ata-sp1-sp2"
 
   constructor(
     private _tracService: TracService,
@@ -115,7 +117,8 @@ export class AtaSp1Sp2Component {
     private _usuarioStorage: UsuarioStorageService,
     private _ordemServicoService: OrdemServicoService,
     private _notificationService: NotificationService,
-    private _ticketChangeService: TicketChangeService
+    private _ticketChangeService: TicketChangeService,
+    private _cardManagerService: CardmanagerService
   ) {
     this.loadFormulario();
   }
@@ -777,5 +780,22 @@ export class AtaSp1Sp2Component {
 
   onClose() {
     this.visible = false;
+    this._cardManagerService.removeCard(this.cardName);
+  }
+
+  @HostListener('window:keydown', ['$event'])
+  atalhos(event: KeyboardEvent) {
+
+    if (this.visible && this._cardManagerService.getLastCard() === this.cardName)
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        this.onClose();
+        return;
+      }
+  }
+
+  onFocus() {
+    this._cardManagerService.moveToLast(this.cardName);
   }
 }

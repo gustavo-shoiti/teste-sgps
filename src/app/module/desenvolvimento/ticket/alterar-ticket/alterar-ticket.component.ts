@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, HostListener, OnInit, ViewChild } from '@angular/core';
 import { HomeComponent } from 'src/app/component/home/home.component';
 import { AngularEditorConfig } from '@kolkov/angular-editor';
 import { Usuario } from 'src/app/model/web/usuario';
@@ -57,6 +57,7 @@ import { TicketCustomService } from 'src/app/service/web/ticket-custom.service';
 import { UsuarioHistoricoTicket } from 'src/app/model/web/usuario-historico-ticket';
 import { TelaCadastroQuestionarioDeAlteracaoDeOutraEquipeComponent } from './tela-cadastro-questionario-de-alteracao-de-outra-equipe/tela-cadastro-questionario-de-alteracao-de-outra-equipe.component';
 import { ListagemTicketsPesquisaComponent } from './listagem-tickets-pesquisa/listagem-tickets-pesquisa.component';
+import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 
 @Component({
   selector: 'app-alterar-ticket',
@@ -213,6 +214,8 @@ export class AlterarTicketComponent{
   diretorioAnexo = ArquivoConst.DIRETORIO_ORDEM_SERVICO_ANEXO.toString();
   diretorioAnexoReleaseNote = ArquivoConst.DIRETORIO_RELEASE_NOTES_OS_ANEXO.toString();
   _ordemServicoAnexo: OrdemServicoAnexo = new OrdemServicoAnexo();
+  isModalOpen: boolean = false;
+  cardName: string = "alterar-ticket"
 
   constructor(private _ticketService: TicketService,
     private _ultilitarioService: UtilitarioService,
@@ -235,7 +238,8 @@ export class AlterarTicketComponent{
     private _tabVenService: TabVenService,
     private _ticketUsuarioHistoricoService: TicketUsuarioHistoricoService,
     private homeComponent: HomeComponent,
-    private _ticketCustomService: TicketCustomService
+    private _ticketCustomService: TicketCustomService,
+    private _cardManagerService: CardmanagerService
   ) {
     this.iniciarFormulario();
     this._sprints = this._ticketService.getSprint().map(
@@ -366,6 +370,7 @@ export class AlterarTicketComponent{
   }
 
   onClose() {
+    this._cardManagerService.removeCard(this.cardName);
     this.visible = false;
     this.iniciarFormulario();
   }
@@ -378,10 +383,12 @@ export class AlterarTicketComponent{
   //modal
   abrirListagemApontamento() {
     this.modalListagemApontamento.open(this.codOrd);
+    this.isModalOpen = true;
   }
 
   abrirListaMotivoPontoAlterado() {
     this.modalMotivoPontoAlterado.preencherGridComDadosPontoAlterado(this.ticket.id);
+    this.isModalOpen = true;
   }
 
   abrirOs() {
@@ -1289,6 +1296,7 @@ export class AlterarTicketComponent{
     this.modalQuestionarioAlteracaoOutraEquipe.usuario = this.usuario;
     this.modalQuestionarioAlteracaoOutraEquipe.telaAnterior = this;
     this.modalQuestionarioAlteracaoOutraEquipe.open();
+    this.isModalOpen = true;
   }
 
   async verificaRetrabalho() {
@@ -2122,10 +2130,36 @@ export class AlterarTicketComponent{
 
   abrirModalListagemTicketsPesqusia(){
     this.modalListagemTicketsPesquisa.preencherGrid( this._arrayGridTicket, this.lnkTotalPontos)
+    this.isModalOpen = true;
   }
 
   desfazer(){}
 
   refazer(){}
 
+  @HostListener('window:keydown', ['$event'])
+  atalhos(event: KeyboardEvent) {
+
+    if (this.isModalOpen && event.key === 'Escape') {
+      event.preventDefault();
+      this.closeModal();
+      return;
+    }
+
+    if (this.visible && this._cardManagerService.getLastCard() === this.cardName)
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        this.onClose();
+        return;
+      }
+  }
+
+  onFocus() {
+    this._cardManagerService.moveToLast(this.cardName);
+  }
+
+  closeModal(){
+    this.isModalOpen = false;
+  }
 }

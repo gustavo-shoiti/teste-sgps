@@ -1,11 +1,11 @@
 <app-card *ngIf="visible" [dialogClass]="'w-75'">
-  <div class="app-card-header col row">
+  <div class="app-card-header col row" (click)="onFocus()">
     <div class="col">
       <label class="col">Geração de Plano de Projeto</label>
     </div>
     <div class="col-auto align-content-end">
       <button type="button" aria-hidden="true" class="col border-0" style="width: 20px; background-color: transparent;"
-        (click)="close()">
+        (click)="onClose()">
         <i class="icofont icofont-error"></i>
       </button>
     </div>
@@ -226,7 +226,7 @@
   <div class="app-card-footer col" style="text-align: end;" >
     <div class="col-md-12">
       <button id="btnCancelar" class="btn btn-danger condensed-alinhado col-md-3 mr-2" type="button" value="cancelar"
-      (click)="close()"><i class="icofont icofont-close-circled"></i> Cancelar</button>
+      (click)="onClose()"><i class="icofont icofont-close-circled"></i> Cancelar</button>
       <button id="btnSalvar" class="btn btn-primary condensed-alinhado col-md-3" type="button" value="Salvar"
       (click)="salvarEGerarPlanoProjeto()" [ngClass]="this.formulario.invalid ? 'false' : 'true'">
       <i class="icofont icofont-check-circled"></i> Gerar Plano de Projeto</button>

@@ -5,12 +5,13 @@ import { FiltroConst } from 'src/app/const/filtro-const';
 import { Filtro } from 'src/app/model/filtro/filtro';
 import { NotificationService } from 'src/app/service/shared/notification.service';
 import { EquipeService } from 'src/app/service/web/equipe.service';
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { AmfUtil } from 'src/app/util/amf-util';
 import { NotificationConst } from 'src/app/const/notification-const';
 import { PermissionUtil } from 'src/app/util/permission-util';
 import { Equipe } from 'src/app/model/web/equipe';
 import { HomeComponent } from 'src/app/component/home/home.component';
+import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 
 @Component({
   selector: 'app-listar-projetos',
@@ -39,13 +40,15 @@ export class ListarProjetosComponent{
   permissaoAlterar: Boolean = false;
   permissaoExcluir: Boolean = false;
   visible: boolean = false
+  cardName: string = "listar-projetos"
 
   constructor(private equipeService: EquipeService,
               private projetoService: ProjetoService,
               private notificationService: NotificationService,
               private alertService: AlertService,
               private usuarioStorageService: UsuarioStorageService,
-              private _homeComponent: HomeComponent) {
+              private _homeComponent: HomeComponent,
+              private _cardManagerService: CardmanagerService) {
               }
 
   open(){
@@ -139,6 +142,22 @@ export class ListarProjetosComponent{
 
   onClose(){
     this.visible = false;
+    this._cardManagerService.removeCard(this.cardName);
   }
 
+  @HostListener('window:keydown', ['$event'])
+  atalhos(event: KeyboardEvent) {
+
+    if (this.visible && this._cardManagerService.getLastCard() === this.cardName)
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        this.onClose();
+        return;
+      }
+  }
+
+  onFocus() {
+    this._cardManagerService.moveToLast(this.cardName);
+  }
 }

@@ -1,5 +1,5 @@
 import { NotificationService } from 'src/app/service/shared/notification.service';
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, HostListener, OnInit, ViewChild } from '@angular/core';
 
 import { EquipeService } from 'src/app/service/web/equipe.service';
 import { ProjetoService } from 'src/app/service/web/projeto.service';
@@ -16,6 +16,7 @@ import { UtilitarioService } from 'src/app/service/web/utilitario.service';
 import { AlertService } from 'src/app/service/shared/alert.service';
 import { SelectOption } from '@kolkov/angular-editor';
 import { AlertConst } from 'src/app/const/alert-const';
+import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 
 export class ItemTreinamento {
   constructor(
@@ -87,13 +88,15 @@ export class GerarPlanoProjetoComponent implements OnInit {
   carregando: Boolean = false;
   disabledTab: boolean = true;
   visible: boolean = false;
+  cardName: string = "gerar-plano-projeto"
 
   constructor(private _utilitarioService: UtilitarioService,
     private _equipeService: EquipeService,
     private _projetoService: ProjetoService,
     private _agendamentoGeralDesenvolvimentoService: AgendamentoGeralDesenvolvimentoService,
     private _alertService: AlertService,
-    private _notificationService: NotificationService) {
+    private _notificationService: NotificationService,
+    private _cardManagerService: CardmanagerService) {
     this.carregarForm();
   }
 
@@ -564,12 +567,13 @@ export class GerarPlanoProjetoComponent implements OnInit {
     return Number(stringFormatada);
   }
 
-  close() {
+  onClose() {
     this.visible = false;
     this.carregarForm();
     this._gdTreinamentos = [];
     this._gdAnaliseRisco = [];
     this._gdEquipe = [];
+    this._cardManagerService.removeCard(this.cardName)
   }
 
   verificaAlterou() {
@@ -650,4 +654,19 @@ export class GerarPlanoProjetoComponent implements OnInit {
     }
   }
 
+  @HostListener('window:keydown', ['$event'])
+  atalhos(event: KeyboardEvent) {
+
+    if (this.visible && this._cardManagerService.getLastCard() === this.cardName)
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        this.onClose();
+        return;
+      }
+  }
+
+  onFocus() {
+    this._cardManagerService.moveToLast(this.cardName);
+  }
 }

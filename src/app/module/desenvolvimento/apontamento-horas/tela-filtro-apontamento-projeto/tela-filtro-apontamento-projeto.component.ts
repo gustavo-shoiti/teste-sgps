@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, HostListener, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { AmfUtil } from 'src/app/util/amf-util';
 import { Filtro } from 'src/app/model/filtro/filtro';
@@ -14,6 +14,7 @@ import { NotificationConst } from 'src/app/const/notification-const';
 import { NotificationService } from 'src/app/service/shared/notification.service';
 import { environment } from 'src/environments/environment';
 import { HomeComponent } from 'src/app/component/home/home.component';
+import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 
 @Component({
   selector: 'app-tela-filtro-apontamento-projeto',
@@ -43,11 +44,13 @@ export class TelaFiltroApontamentoProjetoComponent {
   gdDados: number = 0;
 
   visible: boolean = false
+  cardName: string = "tela-filtro-apontamento-projeto"
 
   constructor(private _usuarioStorage: UsuarioStorageService,
     private _projetoService: ProjetoService,
     private _notificacaoService: NotificationService,
-    private _homeComponet: HomeComponent) { }
+    private _homeComponet: HomeComponent,
+    private _cardManagerService: CardmanagerService) { }
 
   open() {
     this.usuario = this._usuarioStorage.get();
@@ -157,7 +160,24 @@ export class TelaFiltroApontamentoProjetoComponent {
     }
   }
 
-  closed() {
+  onClose() {
     this.visible = false;
+    this._cardManagerService.removeCard(this.cardName);
+  }
+
+  @HostListener('window:keydown', ['$event'])
+  atalhos(event: KeyboardEvent) {
+
+    if (this.visible && this._cardManagerService.getLastCard() === this.cardName)
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        this.onClose();
+        return;
+      }
+  }
+
+  onFocus() {
+    this._cardManagerService.moveToLast(this.cardName);
   }
 }

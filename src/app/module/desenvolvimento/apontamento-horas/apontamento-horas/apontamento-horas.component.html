@@ -1,11 +1,11 @@
 <app-card *ngIf="visible" [dialogClass]="'w-75'">
-  <div class="app-card-header col row">
+  <div class="app-card-header col row" (click)="onFocus()">
     <div class="col">
       <label class="col">Apontamento de Desenvolvimento</label>
     </div>
     <div class="col-auto align-content-end">
       <button type="button" aria-hidden="true" class="col border-0" style="width: 20px; background-color: transparent;"
-        (click)="closed()">
+        (click)="onClose()">
         <i class="icofont icofont-error"></i>
       </button>
     </div>
@@ -223,7 +223,7 @@
         (click)="this.salvar()">
         <i class="icofont icofont-check-circled"></i> Salvar
       </button>
-      <button type="button" class="btn btn btn-danger condensed-alinhado col" (click)="this.closed()">
+      <button type="button" class="btn btn btn-danger condensed-alinhado col" (click)="this.onClose()">
         <i class="icofont icofont-close-circled"></i>
         Cancelar
       </button>

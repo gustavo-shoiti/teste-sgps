@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { Router } from '@angular/router';
 import { HomeComponent } from 'src/app/component/home/home.component';
 import { ArquivoConst } from 'src/app/const/arquivo-const';
@@ -8,6 +8,7 @@ import { Filtro } from 'src/app/model/filtro/filtro';
 import { Option } from 'src/app/model/shared/option';
 import { Ticket } from 'src/app/model/trac/ticket';
 import { Usuario } from 'src/app/model/web/usuario';
+import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 import { ProatpService } from 'src/app/service/sgps/proatp.service';
 import { AlertService } from 'src/app/service/shared/alert.service';
 import { NotificationService } from 'src/app/service/shared/notification.service';
@@ -73,6 +74,7 @@ export class ReleaseNotesComponent {
   ckExibirHTML: boolean = false;
   permiteExportar: boolean = false;
   taReleaseNotes: string = '';
+  cardName: string = "release-notes"
 
   constructor(private _notificationService: NotificationService,
               private _equipeService: EquipeService,
@@ -82,7 +84,8 @@ export class ReleaseNotesComponent {
               private _releaseNotes: ReleaseNotesService,
               private _alert: AlertService,
               private _router: Router,
-              private _homeComponent: HomeComponent) {}
+              private _homeComponent: HomeComponent,
+              private _cardManagerService: CardmanagerService) {}
 
   open(){
     this.listarEquipes();
@@ -639,7 +642,24 @@ export class ReleaseNotesComponent {
     this.showReleaseNotes = true;
   }
 
-  close(){
+  onClose(){
     this.visible = false;
+    this._cardManagerService.removeCard(this.cardName)
+  }
+
+  @HostListener('window:keydown', ['$event'])
+  atalhos(event: KeyboardEvent) {
+
+    if (this.visible && this._cardManagerService.getLastCard() === this.cardName)
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        this.onClose();
+        return;
+      }
+  }
+
+  onFocus() {
+    this._cardManagerService.moveToLast(this.cardName);
   }
 }

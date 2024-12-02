@@ -13,7 +13,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { TicketService } from 'src/app/service/web/ticket.service';
 import { TicketChange } from 'src/app/model/trac/ticket-change';
 import { OrdemServico } from 'src/app/model/web/ordem-servico';
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { FiltroConst } from 'src/app/const/filtro-const';
 import { DateField } from 'src/app/util/date-field-util';
 import { Filtro } from 'src/app/model/filtro/filtro';
@@ -25,6 +25,7 @@ import { AmfUtil } from 'src/app/util/amf-util';
 import { AtaAcaoCorretivaService } from 'src/app/service/web/ata-acao-corretiva.service';
 import { AtaAnaliseRiscoService } from 'src/app/service/web/ata-analise-riscoservice';
 import { EquipeService } from 'src/app/service/web/equipe.service';
+import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 
 @Component({
   selector: 'app-ata-retrospectiva',
@@ -73,6 +74,7 @@ export class AtaRetrospectivaComponent {
   tituloJanela: string = "";
   tituloBase: string = "";
   status: string = "";
+cardName: string = "ata-retrospectiva"
 
   colunasParticipantesCheck = [
     { name: 'Marcar', prop: 'check', width: '100' },
@@ -121,7 +123,8 @@ export class AtaRetrospectivaComponent {
     private _usuarioService: UsuarioService,
     private _equipeService: EquipeService,
     private _ticketService: TicketService,
-    private _alertService: AlertService
+    private _alertService: AlertService,
+    private _cardManagerService: CardmanagerService
   ) {
     this.loadFormulario();
   }
@@ -1035,5 +1038,22 @@ export class AtaRetrospectivaComponent {
     this._analiseRisco = new Array();
     this.loadFormulario();
     this.visible = false;
+    this._cardManagerService.removeCard(this.cardName)
+  }
+
+  @HostListener('window:keydown', ['$event'])
+  atalhos(event: KeyboardEvent) {
+
+    if (this.visible && this._cardManagerService.getLastCard() === this.cardName)
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        this.onClose();
+        return;
+      }
+  }
+
+  onFocus() {
+    this._cardManagerService.moveToLast(this.cardName);
   }
 }
