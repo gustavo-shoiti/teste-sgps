@@ -1,5 +1,5 @@
 <app-card *ngIf="visible" [dialogClass]="'w-75'" [footer]="false">
-  <div class="app-card-header col row">
+  <div class="app-card-header col row" (click)="onFocus()">
     <div class="col">
       <label class="col">Apontamentos em Falta</label>
     </div>

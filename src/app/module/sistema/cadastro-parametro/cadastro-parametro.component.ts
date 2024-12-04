@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { FiltroConst } from 'src/app/const/filtro-const';
@@ -7,6 +7,7 @@ import { ParametroConst } from 'src/app/const/parametro-const';
 import { Filtro } from 'src/app/model/filtro/filtro';
 import { Parametro } from 'src/app/model/web/parametro';
 import { Usuario } from 'src/app/model/web/usuario';
+import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 import { ListarSGPSService } from 'src/app/service/sgps/listar-sgps.service';
 import { ModatpService } from 'src/app/service/sgps/modatp.service';
 import { TabVenService } from 'src/app/service/sgps/tabven.service';
@@ -151,6 +152,7 @@ export class CadastroParametroComponent {
   usuario: Usuario = new Usuario();
 
   visible = false;
+  cardName: string = "cadastro-parametro"
 
   constructor(private _router: Router,
     private _atividadeGeralService: AtividadeGeralService,
@@ -166,7 +168,8 @@ export class CadastroParametroComponent {
     private _parametrosService: ParametroService,
     private _modatpService: ModatpService,
     private _paremetroStorageService: ParametroStorageService,
-    private _usuarioStorageService: UsuarioStorageService
+    private _usuarioStorageService: UsuarioStorageService,
+    private _cardManagerService: CardmanagerService
   ) {
     this.carregarFormularioMonitor();
     this.carregarFormulariGeral();
@@ -191,7 +194,7 @@ export class CadastroParametroComponent {
     this.visible = true
   }
 
-  closed() {
+  onClose() {
     this.carregarFormularioMonitor();
     this.carregarFormulariGeral();
     this.carregarFormulariEmpresaParceira();
@@ -1683,7 +1686,7 @@ export class CadastroParametroComponent {
       let res = await this._parametrosService.salvar(this._todosParametros);
       if (AmfUtil.validarResponse(res)) {
         this._paremetroStorageService.set(res.data.body);
-        this.closed();
+        this.onClose();
       }
     } catch (error: any) {
       console.error(error)
@@ -1736,4 +1739,19 @@ export class CadastroParametroComponent {
     return itensSelecionados;
   }
 
+  @HostListener('window:keydown', ['$event'])
+  atalhos(event: KeyboardEvent) {
+
+    if (this.visible && this._cardManagerService.getLastCard() === this.cardName)
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        this.onClose();
+        return;
+      }
+  }
+
+  onFocus() {
+    this._cardManagerService.moveToLast(this.cardName);
+  }
 }

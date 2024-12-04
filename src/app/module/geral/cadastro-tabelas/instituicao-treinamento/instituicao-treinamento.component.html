@@ -1,5 +1,5 @@
 <app-card *ngIf="visible" [dialogClass]="'w-50'">
-    <div class="app-card-header col row">
+    <div class="app-card-header col row" (click)="onFocus()">
         <div class="col">
             <label class="col">Instituição de Treinamento</label>
         </div>
@@ -55,7 +55,7 @@
                 </div>
                 <div class="row justify-content-md-center mt-3">
                     <button type="button" class="condensed-alinhado btn btn-success col-md-2" (click)="salvar()">
-                        <i class="icofont icofont-check-circled"></i>Salvar 
+                        <i class="icofont icofont-check-circled"></i>Salvar
                     </button>
                 </div>
             </div>

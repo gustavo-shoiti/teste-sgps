@@ -17,13 +17,14 @@ import { Filtro } from 'src/app/model/filtro/filtro';
 import { Equipe } from 'src/app/model/web/equipe';
 import { AmfUtil } from 'src/app/util/amf-util';
 import { UtilitarioService } from 'src/app/service/web/utilitario.service';
-import { Component, ViewChild } from '@angular/core';
+import { Component, HostListener, ViewChild } from '@angular/core';
 import { DateField } from 'src/app/util/date-field-util';
 import { Milestone } from 'src/app/model/trac/milestone';
 import { OrdemServicoComponent } from 'src/app/module/ordem-servico/ordem-servico/ordem-servico.component';
 import { UsuarioStorageService } from 'src/app/storage/web/usuario-storage.service';
 import { OrdemServicoService } from 'src/app/service/web/ordem-servico.service';
 import { TicketChangeService } from 'src/app/service/web/ticket-change.service';
+import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 
 @Component({
   selector: 'app-ata-alteracoes-ticket',
@@ -92,6 +93,7 @@ export class AtaAlteracoesTicketComponent {
 
   ticketLocalizado: Ticket = new Ticket();
   ataPreenchida = new TicketChange();
+  cardName: string = "ata-alteracao-ticket"
 
   constructor(
     private _usuarioStorage: UsuarioStorageService,
@@ -102,7 +104,8 @@ export class AtaAlteracoesTicketComponent {
     private _ticketService: TicketService,
     private _ordemServicoService: OrdemServicoService,
     private _alertService: AlertService,
-    private _ticketChange: TicketChangeService) {
+    private _ticketChange: TicketChangeService,
+    private _cardManagerService: CardmanagerService) {
     this.loadFormulario();
   }
 
@@ -731,9 +734,10 @@ export class AtaAlteracoesTicketComponent {
     });
   }
   
-  onCloseModal(){
+  onClose(){
     this.cancelar();
-    this.visible = false;
+    this.visible = false;   
+    this._cardManagerService.removeCard(this.cardName)
   }
 
   cancelar(){
@@ -749,4 +753,19 @@ export class AtaAlteracoesTicketComponent {
     this.canvasPreview = false;
   }
 
+  @HostListener('window:keydown', ['$event'])
+  atalhos(event: KeyboardEvent) {
+
+    if (this.visible && this._cardManagerService.getLastCard() === this.cardName)
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        this.onClose();
+        return;
+      }
+  }
+
+  onFocus() {
+    this._cardManagerService.moveToLast(this.cardName);
+  }
 }

@@ -1,10 +1,11 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component, HostListener, ViewChild } from '@angular/core';
 import { ModalListagemClientePesquisaComponent } from 'src/app/component/modal-listagem-cliente-pesquisa/modal-listagem-cliente-pesquisa.component';
 import { AlertConst } from 'src/app/const/alert-const';
 import { FiltroConst } from 'src/app/const/filtro-const';
 import { Filtro } from 'src/app/model/filtro/filtro';
 import { Pessoa } from 'src/app/model/web/pessoa';
 import { Usuario } from 'src/app/model/web/usuario';
+import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 import { AlertService } from 'src/app/service/shared/alert.service';
 import { FuncaoService } from 'src/app/service/web/funcao.service';
 import { PessoaService } from 'src/app/service/web/pessoa.service';
@@ -42,12 +43,14 @@ export class PessoasComponent {
   _gdPessoaFiltrado: Pessoa[] = [];
   txtProcurarPor: string = '';
   cmbUsuario: Usuario | null = null;
+  cardName: string = "pessoas"
 
   constructor(
     private _pessoasService: PessoaService,
     private _usuarioService: UsuarioService,
     private _alertService: AlertService,
-    private _funcaoService: FuncaoService
+    private _funcaoService: FuncaoService,
+    private _cardManagerService: CardmanagerService
   ) {
     this.listarPessoa();
     this.listarUsuario();
@@ -211,4 +214,24 @@ export class PessoasComponent {
 
   }
 
-} 
+  @HostListener('window:keydown', ['$event'])
+  atalhos(event: KeyboardEvent) {
+
+    if (this.visible && this._cardManagerService.getLastCard() === this.cardName)
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        this.onClose();
+        return;
+      }
+  }
+
+  onClose() {
+    this._cardManagerService.removeCard(this.cardName);
+    this.visible = false;  }
+
+  onFocus() {
+    this._cardManagerService.moveToLast(this.cardName);
+  }
+
+}

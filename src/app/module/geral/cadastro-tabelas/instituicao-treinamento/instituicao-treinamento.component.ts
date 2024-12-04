@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { FiltroConst } from 'src/app/const/filtro-const';
 import { NotificationConst } from 'src/app/const/notification-const';
 import { Filtro } from 'src/app/model/filtro/filtro';
 import { InstituicaoTreinamento } from 'src/app/model/web/instituicao-treinamento';
+import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 import { AlertService } from 'src/app/service/shared/alert.service';
 import { InstituicaoTreinamentoService } from 'src/app/service/web/instituicao-treinamento.service';
 
@@ -26,10 +27,12 @@ export class InstituicaoTreinamentoComponent {
   planejado: boolean = true;
   id: number = 0;
   nome: string = '';
+  cardName: string = "instituicao-treinamento"
 
   constructor(
     private _instituicaoTreinamento: InstituicaoTreinamentoService,
-    private _alertService: AlertService
+    private _alertService: AlertService,
+    private _cardManagerService: CardmanagerService
   ) {}
 
   open() {
@@ -62,7 +65,7 @@ export class InstituicaoTreinamentoComponent {
   changeCheck() {
     this.planejado = !this.planejado;
   }
- 
+
   private async listar() {
     const filtro = new Array(new Filtro( this.cmbFiltrarPor, this.txtProcurarPor));
     this._gdRegistro = await this._instituicaoTreinamento.listar(filtro);
@@ -82,9 +85,9 @@ export class InstituicaoTreinamentoComponent {
     const messagem = `Deseja realmente excluir a Instituição de treinamento ${obj.id} - ${obj.nome}`;
 
     this._alertService.questionYesNo(
-      NotificationConst.TITLE_ATENCAO, 
+      NotificationConst.TITLE_ATENCAO,
       messagem,
-      () => this.excluirConfirmado(obj), 
+      () => this.excluirConfirmado(obj),
       () => {}
     );
   }
@@ -105,5 +108,25 @@ export class InstituicaoTreinamentoComponent {
     this.id = obj.id;
     this.nome = obj.nome;
     this.cadastro = true;
+  }
+
+  @HostListener('window:keydown', ['$event'])
+  atalhos(event: KeyboardEvent) {
+
+    if (this.visible && this._cardManagerService.getLastCard() === this.cardName)
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        this.onClose();
+        return;
+      }
+  }
+
+  onClose() {
+    this._cardManagerService.removeCard(this.cardName);
+    this.visible = false;  }
+
+  onFocus() {
+    this._cardManagerService.moveToLast(this.cardName);
   }
 }

@@ -1,5 +1,5 @@
 <app-card *ngIf="visible" [dialogClass]="'w-100'">
-    <div class="app-card-header col row">
+    <div class="app-card-header col row" (click)="onFocus()">
         <div class="col">
             <label class="col">Listagem de Usuário</label>
         </div>

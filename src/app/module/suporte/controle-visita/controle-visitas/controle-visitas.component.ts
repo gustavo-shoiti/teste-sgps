@@ -1,7 +1,7 @@
 import { Usuario } from 'src/app/model/web/usuario';
 import { ControleVisitaService } from 'src/app/service/web/controle-visita.service';
 import { ControleVisita } from 'src/app/model/web/controle-visita';
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { UsuarioStorageService } from 'src/app/storage/web/usuario-storage.service';
 import { FiltroConst } from 'src/app/const/filtro-const';
 import { Filtro } from 'src/app/model/filtro/filtro';
@@ -15,6 +15,7 @@ import { UsuarioFiltro } from 'src/app/model/web/usuario-filtro';
 import { UsuarioFiltroService } from 'src/app/service/web/usuario-filtro.service';
 import { RedirectRelatorio } from 'src/app/service/util/redirect-relatorio';
 import { HomeComponent } from 'src/app/component/home/home.component';
+import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 
 @Component({
   selector: 'app-controle-visitas',
@@ -75,13 +76,15 @@ export class ControleVisitasComponent {
   txtProcurarPor = "";
   tipoFiltroSelecionado = "";
   valorFiltroSelecionado = "";
+  cardName: string = 'controle-visitas';
 
   constructor(private _controleVisitaService: ControleVisitaService,
     private _usuarioStorageService: UsuarioStorageService,
     private _alertService: AlertService,
     private _notificationService: NotificationService,
     private _usuarioFiltroService: UsuarioFiltroService,
-    private _homeComponet: HomeComponent) {
+    private _homeComponet: HomeComponent,
+    private _cardManagerService: CardmanagerService) {
     this.usuario = this._usuarioStorageService.get();
     this.filtrosListagem = this.usuario.filtros;
   }
@@ -144,7 +147,7 @@ export class ControleVisitasComponent {
     if (this.dtDataAte != "") {
       filtros.push(new Filtro(FiltroConst.CONTROLE_VISITA_DATA_ATE, DateField.dateFormat("YYYY-MM-DD", this.dtDataAte)));
     }
-    
+
     try {
       this.carregando = true;
       let res = await this._controleVisitaService.listar(filtros);
@@ -177,7 +180,7 @@ export class ControleVisitasComponent {
 
   }
 
-  private async salvarFiltro(usuarioFiltro: UsuarioFiltro) {    
+  private async salvarFiltro(usuarioFiltro: UsuarioFiltro) {
     try {
       let res = await this._usuarioFiltroService.salvar(usuarioFiltro);
 
@@ -198,7 +201,7 @@ export class ControleVisitasComponent {
       let res = await this._usuarioFiltroService.listar(filtros);
       if (AmfUtil.validarResponse(res)) {
         this.usuario.filtros = res.data.body;
-        this._usuarioStorageService.set(this.usuario);        
+        this._usuarioStorageService.set(this.usuario);
       }
     } catch (error: any) {
       console.error(error);
@@ -221,9 +224,9 @@ export class ControleVisitasComponent {
 
   private selecionarFiltroDoUsuario() {
 
-    //parou aqui. não esta carregando os filtros/ não esta salvando para ser carregado    
+    //parou aqui. não esta carregando os filtros/ não esta salvando para ser carregado
     this.filtrosListagem.forEach(usuarioFiltro => {
-      if (usuarioFiltro.nomeTela == UsuarioFiltro.TELA_LISTAGEM_CONTROLE_VISITA) {        
+      if (usuarioFiltro.nomeTela == UsuarioFiltro.TELA_LISTAGEM_CONTROLE_VISITA) {
         if (usuarioFiltro.nomeFiltro == UsuarioFiltro.FILTRAR_POR) {
           this.cmbFiltrarPor = usuarioFiltro.valorSelecionado;
           this.txtProcurarPor = usuarioFiltro.valorFiltro;
@@ -362,4 +365,25 @@ export class ControleVisitasComponent {
     ExportaGrid.exportarListagemParaXLS(colunaSelecionada, arrayDados, "ControleVisita.xls", "Controles de Visitas");
 
   }
+
+  @HostListener('window:keydown', ['$event'])
+  atalhos(event: KeyboardEvent) {
+
+    if (this.visible && this._cardManagerService.getLastCard() === this.cardName)
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        this.onClose();
+        return;
+      }
+  }
+
+  onClose() {
+    this._cardManagerService.removeCard(this.cardName);
+    this.visible = false;  }
+
+  onFocus() {
+    this._cardManagerService.moveToLast(this.cardName);
+  }
+
 }

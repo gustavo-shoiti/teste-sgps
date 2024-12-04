@@ -2,7 +2,7 @@ import { UsuarioService } from 'src/app/service/web/usuario.service';
 import { ProatpService } from 'src/app/service/sgps/proatp.service';
 import { TracService } from 'src/app/service/web/trac.service';
 import { EquipeService } from 'src/app/service/web/equipe.service';
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, HostListener, OnInit, ViewChild } from '@angular/core';
 import { NotificationService } from 'src/app/service/shared/notification.service';
 import { NotificationConst } from 'src/app/const/notification-const';
 import { AmfUtil } from 'src/app/util/amf-util';
@@ -16,6 +16,7 @@ import { UsuarioFiltroService } from 'src/app/service/web/usuario-filtro.service
 import { TicketService } from 'src/app/service/web/ticket.service';
 import { UsuarioStorageService } from 'src/app/storage/web/usuario-storage.service';
 import { HomeComponent } from 'src/app/component/home/home.component';
+import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 
 @Component({
   selector: 'app-listar-ticket',
@@ -57,6 +58,8 @@ export class ListarTicketComponent {
   visible: boolean = false;
 
   pontos: number = 0;
+  isModalOpen: boolean = false;
+  cardName: string = "listar-ticket"
 
   colunas = [{ id: 1, header: 'Ticket', visible: true, field: 'id', tipo: "string", width: 80, },
               { id: 2, header: 'Summary', visible: true, field: 'summary', tipo: "string",width: 200},
@@ -84,7 +87,8 @@ export class ListarTicketComponent {
     private _tipoService: TracService,
     private _usuarioStorage: UsuarioStorageService,
     private _usuarioFiltroService: UsuarioFiltroService,
-    private _homeComponet: HomeComponent) { }
+    private _homeComponet: HomeComponent,
+    private _cardManagerService: CardmanagerService) { }
 
   open(){
     this.loadEquipes();
@@ -519,4 +523,23 @@ export class ListarTicketComponent {
     this.visible = false
   }
 
+  @HostListener('window:keydown', ['$event'])
+  atalhos(event: KeyboardEvent) {
+
+    if (this.visible && this._cardManagerService.getLastCard() === this.cardName)
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        this.onClose();
+        return;
+      }
+  }
+
+  onClose() {
+    this._cardManagerService.removeCard(this.cardName);
+    this.visible = false;  }
+
+  onFocus() {
+    this._cardManagerService.moveToLast(this.cardName);
+  }
 }

@@ -1,4 +1,4 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component, HostListener, ViewChild } from '@angular/core';
 import { HomeComponent } from 'src/app/component/home/home.component';
 import { AlertConst } from 'src/app/const/alert-const';
 import { FiltroConst } from 'src/app/const/filtro-const';
@@ -13,6 +13,7 @@ import { TicketService } from 'src/app/service/web/ticket.service';
 import { AmfUtil } from 'src/app/util/amf-util';
 import { CadastroSolucaoTicketComponent } from '../listagem-fechar-od-projeto/cadastro-solucao-ticket/cadastro-solucao-ticket.component';
 import { OrdemServicoService } from 'src/app/service/web/ordem-servico.service';
+import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 
 @Component({
   selector: 'app-listagem-fechar-os-projeto',
@@ -39,13 +40,15 @@ export class ListagemFecharOsProjetoComponent {
   idEquipes = new Array()
   cmbEquipe = new Array()
   cmbProjeto = new Array()
+  cardName: string = "listagem-fechar-os-projeto"
 
   constructor(private _equipeService: EquipeService,
               private _notificationService: NotificationService,
               private _projetoService: ProjetoService,
               private _ticketService: TicketService,
               private _homeComponent: HomeComponent,
-              private _ordemServicoService: OrdemServicoService){
+              private _ordemServicoService: OrdemServicoService,
+              private _cardManagerService: CardmanagerService){
     this.listarEquipes();
   }
 
@@ -109,7 +112,7 @@ export class ListagemFecharOsProjetoComponent {
     this.loading = false
   }
 
-  closed(){
+  onClose(){
     this.visible = false
     this.valorFiltroEquipe = ""
     this.valorFiltroMilestone = ""
@@ -122,6 +125,7 @@ export class ListagemFecharOsProjetoComponent {
     this.rows = new Array()
     this.cmbUsuario = new Array()
     this.idEquipes = new Array()
+    this._cardManagerService.removeCard(this.cardName);
   }
 
   editarTicket(ticket: any){
@@ -197,6 +201,22 @@ export class ListagemFecharOsProjetoComponent {
     }
     this.loadingFechando = false
       
+  }
+
+  @HostListener('window:keydown', ['$event'])
+  atalhos(event: KeyboardEvent) {
+
+    if (this.visible && this._cardManagerService.getLastCard() === this.cardName)
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        this.onClose();
+        return;
+      }
+  }
+
+  onFocus() {
+    this._cardManagerService.moveToLast(this.cardName);
   }
 
 }

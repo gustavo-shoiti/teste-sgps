@@ -1,5 +1,5 @@
 import { map } from 'rxjs';
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { EquipeService } from 'src/app/service/web/equipe.service';
 import { AmfUtil } from 'src/app/util/amf-util';
 import { NotificationService } from 'src/app/service/shared/notification.service';
@@ -14,6 +14,7 @@ import { UtilitarioService } from 'src/app/service/web/utilitario.service';
 import { TicketService } from 'src/app/service/web/ticket.service';
 import { ExportaGrid } from 'src/app/util/exporta-gid';
 import { HomeComponent } from 'src/app/component/home/home.component';
+import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 
 @Component({
   selector: 'app-listagem-ticket-nao-testados',
@@ -47,6 +48,7 @@ export class ListagemTicketNaoTestadosComponent {
   ];
 
   usuario: Usuario = new Usuario;
+  cardName: string = "listagem-ticket-nao-testados"
 
   constructor(
     private _equipeService: EquipeService, 
@@ -55,7 +57,8 @@ export class ListagemTicketNaoTestadosComponent {
     private _usuarioStorageService: UsuarioStorageService,
     private _utilitarioService: UtilitarioService,
     private _ticketService: TicketService,
-    private _homeComponent: HomeComponent
+    private _homeComponent: HomeComponent,
+    private _cardManagerService: CardmanagerService
     ) {
       this.usuario = this._usuarioStorageService.get();      
     }
@@ -65,8 +68,9 @@ export class ListagemTicketNaoTestadosComponent {
     this.listarEquipe();
   }
   
-  closed() {
+  onClose() {
     this.visible = false;
+    this._cardManagerService.removeCard("listagem-ticket-nao-testados")
   }
 
   async listarTicket() {
@@ -189,5 +193,21 @@ export class ListagemTicketNaoTestadosComponent {
       console.error(Error);
       this._notificationService.error(AlertConst.TITLE_DEFAULT, Error.message);
     }
+  }
+
+  @HostListener('window:keydown', ['$event'])
+  atalhos(event: KeyboardEvent) {
+
+    if (this.visible && this._cardManagerService.getLastCard() === this.cardName)
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        this.onClose();
+        return;
+      }
+  }
+
+  onFocus() {
+    this._cardManagerService.moveToLast(this.cardName);
   }
 } 

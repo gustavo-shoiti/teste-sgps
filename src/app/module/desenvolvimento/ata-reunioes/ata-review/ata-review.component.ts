@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, HostListener, OnInit, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { FiltroConst } from 'src/app/const/filtro-const';
@@ -11,6 +11,7 @@ import { TicketChange } from 'src/app/model/trac/ticket-change';
 import { Equipe } from 'src/app/model/web/equipe';
 import { OrdemServico } from 'src/app/model/web/ordem-servico';
 import { Usuario } from 'src/app/model/web/usuario';
+import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 import { AlertService } from 'src/app/service/shared/alert.service';
 import { NotificationService } from 'src/app/service/shared/notification.service';
 import { EquipeService } from 'src/app/service/web/equipe.service';
@@ -72,6 +73,7 @@ export class AtaReviewComponent {
 
   totalDePontos: number = 0;
   totalDeOrdensDeServico: number = 0;
+  cardName: string = "ata-review"
 
   colunasParticipantes = [
     { name: 'Nome', prop: 'nome', width: '150' },
@@ -119,7 +121,8 @@ export class AtaReviewComponent {
               private _ordemServicoService: OrdemServicoService,
               private _alertService: AlertService,
               _usuarioStorageService: UsuarioStorageService,
-              private _ticketChangeService: TicketChangeService)
+              private _ticketChangeService: TicketChangeService,
+              private _cardManagerService: CardmanagerService)
   {
     this.usuario = _usuarioStorageService.get();
     this.loadFormulario();
@@ -136,8 +139,9 @@ export class AtaReviewComponent {
     this.selected = event.selected;
   }
 
-  onCloseModal(){
+  onClose(){
     this.visible = false;
+    this._cardManagerService.removeCard(this.cardName);
   }
 
   validarEmails(): boolean {
@@ -744,4 +748,19 @@ export class AtaReviewComponent {
     })
   }
 
+  @HostListener('window:keydown', ['$event'])
+  atalhos(event: KeyboardEvent) {
+
+    if (this.visible && this._cardManagerService.getLastCard() === this.cardName)
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        this.onClose();
+        return;
+      }
+  }
+
+  onFocus() {
+    this._cardManagerService.moveToLast(this.cardName);
+  }
 }

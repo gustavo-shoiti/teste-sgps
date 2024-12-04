@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { AlertConst } from 'src/app/const/alert-const';
 import { FiltroConst } from 'src/app/const/filtro-const';
 import { Filtro } from 'src/app/model/filtro/filtro';
 import { AgendamentoRapido } from 'src/app/model/web/agendamento-rapido';
 import { Usuario } from 'src/app/model/web/usuario';
+import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 import { AlertService } from 'src/app/service/shared/alert.service';
 import { NotificationService } from 'src/app/service/shared/notification.service';
 import { AgendamentoRapidoService } from 'src/app/service/web/agendamento-rapido.service';
@@ -40,12 +41,14 @@ export class AgendamentosRapidosComponent {
   alturaTabela = "calc(90vh - 190px)"
 
   usuario = new Usuario
+  cardName: string = "agendamentos-rapidos"
 
   constructor(_usuarioStorageService: UsuarioStorageService,
     private _atividadeGeralService: AtividadeGeralService,
     private _notificationService: NotificationService,
     private _agendamentoRapidoService: AgendamentoRapidoService,
-    private _alertService: AlertService
+    private _alertService: AlertService,
+    private _cardManagerService: CardmanagerService
   ) {
     this.usuario = _usuarioStorageService.get()
   }
@@ -193,5 +196,25 @@ export class AgendamentosRapidosComponent {
     this.cpCor = '#66ff00'
     this.txtHexaCor = ""
     this.txtLetra = ""
+  }
+
+  @HostListener('window:keydown', ['$event'])
+  atalhos(event: KeyboardEvent) {
+
+    if (this.visible && this._cardManagerService.getLastCard() === this.cardName)
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        this.onClose();
+        return;
+      }
+  }
+
+  onClose() {
+    this._cardManagerService.removeCard(this.cardName);
+    this.visible = false;  }
+
+  onFocus() {
+    this._cardManagerService.moveToLast(this.cardName);
   }
 }

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { Option } from 'src/app/model/shared/option';
 import { FiltroConst } from 'src/app/const/filtro-const';
 import { NotificationConst } from 'src/app/const/notification-const';
@@ -10,6 +10,7 @@ import { TicketChangeService } from 'src/app/service/web/ticket-change.service';
 import { UsuarioService } from 'src/app/service/web/usuario.service';
 import { UsuarioStorageService } from 'src/app/storage/web/usuario-storage.service';
 import { AmfUtil } from 'src/app/util/amf-util';
+import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 
 
 export class UsuarioAta {
@@ -46,6 +47,7 @@ export class ListaParcipantesAtasComponent {
 
   loading: boolean = false;
   visible: boolean = false;
+  cardName: string = "lista-participantes-ata"
 
   
 
@@ -63,7 +65,8 @@ export class ListaParcipantesAtasComponent {
     private _notificacaoService: NotificationService,
     private _usuarioService: UsuarioService,
     private _projetoService: ProjetoService,
-    private _usuarioStorage: UsuarioStorageService) {
+    private _usuarioStorage: UsuarioStorageService,
+    private _cardManagerService: CardmanagerService) {
     this.usuario = this._usuarioStorage.get();
   }
 
@@ -77,12 +80,13 @@ export class ListaParcipantesAtasComponent {
       window.open("http://projetos.sgsistemas.com.br/sgsistemas/ticket/" + this.ticketAta, '_blank');
   }
 
-  onClosed() {
+  onClose() {
     this.atas = "";
     this.projetos = "";
     this.sprint = "";
     this.participantesAta = new Array();
     this.visible = false;
+    this._cardManagerService.removeCard(this.cardName);
   }
 
   async localizarAtaProjeto() {
@@ -183,5 +187,21 @@ export class ListaParcipantesAtasComponent {
       console.error(error);
       this._notificacaoService.error(NotificationConst.TITLE_DEFAULT, error.message);
     }
+  }
+
+  @HostListener('window:keydown', ['$event'])
+  atalhos(event: KeyboardEvent) {
+
+    if (this.visible && this._cardManagerService.getLastCard() === this.cardName)
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        this.onClose();
+        return;
+      }
+  }
+
+  onFocus() {
+    this._cardManagerService.moveToLast(this.cardName);
   }
 }

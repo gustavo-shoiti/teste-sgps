@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { HomeComponent } from 'src/app/component/home/home.component';
 import { FiltroConst } from 'src/app/const/filtro-const';
 import { NotificationConst } from 'src/app/const/notification-const';
 import { Filtro } from 'src/app/model/filtro/filtro';
+import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 import { NotificationService } from 'src/app/service/shared/notification.service';
 import { AgendamentoGeralDesenvolvimentoService } from 'src/app/service/web/agendamento-geral-desenvolvimento.service';
 import { EquipeService } from 'src/app/service/web/equipe.service';
@@ -29,6 +30,7 @@ export class ListagemApontamentoFaltaComponent{
   quantidadeRegistro: number = 0;
 
   visible: boolean = false;
+  cardName: string = "listagem-apontamento-falta"
 
   colunas = [
     {id: 1, header: 'Usuário', visible: true, field: 'nomeUsuario', width: 145},
@@ -41,7 +43,8 @@ export class ListagemApontamentoFaltaComponent{
               private _notificationService: NotificationService,
               private _usuarioService: UsuarioService,
               private _agendamentoGeralDesenvolvimento: AgendamentoGeralDesenvolvimentoService,
-              private _homeComponent: HomeComponent) { }
+              private _homeComponent: HomeComponent,
+              private _cardManagerService: CardmanagerService) { }
 
   open() {
     this.listarEquipes();
@@ -196,4 +199,19 @@ export class ListagemApontamentoFaltaComponent{
     this.quantidadeRegistro = 0;
   }
 
+  @HostListener('window:keydown', ['$event'])
+  atalhos(event: KeyboardEvent) {
+
+    if (this.visible && this._cardManagerService.getLastCard() === this.cardName)
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        this.onClose();
+        return;
+      }
+  }
+
+  onFocus() {
+    this._cardManagerService.moveToLast(this.cardName);
+  }
 }

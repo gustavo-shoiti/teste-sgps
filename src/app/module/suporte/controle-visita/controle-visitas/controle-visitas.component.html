@@ -1,5 +1,5 @@
 <app-card *ngIf="visible" [dialogClass]="'w-100'">
-  <div class="app-card-header col row">
+  <div class="app-card-header col row" (click)="onFocus()">
     <div class="col">
       <button class="btnImages col-auto" style="background-color: transparent; border: none; color: green;"
         title="Novo controle de visita" (click)="novaPesquisaControleVisita()"><i class="icofont icofont-plus-circle"></i>
@@ -60,7 +60,7 @@
       <input type="checkbox" [checked]="marcarTodos" (change)="marcarTodosCheck()"
         class="form-control-sm col-auto condensed-alinhado">
       <label class="col-auto condensed-alinhado"> Marcar todos</label>
-    </div>  
+    </div>
     <div class="col-md-12 mt-3" style="height: calc(100vh - 330px); overflow: auto;">
       <table class="table table-hover table-ligh  ">
         <thead>

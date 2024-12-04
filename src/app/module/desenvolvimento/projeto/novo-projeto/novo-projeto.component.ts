@@ -1,5 +1,5 @@
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { Component} from '@angular/core';
+import { Component, HostListener} from '@angular/core';
 import { TracService } from 'src/app/service/web/trac.service';
 import { Projeto } from 'src/app/model/web/projeto';
 import { UsuarioService } from 'src/app/service/web/usuario.service';
@@ -18,6 +18,7 @@ import { ProjetoService } from 'src/app/service/web/projeto.service';
 import { FiltroConst } from 'src/app/const/filtro-const';
 import { ModatpService } from 'src/app/service/sgps/modatp.service';
 import { AmfUtil } from 'src/app/util/amf-util';
+import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 
 @Component({
   selector: 'app-novo-projeto',
@@ -66,6 +67,7 @@ export class NovoProjetoComponent{
 
   projeto: Projeto = new Projeto();
   versaoAtiva: VersaoAtiva = new VersaoAtiva();
+  cardName: string = "novo-projeto"
 
   _diasDaSemana: Array<any> = [{ data: "Dom", label: "Domingo" }, { data: "Seg", label: "Segunda-Feira" }, { data: "Ter", label: "Terça-Feira" }, { data: "Qua", label: "Quarta-Feira" }, { data: "Qui", label: "Quinta-Feira" }, { data: "Sex", label: "Sexta-Feira" }, { data: "Sab", label: "Sábado" }];
 
@@ -79,7 +81,8 @@ export class NovoProjetoComponent{
     private _agendamentoGeralDesenvolvimentoService: AgendamentoGeralDesenvolvimentoService,
     private _projetoService: ProjetoService,
     private _notificationService: NotificationService,
-    private _priorizacaoService: PriorizacaoService) {
+    private _priorizacaoService: PriorizacaoService,
+    private _cardManagerService: CardmanagerService) {
     this.carregarFormulario();
   }
 
@@ -110,11 +113,12 @@ export class NovoProjetoComponent{
     this.dtFimProjSemAlteracao = new Date;
   }
 
-  onClosed() {
+  onClose() {
     this.carregarFormulario();
     this.apenasVisualizar = false;
 
     this.visible = false;
+    this._cardManagerService.removeCard(this.cardName);
   }
 
   async listarVersoesAtivas() {
@@ -648,7 +652,7 @@ export class NovoProjetoComponent{
       let res = await this._projetoService.salvar(this.projeto);
       if (res != null) {
         await this._alertService.message(NotificationConst.TITLE_SUCCESS, "Projeto salvo com sucesso!");
-        this.onClosed();
+        this.onClose();
       }
     } catch (e: any) {
       console.error(e);
@@ -864,5 +868,21 @@ export class NovoProjetoComponent{
   chkMarcar_change(row: any){
     let index = this._versoes.indexOf(row);
     this._versoes[index].check ? this._versoes[index].check = false : this._versoes[index].check = true;
+  }
+
+  @HostListener('window:keydown', ['$event'])
+  atalhos(event: KeyboardEvent) {
+
+    if (this.visible && this._cardManagerService.getLastCard() === this.cardName)
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        this.onClose();
+        return;
+      }
+  }
+
+  onFocus() {
+    this._cardManagerService.moveToLast(this.cardName);
   }
 }

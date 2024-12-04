@@ -25,6 +25,7 @@ import { TicketHistorico } from 'src/app/model/web/ticket-historico';
 import { TelaSenhaSuporteComponent } from '../../ordem-servico/ordem-servico/tela-senha-suporte/tela-senha-suporte.component';
 import { map, share, Subscription, timer } from 'rxjs';
 import { AgendarTecnicoComponent } from '../agendamento/agendar-tecnico/agendar-tecnico.component';
+import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 
 @Component({
   selector: 'app-monitor-operacoes',
@@ -81,7 +82,8 @@ export class MonitorOperacoesComponent implements OnInit {
     private _notificacaoService: NotificationService,
     private _parametroStorageService: ParametroStorageService,
     private _monitorOperacoesAgendamentoServicer: MonitorOperacaoAgendamentoService,
-    private _homeComponent: HomeComponent) {
+    private _homeComponent: HomeComponent,
+    private _cardManagerService: CardmanagerService) {
     this.usuario = this._usuarioStorage.get();
     this.parametro = this._parametroStorageService.get();
 
@@ -494,10 +496,12 @@ export class MonitorOperacoesComponent implements OnInit {
 
   novaOrdemServico(){
     this._homeComponent.novaOrdemServico.open()
+    this._cardManagerService.addCard("nova-ordem-servico")
   }
 
   novoAgendamentoTecnico(){
     this._homeComponent.agendamentoTecnico.open()
+    this._cardManagerService.addCard("agendar-tecnico")
   }
 
   reabrirAgendamento(){

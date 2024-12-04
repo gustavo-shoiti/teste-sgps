@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, HostListener, OnInit, ViewChild } from '@angular/core';
 
 import { FiltroConst } from 'src/app/const/filtro-const';
 import { Filtro } from 'src/app/model/filtro/filtro';
@@ -11,6 +11,7 @@ import { CardComponent } from 'src/app/shared/card/card.component';
 import { AmfUtil } from 'src/app/util/amf-util';
 import { VisualizarProblemaCompilacaoHarbourComponent } from './modal/visualizar-problema-compilacao-harbour/visualizar-problema-compilacao-harbour.component';
 import { CompilacaoHarbourRepositorioComponent } from './modal/compilacao-harbour-repositorio/compilacao-harbour-repositorio.component';
+import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 
 @Component({
   selector: 'app-compilar-versao-harbour-melhorada',
@@ -52,10 +53,12 @@ export class CompilarVersaoHarbourMelhoradaComponent {
   filtroSelecionados = new Array()
 
   visible = false;
+  cardName: string = "compilar-versao-harbour-melhorada"
 
   constructor(private _compilacaoHarbourService: CompilacaoHarbourService,
               private _alertService: AlertService,
-              private  _notificationService: NotificationService) {}
+              private  _notificationService: NotificationService,
+              private _cardManagerService: CardmanagerService) {}
 
   open(){
     this.carregarFiltros();
@@ -463,8 +466,24 @@ export class CompilarVersaoHarbourMelhoradaComponent {
     });
   }
 
-  closed(){
+  onClose(){
     this.visible = false;
+    this._cardManagerService.removeCard(this.cardName);
   }
 
+  @HostListener('window:keydown', ['$event'])
+  atalhos(event: KeyboardEvent) {
+
+    if (this.visible && this._cardManagerService.getLastCard() === this.cardName)
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        this.onClose();
+        return;
+      }
+  }
+
+  onFocus() {
+    this._cardManagerService.moveToLast(this.cardName);
+  }
 }
