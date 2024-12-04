@@ -44,7 +44,6 @@
 <app-listagem-fechar-os-projeto #listagemfecharOsProjeto></app-listagem-fechar-os-projeto>
 <app-listagem-treinamento #listagemTreinamento></app-listagem-treinamento>
 <app-acesso-rapido-bar style="z-index: -1;"></app-acesso-rapido-bar>
-<footer class="footer fixed-bottom row" *ngIf="isSuporte" style="z-index: 999999;">
-    <app-estacao *ngIf="this.consideraMonitorOperacoes" class="col-auto"></app-estacao>
-    <app-agendamento-rapido-atalhos class="col-auto row"></app-agendamento-rapido-atalhos>       
-</footer>
+    <app-estacao *ngIf="this.consideraMonitorOperacoes && isSuporte" class="fixed-bottom " style=" z-index: 9999; width: 210px;"></app-estacao>
+    <app-agendamento-rapido-atalhos *ngIf="this.consideraMonitorOperacoes" class="fixed-bottom row" style="margin-left: 230px; z-index: 1; position: fixed;" ></app-agendamento-rapido-atalhos>
+

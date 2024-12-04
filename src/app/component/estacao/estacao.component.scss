@@ -1,0 +1,44 @@
+.btn-dark-red {
+  background-color: rgb(175, 0, 0);
+  border-color: rgb(175, 0, 0);
+  color: white;
+}
+
+.estacao {
+  background-color: rgb(175, 0, 0);
+  border-radius: 5px;
+  font-weight: bold;
+
+  label {
+    font-size: 14px;
+    background-color: rgb(175, 0, 0);
+    border-radius: 5px;
+    font-weight: bold;
+    margin-left: 10px;
+    margin-bottom: 0;
+  }
+
+  .input-group {
+    display: flex;
+    align-items: flex-start;
+
+    input {
+      flex: 1px;
+    }
+
+    .button-stack {
+      display: flex;
+      flex-direction: column;
+      margin-left: 1px;
+
+      i {
+        cursor: pointer;
+        text-align: center;
+      }
+
+      i:first-child {
+        margin-bottom: 1px;
+      }
+    }
+  }
+}
