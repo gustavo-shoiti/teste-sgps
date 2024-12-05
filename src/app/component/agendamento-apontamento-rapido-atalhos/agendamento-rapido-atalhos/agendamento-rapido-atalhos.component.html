@@ -5,13 +5,13 @@
         <small class=" col-auto">{{agendamentoRapido.letra}}</small>
     </div>
 </div>
-<div class="col row" >
+<div class="col-auto row" >
     <div class="round" style="background-color: red;" (click)="onClickRetorno($event)">
         <i class="icofont icofont-phone" style="color: white;"></i>
     </div>
 </div>
-<div class="col-auto row justify-content-center" *ngIf="qdtRetorno > 0">
-    <label class="bold-label" style="color: black" >Temos {{qdtRetorno}} retorno(s)</label>
+<div class="col-auto row justify-content-center retorno" *ngIf="qdtRetorno > 0">
+    <label >Temos {{qdtRetorno}} retorno(s)</label>
 </div>
 <app-observacao-agendamento-rapido #observacao></app-observacao-agendamento-rapido>
 <app-notificacao-retorno #notificacaoRetorno></app-notificacao-retorno>

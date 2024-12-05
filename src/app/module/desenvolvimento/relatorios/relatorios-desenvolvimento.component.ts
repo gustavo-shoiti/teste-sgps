@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, HostListener, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { RelatorioApontamentoCleanCodeComponent } from './relatorio-apontamento-clean-code/relatorio-apontamento-clean-code.component';
 import { RelatorioCalculoPontosPrEquipeComponent } from './relatorio-calculo-pontos-pr-equipe/relatorio-calculo-pontos-pr-equipe.component';
@@ -12,6 +12,7 @@ import { RelatorioIndicadoresErroProdutoModuloComponent } from './relatorio-indi
 import { RelatorioIndicadoresDesenvolvimentoComponent } from './relatorio-indicadores-desenvolvimento/relatorio-indicadores-desenvolvimento.component';
 import { RelatorioOsAbertaTicketFechadoComponent } from './relatorio-os-aberta-ticket-fechado/relatorio-os-aberta-ticket-fechado.component';
 import { RelatorioApontamentoAuditoriaDdComponent } from './relatorio-apontamento-auditoria-dd/relatorio-apontamento-auditoria-dd.component';
+import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 
 @Component({
   selector: 'app-relatorios-desenvolvimento',
@@ -56,8 +57,11 @@ export class RelatoriosDesenvolvimentoComponent{
   _relatoriosFiltro = new Array()
 
   visible: boolean = false;
+  cardName: string = "relatorios"
 
-  constructor() { }
+  constructor(
+    private _cardManagerService: CardmanagerService
+  ) { }
 
   open(){
     this.visible = true;
@@ -121,4 +125,23 @@ export class RelatoriosDesenvolvimentoComponent{
     this.visible = false
   }
 
+  @HostListener('window:keydown', ['$event'])
+  atalhos(event: KeyboardEvent) {
+
+    if (this.visible && this._cardManagerService.getLastCard() === this.cardName)
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        this.onClose();
+        return;
+      }
+  }
+
+  onClose() {
+    this._cardManagerService.removeCard(this.cardName);
+    this.visible = false;  }
+
+  onFocus() {
+    this._cardManagerService.moveToLast(this.cardName);
+  }
 }
