@@ -154,10 +154,9 @@ export class ApontamentoHorasComponent {
       dtData: new FormControl('', Validators.required),
       txtHorarioInicio: new FormControl('', Validators.required),
       txtHorarioFim: new FormControl('', Validators.required),
-      cmbSprint: new FormControl('', Validators.required),
+      cmbSprint: new FormControl(''),
       txtTicket: new FormControl(''),
-      txtObservacao: new FormControl('', Validators.minLength(6),
-      ),
+      txtObservacao: new FormControl('', Validators.minLength(6)),
     });
   }
 
@@ -303,15 +302,14 @@ export class ApontamentoHorasComponent {
         this.formulario.controls['cmbProjeto'].markAsTouched();
         this.formulario.controls['cmbProjeto'].setErrors({ 'invalido': true });
         return;
-      }
     }
-
-    let projeto = this.cmbProjeto.find(p => p.id == this.formulario.controls['cmbProjeto'].value);
-    if (this._utilitarioService.getSprint(new Date(this.formulario.controls['dtData'].value + " 00:00:00"), projeto) == 0) {
-      this._notificationService.error(NotificationConst.TITLE_DEFAULT, "Selecione uma data que pertença ao projeto selecionado!");
-      this.formulario.controls['dtData'].markAsTouched();
-      this.formulario.controls['dtData'].setErrors({ 'invalido': true });
-      return;
+      let projeto = this.cmbProjeto.find(p => p.id == this.formulario.controls['cmbProjeto'].value);
+      if (this._utilitarioService.getSprint(new Date(this.formulario.controls['dtData'].value + " 00:00:00"), projeto) == 0) {
+        this._notificationService.error(NotificationConst.TITLE_DEFAULT, "Selecione uma data que pertença ao projeto selecionado!");
+        this.formulario.controls['dtData'].markAsTouched();
+        this.formulario.controls['dtData'].setErrors({ 'invalido': true });
+        return;
+      }
     }
 
     if (!this.formulario.controls['cmbAtividadeApontamento'].value) {
