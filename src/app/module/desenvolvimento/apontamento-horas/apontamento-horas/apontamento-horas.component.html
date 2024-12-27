@@ -85,14 +85,14 @@
         <div class="col-2">
           <label class="condensed">Hora Inicial:</label>
           <input appHoraMask class="form-control form-control-sm condensed linha-data__input-hora-ini"
-            formControlName="txtHorarioInicio" [ngClass]="!this.formulario.controls['txtHorarioInicio'].valid && this.formulario.controls['txtHorarioInicio'].touched ? 'is-invalid' 
+            formControlName="txtHorarioInicio" [ngClass]="!this.formulario.controls['txtHorarioInicio'].valid && this.formulario.controls['txtHorarioInicio'].touched ? 'is-invalid'
             : !validarHorario(this.formulario.controls['txtHorarioInicio'].value, this.formulario.controls['txtHorarioFim'].value) ? 'is-invalid' : 'is-valid'" />
         </div>
 
         <div class="col-2">
           <label class="condensed">Hora Final:</label>
           <input appHoraMask class="form-control form-control-sm condensed linha-data__input-hora-fim"
-            formControlName="txtHorarioFim" [ngClass]="!this.formulario.controls['txtHorarioFim'].valid && this.formulario.controls['txtHorarioFim'].touched ? 'is-invalid' 
+            formControlName="txtHorarioFim" [ngClass]="!this.formulario.controls['txtHorarioFim'].valid && this.formulario.controls['txtHorarioFim'].touched ? 'is-invalid'
             : !validarHorario(this.formulario.controls['txtHorarioInicio'].value, this.formulario.controls['txtHorarioFim'].value) ? 'is-invalid' : 'is-valid'"/>
         </div>
 
@@ -107,8 +107,8 @@
         <div class="row col-md-3">
           <div *ngIf="!this.selectTicket" class="col-10">
             <label class="condensed">Ticket:</label>
-            <input type="number" class="form-control form-control-sm condensed" formControlName="txtTicket" 
-            [ngClass]="!this.formulario.controls['txtTicket'].valid && this.formulario.controls['txtTicket'].touched ? 'is-invalid' 
+            <input type="number" class="form-control form-control-sm condensed" formControlName="txtTicket"
+            [ngClass]="!this.formulario.controls['txtTicket'].valid && this.formulario.controls['txtTicket'].touched ? 'is-invalid'
             : this.formulario.controls['txtTicket'].touched && this.formulario.controls['txtTicket'].valid ? 'is-valid' : null" />
           </div>
           <div *ngIf="!this.selectTicket" class="col-1">
