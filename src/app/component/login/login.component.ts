@@ -144,6 +144,6 @@ export class LoginComponent implements OnInit {
   }
 
   enviarEmail(){
-
-  }
+      this._authService.recuperarSenha(this.formGroup.value);
+    }
 }
