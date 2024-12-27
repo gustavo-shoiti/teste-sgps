@@ -86,7 +86,7 @@ export class AuthService {
       }else{
         usuario.equipeSelecionada = usuario.equipes[0];
       }
-    }    
+    }
 
     this._usuarioStorageService.set(usuario);
     this._tokenCookie.set(usuario.token);
@@ -113,6 +113,15 @@ export class AuthService {
       if (AmfUtil.validarResponse(res)) {
         this._parametroStorageService.set(Object.assign(new Array<Parametro>(), res.data.body));
       }
+    } catch (e: any) {
+      console.error('LoginComponent.loadParam',e)
+      this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message)
+    }
+  }
+
+  async recuperarSenha(credencials: any) {
+    try {
+      await this._usuarioService.recuperarSenha(credencials.email)
     } catch (e: any) {
       console.error('LoginComponent.loadParam',e)
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message)
