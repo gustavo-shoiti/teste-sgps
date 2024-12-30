@@ -10,13 +10,19 @@ import { AtualizacaoBancoService } from 'src/app/service/web/atualizacao-banco.s
 import { AmfUtil } from 'src/app/util/amf-util';
 import { environment } from 'src/environments/environment';
 import {CookieService} from 'ngx-cookie-service';
+import { AlertService } from "../../service/shared/alert.service";
+import { AlertConst } from "../../const/alert-const";
+import { inject } from "@angular/core";
 
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.scss']
 })
+
+
 export class LoginComponent implements OnInit {
+  private _alertService: AlertService = inject(AlertService)
   formGroup: FormGroup;
   isLoading: boolean = false;
   _tokenCookie: TokenCookieService;
@@ -144,6 +150,16 @@ export class LoginComponent implements OnInit {
   }
 
   enviarEmail(){
-      this._authService.recuperarSenha(this.formGroup.value);
+      if (!this.formGroup.value.email) {
+        this._alertService.message(AlertConst.TITLE_WARNING, "Campo email vazio")
+        return;
+      }
+
+      this._authService.recuperarSenha(this.formGroup.value)
+      .then(() => {
+          this._alertService.message(AlertConst.TITLE_SUCCESS, "Email enviado!")
+      })
+
+      this.login = true;
     }
 }
