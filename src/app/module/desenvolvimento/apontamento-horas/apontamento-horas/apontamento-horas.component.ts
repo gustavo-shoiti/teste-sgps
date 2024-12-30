@@ -147,7 +147,6 @@ export class ApontamentoHorasComponent {
 
   private carregarFormulario() {
     this.formulario = new FormGroup({
-      txtCodigoUsuario: new FormControl('0', Validators.required),
       cmbUsuario: new FormControl('', Validators.required),
       cmbProjeto: new FormControl(''),
       cmbAtividadeApontamento: new FormControl('', Validators.required),
@@ -1041,7 +1040,6 @@ export class ApontamentoHorasComponent {
 
   disableEnabled(disable: boolean) {
     if (disable) {
-      this.formulario.controls['txtCodigoUsuario'].disable();
       this.formulario.controls['cmbProjeto'].disable();
       this.formulario.controls['cmbAtividadeApontamento'].disable();
       this.formulario.controls['txtHorarioInicio'].disable();
@@ -1050,7 +1048,6 @@ export class ApontamentoHorasComponent {
       this.formulario.controls['txtObservacao'].disable();
       return;
     }
-    this.formulario.controls['txtCodigoUsuario'].enable();
     this.formulario.controls['cmbProjeto'].enable();
     this.formulario.controls['cmbAtividadeApontamento'].enable();
     this.formulario.controls['txtHorarioInicio'].enable();
@@ -1128,4 +1125,5 @@ export class ApontamentoHorasComponent {
   onFocus() {
     this._cardManagerService.moveToLast(this.cardName);
   }
+
 }
