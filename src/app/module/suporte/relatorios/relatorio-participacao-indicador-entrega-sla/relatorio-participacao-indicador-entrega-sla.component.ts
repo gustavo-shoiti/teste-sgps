@@ -139,7 +139,7 @@ export class RelatorioParticipacaoIndicadorEntregaSlaComponent {
 
   private selecionaMes() {
     const resultadoFiltro = this._cmbMes.filter(obj => {
-      return parseInt(obj.value, 10) === this.data.getMonth();
+      return parseInt(obj.value, 10) === this.data.getMonth() + 1;
     });
     return resultadoFiltro[0];
   }
