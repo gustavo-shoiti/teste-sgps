@@ -91,12 +91,12 @@ export class HomeComponent {
   @ViewChild('modulosProduto', {static: false}) modulosProduto!: ModulosProdutoComponent;
   @ViewChild('listagemTicketNaoTestado', {static: false}) listagemTicketNaoTestado!: ListagemTicketNaoTestadosComponent
   @ViewChild('alterarMensagemRevisao', {static: false}) alterarMensagemRevisao!: AlterarMensagemRevisaoComponent
-  @ViewChild('relatorioSuporte', {static: false}) relatorioSuporte!: RelatoriosSuporteComponent 
+  @ViewChild('relatorioSuporte', {static: false}) relatorioSuporte!: RelatoriosSuporteComponent
   @ViewChild('agendamentoTecnico', {static: false}) agendamentoTecnico!: AgendarTecnicoComponent;
   @ViewChild('novaOrdemServico', {static: false}) novaOrdemServico!: NovaOrdemServicoComponent;
   @ViewChild('agendamentosRapidos', {static: false}) agendamentosRapidos!: AgendamentosRapidosComponent;
   @ViewChild('novoUsuario', {static: false}) novoUsuario!: NovoUsuarioComponent;
-  @ViewChild('novoTreinamento', {static: false}) novoTreinamento!: NovoTreinamentoComponent;  
+  @ViewChild('novoTreinamento', {static: false}) novoTreinamento!: NovoTreinamentoComponent;
   @ViewChild('pessoa', {static: false}) pessoa!: PessoasComponent;
   @ViewChild('instituicaoTreinamento', {static: false}) instituicaoTreinamento!: InstituicaoTreinamentoComponent;
   @ViewChild('listagemUsuario', {static: false}) listagemUsuario!: ListagemUsuarioComponent
@@ -115,6 +115,26 @@ export class HomeComponent {
     this.loadUsuario();
   }
 
+
+  ngAfterViewInit() {
+    this.instituicaoTreinamento.instituicaoAtualizada.subscribe(() => {
+      this.atualizarNovoTreinamento();
+    });
+
+    this.pessoa.pessoaAtualizado.subscribe(() => {
+      this.atualizarNovoInstrutor();
+    });
+  }
+
+  atualizarNovoTreinamento() {
+    this.novoTreinamento.listarInstituicaoTreinamento();
+  }
+
+  atualizarNovoInstrutor() {
+    this.novoTreinamento.listarInstrutor();
+  }
+
+
   async openTicket(idCodOrd: number = 0) {
     await this.ticket.abrirTicket(idCodOrd)
     await this.ticket.localizarPelaListagem(idCodOrd);
@@ -130,7 +150,7 @@ export class HomeComponent {
       ordemServicoRef.instance.situacaoGeraOutroProcedimento = situacaoGeraOutroProcedimento;
   }
 
-  openReabrirOs(){    
+  openReabrirOs(){
     const ordemServicoRef = this.ordemServico.createComponent(OrdemServicoComponent);
     ordemServicoRef.instance.reabrirOS = true;
     ordemServicoRef.instance.buscarOrdemServico('0')

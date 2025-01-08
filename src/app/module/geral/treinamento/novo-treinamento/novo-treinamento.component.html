@@ -13,12 +13,21 @@
     <div class="app-card-body">
         <div class="row mt-2">
             <div class="col-sm-10 col-md-3 col-lg-3">
-                <label for="">Instituição:</label>
-                <ng-select class="form-control form-control-sm condensed-select"></ng-select>
+              <label for="">Instituição:</label>
+              <ng-select
+                formControlName="cmbInstituicao" class="form-control-sm condensed-select"
+                [items]="this.cmbInstituicoes"
+                [searchFn]="customSearch"
+                (ngModelChange)="cmbInstituicao_KeyDown()"
+                bindLabel="label" bindValue="value"
+                placeholder="Selecione a Instituição">
+                >
+              </ng-select>
+
             </div>
             <div class="col-sm-2 col-md-1 col-lg-1">
                 <label class="" style="color: transparent;">Instituição:</label>
-                <button type="button" class="btn btn-primary condensed"><i
+                <button type="button" class="btn btn-primary condensed" (click)="novaInstituicao()"><i
                         class="icofont icofont-graduate"></i></button>
             </div>
             <div class="col-sm-10 col-md-2 col-lg-2">
@@ -26,16 +35,24 @@
                 <input type="text" class="form-control form-control-sm condensed">
             </div>
             <div class="col-sm-2 col-md-1 col-lg-1">
-                <label class="" style="color: transparent;">Ordem </label>
-                <button type="button" class="btn btn-primary condensed"><i
+                <label class="col-12 condensed-alinhado " style="color: transparent;"></label>
+                <button type="button" class="btn btn-primary condensed" (click)="listagemOrdemServico()"><i
                         class="icofont icofont-plus-circle"></i></button>
             </div>
             <div class="col-sm-10 col-md-3 col-lg-3">
                 <label for="">Local:</label>
-                <ng-select class="form-control form-control-sm condensed-select"></ng-select>
+                  <ng-select
+                    formControlName="cmbLocal" class="form-control form-control-sm condensed-select"
+                    [items]="this.cmbLocaisTreinamento"
+                    [searchFn]="customSearch"
+                    (ngModelChange)="cmbLocal_KeyDown()"
+                    bindLabel="label" bindValue="value"
+                    placeholder="Selecione o local">
+                    >
+                  </ng-select>
             </div>
             <div class="col-sm-4 col-md-2 col-lg-2">
-                <label class="" style="color: transparent;">Planejado</label>
+                <label class="col-12 condensed-alinhado" style="color: transparent;">Planejado</label>
                 <input class="col-auto condensed-alinhado" type="checkbox">Planejado
             </div>
         </div>
@@ -49,18 +66,26 @@
                 <input type="text" class="form-control form-control-sm condensed">
             </div>
             <div class="col-md-2">
-                <label class="" style="color: transparent;">pesquisar</label>
-                <button type="button" class="condensed btn btn-primary col">
-                    <i class="icofont icofont-search"></i>Pesquisar</button>
+                <label class="col-12 condensed-alinhado" style="color: transparent;"></label>
+                  <button type="button" class="condensed btn btn-primary col" (click)="pesquisa()">
+                    <i class="icofont icofont-search"></i> Pesquisar
+                  </button>
             </div>
             <div class="col-sm-10 col-md-3 col-lg-3">
                 <label for="">Instrutor:</label>
-                <ng-select class="form-control form-control-sm condensed-select"></ng-select>
-            </div>
+                <ng-select
+                    formControlName="cmbInstrutor" class="form-control form-control-sm condensed-select"
+                    [items]="this._cmbInstrutor"
+                    [searchFn]="customSearch"
+                    (ngModelChange)="cmbInstrutor_KeyDown()"
+                    bindLabel="label" bindValue="value"
+                    placeholder="Selecione o instrutor">
+                    >
+                  </ng-select>            </div>
             <div class="col-sm-2 col-md-1 col-lg-1">
-                <label class="" style="color: transparent;">instrutor</label>
+                <label class="col-12 condensed-alinhado" style="color: transparent;"></label>
                 <button type="button" class="btn btn-primary condensed">
-                    <i class="icofont icofont-ui-user"></i>
+                    <i class="icofont icofont-ui-user" (click)="novaPessoa()"></i>
                 </button>
             </div>
         </div>

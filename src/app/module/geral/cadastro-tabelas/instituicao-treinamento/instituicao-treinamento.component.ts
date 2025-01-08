@@ -1,4 +1,4 @@
-import { Component, HostListener } from '@angular/core';
+import { Component, EventEmitter, HostListener, Output } from '@angular/core';
 import { FiltroConst } from 'src/app/const/filtro-const';
 import { NotificationConst } from 'src/app/const/notification-const';
 import { Filtro } from 'src/app/model/filtro/filtro';
@@ -18,6 +18,8 @@ export class InstituicaoTreinamentoComponent {
     { value: FiltroConst.INSTITUICAO_TREINAMENTO_ID, label: "Código", tipo: "P" },
     { value: FiltroConst.INSTITUICAO_TREINAMENTO_NOME, label: "Nome", tipo: "P" }
   ]
+
+  @Output() instituicaoAtualizada = new EventEmitter<void>();
 
   _gdRegistro: InstituicaoTreinamento[] = [];
   _gdRegistroFiltrados: InstituicaoTreinamento[] = [];
@@ -52,6 +54,8 @@ export class InstituicaoTreinamentoComponent {
     await this._instituicaoTreinamento.salvar(newObj);
     this.limparCadastro();
     this.cadastro = false;
+
+    this.instituicaoAtualizada.emit();
     await this.listar();
 
   }
@@ -117,14 +121,18 @@ export class InstituicaoTreinamentoComponent {
       if (event.key === 'Escape') {
         event.preventDefault();
         event.stopImmediatePropagation();
-        this.onClose();
+        this.closed();
         return;
       }
   }
 
   onClose() {
     this._cardManagerService.removeCard(this.cardName);
-    this.visible = false;  }
+    this.visible = false;
+    this._gdRegistro = [];
+    this._gdRegistroFiltrados = [];
+    this.limparCadastro();
+  }
 
   onFocus() {
     this._cardManagerService.moveToLast(this.cardName);
