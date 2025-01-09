@@ -12,13 +12,12 @@ import { NgSelectComponent } from '@ng-select/ng-select';
 import { Filtro } from 'src/app/model/filtro/filtro';
 import { SalaService } from 'src/app/service/web/sala.service';
 import { Sala } from 'src/app/model/web/sala';
-import { ModalListagemClientePesquisaComponent } from 'src/app/component/modal-listagem-cliente-pesquisa/modal-listagem-cliente-pesquisa.component';
-import { NovaOrdemServicoComponent } from 'src/app/module/ordem-servico/nova-ordem-servico/nova-ordem-servico.component';
 import { HomeComponent } from 'src/app/component/home/home.component';
-import { ListagemUsuarioComponent } from 'src/app/module/geral/usuarios/listagem-usuario/listagem-usuario.component';
 import { TreinamentoService } from 'src/app/service/web/treinamento.service';
 import { PessoaService } from 'src/app/service/web/pessoa.service';
 import { Pessoa } from 'src/app/model/web/pessoa';
+import { NotificationConst } from 'src/app/const/notification-const';
+import { AlertService } from 'src/app/service/shared/alert.service';
 
 @Component({
   selector: 'app-novo-treinamento',
@@ -27,17 +26,17 @@ import { Pessoa } from 'src/app/model/web/pessoa';
 })
 export class NovoTreinamentoComponent {
 
-  @ViewChild('modalListagem') modalListagem!: ModalListagemClientePesquisaComponent;
   @ViewChild('cmbTecnico') cmbTecnico!: NgSelectComponent;
-  @ViewChild('novaOrdemServico', { static: false }) novaOrdemServico!: NovaOrdemServicoComponent;
-  @ViewChild('listagemUsuario', { static: false }) listagemUsuario!: ListagemUsuarioComponent
-
 
   formulario!: FormGroup;
+
+  abaSelecionada = '';
   visible = false;
   treinamentoTabs = 'modulo';
   cardName: string = "novo-treinamento"
 
+  txtPlanejado: string = '';
+  txtClientePendencia: string = '';
   eCopia: Boolean = false;
   nomeFantasia: string = ""
   usuarioEParticipante: Boolean = false;
@@ -81,7 +80,8 @@ export class NovoTreinamentoComponent {
     private _salaService: SalaService,
     private _homeComponent: HomeComponent,
     private _treinamentoService: TreinamentoService,
-    private _pessoasService: PessoaService
+    private _pessoasService: PessoaService,
+    private _alertService: AlertService,
 
   ) { }
 
@@ -89,7 +89,25 @@ export class NovoTreinamentoComponent {
     this.listarInstituicaoTreinamento();
     this.listarLocalTreinamento();
     this.listarInstrutor();
+    // this.carregarFormulario();
   }
+
+  // carregarFormulario(){
+  //   this.formulario = new FormGroup({
+  //     cmbInstituicao: new FormGroup('', Validators.required),
+  //     txtOSHTML: new FormGroup('', Validators.required),
+  //     cmbLocal: new FormGroup('', Validators.required),
+  //     txtCliente1: new FormGroup('', Validators.required),
+  //     txtCliente2: new FormGroup('', Validators.required),
+  //     cmbInstrutor:new FormGroup('', Validators.required),
+  //   });
+
+  //   this.disableForm();
+  // }
+
+  // private disableForm() {
+  //   this.formulario.disable();
+  // }
 
   open() {
     this.visible = true;
@@ -99,9 +117,8 @@ export class NovoTreinamentoComponent {
     this.visible = false;
   }
 
-  pesquisa() {
-    this._homeComponent.listagemUsuario.open();
-    this.modalListagem.loadClienteService();
+  pesquisaCliente() {
+    this._homeComponent.modalListagemClientePesquisa.open();
     this.isModalOpen = true;
   }
 
@@ -117,8 +134,25 @@ export class NovoTreinamentoComponent {
 
   novaPessoa() {
     this._homeComponent.pessoa.open();
+    this._cardManagerService.addCard("pessoas");
   }
 
+  mudaAbaSelecionada(aba: string) {
+    switch (aba) {
+      case 'cvDatas':
+        this.abaSelecionada = 'cvDatas'
+        break;
+      case 'cvParticipantes':
+        this.abaSelecionada = 'cvParticipantes'
+        break;
+      case 'cvModulos':
+        this.abaSelecionada = 'cvModulos'
+        break;
+
+      default:
+        break;
+    }
+  }
 
   async listarInstrutor() {
     try {
@@ -134,7 +168,8 @@ export class NovoTreinamentoComponent {
           this.formulario.controls['cmbInstrutor']?.markAsTouched();
         }
       } else {
-        console.warn('Nenhum instrutor encontrado');
+        this._notificationService.warning(NotificationConst.TITLE_WARNING, 'Nenhum instrutor encontrado');
+
       }
     } catch (error: any) {
       console.error('Erro ao listar instrutores', error);
@@ -155,7 +190,7 @@ export class NovoTreinamentoComponent {
           this.formulario.controls['cmbInstituicao'].markAsTouched();
         }
       } else {
-        console.warn('Nenhuma instituição encontrada');
+        this._notificationService.warning(NotificationConst.TITLE_WARNING, 'Nenhuma instituição encontrada');
       }
     } catch (error: any) {
       console.error('Erro ao listar instituições', error);
@@ -184,10 +219,11 @@ export class NovoTreinamentoComponent {
           }
         }
       } else {
-        console.warn('Nenhum local de treinamento encontrado');
+        this._notificationService.warning(NotificationConst.TITLE_WARNING, 'Nenhum local de treinamento encontrado');
       }
     } catch (error: any) {
       console.error('Erro ao listar locais de treinamento', error);
+      this._notificationService.error(NotificationConst.TITLE_DEFAULT, error.message);
     }
   }
 

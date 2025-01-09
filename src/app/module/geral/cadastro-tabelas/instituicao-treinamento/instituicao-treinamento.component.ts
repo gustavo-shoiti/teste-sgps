@@ -129,9 +129,6 @@ export class InstituicaoTreinamentoComponent {
   onClose() {
     this._cardManagerService.removeCard(this.cardName);
     this.visible = false;
-    this._gdRegistro = [];
-    this._gdRegistroFiltrados = [];
-    this.limparCadastro();
   }
 
   onFocus() {

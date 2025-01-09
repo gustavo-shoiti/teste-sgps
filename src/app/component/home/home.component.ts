@@ -52,6 +52,7 @@ import { ListagemAcessosRapidosComponent } from 'src/app/module/geral/usuarios/l
 import { ListagemFecharOsProjetoComponent } from 'src/app/module/desenvolvimento/projeto/listagem-fechar-os-projeto/listagem-fechar-os-projeto.component';
 import { ListagemTreinamentoComponent } from 'src/app/module/geral/treinamento/listagem-treinamento/listagem-treinamento.component';
 import { AlturaAtalhoSuporte } from 'src/app/service/util/altura-atalho-suporte';
+import { ModalListagemClientePesquisaComponent } from '../modal-listagem-cliente-pesquisa/modal-listagem-cliente-pesquisa.component';
 
 @Component({
   selector: 'app-home',
@@ -103,6 +104,7 @@ export class HomeComponent {
   @ViewChild('listagemAcessosRapidos', {static: false}) listagemAcessosRapidos!: ListagemAcessosRapidosComponent
   @ViewChild('listagemfecharOsProjeto', {static: false}) listagemfecharOsProjeto!: ListagemFecharOsProjetoComponent;
   @ViewChild('listagemTreinamento', {static: false}) listagemTreinamento!: ListagemTreinamentoComponent;
+  @ViewChild('modalListagemClientePesquisa', { static: false }) modalListagemClientePesquisa!: ModalListagemClientePesquisaComponent;
 
   public consideraMonitorOperacoes: boolean = false;
   parametro: Parametro[] = [];
@@ -243,4 +245,4 @@ export class HomeComponent {
       controleVisitaRef.instance.alterarRegistro(id)
     }
   }
-}
+  }
