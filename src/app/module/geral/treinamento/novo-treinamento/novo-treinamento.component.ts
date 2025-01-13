@@ -1,4 +1,4 @@
-import { Component, HostListener, ViewChild } from '@angular/core';
+import { Component, ElementRef, HostListener, ViewChild } from '@angular/core';
 import { Treinamento } from 'src/app/model/web/treinamento';
 import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 import { StringUtil } from '../../../../util/string-util';
@@ -6,7 +6,7 @@ import { Cliente } from 'src/app/model/sgps/cliente';
 import { InstituicaoTreinamentoService } from 'src/app/service/web/instituicao-treinamento.service';
 import { Option } from 'src/app/model/shared/option';
 import { NotificationService } from 'src/app/service/shared/notification.service';
-import { FormGroup } from '@angular/forms';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { InstituicaoTreinamento } from 'src/app/model/web/instituicao-treinamento';
 import { NgSelectComponent } from '@ng-select/ng-select';
 import { Filtro } from 'src/app/model/filtro/filtro';
@@ -17,7 +17,7 @@ import { TreinamentoService } from 'src/app/service/web/treinamento.service';
 import { PessoaService } from 'src/app/service/web/pessoa.service';
 import { Pessoa } from 'src/app/model/web/pessoa';
 import { NotificationConst } from 'src/app/const/notification-const';
-import { AlertService } from 'src/app/service/shared/alert.service';
+import { ModalListagemClientePesquisaComponent } from 'src/app/component/modal-listagem-cliente-pesquisa/modal-listagem-cliente-pesquisa.component';
 
 @Component({
   selector: 'app-novo-treinamento',
@@ -27,10 +27,22 @@ import { AlertService } from 'src/app/service/shared/alert.service';
 export class NovoTreinamentoComponent {
 
   @ViewChild('cmbTecnico') cmbTecnico!: NgSelectComponent;
+  @ViewChild('modalListagemClientePesquisa') modalListagemClientePesquisa!: ModalListagemClientePesquisaComponent;
+  @ViewChild('HTMLInstituicao ', { static: false }) HTMLInstituicao!: NgSelectComponent;
+  @ViewChild('txtOSHTML ', { static: false }) txtOSHTML!: NgSelectComponent;
+  @ViewChild('cmbLocal ', { static: false }) cmbLocal!: NgSelectComponent;
+  @ViewChild('txtCliente1 ', { static: false }) txtCliente1!: NgSelectComponent;
+  @ViewChild('txtCliente2 ', { static: false }) txtCliente2!: NgSelectComponent;
+  @ViewChild('cmbInstrutor ', { static: false }) cmbInstrutor!: NgSelectComponent;
+
+
+
 
   formulario!: FormGroup;
+  formularioAbas!: FormGroup;
 
-  abaSelecionada = '';
+  abaSelecionada: string = "";
+  codigoPesquisa: number = 0;
   visible = false;
   treinamentoTabs = 'modulo';
   cardName: string = "novo-treinamento"
@@ -73,6 +85,8 @@ export class NovoTreinamentoComponent {
   respondido: Boolean = false;
   isModalOpen: boolean = false;
 
+  titulo: string = '';
+
   constructor(
     private _cardManagerService: CardmanagerService,
     private _instituicaoService: InstituicaoTreinamentoService,
@@ -81,7 +95,6 @@ export class NovoTreinamentoComponent {
     private _homeComponent: HomeComponent,
     private _treinamentoService: TreinamentoService,
     private _pessoasService: PessoaService,
-    private _alertService: AlertService,
 
   ) { }
 
@@ -89,38 +102,72 @@ export class NovoTreinamentoComponent {
     this.listarInstituicaoTreinamento();
     this.listarLocalTreinamento();
     this.listarInstrutor();
-    // this.carregarFormulario();
+    this.carregarFormulario();
   }
 
-  // carregarFormulario(){
-  //   this.formulario = new FormGroup({
-  //     cmbInstituicao: new FormGroup('', Validators.required),
-  //     txtOSHTML: new FormGroup('', Validators.required),
-  //     cmbLocal: new FormGroup('', Validators.required),
-  //     txtCliente1: new FormGroup('', Validators.required),
-  //     txtCliente2: new FormGroup('', Validators.required),
-  //     cmbInstrutor:new FormGroup('', Validators.required),
-  //   });
-
-  //   this.disableForm();
-  // }
-
-  // private disableForm() {
-  //   this.formulario.disable();
-  // }
-
   open() {
+    this.titulo = 'Novo Treinamento';
     this.visible = true;
+    this.abaSelecionada = "tabDatas" + this.codigoPesquisa;
+    this._cardManagerService.addCard('novo-treinamento');
+
+    setTimeout(() => {
+      this.HTMLInstituicao.focus();
+      }, 100);
   }
 
   closed() {
     this.visible = false;
   }
 
+  carregarFormulario(){
+
+    this.formulario = new FormGroup({
+      cmbInstituicao: new FormControl('', Validators.required),
+      txtOSHTML: new FormControl('', Validators.required),
+      cmbLocal: new FormControl('', Validators.required),
+      txtCliente1: new FormControl('', Validators.required),
+      txtCliente2: new FormControl('', Validators.required),
+      cmbInstrutor:new FormControl('', Validators.required),
+      txtDescricaoServicos: new FormControl('', Validators.required),
+      txtPlanejado: new FormControl('', Validators.required),
+    });
+
+    this.formularioAbas = new FormGroup({
+      data: new FormControl('', Validators.required),
+      horaInicial: new FormControl('', Validators.required),
+      intervaloInicio: new FormControl('', Validators.required),
+      intervaloFim: new FormControl('', Validators.required),
+      horaFim: new FormControl('', Validators.required),
+      // ---
+
+
+    })
+  }
+
+
+  listaInformacao(cliente: Cliente) {
+
+    if (cliente) {
+      this.formulario.controls['txtCliente1'].setValue(cliente.cadcli.codcli10);
+      this.formulario.controls['txtCliente2'].setValue(cliente.cadcli.nomefan10);
+    } else {
+      console.warn('Nenhum dado recebido do modal.');
+    }
+  }
+
+
   pesquisaCliente() {
-    this._homeComponent.modalListagemClientePesquisa.open();
+    this.modalListagemClientePesquisa.loadClienteService();
+    this.modalListagemClientePesquisa.open();
     this.isModalOpen = true;
   }
+
+  onCloseModal() {
+    this.listaInformacao(this.modalListagemClientePesquisa.afterBuscar);
+    console.log('Info recebida', this.modalListagemClientePesquisa.afterBuscar)
+  }
+
 
   novaInstituicao() {
     this._homeComponent.instituicaoTreinamento.open();
@@ -138,20 +185,9 @@ export class NovoTreinamentoComponent {
   }
 
   mudaAbaSelecionada(aba: string) {
-    switch (aba) {
-      case 'cvDatas':
-        this.abaSelecionada = 'cvDatas'
-        break;
-      case 'cvParticipantes':
-        this.abaSelecionada = 'cvParticipantes'
-        break;
-      case 'cvModulos':
-        this.abaSelecionada = 'cvModulos'
-        break;
+    this.abaSelecionada = aba + this.codigoPesquisa.toString();
+    console.log('Aba selecionada', this.abaSelecionada);
 
-      default:
-        break;
-    }
   }
 
   async listarInstrutor() {

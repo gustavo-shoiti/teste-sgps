@@ -1,16 +1,11 @@
 <app-card *ngIf="visible" [dialogClass]="'w-75'">
   <div class="app-card-header col row" (click)="onFocus()">
     <div class="col">
-      <label>Novo Treinamento</label>
+      <label>{{ this.titulo }}</label>
     </div>
     <div class="col-auto align-content-end">
-      <button
-        type="button"
-        aria-hidden="true"
-        class="col border-0"
-        style="width: 20px; background-color: transparent"
-        (click)="closed()"
-      >
+      <button type="button" aria-hidden="true" class="col border-0" style="width: 20px; background-color: transparent"
+        (click)="closed()">
         <i class="icofont icofont-error"></i>
       </button>
     </div>
@@ -22,293 +17,250 @@
           <!-- Instituição -->
           <div class="col-sm-10 col-md-3 col-lg-3">
             <label for="cmbInstituicao">Instituição:</label>
-
-            <ng-select
-              formControlName="cmbInstituicao"
-              class="form-control-sm condensed-select"
-              [items]="cmbInstituicoes"
-              [searchFn]="customSearch"
-              bindLabel="label"
-              bindValue="value"
-              placeholder="Selecione a Instituição"
-              (ngModelChange)="cmbInstituicao_KeyDown()"
-            ></ng-select>
+            <ng-select #HTMLInstituicao formControlName="cmbInstituicao" class="form-control-sm condensed-select"
+              [items]="cmbInstituicoes" [searchFn]="customSearch" bindLabel="label" bindValue="value"
+              placeholder="Selecione a Instituição" (ngModelChange)="cmbInstituicao_KeyDown()"></ng-select>
           </div>
           <div class="col-sm-2 col-md-1 col-lg-1">
             <label class="d-none">Instituição:</label>
-            <button
-              type="button"
-              class="btn btn-primary condensed-alinhado"
-              (click)="novaInstituicao()"
-            >
+            <button type="button" class="btn btn-primary condensed-alinhado" (click)="novaInstituicao()">
               <i class="icofont icofont-graduate"></i>
             </button>
           </div>
 
           <!-- Ordem de Serviço -->
           <div class="col-sm-10 col-md-2 col-lg-2">
-            <label for="txtOSHTML">Ordem de Serviço:</label>
-            <input
-              formControlName="txtOSHTML"
-              type="search"
-              class="form-control form-control-sm condensed"
-            />
+            <label>Ordem de Serviço:</label>
+            <input #txtOSHTML formControlName="txtOSHTML" type="search" class="form-control form-control-sm condensed" />
           </div>
           <div class="col-sm-2 col-md-1 col-lg-1">
             <label class="d-none">Buscar OS</label>
-            <button
-              type="button"
-              class="btn btn-primary condensed"
-              (click)="listagemOrdemServico()"
-            >
+            <button type="button" class="btn btn-primary condensed" (click)="listagemOrdemServico()">
               <i class="icofont icofont-plus-circle"></i>
             </button>
           </div>
           <div class="col-sm-10 col-md-3 col-lg-3">
             <label for="cmbLocal">Local:</label>
-            <ng-select
-              formControlName="cmbLocal"
-              class="form-control-sm condensed-select"
-              [items]="cmbLocaisTreinamento"
-              bindLabel="label"
-              bindValue="value"
-              placeholder="Selecione o local"
-              (ngModelChange)="cmbLocal_KeyDown()"
-            ></ng-select>
+            <ng-select #cmbLocal formControlName="cmbLocal" class="form-control-sm condensed-select"
+              [items]="cmbLocaisTreinamento" bindLabel="label" bindValue="value" placeholder="Selecione o local"
+              (ngModelChange)="cmbLocal_KeyDown()"></ng-select>
           </div>
           <div class="col-auto mt-2">
-            <input
-            formControlName="txtPlanejado"
-            type="checkbox"
-            class="col-auto"
-            />
-            <label class="col-auto" style="margin-left: 10px;" for="txtPlanejado">Planejado:</label>
+            <input formControlName="txtPlanejado" type="checkbox" class="col-auto" />
+            <label class="col-auto" style="margin-left: 10px">Planejado:</label>
           </div>
         </div>
         <div class="row mt-2">
           <div class="col-sm-10 col-md-2 col-lg-2">
             <label for="txtCliente1">Cliente:</label>
-            <input
-              formControlName="txtCliente1"
-              type="search"
-              class="form-control form-control-sm condensed"
-            />
+            <input #txtCliente1 formControlName="txtCliente1" type="search" class="form-control form-control-sm condensed" />
           </div>
           <div class="col-sm-10 col-md-3 col-lg-3">
             <label for="txtCliente2"></label>
-            <input
-              formControlName="txtCliente2"
-              type="search"
-              class="form-control form-control-sm condensed"
-            />
+            <input #txtCliente2 formControlName="txtCliente2" type="search" class="form-control form-control-sm condensed" />
           </div>
           <div class="col-md-2">
-            <label class="d-none">Pesquisar Cliente</label>
-            <button
-              type="button"
-              class="btn btn-primary condensed-alinhado"
-              (click)="pesquisaCliente()">
+            <label class="d-none"></label>
+            <button type="button" class="btn btn-primary condensed" (click)="pesquisaCliente()">
               <i class="icofont icofont-search col-auto"></i> Pesquisar
             </button>
           </div>
           <div class="col-sm-10 col-md-3 col-lg-3">
             <label for="cmbInstrutor">Instrutor:</label>
-            <ng-select
-              formControlName="cmbInstrutor"
-              class="form-control-sm condensed-select"
-              [items]="_cmbInstrutor"
-              bindLabel="label"
-              bindValue="value"
-              placeholder="Selecione o instrutor"
-              (ngModelChange)="cmbInstrutor_KeyDown()"
-            ></ng-select>
+            <ng-select #cmbInstrutor formControlName="cmbInstrutor" class="form-control-sm condensed-select" [items]="_cmbInstrutor"
+              bindLabel="label" bindValue="value" placeholder="Selecione o instrutor"
+              (ngModelChange)="cmbInstrutor_KeyDown()"></ng-select>
           </div>
           <div class="col-sm-2 col-md-1 col-lg-1">
             <label class="d-none">Novo Instrutor</label>
-            <button
-              type="button"
-              class="btn btn-primary condensed"
-              (click)="novaPessoa()"
-            >
+            <button type="button" class="btn btn-primary condensed" (click)="novaPessoa()">
               <i class="icofont icofont-ui-user"></i>
             </button>
           </div>
         </div>
-        <div class="row mt-2">
+        <div class="row mt-2 mb-4">
           <div class="col-lg-12">
             <label for="txtDescricaoServicos">Descrição dos Serviços:</label>
-            <textarea
-              formControlName="txtDescricaoServicos"
-              maxlength="560"
-              class="form-control condensed"
-              style="width: 100%; height: 80px; resize: none"
-            ></textarea>
+            <textarea formControlName="txtDescricaoServicos" maxlength="560" class="form-control condensed"
+              style="width: 100%; height: 80px; resize: none"></textarea>
           </div>
         </div>
       </form>
     </div>
     <!-- Abas -->
     <!-- Nav Tabs -->
-    <div class="row mx-md-n5">
-      <nav>
-        <div class="nav nav-tabs" id="nav-tab" role="tablist">
-          <button #tabDatas (click)="mudaAbaSelecionada('cvDatas')" class="nav-link col-sm-1 col-lg-2 active"
-            data-bs-toggle="tab" type="button" role="tab" aria-selected="true">Datas</button>
-          <button #tabParticipantes (click)="mudaAbaSelecionada('cvParticipantes')" class="nav-link col-sm-1 col-lg-2"
-            data-bs-toggle="tab" type="button" role="tab" aria-selected="false">Participantes</button>
-          <button #tabModulos (click)="mudaAbaSelecionada('cvModulos')" class="nav-link col-sm-1 col-lg-2"
-            data-bs-toggle="tab" type="button" role="tab" aria-selected="false">Módulos
-          </button>
-          <button #tabAvParticipante (click)="mudaAbaSelecionada('cvAvParticipante')" class="nav-link col-sm-1 col-lg-2"
-          data-bs-toggle="tab" type="button" role="tab" [disabled]="!this.txtPlanejado"
-          aria-selected="false"> Avaliação participante
-          </button>
-          <button #tabAvInstrutor (click)="mudaAbaSelecionada('cvAvInstrutor')" class="nav-link col-sm-1 col-lg-2"
-          data-bs-toggle="tab" type="button" role="tab" [disabled]="!this.txtPlanejado"
-          aria-selected="false">Avaliação instrutor
-          </button>
+    <form [formGroup]="formularioAbas" class="mt-2" [hidden]="false">
+      <div class="row mx-md-n5">
+        <nav>
+          <div class="nav nav-tabs" id="nav-tab" role="tablist">
+            <button #cvDatas (click)="mudaAbaSelecionada('cvDatas')" class="nav-link col-sm-1 col-lg-2 active"
+              data-bs-toggle="tab" type="button" role="tab" aria-selected="true">
+              Datas
+            </button>
+            <button #cvParticipantes (click)="mudaAbaSelecionada('cvParticipantes')" class="nav-link col-sm-1 col-lg-2"
+              data-bs-toggle="tab" type="button" role="tab" aria-selected="false">
+              Participantes
+            </button>
+            <button #cvModulos (click)="mudaAbaSelecionada('cvModulos')" class="nav-link col-sm-1 col-lg-2"
+              data-bs-toggle="tab" type="button" role="tab" aria-selected="false">
+              Módulos
+            </button>
+            <button #cvAvParticipante (click)="mudaAbaSelecionada('cvAvParticipante')"
+              class="nav-link col-sm-1 col-lg-2" data-bs-toggle="tab" type="button" role="tab"
+              [disabled]="!this.txtPlanejado" aria-selected="false">
+              Avaliação participante
+            </button>
+            <button #cvAvInstrutor (click)="mudaAbaSelecionada('cvAvInstrutor')" class="nav-link col-sm-1 col-lg-2"
+              data-bs-toggle="tab" type="button" role="tab" [disabled]="!this.txtPlanejado" aria-selected="false">
+              Avaliação instrutor
+            </button>
+          </div>
+        </nav>
+      </div>
+      <!-- Tab Content -->
+      <div class="tab-content" id="nav-tabContent">
+        <!-- Aba Datas -->
+        <div [hidden]="!(this.abaSelecionada === 'tabDatas'  + this.codigoPesquisa)" class="tab-pane fade show active">
+          <div class="row mt-3">
+            <div class="col-auto">
+              <label>Dia:</label>
+              <input formControlName="data" type="date" class="form-control form-control-sm" />
+            </div>
+            <div class="col-auto">
+              <label>Hora Inicial:</label>
+              <input appHoraMask formControlName="horaInicial" type="time" class="form-control form-control-sm" />
+            </div>
+            <div class="col-auto">
+              <label>Intervalo Início:</label>
+              <input appHoraMask formControlName="intervaloInicio" type="time" class="form-control form-control-sm" />
+            </div>
+            <div class="col-auto">
+              <label>Intervalo Fim:</label>
+              <input appHoraMask formControlName="intervaloFim" type="time" class="form-control form-control-sm" />
+            </div>
+            <div class="col-auto">
+              <label>Hora Fim:</label>
+              <input appHoraMask ormControlName="horaFim" type="time" class="form-control form-control-sm" />
+            </div>
+            <div class="col-md-1">
+              <button type="button" class="btn btn-success condensed">
+                <i class="icofont icofont-circled-down"></i>
+              </button>
+            </div>
+          </div>
+          <!-- Tabela de Datas -->
+          <div class="mt-3">
+            <div class="col mt-3" style="height: 40vh; overflow-y: auto">
+              <table class="table table-hover">
+                <thead>
+                  <tr>
+                    <th>Dia</th>
+                    <th>Hora Início</th>
+                    <th>Hora Fim</th>
+                    <th>Qtde. Horas</th>
+                    <th>Opções</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="ellipsisText"></td>
+                    <td class="ellipsisText"></td>
+                    <td class="ellipsisText"></td>
+                    <td class="ellipsisText"></td>
+                    <td class="ellipsisText"></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
-      </nav>
-    </div>
-    <!-- Tab Content -->
-<div class="tab-content" id="nav-tabContent">
-  <!-- Aba Datas -->
-  <div [hidden]="!(this.abaSelecionada === 'cvDatas')" class="tab-pane fade show active">
-    <div class="row mt-3">
-      <div class="col-auto">
-        <label>Dia:</label>
-        <input formControlName="data" type="date" class="form-control form-control-sm" />
-      </div>
-      <div class="col-auto">
-        <label>Hora Inicial:</label>
-        <input appHoraMask formControlName="horaInicial" type="time" class="form-control form-control-sm" />
-      </div>
-      <div class="col-auto">
-        <label>Intervalo Início:</label>
-        <input appHoraMask formControlName="intervaloInicio" type="time" class="form-control form-control-sm" />
-      </div>
-      <div class="col-auto">
-        <label>Intervalo Fim:</label>
-        <input appHoraMask formControlName="intervaloFim" type="time" class="form-control form-control-sm" />
-      </div>
-      <div class="col-auto">
-        <label>Hora Fim:</label>
-        <input appHoraMask ormControlName="horaFim" type="time" class="form-control form-control-sm" />
-      </div>
-      <div class="col-md-1">
-        <button type="button" class="btn btn-success condensed"><i class="icofont icofont-circled-down"></i></button>
-      </div>
-    </div>
-    <!-- Tabela de Datas -->
-    <div class="mt-3">
-      <div class="col mt-3" style="height: 40vh; overflow-y: auto;">
-        <table class="table table-hover">
-          <thead>
-            <tr>
-              <th>Dia</th>
-              <th>Hora Início</th>
-              <th>Hora Fim</th>
-              <th>Qtde. Horas</th>
-              <th>Opções</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="ellipsisText"></td>
-              <td class="ellipsisText"></td>
-              <td class="ellipsisText"></td>
-              <td class="ellipsisText"></td>
-              <td class="ellipsisText"></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
 
-  <!-- Aba Participantes -->
-  <div [hidden]="!(this.abaSelecionada === 'cvParticipantes')" class="tab-pane fade">
-    <div class="row mt-3">
-      <div class="col-md-10">
-        <ng-select class="form-control form-control-sm condensed-select"></ng-select>
-      </div>
-      <div class="col-md-1">
-        <button type="button" class="btn btn-success condensed"><i class="icofont icofont-circled-down"></i></button>
-      </div>
-      <div class="col-md-1">
-        <button type="button" class="btn btn-primary condensed"><i class="icofont icofont-ui-user"></i></button>
-      </div>
-    </div>
-    <!-- Tabela de Participantes -->
-    <div class="mt-3">
-      <div class="col mt-3" style="height: 40vh; overflow-y: auto;">
-        <table class="table table-hover">
-          <thead>
-            <tr>
-              <th>Código</th>
-              <th>Nome</th>
-              <th>Departamento</th>
-              <th>Presença</th>
-              <th>Opções</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="ellipsisText"></td>
-              <td class="ellipsisText"></td>
-              <td class="ellipsisText"></td>
-              <td class="ellipsisText"></td>
-              <td class="ellipsisText"></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
+        <!-- Aba Participantes -->
+        <div [hidden]="!(this.abaSelecionada === 'cvParticipantes'  + this.codigoPesquisa)" class="tab-pane fade">
+          <div class="row mt-3">
+            <div class="col-md-10">
+              <ng-select class="form-control form-control-sm condensed-select"></ng-select>
+            </div>
+            <div class="col-md-1">
+              <button type="button" class="btn btn-success condensed">
+                <i class="icofont icofont-circled-down"></i>
+              </button>
+            </div>
+            <div class="col-md-1">
+              <button type="button" class="btn btn-primary condensed">
+                <i class="icofont icofont-ui-user"></i>
+              </button>
+            </div>
+          </div>
+          <!-- Tabela de Participantes -->
+          <div class="mt-3">
+            <div class="col mt-3" style="height: 40vh; overflow-y: auto">
+              <table class="table table-hover">
+                <thead>
+                  <tr>
+                    <th>Código</th>
+                    <th>Nome</th>
+                    <th>Departamento</th>
+                    <th>Presença</th>
+                    <th>Opções</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="ellipsisText"></td>
+                    <td class="ellipsisText"></td>
+                    <td class="ellipsisText"></td>
+                    <td class="ellipsisText"></td>
+                    <td class="ellipsisText"></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
 
-  <!-- Aba Módulos -->
-  <div [hidden]="!(this.abaSelecionada === 'cvModulos')" class="tab-pane fade">
-    <div class="row mt-3">
-      <div class="col-md-10">
-        <ng-select class="form-control form-control-sm condensed-select"></ng-select>
+        <!-- Aba Módulos -->
+        <div [hidden]="!(this.abaSelecionada === 'cvModulos')" class="tab-pane fade">
+          <div class="row mt-3">
+            <div class="col-md-10">
+              <ng-select class="form-control form-control-sm condensed-select"></ng-select>
+            </div>
+            <div class="col-md-1">
+              <button type="button" class="btn btn-primary condensed">
+                <i class="icofont icofont-ui-user"></i>
+              </button>
+            </div>
+          </div>
+          <!-- Tabela de Módulos -->
+          <div class="mt-3">
+            <div class="col mt-3" style="height: 40vh; overflow-y: auto">
+              <table class="table table-hover">
+                <thead>
+                  <tr>
+                    <th>Código</th>
+                    <th>Descrição</th>
+                    <th>Nome do Sistema</th>
+                    <th>Opções</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="ellipsisText"></td>
+                    <td class="ellipsisText"></td>
+                    <td class="ellipsisText"></td>
+                    <td class="ellipsisText"></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="col-md-1">
-        <button type="button" class="btn btn-primary condensed"><i class="icofont icofont-ui-user"></i></button>
-      </div>
-    </div>
-    <!-- Tabela de Módulos -->
-    <div class="mt-3">
-      <div class="col mt-3" style="height: 40vh; overflow-y: auto;">
-        <table class="table table-hover">
-          <thead>
-            <tr>
-              <th>Código</th>
-              <th>Descrição</th>
-              <th>Nome do Sistema</th>
-              <th>Opções</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="ellipsisText"></td>
-              <td class="ellipsisText"></td>
-              <td class="ellipsisText"></td>
-              <td class="ellipsisText"></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-</div>
+    </form>
   </div>
   <div class="app-card-footer col row justify-content-end">
     <div class="col-6 row">
-      <button
-        type="button"
-        class="btn btn-danger condensed-alinhado col"
-        (click)="closed()"
-      >
+      <button type="button" class="btn btn-danger condensed-alinhado col" (click)="closed()">
         <i class="icofont icofont-minus-circle" value="Cancelar"></i> Cancelar
       </button>
 
@@ -318,3 +270,5 @@
     </div>
   </div>
 </app-card>
+<app-modal-listagem-cliente-pesquisa #modalListagemClientePesquisa
+  (close)="this.onCloseModal()"></app-modal-listagem-cliente-pesquisa>
