@@ -18,68 +18,75 @@ import { PessoaService } from 'src/app/service/web/pessoa.service';
 import { Pessoa } from 'src/app/model/web/pessoa';
 import { NotificationConst } from 'src/app/const/notification-const';
 import { ModalListagemClientePesquisaComponent } from 'src/app/component/modal-listagem-cliente-pesquisa/modal-listagem-cliente-pesquisa.component';
+import { FiltroConst } from 'src/app/const/filtro-const';
+import { UsuarioStorageService } from 'src/app/storage/web/usuario-storage.service';
+import { Usuario } from 'src/app/model/web/usuario';
+import { AlertConst } from 'src/app/const/alert-const';
+import { ModuloService } from 'src/app/service/sgps/modulo.service';
+import { Modatp } from 'src/app/model/sgps/modatp';
 
 @Component({
   selector: 'app-novo-treinamento',
   templateUrl: './novo-treinamento.component.html',
-  styleUrls: ['./novo-treinamento.component.scss']
+  styleUrls: ['./novo-treinamento.component.scss'],
 })
 export class NovoTreinamentoComponent {
-
   @ViewChild('cmbTecnico') cmbTecnico!: NgSelectComponent;
-  @ViewChild('modalListagemClientePesquisa') modalListagemClientePesquisa!: ModalListagemClientePesquisaComponent;
+  @ViewChild('modalListagemClientePesquisa')
+  modalListagemClientePesquisa!: ModalListagemClientePesquisaComponent;
   @ViewChild('HTMLInstituicao ', { static: false }) HTMLInstituicao!: NgSelectComponent;
-  @ViewChild('txtOSHTML ', { static: false }) txtOSHTML!: NgSelectComponent;
+  @ViewChild('txtOSHTML ', { static: false }) txtOSHTML!: ElementRef;
+
   @ViewChild('cmbLocal ', { static: false }) cmbLocal!: NgSelectComponent;
-  @ViewChild('txtCliente1 ', { static: false }) txtCliente1!: NgSelectComponent;
-  @ViewChild('txtCliente2 ', { static: false }) txtCliente2!: NgSelectComponent;
-  @ViewChild('cmbInstrutor ', { static: false }) cmbInstrutor!: NgSelectComponent;
-
-
-
+  @ViewChild('HTMLCliente1 ', { static: false }) HTMLCliente1!: ElementRef;
+  @ViewChild('txtCliente2 ', { static: false }) txtCliente2!: ElementRef;
+  @ViewChild('cmbInstrutor ', { static: false })
+  cmbInstrutor!: NgSelectComponent;
+  txtDescricaoServicos!: ElementRef;
 
   formulario!: FormGroup;
   formularioAbas!: FormGroup;
 
-  abaSelecionada: string = "";
+  abaSelecionada: string = '';
   codigoPesquisa: number = 0;
   visible = false;
   treinamentoTabs = 'modulo';
-  cardName: string = "novo-treinamento"
+  cardName: string = 'novo-treinamento';
 
   txtPlanejado: string = '';
   txtClientePendencia: string = '';
   eCopia: Boolean = false;
-  nomeFantasia: string = ""
+  nomeFantasia: string = '';
   usuarioEParticipante: Boolean = false;
   usuarioEInstrutor: Boolean = false;
   treinamento: Treinamento = new Treinamento();
   // telaAnterior: TelaListagemTreinamento;
+
   cmbInstituicoes = new Array();
   cmbLocaisTreinamento = new Array();
   _cmbInstrutor = new Array();
-  _cmbParticipante = new Array;
-  _cmbModulo = new Array;
-  cmbLocalTreinamento = new Array();
-  _gdParticipante = new Array;
-  _gdData = new Array;
-  _gdDataInicial = new Array;
-  _gdModulo = new Array;
+  _cmbParticipante = new Array();
+  _cmbModulo = new Array();
+  _gdParticipante = new Array();
+  _gdData = new Array();
+  _gdModulo = new Array();
+  _gdDataInicial = new Array();
 
   idPerguntaInstrutor1: number = 0;
   idPerguntaInstrutor2: number = 0;
   idPerguntaInstrutor3: number = 0;
 
-  participantesConcluido = new Array;
+  participantesConcluido = new Array();
   cliente!: Cliente;
+  usuario: Usuario = new Usuario();
 
   // pnlTelaListagemClientePesquisa: TelaListagemClientePesquisa;
   oldIndexCmbInstituicao!: number;
   idLocal!: number;
 
   clienteLiberado: Boolean = false;
-  ultimoInstrutor: string = "";
-  ultimoParticipante: String = "";
+  ultimoInstrutor: string = '';
+  ultimoParticipante: String = '';
   // treinamentoAvaliacao: TreinamentoAvaliacao = new TreinamentoAvaliacao();
   // treinamentoInstrutorRespostas: TreinamentoInstrutorRespostas = new TreinamentoInstrutorRespostas();
   respondido: Boolean = false;
@@ -95,40 +102,43 @@ export class NovoTreinamentoComponent {
     private _homeComponent: HomeComponent,
     private _treinamentoService: TreinamentoService,
     private _pessoasService: PessoaService,
-
-  ) { }
-
-  ngOnInit() {
-    this.listarInstituicaoTreinamento();
-    this.listarLocalTreinamento();
-    this.listarInstrutor();
-    this.carregarFormulario();
+    private _usuario: UsuarioStorageService,
+    private _moduloService: ModuloService,
+  ) {
+    this.usuario = _usuario.get();
+    console.log('Usuário logado', this._usuario.set);
   }
+
+  ngOnInit() {}
 
   open() {
     this.titulo = 'Novo Treinamento';
     this.visible = true;
-    this.abaSelecionada = "tabDatas" + this.codigoPesquisa;
+    this.listarInstituicaoTreinamento();
+    this.listarLocalTreinamento();
+    this.listarInstrutor();
+    this.listarModuloProduto();
+    this.carregarFormulario();
+    this.abaSelecionada = 'tabDatas' + this.codigoPesquisa;
     this._cardManagerService.addCard('novo-treinamento');
 
     setTimeout(() => {
       this.HTMLInstituicao.focus();
-      }, 100);
+    }, 100);
   }
 
   closed() {
     this.visible = false;
   }
 
-  carregarFormulario(){
-
+  carregarFormulario() {
     this.formulario = new FormGroup({
       cmbInstituicao: new FormControl('', Validators.required),
       txtOSHTML: new FormControl('', Validators.required),
       cmbLocal: new FormControl('', Validators.required),
       txtCliente1: new FormControl('', Validators.required),
       txtCliente2: new FormControl('', Validators.required),
-      cmbInstrutor:new FormControl('', Validators.required),
+      cmbInstrutor: new FormControl('', Validators.required),
       txtDescricaoServicos: new FormControl('', Validators.required),
       txtPlanejado: new FormControl('', Validators.required),
     });
@@ -140,38 +150,46 @@ export class NovoTreinamentoComponent {
       intervaloFim: new FormControl('', Validators.required),
       horaFim: new FormControl('', Validators.required),
       // ---
+      _cmbParticipante: new FormControl('', Validators.required),
+      _cmbModulo: new FormControl('', Validators.required),
 
-
-    })
+    });console.log('Alimentando formulário', this._cmbModulo)
   }
 
 
-  listaInformacao(cliente: Cliente) {
-
-    if (cliente) {
-      this.formulario.controls['txtCliente1'].setValue(cliente.cadcli.codcli10);
-      this.formulario.controls['txtCliente2'].setValue(cliente.cadcli.nomefan10);
-    } else {
-      console.warn('Nenhum dado recebido do modal.');
+  keyDownListagemClientePesqusa(value: string) {
+    switch (value) {
+      case 'fantasiaCliente':
+        this.modalListagemClientePesquisa.filtroSelecionado =
+          FiltroConst.CLIENTE_PESQUISA_NOME_FANTASIA;
+        this.modalListagemClientePesquisa.textoFiltro =
+          this.formulario.controls['txtCliente1'].value;
+        this.modalListagemClientePesquisa.loadClienteService();
+        this.modalListagemClientePesquisa.open();
+        break;
     }
   }
 
+  listaInformacao(cliente: Cliente) {
+    if (cliente) {
+      this.formulario.controls['txtCliente1'].setValue(cliente.cadcli.codcli10);
+      this.formulario.controls['txtCliente2'].setValue(cliente.cadcli.nomefan10);
+    }
+  }
 
   pesquisaCliente() {
-    this.modalListagemClientePesquisa.loadClienteService();
     this.modalListagemClientePesquisa.open();
+    this.modalListagemClientePesquisa.loadClienteService();
     this.isModalOpen = true;
   }
 
   onCloseModal() {
     this.listaInformacao(this.modalListagemClientePesquisa.afterBuscar);
-    console.log('Info recebida', this.modalListagemClientePesquisa.afterBuscar)
   }
-
 
   novaInstituicao() {
     this._homeComponent.instituicaoTreinamento.open();
-    this._cardManagerService.addCard("instituicao-treinamento");
+    this._cardManagerService.addCard('instituicao-treinamento');
   }
 
   listagemOrdemServico() {
@@ -181,18 +199,140 @@ export class NovoTreinamentoComponent {
 
   novaPessoa() {
     this._homeComponent.pessoa.open();
-    this._cardManagerService.addCard("pessoas");
+    this._cardManagerService.addCard('pessoas');
   }
 
   mudaAbaSelecionada(aba: string) {
     this.abaSelecionada = aba + this.codigoPesquisa.toString();
-    console.log('Aba selecionada', this.abaSelecionada);
-
   }
+
+  async dadosUsuario() {
+    try {
+      let res = await this._usuario.get();
+      this.usuario = Object.assign(new Usuario(), res);
+    } catch (e: any) {
+      console.error(e);
+      this._notificationService.error(AlertConst.TITLE_DEFAULT, e.message);
+    }
+  }
+
+  async listarParticipante() {
+    //Função não testada
+    try {
+      const filtros: Filtro[] = [
+        new Filtro(
+          'PESSOA_CODCLI',
+          this.formulario.controls['txtClienteCadcli'].value
+        ),
+      ];
+
+      const res = await this._treinamentoService.listar(filtros);
+
+      if (res && res.length > 0) {
+        this._cmbParticipante = res.map((participante: any) => ({
+          label: participante.nome,
+          value: participante.id,
+        }));
+
+        this._cmbParticipante = this._cmbParticipante.filter(
+          (item: any) =>
+            !this._gdParticipante.some((gd: any) => gd.id === item.value)
+        );
+
+        if (this.ultimoParticipante) {
+          const participanteSelecionado = this._cmbParticipante.find(
+            (p: any) => p.value === this.ultimoParticipante
+          );
+
+          if (participanteSelecionado) {
+            this.formulario.controls['cmbParticipante'].setValue(
+              participanteSelecionado.value
+            );
+          }
+        }
+      } else {
+        this._notificationService.warning(
+          'Aviso',
+          'Nenhum participante encontrado'
+        );
+      }
+    } catch (error: any) {
+      console.error('Erro ao listar participantes', error);
+      this._notificationService.error('Erro', 'Falha ao listar participantes.');
+    }
+  }
+
+
+  async listarModuloProduto() {
+    try {
+      const res = await this._moduloService.listar([]);
+      if (res && res.data && res.data.body.length > 0) {
+        this._cmbModulo = res.data.body.map((modulo: Modatp) => ({
+          label: modulo.moduloProduto,
+          value: modulo.codigo,
+          nomeSistema: modulo.descricao,
+        }));
+
+        if (this.formulario) {
+          this.formulario.controls['_cmbModulo']?.markAsTouched();
+        }
+      } else {
+        this._notificationService.warning(
+          'Atenção',
+          'Nenhum módulo de produto encontrado.'
+        );
+      }
+    } catch (error: any) {
+      console.error('Erro ao listar módulos:', error);
+      this._notificationService.error('Erro', 'Falha ao listar módulos de produto.');
+    }
+  }
+
+  salvarModulo(): void { //Debugar essa funcão amanha para acjar o erro
+    const moduloSelecionado = this.formularioAbas.controls['_cmbModulo'].value;
+
+    if (!moduloSelecionado) {
+      this._notificationService.warning(
+        'Atenção',
+        'Por favor, selecione um módulo antes de salvar.'
+      );
+      return;
+    }
+
+    if (this._gdModulo.some(modulo => modulo.codigo === moduloSelecionado.value)) {
+      this._notificationService.warning(
+        'Atenção',
+        'O módulo já foi adicionado.'
+      );
+      return;
+    }
+
+    this._gdModulo.push({ //Ajustar aqui, não funcionou
+      codigo: moduloSelecionado.value,
+      descricao: moduloSelecionado.label,
+      moduloProduto: moduloSelecionado.nomeSistema || 'N/A',
+    });
+
+    this.formularioAbas.controls['_cmbModulo'].reset();
+
+    this._notificationService.success(
+      'Sucesso',
+      'Módulo adicionado com sucesso.'
+    );
+  }
+
+  removerModulo(codigo: string): void {
+    this._gdModulo = this._gdModulo.filter(modulo => modulo.codigo !== codigo);
+    this._notificationService.success('Sucesso', 'Módulo removido com sucesso.');
+  }
+
+
+
 
   async listarInstrutor() {
     try {
       const res = await this._pessoasService.listar([]);
+      console.log('Listando pessoas', this._pessoasService.listar([]))
 
       if (res && res.length > 0) {
         this._cmbInstrutor = res.map((pessoa: Pessoa) => ({
@@ -204,29 +344,37 @@ export class NovoTreinamentoComponent {
           this.formulario.controls['cmbInstrutor']?.markAsTouched();
         }
       } else {
-        this._notificationService.warning(NotificationConst.TITLE_WARNING, 'Nenhum instrutor encontrado');
-
+        this._notificationService.warning(
+          NotificationConst.TITLE_WARNING,
+          'Nenhum instrutor encontrado'
+        );
       }
     } catch (error: any) {
       console.error('Erro ao listar instrutores', error);
       this._notificationService.error('Erro', 'Falha ao listar instrutores.');
-  }}
+    }
+  }
 
   async listarInstituicaoTreinamento() {
     try {
       const res = await this._instituicaoService.listar([]);
 
       if (res && res.length > 0) {
-        this.cmbInstituicoes = res.map((instituicao: InstituicaoTreinamento) => ({
-          label: instituicao.nome,
-          value: instituicao.id,
-        }));
+        this.cmbInstituicoes = res.map(
+          (instituicao: InstituicaoTreinamento) => ({
+            label: instituicao.nome,
+            value: instituicao.id,
+          })
+        );
 
         if (this.formulario) {
           this.formulario.controls['cmbInstituicao'].markAsTouched();
         }
       } else {
-        this._notificationService.warning(NotificationConst.TITLE_WARNING, 'Nenhuma instituição encontrada');
+        this._notificationService.warning(
+          NotificationConst.TITLE_WARNING,
+          'Nenhuma instituição encontrada'
+        );
       }
     } catch (error: any) {
       console.error('Erro ao listar instituições', error);
@@ -251,19 +399,25 @@ export class NovoTreinamentoComponent {
             (local) => local.value === this.idLocal
           );
           if (localSelecionado) {
-            this.formulario.controls['cmbLocal'].setValue(localSelecionado.value);
+            this.formulario.controls['cmbLocal'].setValue(
+              localSelecionado.value
+            );
           }
         }
       } else {
-        this._notificationService.warning(NotificationConst.TITLE_WARNING, 'Nenhum local de treinamento encontrado');
+        this._notificationService.warning(
+          NotificationConst.TITLE_WARNING,
+          'Nenhum local de treinamento encontrado'
+        );
       }
     } catch (error: any) {
       console.error('Erro ao listar locais de treinamento', error);
-      this._notificationService.error(NotificationConst.TITLE_DEFAULT, error.message);
+      this._notificationService.error(
+        NotificationConst.TITLE_DEFAULT,
+        error.message
+      );
     }
   }
-
-
 
   cmbInstituicao_KeyDown() {
     //implementar
@@ -273,7 +427,7 @@ export class NovoTreinamentoComponent {
     //implementar
   }
 
-  cmbInstrutor_KeyDown(){
+  cmbInstrutor_KeyDown() {
     //implementar
   }
 
@@ -281,11 +435,12 @@ export class NovoTreinamentoComponent {
     return StringUtil.filterNgSelect(term, item);
   }
 
-
   @HostListener('window:keydown', ['$event'])
   atalhos(event: KeyboardEvent) {
-
-    if (this.visible && this._cardManagerService.getLastCard() === this.cardName)
+    if (
+      this.visible &&
+      this._cardManagerService.getLastCard() === this.cardName
+    )
       if (event.key === 'Escape') {
         event.preventDefault();
         event.stopImmediatePropagation();
