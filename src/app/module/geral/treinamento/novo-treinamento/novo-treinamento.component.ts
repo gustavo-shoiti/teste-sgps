@@ -291,10 +291,10 @@ export class NovoTreinamentoComponent {
     }
   }
 
-  salvarModulo(): void { //Debugar essa funcão amanha para acjar o erro
-    const moduloSelecionado = this.formularioAbas.controls['_cmbModulo'].value;
+  salvarModulo() {
+    const codigoSelecionado = this.formularioAbas.controls['_cmbModulo'].value;
 
-    if (!moduloSelecionado) {
+    if (!codigoSelecionado) {
       this._notificationService.warning(
         'Atenção',
         'Por favor, selecione um módulo antes de salvar.'
@@ -302,7 +302,19 @@ export class NovoTreinamentoComponent {
       return;
     }
 
-    if (this._gdModulo.some(modulo => modulo.codigo === moduloSelecionado.value)) {
+    const moduloSelecionado = this._cmbModulo.find(
+      (modulo) => modulo.value === codigoSelecionado
+    );
+
+    if (!moduloSelecionado) {
+      this._notificationService.error(
+        'Erro',
+        'O módulo selecionado não foi encontrado na lista.'
+      );
+      return;
+    }
+
+    if (this._gdModulo.some((modulo) => modulo.codigo === moduloSelecionado.value)) {
       this._notificationService.warning(
         'Atenção',
         'O módulo já foi adicionado.'
@@ -310,10 +322,10 @@ export class NovoTreinamentoComponent {
       return;
     }
 
-    this._gdModulo.push({ //Ajustar aqui, não funcionou
+    this._gdModulo.push({
       codigo: moduloSelecionado.value,
-      descricao: moduloSelecionado.label,
-      moduloProduto: moduloSelecionado.nomeSistema || 'N/A',
+      descricao: moduloSelecionado.nomeSistema || 'N/A',
+      moduloProduto: moduloSelecionado.label,
     });
 
     this.formularioAbas.controls['_cmbModulo'].reset();
@@ -324,9 +336,17 @@ export class NovoTreinamentoComponent {
     );
   }
 
-  removerModulo(codigo: string): void {
-    this._gdModulo = this._gdModulo.filter(modulo => modulo.codigo !== codigo);
-    this._notificationService.success('Sucesso', 'Módulo removido com sucesso.');
+  removerModulo(codigo: string) {
+    const moduloRemovido = this._gdModulo.find((modulo) => modulo.codigo === codigo);
+    this._gdModulo = this._gdModulo.filter((modulo) => modulo.codigo !== codigo);
+
+    if (this.formularioAbas.controls['_cmbModulo'].value === codigo) {
+      this.formularioAbas.controls['_cmbModulo'].reset();
+    }
+
+    if (moduloRemovido) {
+      this._notificationService.success('Sucesso', 'Módulo removido com sucesso.');
+    }
   }
 
 
