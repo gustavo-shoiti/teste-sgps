@@ -157,15 +157,24 @@ export class NovoTreinamentoComponent {
   }
 
 
-  keyDownListagemClientePesqusa(value: string) {
+  pesquisaCliente(value: string) {
     switch (value) {
-      case 'fantasiaCliente':
-        this.modalListagemClientePesquisa.filtroSelecionado =
-          FiltroConst.CLIENTE_PESQUISA_NOME_FANTASIA;
-        this.modalListagemClientePesquisa.textoFiltro =
-          this.formulario.controls['txtCliente1'].value;
+      case 'CLIENTE_PESQUISA_CODIGO':
+      this.modalListagemClientePesquisa.filtroSelecionado = FiltroConst.CLIENTE_PESQUISA_CODIGO;
+      this.modalListagemClientePesquisa.textoFiltro = this.formulario.controls['txtCliente1'].value;
+      this.modalListagemClientePesquisa.open();
+      this.modalListagemClientePesquisa.loadClienteService();
+        break;
+      case 'CLIENTE_PESQUISA_NOME_FANTASIA':
+        this.modalListagemClientePesquisa.filtroSelecionado = FiltroConst.CLIENTE_PESQUISA_NOME_FANTASIA;
+        this.modalListagemClientePesquisa.textoFiltro = this.formulario.controls['txtCliente2'].value;
         this.modalListagemClientePesquisa.loadClienteService();
         this.modalListagemClientePesquisa.open();
+        break;
+      case'BOTAO_PESQUISA':
+      this.modalListagemClientePesquisa.open();
+      this.modalListagemClientePesquisa.loadClienteService();
+      this.isModalOpen = true;
         break;
     }
   }
@@ -175,12 +184,6 @@ export class NovoTreinamentoComponent {
       this.formulario.controls['txtCliente1'].setValue(cliente.cadcli.codcli10);
       this.formulario.controls['txtCliente2'].setValue(cliente.cadcli.nomefan10);
     }
-  }
-
-  pesquisaCliente() {
-    this.modalListagemClientePesquisa.open();
-    this.modalListagemClientePesquisa.loadClienteService();
-    this.isModalOpen = true;
   }
 
   onCloseModal() {
