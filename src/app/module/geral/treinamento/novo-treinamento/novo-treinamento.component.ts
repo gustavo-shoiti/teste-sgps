@@ -24,6 +24,9 @@ import { Usuario } from 'src/app/model/web/usuario';
 import { AlertConst } from 'src/app/const/alert-const';
 import { ModuloService } from 'src/app/service/sgps/modulo.service';
 import { Modatp } from 'src/app/model/sgps/modatp';
+import { UtilitarioService } from 'src/app/service/web/utilitario.service';
+import { AmfUtil } from 'src/app/util/amf-util';
+import { DateField } from 'src/app/util/date-field-util';
 
 @Component({
   selector: 'app-novo-treinamento',
@@ -47,6 +50,8 @@ export class NovoTreinamentoComponent {
   formulario!: FormGroup;
   formularioAbas!: FormGroup;
 
+  dataAtual = new Date;
+  horaAtual: string = ""
   abaSelecionada: string = '';
   codigoPesquisa: number = 0;
   visible = false;
@@ -104,6 +109,7 @@ export class NovoTreinamentoComponent {
     private _pessoasService: PessoaService,
     private _usuario: UsuarioStorageService,
     private _moduloService: ModuloService,
+    private _utilitarioService: UtilitarioService,
   ) {
     this.usuario = _usuario.get();
     console.log('Usuário logado', this._usuario.set);
@@ -119,6 +125,7 @@ export class NovoTreinamentoComponent {
     this.listarInstrutor();
     this.listarModuloProduto();
     this.carregarFormulario();
+    this.setaDadosPorPadrao();
     this.abaSelecionada = 'tabDatas' + this.codigoPesquisa;
     this._cardManagerService.addCard('novo-treinamento');
 
@@ -149,11 +156,12 @@ export class NovoTreinamentoComponent {
       intervaloInicio: new FormControl('', Validators.required),
       intervaloFim: new FormControl('', Validators.required),
       horaFim: new FormControl('', Validators.required),
+
       // ---
       _cmbParticipante: new FormControl('', Validators.required),
       _cmbModulo: new FormControl('', Validators.required),
 
-    });console.log('Alimentando formulário', this._cmbModulo)
+    });
   }
 
 
@@ -265,6 +273,77 @@ export class NovoTreinamentoComponent {
     }
   }
 
+  async setaDadosPorPadrao() {
+    const dataAtualFormatada = await DateField.dateToString(this.dataAtual, 'yyyy-MM-dd');
+    this.horaAtual =
+      (this.dataAtual.getHours() > 9 ? this.dataAtual.getHours() : '0' + this.dataAtual.getHours()) +
+      ':' +
+      (this.dataAtual.getMinutes() > 9 ? this.dataAtual.getMinutes() : '0' + this.dataAtual.getMinutes());
+
+    this.formularioAbas.controls['data'].setValue(dataAtualFormatada);
+    this.formularioAbas.controls['horaInicial'].setValue(this.horaAtual);
+  }
+
+  salvarData() {
+    const { data, horaInicial, intervaloInicio, intervaloFim, horaFim } = this.formularioAbas.value;
+
+    if (!data || !horaInicial || !horaFim) {
+      this._notificationService.warning(
+        'Atenção',
+        'Preencha os campos obrigatórios (Dia, Hora Inicial e Hora Fim).'
+      );
+      return;
+    }
+
+    const horaInicioDate = new Date(`1970-01-01T${horaInicial}:00`);
+    const horaFimDate = new Date(`1970-01-01T${horaFim}:00`);
+    const diferencaMinutos = (horaFimDate.getTime() - horaInicioDate.getTime()) / (1000 * 60);
+
+    if (diferencaMinutos <= 0) {
+      this._notificationService.warning(
+        'Atenção',
+        'A Hora Fim deve ser maior que a Hora Inicial.'
+      );
+      return;
+    }
+
+    const qtdeHoras = this.formatarHoraMinutos(diferencaMinutos);
+
+    if (this._gdData.some((d) => d.dia === data)) {
+      this._notificationService.warning('Atenção', 'Essa data já foi adicionada.');
+      return;
+    }
+
+    this._gdData.push({
+      dia: data,
+      horaInicial,
+      intervaloInicio: intervaloInicio || 'N/A',
+      intervaloFim: intervaloFim || 'N/A',
+      horaFim,
+      qtdeHoras,
+    });
+
+    this._notificationService.success('Sucesso', 'Data adicionada com sucesso.');
+
+    this.formularioAbas.reset();
+  }
+
+  private formatarHoraMinutos(minutosTotais: number): string {
+    const horas = Math.floor(minutosTotais / 60);
+    const minutos = minutosTotais % 60;
+    return `${horas.toString().padStart(2, '0')}:${minutos.toString().padStart(2, '0')}`;
+  }
+
+  removerData(dia: string): void {
+    const index = this._gdData.findIndex((d) => d.dia === dia);
+
+    if (index !== -1) {
+      this._gdData.splice(index, 1);
+      this._notificationService.success('Sucesso', 'Data removida com sucesso.');
+    } else {
+      this._notificationService.warning('Atenção', 'Data não encontrada para remoção.');
+    }
+  }
 
   async listarModuloProduto() {
     try {
@@ -348,9 +427,6 @@ export class NovoTreinamentoComponent {
       this._notificationService.success('Sucesso', 'Módulo removido com sucesso.');
     }
   }
-
-
-
 
   async listarInstrutor() {
     try {
