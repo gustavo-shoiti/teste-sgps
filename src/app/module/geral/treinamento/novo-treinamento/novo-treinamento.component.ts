@@ -159,30 +159,33 @@ export class NovoTreinamentoComponent {
 
       // ---
       _cmbParticipante: new FormControl('', Validators.required),
+      // ---
       _cmbModulo: new FormControl('', Validators.required),
-
     });
   }
-
 
   pesquisaCliente(value: string) {
     switch (value) {
       case 'CLIENTE_PESQUISA_CODIGO':
-      this.modalListagemClientePesquisa.filtroSelecionado = FiltroConst.CLIENTE_PESQUISA_CODIGO;
-      this.modalListagemClientePesquisa.textoFiltro = this.formulario.controls['txtCliente1'].value;
-      this.modalListagemClientePesquisa.open();
-      this.modalListagemClientePesquisa.loadClienteService();
+        this.modalListagemClientePesquisa.filtroSelecionado =
+          FiltroConst.CLIENTE_PESQUISA_CODIGO;
+        this.modalListagemClientePesquisa.textoFiltro =
+          this.formulario.controls['txtCliente1'].value;
+        this.modalListagemClientePesquisa.open();
+        this.modalListagemClientePesquisa.loadClienteService();
         break;
       case 'CLIENTE_PESQUISA_NOME_FANTASIA':
-        this.modalListagemClientePesquisa.filtroSelecionado = FiltroConst.CLIENTE_PESQUISA_NOME_FANTASIA;
-        this.modalListagemClientePesquisa.textoFiltro = this.formulario.controls['txtCliente2'].value;
+        this.modalListagemClientePesquisa.filtroSelecionado =
+          FiltroConst.CLIENTE_PESQUISA_NOME_FANTASIA;
+        this.modalListagemClientePesquisa.textoFiltro =
+          this.formulario.controls['txtCliente2'].value;
         this.modalListagemClientePesquisa.loadClienteService();
         this.modalListagemClientePesquisa.open();
         break;
-      case'BOTAO_PESQUISA':
-      this.modalListagemClientePesquisa.open();
-      this.modalListagemClientePesquisa.loadClienteService();
-      this.isModalOpen = true;
+      case 'BOTAO_PESQUISA':
+        this.modalListagemClientePesquisa.open();
+        this.modalListagemClientePesquisa.loadClienteService();
+        this.isModalOpen = true;
         break;
     }
   }
@@ -190,7 +193,11 @@ export class NovoTreinamentoComponent {
   listaInformacao(cliente: Cliente) {
     if (cliente) {
       this.formulario.controls['txtCliente1'].setValue(cliente.cadcli.codcli10);
-      this.formulario.controls['txtCliente2'].setValue(cliente.cadcli.nomefan10);
+      this.formulario.controls['txtCliente2'].setValue(
+        cliente.cadcli.nomefan10
+      );
+
+      this.listarParticipante();
     }
   }
 
@@ -228,64 +235,154 @@ export class NovoTreinamentoComponent {
   }
 
   async listarParticipante() {
-    //Função não testada
     try {
-      const filtros: Filtro[] = [
-        new Filtro(
-          'PESSOA_CODCLI',
-          this.formulario.controls['txtClienteCadcli'].value
-        ),
-      ];
+      const clienteNomeFantasia = this.formulario.controls['txtCliente2'].value;
 
-      const res = await this._treinamentoService.listar(filtros);
+      if (!clienteNomeFantasia) {
+        this._notificationService.warning(
+          'Atenção',
+          'Defina o cliente antes de listar os participantes.'
+        );
+        return;
+      }
+
+      const res = await this._pessoasService.listar([]);
 
       if (res && res.length > 0) {
-        this._cmbParticipante = res.map((participante: any) => ({
-          label: participante.nome,
-          value: participante.id,
-        }));
-
-        this._cmbParticipante = this._cmbParticipante.filter(
-          (item: any) =>
-            !this._gdParticipante.some((gd: any) => gd.id === item.value)
+        const participantesFiltrados = res.filter(
+          (participante: any) =>
+            participante.nomefanCadcli === clienteNomeFantasia
         );
 
-        if (this.ultimoParticipante) {
-          const participanteSelecionado = this._cmbParticipante.find(
-            (p: any) => p.value === this.ultimoParticipante
-          );
+        this._cmbParticipante = participantesFiltrados.map(
+          (participante: any) => ({
+            label: `${participante.nome} - ${participante.nomefanCadcli}`,
+            value: participante.id,
+          })
+        );
 
-          if (participanteSelecionado) {
-            this.formulario.controls['cmbParticipante'].setValue(
-              participanteSelecionado.value
-            );
-          }
+        if (this._cmbParticipante.length === 0) {
+          this._notificationService.warning(
+            'Atenção',
+            'Nenhum participante encontrado para o cliente selecionado.'
+          );
         }
       } else {
+        this._cmbParticipante = [];
         this._notificationService.warning(
-          'Aviso',
-          'Nenhum participante encontrado'
+          'Atenção',
+          'Nenhum participante encontrado.'
         );
       }
     } catch (error: any) {
-      console.error('Erro ao listar participantes', error);
       this._notificationService.error('Erro', 'Falha ao listar participantes.');
+      console.error('Erro ao listar participantes:', error);
+    }
+  }
+
+  salvarParticipante() {
+    if (!this._cmbParticipante || this._cmbParticipante.length === 0) {
+      this._notificationService.warning(
+        'Atenção',
+        'Nenhum participante disponível para salvar.'
+      );
+      return;
+    }
+
+    const codigoSelecionado =
+      this.formularioAbas.controls['_cmbParticipante'].value;
+
+    if (!codigoSelecionado) {
+      this._notificationService.warning(
+        'Atenção',
+        'Por favor, selecione um participante antes de salvar.'
+      );
+      return;
+    }
+
+    const participanteSelecionado = this._cmbParticipante.find(
+      (participante) => participante.value === codigoSelecionado
+    );
+
+    if (!participanteSelecionado) {
+      this._notificationService.error(
+        'Erro',
+        'Participante selecionado não encontrado na lista.'
+      );
+      return;
+    }
+
+    if (
+      this._gdParticipante.some(
+        (participante) => participante.codigo === participanteSelecionado.value
+      )
+    ) {
+      this._notificationService.warning(
+        'Atenção',
+        'O participante já foi adicionado.'
+      );
+      return;
+    }
+
+    this._gdParticipante.push({
+      codigo: participanteSelecionado.value,
+      nome: participanteSelecionado.label.split(' - ')[0],
+      departamento:
+        participanteSelecionado.label.split(' - ')[1] || 'Sem Departamento',
+      presencaControl: new FormControl(false),
+      opcoes: '',
+    });
+
+    this.formularioAbas.controls['_cmbParticipante'].reset();
+
+    this._notificationService.success(
+      'Sucesso',
+      'Participante adicionado com sucesso.'
+    );
+  }
+
+  removerParticipante(codigo: string) {
+    const participanteRemovido = this._gdParticipante.find(
+      (participante) => participante.codigo === codigo
+    );
+
+    this._gdParticipante = this._gdParticipante.filter(
+      (participante) => participante.codigo !== codigo
+    );
+
+    if (this.formularioAbas.controls['_cmbParticipante'].value === codigo) {
+      this.formularioAbas.controls['_cmbParticipante'].reset();
+    }
+
+    if (participanteRemovido) {
+      this._notificationService.success(
+        'Sucesso',
+        'Participante removido com sucesso.'
+      );
     }
   }
 
   async setaDadosPorPadrao() {
-    const dataAtualFormatada = await DateField.dateToString(this.dataAtual, 'yyyy-MM-dd');
+    const dataAtualFormatada = await DateField.dateToString(
+      this.dataAtual,
+      'yyyy-MM-dd'
+    );
     this.horaAtual =
-      (this.dataAtual.getHours() > 9 ? this.dataAtual.getHours() : '0' + this.dataAtual.getHours()) +
+      (this.dataAtual.getHours() > 9
+        ? this.dataAtual.getHours()
+        : '0' + this.dataAtual.getHours()) +
       ':' +
-      (this.dataAtual.getMinutes() > 9 ? this.dataAtual.getMinutes() : '0' + this.dataAtual.getMinutes());
+      (this.dataAtual.getMinutes() > 9
+        ? this.dataAtual.getMinutes()
+        : '0' + this.dataAtual.getMinutes());
 
     this.formularioAbas.controls['data'].setValue(dataAtualFormatada);
     this.formularioAbas.controls['horaInicial'].setValue(this.horaAtual);
   }
 
   salvarData() {
-    const { data, horaInicial, intervaloInicio, intervaloFim, horaFim } = this.formularioAbas.value;
+    const { data, horaInicial, intervaloInicio, intervaloFim, horaFim } =
+      this.formularioAbas.value;
 
     if (!data || !horaInicial || !horaFim) {
       this._notificationService.warning(
@@ -297,7 +394,8 @@ export class NovoTreinamentoComponent {
 
     const horaInicioDate = new Date(`1970-01-01T${horaInicial}:00`);
     const horaFimDate = new Date(`1970-01-01T${horaFim}:00`);
-    const diferencaMinutos = (horaFimDate.getTime() - horaInicioDate.getTime()) / (1000 * 60);
+    const diferencaMinutos =
+      (horaFimDate.getTime() - horaInicioDate.getTime()) / (1000 * 60);
 
     if (diferencaMinutos <= 0) {
       this._notificationService.warning(
@@ -310,7 +408,10 @@ export class NovoTreinamentoComponent {
     const qtdeHoras = this.formatarHoraMinutos(diferencaMinutos);
 
     if (this._gdData.some((d) => d.dia === data)) {
-      this._notificationService.warning('Atenção', 'Essa data já foi adicionada.');
+      this._notificationService.warning(
+        'Atenção',
+        'Essa data já foi adicionada.'
+      );
       return;
     }
 
@@ -323,7 +424,10 @@ export class NovoTreinamentoComponent {
       qtdeHoras,
     });
 
-    this._notificationService.success('Sucesso', 'Data adicionada com sucesso.');
+    this._notificationService.success(
+      'Sucesso',
+      'Data adicionada com sucesso.'
+    );
 
     this.formularioAbas.reset();
   }
@@ -331,7 +435,9 @@ export class NovoTreinamentoComponent {
   private formatarHoraMinutos(minutosTotais: number): string {
     const horas = Math.floor(minutosTotais / 60);
     const minutos = minutosTotais % 60;
-    return `${horas.toString().padStart(2, '0')}:${minutos.toString().padStart(2, '0')}`;
+    return `${horas.toString().padStart(2, '0')}:${minutos
+      .toString()
+      .padStart(2, '0')}`;
   }
 
   removerData(dia: string): void {
@@ -339,9 +445,15 @@ export class NovoTreinamentoComponent {
 
     if (index !== -1) {
       this._gdData.splice(index, 1);
-      this._notificationService.success('Sucesso', 'Data removida com sucesso.');
+      this._notificationService.success(
+        'Sucesso',
+        'Data removida com sucesso.'
+      );
     } else {
-      this._notificationService.warning('Atenção', 'Data não encontrada para remoção.');
+      this._notificationService.warning(
+        'Atenção',
+        'Data não encontrada para remoção.'
+      );
     }
   }
 
@@ -366,7 +478,10 @@ export class NovoTreinamentoComponent {
       }
     } catch (error: any) {
       console.error('Erro ao listar módulos:', error);
-      this._notificationService.error('Erro', 'Falha ao listar módulos de produto.');
+      this._notificationService.error(
+        'Erro',
+        'Falha ao listar módulos de produto.'
+      );
     }
   }
 
@@ -385,15 +500,9 @@ export class NovoTreinamentoComponent {
       (modulo) => modulo.value === codigoSelecionado
     );
 
-    if (!moduloSelecionado) {
-      this._notificationService.error(
-        'Erro',
-        'O módulo selecionado não foi encontrado na lista.'
-      );
-      return;
-    }
-
-    if (this._gdModulo.some((modulo) => modulo.codigo === moduloSelecionado.value)) {
+    if (
+      this._gdModulo.some((modulo) => modulo.codigo === moduloSelecionado.value)
+    ) {
       this._notificationService.warning(
         'Atenção',
         'O módulo já foi adicionado.'
@@ -416,22 +525,28 @@ export class NovoTreinamentoComponent {
   }
 
   removerModulo(codigo: string) {
-    const moduloRemovido = this._gdModulo.find((modulo) => modulo.codigo === codigo);
-    this._gdModulo = this._gdModulo.filter((modulo) => modulo.codigo !== codigo);
+    const moduloRemovido = this._gdModulo.find(
+      (modulo) => modulo.codigo === codigo
+    );
+    this._gdModulo = this._gdModulo.filter(
+      (modulo) => modulo.codigo !== codigo
+    );
 
     if (this.formularioAbas.controls['_cmbModulo'].value === codigo) {
       this.formularioAbas.controls['_cmbModulo'].reset();
     }
 
     if (moduloRemovido) {
-      this._notificationService.success('Sucesso', 'Módulo removido com sucesso.');
+      this._notificationService.success(
+        'Sucesso',
+        'Módulo removido com sucesso.'
+      );
     }
   }
 
   async listarInstrutor() {
     try {
       const res = await this._pessoasService.listar([]);
-      console.log('Listando pessoas', this._pessoasService.listar([]))
 
       if (res && res.length > 0) {
         this._cmbInstrutor = res.map((pessoa: Pessoa) => ({

@@ -57,12 +57,14 @@
           <div class="col-sm-10 col-md-2 col-lg-2">
             <label for="txtCliente1">Cliente:</label>
             <input #HTMLCliente1 formControlName="txtCliente1" type="search"
-              class="form-control form-control-sm condensed" (keyup.enter)="pesquisaCliente('CLIENTE_PESQUISA_CODIGO')"/>
+              class="form-control form-control-sm condensed"
+              (keyup.enter)="pesquisaCliente('CLIENTE_PESQUISA_CODIGO')" />
           </div>
           <div class="col-sm-10 col-md-3 col-lg-3">
             <label for="txtCliente2"></label>
             <input #txtCliente2 formControlName="txtCliente2" type="search"
-              class="form-control form-control-sm condensed" (keyup.enter)="pesquisaCliente('CLIENTE_PESQUISA_NOME_FANTASIA')" />
+              class="form-control form-control-sm condensed"
+              (keyup.enter)="pesquisaCliente('CLIENTE_PESQUISA_NOME_FANTASIA')" />
           </div>
           <div class="col-md-2">
             <label class="d-none"></label>
@@ -174,7 +176,8 @@
                     <td class="ellipsisText">{{ data.horaFim }}</td>
                     <td class="ellipsisText">{{ data.qtdeHoras }}</td>
                     <td class="ellipsisText">
-                      <button type="button" class="btnImages border-0" title="Deletar" style="color: red" (click)="removerData(data.dia)">
+                      <button type="button" class="btnImages border-0" title="Deletar" style="color: red"
+                        (click)="removerData(data.dia)">
                         <i class="icofont icofont-trash border-0"></i>
                       </button>
                     </td>
@@ -191,10 +194,13 @@
           ">
           <div class="row mt-3">
             <div class="col-md-10">
-              <ng-select class="form-control form-control-sm condensed-select"></ng-select>
+              <ng-select [items]="_cmbParticipante" [bindLabel]="'label'" [bindValue]="'value'"
+                formControlName="_cmbParticipante" class="form-control form-control-sm condensed-select" >
+              </ng-select>
+              <!-- [disabled]="formulario.controls['txtCliente2']?.value" placeholder="Selecione um participante"> -->
             </div>
             <div class="col-md-1">
-              <button type="button" class="btn btn-success condensed">
+              <button type="button" class="btn btn-success condensed" (click)="salvarParticipante();">
                 <i class="icofont icofont-circled-down"></i>
               </button>
             </div>
@@ -218,12 +224,24 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <td class="ellipsisText"></td>
-                    <td class="ellipsisText"></td>
-                    <td class="ellipsisText"></td>
-                    <td class="ellipsisText"></td>
-                    <td class="ellipsisText"></td>
+                  <tr *ngFor="let participante of _gdParticipante; let i = index">
+                    <td>{{ participante.codigo }}</td>
+                    <td>{{ participante.nome }}</td>
+                    <td>{{ participante.departamento }}</td>
+                    <td>
+                      <input
+                        type="checkbox"
+                        [formControl]="participante.presencaControl"
+                        class="form-check-input"
+                      />
+                    </td>
+                    <td>
+                      <button
+                        type="button" class="btnImages border-0" title="Deletar" style="color: red"
+                        (click)="removerParticipante(participante.codigo)">
+                        <i class="icofont icofont-trash border-0"></i>
+                      </button>
+                    </td>
                   </tr>
                 </tbody>
               </table>
@@ -264,10 +282,8 @@
                     <td>{{ modulo.descricao }}</td>
                     <td>{{ modulo.moduloProduto }}</td>
                     <td>
-                      <button
-                      type="button" class="btnImages border-0" title="Deletar" style="color: red"
-                        (click)="removerModulo(modulo.codigo)"
-                        >
+                      <button type="button" class="btnImages border-0" title="Deletar" style="color: red"
+                        (click)="removerModulo(modulo.codigo)">
                         <i class="icofont icofont-trash border-0"></i>
                       </button>
                     </td>
