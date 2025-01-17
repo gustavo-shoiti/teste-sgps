@@ -25,8 +25,9 @@ import { AlertConst } from 'src/app/const/alert-const';
 import { ModuloService } from 'src/app/service/sgps/modulo.service';
 import { Modatp } from 'src/app/model/sgps/modatp';
 import { UtilitarioService } from 'src/app/service/web/utilitario.service';
-import { AmfUtil } from 'src/app/util/amf-util';
 import { DateField } from 'src/app/util/date-field-util';
+import { OrdemServicoService } from 'src/app/service/web/ordem-servico.service';
+import { ListagemOrdemServicoComponent } from 'src/app/module/ordem-servico/listagem-ordem-servico/listagem-ordem-servico.component';
 
 @Component({
   selector: 'app-novo-treinamento',
@@ -35,8 +36,8 @@ import { DateField } from 'src/app/util/date-field-util';
 })
 export class NovoTreinamentoComponent {
   @ViewChild('cmbTecnico') cmbTecnico!: NgSelectComponent;
-  @ViewChild('modalListagemClientePesquisa')
-  modalListagemClientePesquisa!: ModalListagemClientePesquisaComponent;
+  @ViewChild('modalListagemClientePesquisa') modalListagemClientePesquisa!: ModalListagemClientePesquisaComponent;
+  @ViewChild('listagemOrdemServico') listagemOrdemServico!: ListagemOrdemServicoComponent;
   @ViewChild('HTMLInstituicao ', { static: false }) HTMLInstituicao!: NgSelectComponent;
   @ViewChild('txtOSHTML ', { static: false }) txtOSHTML!: ElementRef;
 
@@ -110,6 +111,7 @@ export class NovoTreinamentoComponent {
     private _usuario: UsuarioStorageService,
     private _moduloService: ModuloService,
     private _utilitarioService: UtilitarioService,
+    private _ordemservicoService: OrdemServicoService,
   ) {
     this.usuario = _usuario.get();
     console.log('Usuário logado', this._usuario.set);
@@ -190,19 +192,17 @@ export class NovoTreinamentoComponent {
     }
   }
 
-  listaInformacao(cliente: Cliente) {
+  listaInformacaoCliente(cliente: Cliente) {
     if (cliente) {
       this.formulario.controls['txtCliente1'].setValue(cliente.cadcli.codcli10);
-      this.formulario.controls['txtCliente2'].setValue(
-        cliente.cadcli.nomefan10
-      );
+      this.formulario.controls['txtCliente2'].setValue(cliente.cadcli.nomefan10);
 
       this.listarParticipante();
     }
   }
 
   onCloseModal() {
-    this.listaInformacao(this.modalListagemClientePesquisa.afterBuscar);
+    this.listaInformacaoCliente(this.modalListagemClientePesquisa.afterBuscar);
   }
 
   novaInstituicao() {
@@ -210,10 +210,45 @@ export class NovoTreinamentoComponent {
     this._cardManagerService.addCard('instituicao-treinamento');
   }
 
-  listagemOrdemServico() {
-    this._homeComponent.listagemOrdemServico.open();
-    //Tem que abrir já listando as ultimas O.S abertas
+  abrirTelaListagemOrdemServico() {
+      this._homeComponent.listagemOrdemServico.open();
+      this._homeComponent.listagemOrdemServico.salvarFiltroSelecionado = false;
+      this._homeComponent.listagemOrdemServico.limparTudo();
+      this._homeComponent.listagemOrdemServico.listar();
+
+      const hoje = new Date();
+      this._homeComponent.listagemOrdemServico.dtDataDe = DateField.dateToString(hoje, "yyyy-mm-dd");
+      this._homeComponent.listagemOrdemServico.dtDataAte = DateField.dateToString(hoje, "yyyy-mm-dd");
+
+    }
+
+  async listaOrdemServico() {
+    const codOS = this.formulario.controls['txtOSHTML'].value;
+
+    try {
+      const resultado = await this._ordemservicoService.localizar(Number(codOS));
+
+      if (resultado?.data?.body?.cliente?.cadcli) {
+        const cadcli = resultado.data.body.cliente.cadcli;
+
+        this.formulario.controls['txtCliente1'].setValue(cadcli.codcli10 || 'N/A');
+        this.formulario.controls['txtCliente2'].setValue(cadcli.nomefan10 || 'N/A');
+
+      } else {
+        this._notificationService.warning(
+          'Atenção',
+          'Nenhuma Ordem de Serviço encontrada para o código informado.'
+        );
+      }
+    } catch (error: any) {
+      console.error('Erro ao localizar OS:', error);
+      this._notificationService.error(
+        'Erro',
+        'Não foi possível localizar a Ordem de Serviço. Tente novamente.'
+      );
+    }
   }
+
 
   novaPessoa() {
     this._homeComponent.pessoa.open();
@@ -281,14 +316,6 @@ export class NovoTreinamentoComponent {
   }
 
   salvarParticipante() {
-    if (!this._cmbParticipante || this._cmbParticipante.length === 0) {
-      this._notificationService.warning(
-        'Atenção',
-        'Nenhum participante disponível para salvar.'
-      );
-      return;
-    }
-
     const codigoSelecionado =
       this.formularioAbas.controls['_cmbParticipante'].value;
 

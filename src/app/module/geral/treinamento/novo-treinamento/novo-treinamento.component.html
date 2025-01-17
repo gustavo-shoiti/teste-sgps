@@ -33,14 +33,15 @@
           <div class="col-sm-10 col-md-2 col-lg-2">
             <label>Ordem de Serviço:</label>
             <input #txtOSHTML formControlName="txtOSHTML" type="search" class="form-control form-control-sm condensed"
-              (keyup.enter)="listagemOrdemServico()" />
+              (keyup.enter)="listaOrdemServico()" />
           </div>
           <div class="col-sm-2 col-md-1 col-lg-1">
             <label class="d-none">Buscar OS</label>
-            <button type="button" class="btn btn-primary condensed" (click)="listagemOrdemServico()">
+            <button type="button" class="btn btn-primary condensed" (click)="abrirTelaListagemOrdemServico()">
               <i class="icofont icofont-plus-circle"></i>
             </button>
           </div>
+          <!-- Local -->
           <div class="col-sm-10 col-md-3 col-lg-3">
             <label for="cmbLocal">Local:</label>
             <ng-select #cmbLocal formControlName="cmbLocal" class="form-control-sm condensed-select"
@@ -48,11 +49,13 @@
               (ngModelChange)="cmbLocal_KeyDown()">
             </ng-select>
           </div>
+          <!-- Planejado -->
           <div class="col-auto mt-2">
             <input formControlName="txtPlanejado" type="checkbox" class="col-auto" />
             <label class="col-auto" style="margin-left: 10px">Planejado:</label>
           </div>
         </div>
+        <!-- Cliente -->
         <div class="row mt-2">
           <div class="col-sm-10 col-md-2 col-lg-2">
             <label for="txtCliente1">Cliente:</label>
@@ -72,6 +75,7 @@
               <i class="icofont icofont-search col-auto"></i> Pesquisar
             </button>
           </div>
+          <!-- Instrutor -->
           <div class="col-sm-10 col-md-3 col-lg-3">
             <label for="cmbInstrutor">Instrutor:</label>
             <ng-select #cmbInstrutor formControlName="cmbInstrutor" class="form-control-sm condensed-select"
@@ -86,6 +90,7 @@
             </button>
           </div>
         </div>
+        <!-- Descrição -->
         <div class="row mt-2 mb-4">
           <div class="col-lg-12">
             <label for="txtDescricaoServicos">Descrição dos Serviços:</label>
