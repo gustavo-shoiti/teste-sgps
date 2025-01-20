@@ -28,6 +28,7 @@ import { UtilitarioService } from 'src/app/service/web/utilitario.service';
 import { DateField } from 'src/app/util/date-field-util';
 import { OrdemServicoService } from 'src/app/service/web/ordem-servico.service';
 import { ListagemOrdemServicoComponent } from 'src/app/module/ordem-servico/listagem-ordem-servico/listagem-ordem-servico.component';
+import { AlertService } from 'src/app/service/shared/alert.service';
 
 @Component({
   selector: 'app-novo-treinamento',
@@ -59,7 +60,7 @@ export class NovoTreinamentoComponent {
   treinamentoTabs = 'modulo';
   cardName: string = 'novo-treinamento';
 
-  txtPlanejado: string = '';
+  ckPlanejado: string = 'R';
   txtClientePendencia: string = '';
   eCopia: Boolean = false;
   nomeFantasia: string = '';
@@ -112,12 +113,13 @@ export class NovoTreinamentoComponent {
     private _moduloService: ModuloService,
     private _utilitarioService: UtilitarioService,
     private _ordemservicoService: OrdemServicoService,
+    private _alertService: AlertService
   ) {
     this.usuario = _usuario.get();
     console.log('Usuário logado', this._usuario.set);
   }
 
-  ngOnInit() {}
+  ngOnInit() { }
 
   open() {
     this.titulo = 'Novo Treinamento';
@@ -130,6 +132,7 @@ export class NovoTreinamentoComponent {
     this.setaDadosPorPadrao();
     this.abaSelecionada = 'tabDatas' + this.codigoPesquisa;
     this._cardManagerService.addCard('novo-treinamento');
+    this.carregarTreinamentos();
 
     setTimeout(() => {
       this.HTMLInstituicao.focus();
@@ -149,7 +152,11 @@ export class NovoTreinamentoComponent {
       txtCliente2: new FormControl('', Validators.required),
       cmbInstrutor: new FormControl('', Validators.required),
       txtDescricaoServicos: new FormControl('', Validators.required),
-      txtPlanejado: new FormControl('', Validators.required),
+      ckPlanejado: new FormControl(false),
+    });
+
+    this.formulario.get('ckPlanejado')?.valueChanges.subscribe((checked: boolean) => {
+      this.ckPlanejado = checked ? 'P' : 'R';
     });
 
     this.formularioAbas = new FormGroup({
@@ -165,6 +172,15 @@ export class NovoTreinamentoComponent {
       _cmbModulo: new FormControl('', Validators.required),
     });
   }
+
+  carregarTreinamentos() {
+    this._treinamentoService.listar([])
+        console.log('Lista de treinamentos:', this._treinamentoService.listar([])
+      );
+
+        console.error('Erro ao listar treinamentos:');
+  }
+
 
   pesquisaCliente(value: string) {
     switch (value) {
@@ -211,16 +227,16 @@ export class NovoTreinamentoComponent {
   }
 
   abrirTelaListagemOrdemServico() {
-      this._homeComponent.listagemOrdemServico.open();
-      this._homeComponent.listagemOrdemServico.salvarFiltroSelecionado = false;
-      this._homeComponent.listagemOrdemServico.limparTudo();
-      this._homeComponent.listagemOrdemServico.listar();
+    this._homeComponent.listagemOrdemServico.open();
+    this._homeComponent.listagemOrdemServico.salvarFiltroSelecionado = false;
+    this._homeComponent.listagemOrdemServico.limparTudo();
+    this._homeComponent.listagemOrdemServico.listar();
 
-      const hoje = new Date();
-      this._homeComponent.listagemOrdemServico.dtDataDe = DateField.dateToString(hoje, "yyyy-mm-dd");
-      this._homeComponent.listagemOrdemServico.dtDataAte = DateField.dateToString(hoje, "yyyy-mm-dd");
+    const hoje = new Date();
+    this._homeComponent.listagemOrdemServico.dtDataDe = DateField.dateToString(hoje, "yyyy-mm-dd");
+    this._homeComponent.listagemOrdemServico.dtDataAte = DateField.dateToString(hoje, "yyyy-mm-dd");
 
-    }
+  }
 
   async listaOrdemServico() {
     const codOS = this.formulario.controls['txtOSHTML'].value;
@@ -234,6 +250,7 @@ export class NovoTreinamentoComponent {
         this.formulario.controls['txtCliente1'].setValue(cadcli.codcli10 || 'N/A');
         this.formulario.controls['txtCliente2'].setValue(cadcli.nomefan10 || 'N/A');
 
+        await this.listarParticipante();
       } else {
         this._notificationService.warning(
           'Atenção',
@@ -269,17 +286,56 @@ export class NovoTreinamentoComponent {
     }
   }
 
+  validarTreinamento() {
+    let formulario = this.formulario.value;
+    let formularioAbas = this.formularioAbas.value;
+
+    // Validação do formulário principal
+    if (!formulario.cmbInstituicao) {
+      this._alertService.message(AlertConst.TITLE_ATENCAO, `O campo "Instituição" é obrigatório.`);
+      return;
+    }
+    if (!formulario.txtOSHTML) {
+      this._alertService.message(AlertConst.TITLE_ATENCAO, `O campo "Ordem de Serviço" é obrigatório.`);
+      return;
+    }
+    if (!formulario.cmbLocal) {
+      this._alertService.message(AlertConst.TITLE_ATENCAO, `O campo "Local" é obrigatório.`);
+      return;
+    }
+    if (!formulario.txtCliente1 || !formulario.txtCliente2) {
+      this._alertService.message(AlertConst.TITLE_ATENCAO, `O campo "Cliente" é obrigatório.`);
+      return;
+    }
+    if (!formulario.cmbInstrutor) {
+      this._alertService.message(AlertConst.TITLE_ATENCAO, `O campo "Instrutor" é obrigatório.`);
+      return;
+    }
+    if (!formulario.txtDescricaoServicos || formulario.txtDescricaoServicos.length < 6) {
+      this._alertService.message(AlertConst.TITLE_ATENCAO, `O campo "Descrição de Serviços" deve ter no mínimo 6 caracteres.`);
+      return;
+    }
+
+    this.validarCampos();
+  }
+
+  validarCampos(): boolean {
+    if (this.formulario.invalid) {
+      this._alertService.message(AlertConst.TITLE_ATENCAO, 'Por favor, preencha todos os campos obrigatórios.');
+      return false;
+    }
+    if (this.formularioAbas.invalid) {
+      this._alertService.message(AlertConst.TITLE_ATENCAO, 'Existem abas com campos obrigatórios não preenchidos.');
+      return false;
+    }
+    return true;
+  }
+
+  salvar(){}
+
   async listarParticipante() {
     try {
       const clienteNomeFantasia = this.formulario.controls['txtCliente2'].value;
-
-      if (!clienteNomeFantasia) {
-        this._notificationService.warning(
-          'Atenção',
-          'Defina o cliente antes de listar os participantes.'
-        );
-        return;
-      }
 
       const res = await this._pessoasService.listar([]);
 
@@ -288,6 +344,7 @@ export class NovoTreinamentoComponent {
           (participante: any) =>
             participante.nomefanCadcli === clienteNomeFantasia
         );
+        console.log('todos participantes', this._cmbParticipante)
 
         this._cmbParticipante = participantesFiltrados.map(
           (participante: any) => ({
@@ -356,7 +413,7 @@ export class NovoTreinamentoComponent {
       nome: participanteSelecionado.label.split(' - ')[0],
       departamento:
         participanteSelecionado.label.split(' - ')[1] || 'Sem Departamento',
-      presencaControl: new FormControl(false),
+      presencaControl: new FormControl(true),
       opcoes: '',
     });
 
@@ -660,17 +717,9 @@ export class NovoTreinamentoComponent {
     }
   }
 
-  cmbInstituicao_KeyDown() {
-    //implementar
-  }
+  listarAvaliacaoInstrutor() { }
 
-  cmbLocal_KeyDown() {
-    //implementar
-  }
-
-  cmbInstrutor_KeyDown() {
-    //implementar
-  }
+  listarAvaliacaoParticipante() { }
 
   customSearch(term: string, item: Option) {
     return StringUtil.filterNgSelect(term, item);
