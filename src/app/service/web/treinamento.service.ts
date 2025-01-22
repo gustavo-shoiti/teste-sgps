@@ -25,10 +25,6 @@ export class TreinamentoService extends AmfAbstractService<ResponseAmf>{
    }
 
    salvar(treinamento: Treinamento) {
-    if (treinamento.id == 0 ) {
-      return super.invoke('inserir', [treinamento]);
-    } else {
-      return super.invoke('alterar', [treinamento]);
-    }
+    return super.invoke('salvar', [treinamento]);
   }
 }

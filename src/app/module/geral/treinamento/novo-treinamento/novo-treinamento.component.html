@@ -154,7 +154,7 @@
             </div>
             <div class="col-auto">
               <label>Hora Fim:</label>
-              <input appHoraMask formControlName="horaFim" type="time" class="form-control form-control-sm" />
+              <input appHoraMask formControlName="horaFinal" type="time" class="form-control form-control-sm" />
             </div>
             <div class="col-sm-10 col-md-2">
               <label class="row" style="color: transparent">Salvar</label>
@@ -178,10 +178,10 @@
                 </thead>
                 <tbody>
                   <tr *ngFor="let data of _gdData">
-                    <td class="ellipsisText">{{ data.dia }}</td>
+                    <td class="ellipsisText">{{ data.data }}</td>
                     <td class="ellipsisText">{{ data.horaInicial }}</td>
-                    <td class="ellipsisText">{{ data.horaFim }}</td>
-                    <td class="ellipsisText">{{ data.qtdeHoras }}</td>
+                    <td class="ellipsisText">{{ data.horaFinal }}</td>
+                    <td class="ellipsisText">{{ data.duracao }}</td>
                     <td class="ellipsisText">
                       <button type="button" class="btnImages border-0" title="Deletar" style="color: red"
                         (click)="removerData(data.dia)">
@@ -230,15 +230,15 @@
                 </thead>
                 <tbody>
                   <tr *ngFor="let participante of _gdParticipante; let i = index">
-                    <td>{{ participante.codigo }}</td>
+                    <td>{{ participante.fkIdParticipante }}</td>
                     <td>{{ participante.nome }}</td>
                     <td>{{ participante.departamento }}</td>
                     <td>
-                      <input type="checkbox" [formControl]="participante.presencaControl" class="form-check-input" />
+                      <input type="checkbox" [formControl]="participante.presenca" class="form-check-input" />
                     </td>
                     <td>
                       <button type="button" class="btnImages border-0" title="Deletar" style="color: red"
-                        (click)="removerParticipante(participante.codigo)">
+                        (click)="removerParticipante(participante.fkIdParticipante)">
                         <i class="icofont icofont-trash border-0"></i>
                       </button>
                     </td>
@@ -276,12 +276,12 @@
                 </thead>
                 <tbody>
                   <tr *ngFor="let modulo of _gdModulo">
-                    <td>{{ modulo.codigo }}</td>
+                    <td>{{ modulo.fkCodModulo }}</td>
                     <td>{{ modulo.descricao }}</td>
                     <td>{{ modulo.moduloProduto }}</td>
                     <td>
                       <button type="button" class="btnImages border-0" title="Deletar" style="color: red"
-                        (click)="removerModulo(modulo.codigo)">
+                        (click)="removerModulo(modulo.fkCodModulo)">
                         <i class="icofont icofont-trash border-0"></i>
                       </button>
                     </td>
@@ -510,7 +510,7 @@
         <i class="icofont icofont-close-circled" value="Cancelar"></i> Cancelar
       </button>
 
-      <button type="button" class="btn btn-success condensed-alinhado col" (click)="validarTreinamento()">
+      <button type="button" class="btn btn-success condensed-alinhado col" (click)="salvar()">
         <i class="icofont icofont-check-circled"></i>
         Salvar
       </button>
