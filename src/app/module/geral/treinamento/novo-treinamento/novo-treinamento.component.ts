@@ -113,7 +113,8 @@ export class NovoTreinamentoComponent {
     private _moduloService: ModuloService,
     private _utilitarioService: UtilitarioService,
     private _ordemservicoService: OrdemServicoService,
-    private _alertService: AlertService
+    private _alertService: AlertService,
+    private ordemServicoService: OrdemServicoService
   ) {
     this.usuario = _usuario.get();
     console.log('Usuário logado', this._usuario.set);
@@ -331,68 +332,75 @@ export class NovoTreinamentoComponent {
     return true;
   }
 
+  listarOrdemServico(codord: number) {
+    const formulario = this.formulario.value;
+
+    codord = formulario.txtOSHTML
+    this.ordemServicoService.localizar(1460604);
+    console.log('v1', this.ordemServicoService.localizar(1460604));
+  }
+
   async salvar() {
     const treinamento = new Treinamento();
     const formulario = this.formulario.value;
-    console.log('v1', formulario)
-    const formularioAbas = this.formularioAbas.value;
-
-    treinamento.fkIdInstituicao = formulario.cmbInstituicao;
-    treinamento.fkIdSala = formulario.cmbLocal;
-    treinamento.fkCodcliCadcli = formulario.txtCliente1;
-    treinamento.nomeCliCadCli = formulario.txtCliente2;
-    treinamento.descricao = formulario.txtDescricaoServicos;
-    treinamento.fkIdInstrutor = formulario.cmbInstrutor;
-    console.log('v2', treinamento)
-
-    if (formulario.ckPlanejado == true) {
-      treinamento.tipo = "P";
-    } else treinamento.tipo = "R";
-
-    treinamento.ordemServico = formulario.txtOSHTML;
-
-    treinamento.participantes = this._gdParticipante.map((participante) => {
-      console.log('participante', participante)
-      const { presenca, ...rest } = participante
-      return {
-        ...rest,
-        precenca: participante.presenca.value ? "P" : "F"
-      }
-    })
-
-    treinamento.datas = this._gdData
-
-    treinamento.modulos = this._gdModulo
-    console.log('treinamento', treinamento)
-
-    // treinamento._datasTreinamento = formularioAbas.data;
-    // treinamento.horaInicial = formularioAbas.horaInicial;
-    // treinamento.horaFinal = formularioAbas.horaFim;
-
-    // if (formularioAbas.data) {
-    //   treinamento.datas = formularioAbas.data.map((d: any) => ({
-    //     data: d._datasTreinamento,
-    //     horaInicial: d.horaInicial,
-    //     intervaloInicio: d.intervaloInicio,
-    //     intervaloFim: d.intervaloFim,
-    //     horaFim: d.horaFim,
-    //   }));
-    // } else {
-    //   treinamento.datas = [];
-    //   this._notificationService.error("Erro", "Dados do treinamento estão incompletos.");
-    //   return;
-    // }
-
-    // treinamento.modulos = formularioAbas._cmbModulo;
+    console.log('v1', formulario);
 
     try {
+      const numeroOS = formulario.txtOSHTML;
+      if (!numeroOS) {
+        this._notificationService.error("Erro", "Número da OS não foi informado.");
+        return;
+      }
+      const ordemServico = await this.ordemServicoService.localizar(numeroOS);
+
+      if (!ordemServico || !ordemServico.data || !ordemServico.data.body) {
+        this._notificationService.error("Erro", "Estrutura inválida da ordem de serviço retornada.");
+        return;
+      }
+
+      const ordemServicoBody = ordemServico.data.body;
+
+      if (!ordemServicoBody._explicitType) {
+        this._notificationService.error("Erro", "A ordem de serviço não contém o tipo explícito.");
+        return;
+      }
+
+      treinamento.fkIdInstituicao = formulario.cmbInstituicao;
+      treinamento.fkIdSala = formulario.cmbLocal;
+      treinamento.fkCodcliCadcli = formulario.txtCliente1;
+      treinamento.nomeCliCadCli = formulario.txtCliente2;
+      treinamento.descricao = formulario.txtDescricaoServicos;
+      treinamento.fkIdInstrutor = formulario.cmbInstrutor;
+
+      treinamento.ordemServico = ordemServicoBody;
+
+      console.log('v2', treinamento);
+
+      treinamento.tipo = formulario.ckPlanejado ? "P" : "R";
+
+      treinamento.participantes = this._gdParticipante.map((participante) => {
+        console.log('participante', participante);
+        const { presenca, ...rest } = participante;
+        return {
+          ...rest,
+          precenca: participante.presenca?.value ? "P" : "F",
+        };
+      });
+
+      treinamento.datas = this._gdData;
+      treinamento.modulos = this._gdModulo;
+
+      console.log('treinamento', treinamento);
+
       await this._treinamentoService.salvar(treinamento);
       this._notificationService.success("Sucesso", "Treinamento salvo com sucesso!");
       this.limparFormulario();
     } catch (error: any) {
+      console.error("Erro ao salvar treinamento:", error);
       this._notificationService.error("Erro", "Algo deu errado: " + error.message);
     }
   }
+
 
   limparFormulario() { }
 
@@ -474,8 +482,8 @@ export class NovoTreinamentoComponent {
 
     this._gdParticipante.push({
       fkIdParticipante: participanteSelecionado.value,
-      nome: participanteSelecionado.label.split(' - ')[0],
-      departamento:
+      pessoaNome: participanteSelecionado.label.split(' - ')[0],
+      pessoaDepartamento:
         participanteSelecionado.label.split(' - ')[1] || 'Sem Departamento',
       presenca: new FormControl(true),
       opcoes: '',
@@ -530,8 +538,7 @@ export class NovoTreinamentoComponent {
   }
 
   salvarData() {
-    const { data, horaInicial, intervaloInicio, intervaloFim, horaFinal } =
-      this.formularioAbas.value;
+    const { data, horaInicial, intervaloInicio, intervaloFim, horaFinal } = this.formularioAbas.value;
 
     if (!data || !horaInicial || !horaFinal) {
       this._notificationService.warning(
@@ -541,10 +548,14 @@ export class NovoTreinamentoComponent {
       return;
     }
 
-    const horaInicioDate = new Date(`1970-01-01T${horaInicial}:00`);
-    const horaFinalDate = new Date(`1970-01-01T${horaFinal}:00`);
-    const diferencaMinutos =
-      (horaFinalDate.getTime() - horaInicioDate.getTime()) / (1000 * 60);
+    const dataFormatada = data.replace(/-/g, "/");
+
+    const horaInicialFormatada = horaInicial.includes(":") ? `${horaInicial}:00` : `${horaInicial}:00`;
+    const horaFinalFormatada = horaFinal.includes(":") ? `${horaFinal}:00` : `${horaFinal}:00`;
+
+    const horaInicioDate = new Date(`1970-01-01T${horaInicialFormatada}`);
+    const horaFinalDate = new Date(`1970-01-01T${horaFinalFormatada}`);
+    const diferencaMinutos = (horaFinalDate.getTime() - horaInicioDate.getTime()) / (1000 * 60);
 
     if (diferencaMinutos <= 0) {
       this._notificationService.warning(
@@ -554,9 +565,9 @@ export class NovoTreinamentoComponent {
       return;
     }
 
-    const duracao = this.formatarHoraMinutos(diferencaMinutos);
+    const duracao = this.formatarHoraMinutos(diferencaMinutos) + ":00";
 
-    if (this._gdData.some((d) => d.data === data)) {
+    if (this._gdData.some((d) => d.data === dataFormatada)) {
       this._notificationService.warning(
         'Atenção',
         'Essa data já foi adicionada.'
@@ -565,13 +576,14 @@ export class NovoTreinamentoComponent {
     }
 
     const novaData = {
-      data,
-      horaInicial,
-      intervaloInicio: intervaloInicio || 'N/A',
-      intervaloFim: intervaloFim || 'N/A',
-      horaFinal,
+      data: dataFormatada,
+      horaInicial: horaInicialFormatada,
+      intervaloInicio: intervaloInicio || '',
+      intervaloFim: intervaloFim || '',
+      horaFinal: horaFinalFormatada,
       duracao,
     };
+
     this._gdData.push(novaData);
 
     this._notificationService.success(

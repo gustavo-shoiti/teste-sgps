@@ -231,7 +231,7 @@
                 <tbody>
                   <tr *ngFor="let participante of _gdParticipante; let i = index">
                     <td>{{ participante.fkIdParticipante }}</td>
-                    <td>{{ participante.nome }}</td>
+                    <td>{{ participante.pessoaNome }}</td>
                     <td>{{ participante.departamento }}</td>
                     <td>
                       <input type="checkbox" [formControl]="participante.presenca" class="form-check-input" />
