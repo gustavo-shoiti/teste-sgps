@@ -380,14 +380,34 @@ export class NovoTreinamentoComponent {
 
       treinamento.participantes = this._gdParticipante.map((participante) => {
         console.log('participante', participante);
-        const { presenca, ...rest } = participante;
+
         return {
-          ...rest,
-          precenca: participante.presenca?.value ? "P" : "F",
+          _explicitType: "web.TreinamentoParticipante", // Define o tipo explícito do objeto
+          id: participante.fkIdParticipante || 0, // Id do participante
+          fkIdParticipante: participante.fkIdParticipante || 0, // Define o ID do participante vinculado
+          // fkIdTreinamento: treinamento.id || 0, // ID do treinamento
+          presenca: participante.presenca?.value ? "P" : "F", // Define a presença como "P" ou "F"
+          pessoaNome: participante.pessoaNome || "", // Nome do participante
+          pessoaDepartamento: participante.pessoaDepartamento || "", // Departamento do participante
+          fkIdUsuario: participante.fkIdUsuario || 0, // ID do usuário vinculado
+          fkIdVendedor: participante.fkIdVendedor || 0, // ID do vendedor vinculado
+          valorParametro: participante.valorParametro || 0, // Valor do parâmetro
+          nomeAtividade: participante.nomeAtividade || "Curso/Palestra", // Nome da atividade
+          nomefanCadcli: participante.nomefanCadcli || "" // Nome do cliente, se houver
         };
       });
 
+      // treinamento.participantes = this._gdParticipante.map((participante) => {
+      //   console.log('participante', participante);
+      //   const { presenca, ...rest } = participante;
+      //   return {
+      //     ...rest,
+      //     precenca: participante.presenca?.value ? "P" : "F",
+      //   };
+      // });
+
       treinamento.datas = this._gdData;
+      //parei vendo log de data
       treinamento.modulos = this._gdModulo;
 
       console.log('treinamento', treinamento);
@@ -565,7 +585,7 @@ export class NovoTreinamentoComponent {
       return;
     }
 
-    const duracao = this.formatarHoraMinutos(diferencaMinutos) + ":00";
+    const duracao = this.formatarHoraMinutos(diferencaMinutos);
 
     if (this._gdData.some((d) => d.data === dataFormatada)) {
       this._notificationService.warning(
@@ -624,6 +644,7 @@ export class NovoTreinamentoComponent {
   async listarModuloProduto() {
     try {
       const res = await this._moduloService.listar([]);
+      console.log('this._moduloService.listar([])', this._moduloService.listar([]));
       if (res && res.data && res.data.body.length > 0) {
         this._cmbModulo = res.data.body.map((modulo: Modatp) => ({
           label: modulo.moduloProduto,
