@@ -29,6 +29,8 @@ import { DateField } from 'src/app/util/date-field-util';
 import { OrdemServicoService } from 'src/app/service/web/ordem-servico.service';
 import { ListagemOrdemServicoComponent } from 'src/app/module/ordem-servico/listagem-ordem-servico/listagem-ordem-servico.component';
 import { AlertService } from 'src/app/service/shared/alert.service';
+import { OSManagerService } from 'src/app/service/sgps/osmanager.service';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-novo-treinamento',
@@ -67,6 +69,7 @@ export class NovoTreinamentoComponent {
   usuarioEParticipante: Boolean = false;
   usuarioEInstrutor: Boolean = false;
   treinamento: Treinamento = new Treinamento();
+  private osIdSubscription!: Subscription;
   // telaAnterior: TelaListagemTreinamento;
 
   cmbInstituicoes = new Array();
@@ -114,7 +117,8 @@ export class NovoTreinamentoComponent {
     private _utilitarioService: UtilitarioService,
     private _ordemservicoService: OrdemServicoService,
     private _alertService: AlertService,
-    private ordemServicoService: OrdemServicoService
+    private ordemServicoService: OrdemServicoService,
+    private _osManagerService: OSManagerService
   ) {
     this.usuario = _usuario.get();
     console.log('Usuário logado', this._usuario.set);
@@ -134,6 +138,12 @@ export class NovoTreinamentoComponent {
     this.abaSelecionada = 'tabDatas' + this.codigoPesquisa;
     this._cardManagerService.addCard('novo-treinamento');
     this.carregarTreinamentos();
+    this.osIdSubscription = this._osManagerService.getOSIdObservable().subscribe((id) => {
+      if (id) {
+        this.formulario.controls['txtOSHTML'].setValue(id);
+        this.listaOrdemServico();
+      }
+    });
 
     setTimeout(() => {
       this.HTMLInstituicao.focus();
@@ -245,16 +255,20 @@ export class NovoTreinamentoComponent {
     try {
       const resultado = await this._ordemservicoService.localizar(Number(codOS));
       const descricaoOS = resultado.data.body.descricaoOS || '';
-      console.log("resultado consulta OS", resultado)
+      console.log("resultado consulta OS", resultado);
 
       if (resultado?.data?.body?.cliente?.cadcli) {
         const cadcli = resultado.data.body.cliente.cadcli;
 
-        this.formulario.controls['txtCliente1'].setValue(cadcli.codcli10 || 'N/A');
-        this.formulario.controls['txtCliente2'].setValue(cadcli.nomefan10 || 'N/A');
-        this.formulario.controls['txtDescricaoServicos'].setValue(descricaoOS)
+        this.formulario.controls['txtCliente1'].setValue(cadcli.codcli10 || '');
+        this.formulario.controls['txtCliente2'].setValue(cadcli.nomefan10 || '');
+        this.formulario.controls['txtDescricaoServicos'].setValue(descricaoOS);
 
         await this.listarParticipante();
+      }
+
+      if (this.osIdSubscription) {
+        this.osIdSubscription.unsubscribe();
       } else {
         this._notificationService.warning(
           'Atenção',
@@ -269,7 +283,6 @@ export class NovoTreinamentoComponent {
       );
     }
   }
-
 
   novaPessoa() {
     this._homeComponent.pessoa.open();
@@ -385,17 +398,17 @@ export class NovoTreinamentoComponent {
         console.log('participante', participante);
 
         return {
-          _explicitType: "web.TreinamentoParticipante", 
-          id: participante.fkIdParticipante || 0, 
-          fkIdParticipante: participante.fkIdParticipante || 0, 
+          _explicitType: "web.TreinamentoParticipante",
+          id: participante.fkIdParticipante || 0,
+          fkIdParticipante: participante.fkIdParticipante || 0,
           presenca: participante.presenca?.value ? "P" : "F",
-          pessoaNome: participante.pessoaNome || "", 
+          pessoaNome: participante.pessoaNome || "",
           pessoaDepartamento: participante.pessoaDepartamento || "",
-          fkIdUsuario: participante.fkIdUsuario || 0, 
-          fkIdVendedor: participante.fkIdVendedor || 0, 
+          fkIdUsuario: participante.fkIdUsuario || 0,
+          fkIdVendedor: participante.fkIdVendedor || 0,
           valorParametro: participante.valorParametro || 0,
           nomeAtividade: participante.nomeAtividade || "Curso/Palestra",
-          nomefanCadcli: participante.nomefanCadcli || "" 
+          nomefanCadcli: participante.nomefanCadcli || ""
         };
       });
 
@@ -406,18 +419,18 @@ export class NovoTreinamentoComponent {
       //     ...rest,
       //     precenca: participante.presenca?.value ? "P" : "F",
       //   };
-      // }); 
+      // });
 
       treinamento.datas = this._gdData.map((data) => {
         return {
           _explicitType: "web.TreinamentoData",
-          data: data.data,  
+          data: data.data,
           horaInicial: data.horaInicial,
           horaFinal: data.horaFinal,
           duracao: data.duracao
         };
       });
-      
+
       treinamento.modulos = this._gdModulo.map((modulo) => {
         return {
           _explicitType: "web.TreinamentoModulo",
