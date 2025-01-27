@@ -244,12 +244,15 @@ export class NovoTreinamentoComponent {
 
     try {
       const resultado = await this._ordemservicoService.localizar(Number(codOS));
+      const descricaoOS = resultado.data.body.descricaoOS || '';
+      console.log("resultado consulta OS", resultado)
 
       if (resultado?.data?.body?.cliente?.cadcli) {
         const cadcli = resultado.data.body.cliente.cadcli;
 
         this.formulario.controls['txtCliente1'].setValue(cadcli.codcli10 || 'N/A');
         this.formulario.controls['txtCliente2'].setValue(cadcli.nomefan10 || 'N/A');
+        this.formulario.controls['txtDescricaoServicos'].setValue(descricaoOS)
 
         await this.listarParticipante();
       } else {
@@ -382,18 +385,17 @@ export class NovoTreinamentoComponent {
         console.log('participante', participante);
 
         return {
-          _explicitType: "web.TreinamentoParticipante", // Define o tipo explícito do objeto
-          id: participante.fkIdParticipante || 0, // Id do participante
-          fkIdParticipante: participante.fkIdParticipante || 0, // Define o ID do participante vinculado
-          // fkIdTreinamento: treinamento.id || 0, // ID do treinamento
-          presenca: participante.presenca?.value ? "P" : "F", // Define a presença como "P" ou "F"
-          pessoaNome: participante.pessoaNome || "", // Nome do participante
-          pessoaDepartamento: participante.pessoaDepartamento || "", // Departamento do participante
-          fkIdUsuario: participante.fkIdUsuario || 0, // ID do usuário vinculado
-          fkIdVendedor: participante.fkIdVendedor || 0, // ID do vendedor vinculado
-          valorParametro: participante.valorParametro || 0, // Valor do parâmetro
-          nomeAtividade: participante.nomeAtividade || "Curso/Palestra", // Nome da atividade
-          nomefanCadcli: participante.nomefanCadcli || "" // Nome do cliente, se houver
+          _explicitType: "web.TreinamentoParticipante", 
+          id: participante.fkIdParticipante || 0, 
+          fkIdParticipante: participante.fkIdParticipante || 0, 
+          presenca: participante.presenca?.value ? "P" : "F",
+          pessoaNome: participante.pessoaNome || "", 
+          pessoaDepartamento: participante.pessoaDepartamento || "",
+          fkIdUsuario: participante.fkIdUsuario || 0, 
+          fkIdVendedor: participante.fkIdVendedor || 0, 
+          valorParametro: participante.valorParametro || 0,
+          nomeAtividade: participante.nomeAtividade || "Curso/Palestra",
+          nomefanCadcli: participante.nomefanCadcli || "" 
         };
       });
 
@@ -404,11 +406,24 @@ export class NovoTreinamentoComponent {
       //     ...rest,
       //     precenca: participante.presenca?.value ? "P" : "F",
       //   };
-      // });
+      // }); 
 
-      treinamento.datas = this._gdData;
-      //parei vendo log de data
-      treinamento.modulos = this._gdModulo;
+      treinamento.datas = this._gdData.map((data) => {
+        return {
+          _explicitType: "web.TreinamentoData",
+          data: data.data,  
+          horaInicial: data.horaInicial,
+          horaFinal: data.horaFinal,
+          duracao: data.duracao
+        };
+      });
+      
+      treinamento.modulos = this._gdModulo.map((modulo) => {
+        return {
+          _explicitType: "web.TreinamentoModulo",
+          fkCodModulo: modulo.fkCodModulo
+        };
+      });
 
       console.log('treinamento', treinamento);
 
