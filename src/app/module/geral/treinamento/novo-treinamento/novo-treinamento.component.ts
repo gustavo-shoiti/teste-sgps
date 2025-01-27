@@ -171,6 +171,7 @@ export class NovoTreinamentoComponent {
     });
 
     this.formularioAbas = new FormGroup({
+      _gdData: new FormControl (''),
       data: new FormControl('', Validators.required),
       horaInicial: new FormControl('', Validators.required),
       intervaloInicio: new FormControl(''),
@@ -305,9 +306,7 @@ export class NovoTreinamentoComponent {
 
   validarTreinamento() {
     let formulario = this.formulario.value;
-    let formularioAbas = this.formularioAbas.value;
 
-    // Validação do formulário principal
     if (!formulario.cmbInstituicao) {
       this._alertService.message(AlertConst.TITLE_ATENCAO, `O campo "Instituição" é obrigatório.`);
       return;
@@ -332,28 +331,11 @@ export class NovoTreinamentoComponent {
       this._alertService.message(AlertConst.TITLE_ATENCAO, `O campo "Descrição de Serviços" deve ter no mínimo 6 caracteres.`);
       return;
     }
-
-    this.validarCampos();
-  }
-
-  validarCampos(): boolean {
-    if (this.formulario.invalid) {
-      this._alertService.message(AlertConst.TITLE_ATENCAO, 'Por favor, preencha todos os campos obrigatórios.');
-      return false;
-    }
     if (this.formularioAbas.invalid) {
       this._alertService.message(AlertConst.TITLE_ATENCAO, 'Existem abas com campos obrigatórios não preenchidos.');
       return false;
     }
-    return true;
-  }
-
-  listarOrdemServico(codord: number) {
-    const formulario = this.formulario.value;
-
-    codord = formulario.txtOSHTML
-    this.ordemServicoService.localizar(1460604);
-    console.log('v1', this.ordemServicoService.localizar(1460604));
+    this.salvar();
   }
 
   async salvar() {
@@ -364,22 +346,11 @@ export class NovoTreinamentoComponent {
     try {
       const numeroOS = formulario.txtOSHTML;
       if (!numeroOS) {
-        this._notificationService.error("Erro", "Número da OS não foi informado.");
+        this._notificationService.error("Erro", "Número da O.S não foi informado.");
         return;
       }
       const ordemServico = await this.ordemServicoService.localizar(numeroOS);
-
-      if (!ordemServico || !ordemServico.data || !ordemServico.data.body) {
-        this._notificationService.error("Erro", "Estrutura inválida da ordem de serviço retornada.");
-        return;
-      }
-
       const ordemServicoBody = ordemServico.data.body;
-
-      if (!ordemServicoBody._explicitType) {
-        this._notificationService.error("Erro", "A ordem de serviço não contém o tipo explícito.");
-        return;
-      }
 
       treinamento.fkIdInstituicao = formulario.cmbInstituicao;
       treinamento.fkIdSala = formulario.cmbLocal;
@@ -412,15 +383,6 @@ export class NovoTreinamentoComponent {
         };
       });
 
-      // treinamento.participantes = this._gdParticipante.map((participante) => {
-      //   console.log('participante', participante);
-      //   const { presenca, ...rest } = participante;
-      //   return {
-      //     ...rest,
-      //     precenca: participante.presenca?.value ? "P" : "F",
-      //   };
-      // });
-
       treinamento.datas = this._gdData.map((data) => {
         return {
           _explicitType: "web.TreinamentoData",
@@ -450,7 +412,23 @@ export class NovoTreinamentoComponent {
   }
 
 
-  limparFormulario() { }
+  limparFormulario() {
+    this.carregarFormulario();
+    this.setaDadosPorPadrao();
+
+    this.formularioAbas.controls['_cmbParticipante'].reset();
+    this.formularioAbas.controls['_cmbModulo'].reset();
+    this.formularioAbas.controls['_gdData'].reset();
+
+    this._gdParticipante = [];
+    this._gdData = [];
+    this._gdModulo = [];
+  }
+
+  private carregarRegistro(treinamento: Treinamento) {
+
+  }
+
 
 
   async listarParticipante() {
