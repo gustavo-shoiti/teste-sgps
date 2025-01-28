@@ -119,12 +119,12 @@
               Módulos
             </button>
             <button *ngIf="ckPlanejado !== 'P'" (click)="mudaAbaSelecionada('cvAvaliacaoParticipante')" class="nav-link col-sm-1 col-lg-2"
-              data-bs-toggle="tab" type="button" role="tab" aria-selected="false">
+            [disabled]="abasDesabilitadas" data-bs-toggle="tab" type="button" role="tab" aria-selected="false">
               Avaliação participante
             </button>
             <!-- [disabled]="!this.txtPlanejado" -->
             <button *ngIf="ckPlanejado !== 'P'" (click)="mudaAbaSelecionada('cvAvaliacaoInstrutor')" class="nav-link col-sm-1 col-lg-2"
-              data-bs-toggle="tab" type="button" role="tab" aria-selected="false">
+            [disabled]="abasDesabilitadas" data-bs-toggle="tab" type="button" role="tab" aria-selected="false">
               Avaliação instrutor
             </button>
             <!-- [disabled]="!this.txtPlanejado" -->

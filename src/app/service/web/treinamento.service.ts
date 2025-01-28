@@ -27,4 +27,9 @@ export class TreinamentoService extends AmfAbstractService<ResponseAmf>{
    salvar(treinamento: Treinamento) {
     return super.invoke('salvar', [treinamento]);
   }
+
+  localizar(id: number) {
+    return super.invoke ('localizar',[id])
+  }
+
 }

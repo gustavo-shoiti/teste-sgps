@@ -77,7 +77,7 @@
                 <tbody>
                     <tr *ngFor="let row of _gdTreinamento; let i = index">
                         <ng-container *ngFor="let coluna of colunas">
-                            <td [hidden]="!coluna.visible" class="ellipsisText" title="{{getValue(row, coluna.field)}}">
+                            <td [hidden]="!coluna.visible" (dblclick)="visualizaRegistro(row)" class="ellipsisText" title="{{getValue(row, coluna.field)}}">
                                 {{getValue(row, coluna.field)}}
                             </td>
                         </ng-container>
@@ -91,7 +91,7 @@
                             <!-- <button type="button" class="btnImages border-0 col-auto" title="Avaliação Treinamento">
                                 <i class="icofont icofont-eye border-0"></i>
                             </button> -->
-                            <button type="button" class="btnImages border-0 col-auto" title="Alterar" >
+                            <button type="button" class="btnImages border-0 col-auto" title="Alterar" (click)="visualizaRegistro(row)" >
                                 <i class="icofont icofont-ui-edit border-0"></i>
                             </button>
                             <button type="button" class="btnImages border-0 col-auto" title="Excluir" (click)="excluir(row)"
@@ -106,3 +106,4 @@
         </div>
     </div>
 </app-card>
+<app-novo-treinamento #novoTreinamento></app-novo-treinamento>

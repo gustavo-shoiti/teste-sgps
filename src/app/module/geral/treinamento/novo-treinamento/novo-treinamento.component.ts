@@ -101,6 +101,9 @@ export class NovoTreinamentoComponent {
   // treinamentoInstrutorRespostas: TreinamentoInstrutorRespostas = new TreinamentoInstrutorRespostas();
   respondido: Boolean = false;
   isModalOpen: boolean = false;
+  apenasVisualizar: boolean = false;
+  abasDesabilitadas: boolean = true;
+
 
   titulo: string = '';
 
@@ -129,6 +132,7 @@ export class NovoTreinamentoComponent {
   open() {
     this.titulo = 'Novo Treinamento';
     this.visible = true;
+    this.abasDesabilitadas = true;
     this.listarInstituicaoTreinamento();
     this.listarLocalTreinamento();
     this.listarInstrutor();
@@ -142,12 +146,13 @@ export class NovoTreinamentoComponent {
       if (id) {
         this.formulario.controls['txtOSHTML'].setValue(id);
         this.listaOrdemServico();
+        this.abasDesabilitadas = false;
       }
     });
 
-    setTimeout(() => {
-      this.HTMLInstituicao.focus();
-    }, 100);
+    // setTimeout(() => {
+    //   this.HTMLInstituicao.focus();
+    // }, 100);
   }
 
   closed() {
@@ -425,9 +430,126 @@ export class NovoTreinamentoComponent {
     this._gdModulo = [];
   }
 
-  private carregarRegistro(treinamento: Treinamento) {
+  // mudarEstadoComponentes(apenasVisualizar = true): void {
+  //   this.btnSalvarVisible = apenasVisualizar; // Controla a visibilidade do botão salvar
+  //   this.btnSalvarIncludeInLayout = !apenasVisualizar; // Controla a inclusão no layout
 
+  //   // Ativa/desativa os campos conforme o estado
+  //   this.cmbInstituicaoEnabled = !apenasVisualizar;
+  //   this.btnNovaInstituicaoEnabled = !apenasVisualizar;
+  //   this.cmbLocalEnabled = !apenasVisualizar;
+
+  //   this.txtClienteCadcliEnabled = !apenasVisualizar;
+  //   this.txtClienteFantasiaEnabled = !apenasVisualizar;
+  //   this.btnPesquisarClienteEnabled = !apenasVisualizar;
+
+  //   // Configura visibilidade e inclusão no layout para o botão de edição
+  //   this.btnEditarIncludeInLayout = apenasVisualizar && this.treinamentoAlterar;
+  //   this.btnEditarVisible = apenasVisualizar && this.treinamentoAlterar;
+  // }
+
+
+  async alterarRegistro(id: any){
+
+    // this.mudarEstadoComponentes();
+    // this.mudarEstadoComponentesDepoisCliente(false);
+
+    if (id && id !== '0') {
+      this.eCopia = false;
+
+      await this._treinamentoService.localizar(Number(id))
+        .then((response: any) => {
+          const treinamento = response?.data?.body;
+
+          this.carregarRegistro(treinamento);
+          console.log('carregarRegistro', treinamento)
+        })
+        .catch((error: any) => {
+          console.error('Erro ao localizar treinamento:', error);
+          this._notificationService.error(
+            'Erro',
+            'Não foi possível localizar o treinamento. Tente novamente.'
+          );
+        });
+    // } else {
+    //   this.eCopia = true;
+    //   this.carregarRegistro(treinamento);
+    }
   }
+
+
+
+  carregarRegistro(treinamento: Treinamento): void {
+    console.log('CarregarRegistro', treinamento)
+
+    //Verificar por qual motivo o após carregar registro uma vez ocorre erro na listagem de treinamento e ordem de serviço.
+
+    this.open();
+    // this.listarAvaliacaoParticipante(treinamento);
+    // this.listarAvaliacaoInstrutor(treinamento);
+
+    // Selecionar a instituição no combo box
+    this.formulario.controls['cmbInstituicao'].setValue(treinamento.fkIdInstituicao?.toString() || '');
+
+    // // Configurar Ordem de Serviço, se disponível
+    if (treinamento.ordemServico) {
+      this.formulario.controls['txtOSHTML'].setValue(treinamento.ordemServico.id?.toString() || '');
+      console.log('v1', treinamento.ordemServico.id)
+    }
+
+    // Selecionar local e definir se é planejado
+    this.formulario.controls['cmbLocal'].setValue(treinamento.fkIdSala?.toString() || '');
+    this.formulario.controls['ckPlanejado'].setValue(treinamento.tipo === 'P');
+
+
+    // Configurar cliente
+    this.formulario.controls['txtCliente1'].setValue(treinamento.fkCodcliCadcli?.toString() || '');
+    this.formulario.controls['txtCliente2'].setValue(treinamento.nomeCliCadCli || '');
+    // this.nomeFantasia = treinamento.nomeCliCadCli || '';
+
+    // Selecionar instrutor
+    this.formulario.controls['cmbInstrutor'].setValue(treinamento.fkIdInstrutor?.toString() || '');
+
+    // Configurar avaliação do instrutor
+    // this.vbAvaliacaoInstrutor = treinamento.idUsuarioInstrutor === this.usuario.id && !this.eCopia;
+
+    // // Atualizar estado de componentes
+    // this.mudarEstadoComponentesDepoisCliente(false);
+
+    // // Descrição do treinamento
+    this.formulario.controls['txtDescricaoServicos'].setValue(treinamento.descricao || '');
+
+    // // Configurar participantes
+    // this._gdParticipante = treinamento.participantes || [];
+    // if (this.eCopia) {
+    //   this.vbAvaliacaoParticipante = false;
+    // } else {
+    //   this.vbAvaliacaoParticipante = this._gdParticipante.some(
+    //     (participante) => participante.fkIdUsuario === this.usuario.id
+    //   );
+    // }
+
+    // this.localizarAvaliacaoParticipante();
+    // this.removerParticipantesSelecionados();
+
+    // // Configurar datas e módulos
+    this._gdData = treinamento.datas || [];
+    this._gdParticipante = treinamento.participantes || [];
+    this._gdModulo = treinamento.modulos || [];
+    // this.removerModulosSelecionados();
+
+    // // Atualizar estado dos componentes novamente
+    // this.mudarEstadoComponentes();
+    // this.mudarEstadoComponentesDepoisCliente(false);
+
+    // // Definir foco com base no estado
+    // if (this.apenasVisualizar) {
+    //   this.setFocus();
+    // } else {
+    //   this.formulario.controls['cmbInstituicao'].focus();
+    // }
+  }
+
 
 
 
