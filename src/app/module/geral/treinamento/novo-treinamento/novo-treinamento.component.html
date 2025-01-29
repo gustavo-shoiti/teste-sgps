@@ -1,11 +1,11 @@
 <app-card *ngIf="visible" [dialogClass]="'w-75'">
   <div class="app-card-header col row" (click)="onFocus()">
     <div class="col">
-      <label>{{ this.titulo }}</label>
+      <label style="font-weight:bold;">{{ this.titulo }}</label>
     </div>
     <div class="col-auto align-content-end">
       <button type="button" aria-hidden="true" class="col border-0" style="width: 20px; background-color: transparent"
-        (click)="closed()">
+        (click)="onClose()">
         <i class="icofont icofont-error"></i>
       </button>
     </div>
@@ -177,7 +177,7 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr *ngFor="let data of _gdData">
+                  <tr *ngFor="let data of _gdDatas">
                     <td class="ellipsisText">{{ data.data }}</td>
                     <td class="ellipsisText">{{ data.horaInicial }}</td>
                     <td class="ellipsisText">{{ data.horaFinal }}</td>
@@ -506,10 +506,10 @@
   </div>
   <div class="app-card-footer col row justify-content-end">
     <div class="col-6 row">
-      <button type="button" class="btn btn-primary condensed-alinhado col" (click)="closed()">
+      <button type="button" class="btn btn-primary condensed-alinhado col" (click)="onClose()">
         <i class="icofont icofont-ebook" value="Cancelar"></i> Copiar e Salvar
       </button>
-      <button type="button" class="btn btn btn-danger condensed-alinhado col" (click)="closed()">
+      <button type="button" class="btn btn btn-danger condensed-alinhado col" (click)="onClose()">
         <i class="icofont icofont-close-circled" value="Cancelar"></i> Cancelar
       </button>
       <button type="button" class="btn btn-success condensed-alinhado col" (click)="validarTreinamento()">

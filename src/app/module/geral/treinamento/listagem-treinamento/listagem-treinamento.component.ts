@@ -358,7 +358,6 @@ export class ListagemTreinamentoComponent {
     const id= row.id;
     try {
       await this.novoTreinamento.alterarRegistro(id);
-      console.log('Visualizando o registro do treinamento com ID:', id);
     } catch (error: any) {
       console.error(error);
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, error.message);
