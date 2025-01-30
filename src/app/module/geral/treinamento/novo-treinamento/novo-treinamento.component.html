@@ -184,11 +184,12 @@
                     <td class="ellipsisText">{{ data.duracao }}</td>
                     <td class="ellipsisText">
                       <button type="button" class="btnImages border-0" title="Deletar" style="color: red"
-                        (click)="removerData(data.dia)" [hidden]="!data.opcoes">
+                        (click)="removerData(data.dia)" [hidden]="!opcoesAtivas">
                         <i class="icofont icofont-trash border-0"></i>
                       </button>
                     </td>
                   </tr>
+                  <label *ngIf="_gdDatas.length <= 0">Adicione as datas do treinamento</label>
                 </tbody>
               </table>
             </div>
@@ -238,11 +239,12 @@
                     </td>
                     <td>
                       <button type="button" class="btnImages border-0" title="Deletar" style="color: red"
-                        (click)="removerParticipante(participante.fkIdParticipante)" [hidden]="!participante.opcoes">
+                        (click)="removerParticipante(participante.fkIdParticipante)" [hidden]="!opcoesAtivas">
                         <i class="icofont icofont-trash border-0"></i>
                       </button>
                     </td>
                   </tr>
+                  <label *ngIf="_gdParticipante.length <= 0">Adicione os participantes do treinamento</label>
                 </tbody>
               </table>
             </div>
@@ -281,12 +283,13 @@
                     <td>{{ modulo.moduloProduto }}</td>
                     <td>
                       <button type="button" class="btnImages border-0" title="Deletar" style="color: red"
-                        (click)="removerModulo(modulo.fkCodModulo)" [hidden]="!modulo.opcoes">
+                        (click)="removerModulo(modulo.fkCodModulo)" [hidden]="!opcoesAtivas">
                         <i class="icofont icofont-trash border-0"></i>
                       </button>
                     </td>
                   </tr>
                 </tbody>
+                <label *ngIf="_gdModulo.length <= 0">Adicione os módulos do treinamento</label>
               </table>
             </div>
           </div>
@@ -509,10 +512,10 @@
       <button type="button" class="btn btn-primary condensed-alinhado col" (click)="onClose()" [hidden]="!btnCopiarSalvarVisible">
         <i class="icofont icofont-ebook" value="Cancelar"></i> Copiar e Salvar
       </button>
-      <button type="button" class="btn btn-secondary condensed-alinhado col" (click)="onClose()" [hidden]="">
+      <button type="button" class="btn btn-secondary condensed-alinhado col" (click)="onClose()" [hidden]="!bntCopiarVisible">
         <i class="icofont icofont-ebook" value="Cancelar"></i> Copiar
       </button>
-      <button type="button" class="btn btn-primary condensed-alinhado col" (click)="mudarEstadoComponentes()">
+      <button type="button" class="btn btn-primary condensed-alinhado col" (click)="editar()" [hidden]="!bntEditarVisible">
         <i class="icofont icofont-edit"></i> Editar
       </button>
       <button type="button" class="btn btn btn-danger condensed-alinhado col" (click)="onClose()">
@@ -526,3 +529,5 @@
 </app-card>
 <app-modal-listagem-cliente-pesquisa #modalListagemClientePesquisa
   (close)="this.onCloseModal()"></app-modal-listagem-cliente-pesquisa>
+<app-modal-status-agendamentos #modalStatusAgendamentos>
+</app-modal-status-agendamentos>
