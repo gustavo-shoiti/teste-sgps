@@ -184,7 +184,7 @@
                     <td class="ellipsisText">{{ data.duracao }}</td>
                     <td class="ellipsisText">
                       <button type="button" class="btnImages border-0" title="Deletar" style="color: red"
-                        (click)="removerData(data.dia)">
+                        (click)="removerData(data.dia)" [hidden]="!data.opcoes">
                         <i class="icofont icofont-trash border-0"></i>
                       </button>
                     </td>
@@ -238,7 +238,7 @@
                     </td>
                     <td>
                       <button type="button" class="btnImages border-0" title="Deletar" style="color: red"
-                        (click)="removerParticipante(participante.fkIdParticipante)">
+                        (click)="removerParticipante(participante.fkIdParticipante)" [hidden]="!participante.opcoes">
                         <i class="icofont icofont-trash border-0"></i>
                       </button>
                     </td>
@@ -281,7 +281,7 @@
                     <td>{{ modulo.moduloProduto }}</td>
                     <td>
                       <button type="button" class="btnImages border-0" title="Deletar" style="color: red"
-                        (click)="removerModulo(modulo.fkCodModulo)">
+                        (click)="removerModulo(modulo.fkCodModulo)" [hidden]="!modulo.opcoes">
                         <i class="icofont icofont-trash border-0"></i>
                       </button>
                     </td>
@@ -506,13 +506,19 @@
   </div>
   <div class="app-card-footer col row justify-content-end">
     <div class="col-6 row">
-      <button type="button" class="btn btn-primary condensed-alinhado col" (click)="onClose()">
+      <button type="button" class="btn btn-primary condensed-alinhado col" (click)="onClose()" [hidden]="!btnCopiarSalvarVisible">
         <i class="icofont icofont-ebook" value="Cancelar"></i> Copiar e Salvar
+      </button>
+      <button type="button" class="btn btn-secondary condensed-alinhado col" (click)="onClose()" [hidden]="">
+        <i class="icofont icofont-ebook" value="Cancelar"></i> Copiar
+      </button>
+      <button type="button" class="btn btn-primary condensed-alinhado col" (click)="mudarEstadoComponentes()">
+        <i class="icofont icofont-edit"></i> Editar
       </button>
       <button type="button" class="btn btn btn-danger condensed-alinhado col" (click)="onClose()">
         <i class="icofont icofont-close-circled" value="Cancelar"></i> Cancelar
       </button>
-      <button type="button" class="btn btn-success condensed-alinhado col" (click)="validarTreinamento()">
+      <button type="button" class="btn btn-success condensed-alinhado col" (click)="validarTreinamento()" [hidden]="!btnSalvarVisible">
         <i class="icofont icofont-check-circled"></i>Salvar
       </button>
     </div>
