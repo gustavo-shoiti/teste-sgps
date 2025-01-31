@@ -3384,6 +3384,13 @@ export class OrdemServicoComponent {
     return descricaoFormatada.trim();
   }
 
+  formatText(event: any) {
+    let text = event.target.value;
+    text = text.replace(/\n/g, "");
+    text = text.replace(/(.{70})/g, "$1\n");
+    event.target.value = text;
+  }
+
   async salvar(
     automatico: boolean = false,
     imprimirEmSeguida: boolean = false,

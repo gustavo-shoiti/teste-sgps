@@ -209,9 +209,9 @@
             <div class="row mx-md-n5">
               <div class="col-md-7">
                 <label>Descrição dos Serviços:</label>
-                <textarea #txtDescricaoHTML [disabled]="apenasVisualizar" id="txtDescricaoServico" class="condensed"
+                <textarea #txtDescricaoHTML cols="70" rows="5" [disabled]="apenasVisualizar" id="txtDescricaoServico" class="condensed"
                   style="width: 100%; height: 125px; resize: none; font-size: 12px;" [(ngModel)]="txtDescricaoServico" (click)="focoCampo('descricao')"
-                  (ngModelChange)="focoCampo('descricao')" maxlength="560"></textarea>
+                  (ngModelChange)="focoCampo('descricao')" maxlength="560" (input)="formatText($event)"></textarea>
               </div>
               <div class="col-md-5">
                 <label>Detalhes do Atendimento:</label>
