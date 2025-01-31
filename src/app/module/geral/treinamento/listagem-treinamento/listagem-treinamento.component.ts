@@ -357,7 +357,7 @@ export class ListagemTreinamentoComponent {
   async visualizaRegistro(row: any) {
     const id= row.id;
     try {
-      await this.novoTreinamento.alterarRegistro(id);
+      await this.novoTreinamento.obterTreinamentoPorId(id);
     } catch (error: any) {
       console.error(error);
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, error.message);

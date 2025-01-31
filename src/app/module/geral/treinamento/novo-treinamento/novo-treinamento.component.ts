@@ -84,6 +84,8 @@ export class NovoTreinamentoComponent {
   _gdDatas = new Array();
   _gdModulo = new Array();
   _gdDataInicial = new Array();
+  _gdTreinamento = new Array();
+
 
   idPerguntaInstrutor1: number = 0;
   idPerguntaInstrutor2: number = 0;
@@ -501,6 +503,17 @@ export class NovoTreinamentoComponent {
     // this.mudarEstadoComponentesDepoisCliente( false );
   }
 
+  copiar() {
+    this.apenasVisualizar = false;
+
+    const treinamentoCopiado = this._gdTreinamento[0];
+    treinamentoCopiado.id = 0;
+    treinamentoCopiado.datas = [];
+    treinamentoCopiado.participantes = [];
+
+    this.alterarRegistro(treinamentoCopiado);
+  } //Parei aqui
+
   mudarEstadoComponentes(apenasVisualizar: boolean = true): void {
     const controles = this.formulario.controls;
     const controlesAbas = this.formularioAbas.controls;
@@ -555,13 +568,10 @@ export class NovoTreinamentoComponent {
   habilitarCamposAvaliacao() { }
 
 
-  async alterarRegistro(id: any) {
-    if (id && id !== '0') {
+  async alterarRegistro(treinamento: Treinamento) {
+    if (treinamento && treinamento !== null) {
       this.eCopia = false;
       try {
-        const response = await this._treinamentoService.localizar(Number(id));
-        const treinamento = response?.data?.body;
-
         if (!treinamento) {
           console.warn('Treinamento não encontrado.');
           return;
@@ -590,8 +600,23 @@ export class NovoTreinamentoComponent {
     }
   }
 
+  async obterTreinamentoPorId(id: number) {
+    try {
+      const treinamento = await this._treinamentoService.localizar(Number(id));
+      if (treinamento?.data?.body) {
+        this.alterarRegistro(treinamento.data.body);
+      } else {
+        console.warn('Treinamento não encontrado.');
+      }
+    } catch (error: any) {
+      console.error('Erro ao obter treinamento por ID:', error);
+    }
+  }
+
   async carregarRegistro(treinamento: Treinamento): Promise<void> {
     console.log('CarregarRegistro', treinamento);
+    if (treinamento) {
+      this._gdTreinamento.push(treinamento); }
 
     this.open();
 
