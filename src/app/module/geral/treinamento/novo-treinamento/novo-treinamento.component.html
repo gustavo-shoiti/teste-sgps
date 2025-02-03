@@ -118,16 +118,16 @@
               type="button" role="tab" aria-selected="false">
               Módulos
             </button>
-            <button *ngIf="ckPlanejado !== 'P'" (click)="mudaAbaSelecionada('cvAvaliacaoParticipante')" class="nav-link col-sm-1 col-lg-2"
-            [disabled]="abasDesabilitadas" data-bs-toggle="tab" type="button" role="tab" aria-selected="false">
+            <button *ngIf="ckPlanejado !== 'P'" (click)="mudaAbaSelecionada('cvAvaliacaoParticipante')"
+            [disabled]="this.vbAvaliacaoParticipante" class="nav-link col-sm-1 col-lg-2"
+            data-bs-toggle="tab" type="button" role="tab" aria-selected="false">
               Avaliação participante
             </button>
-            <!-- [disabled]="!this.txtPlanejado" -->
-            <button *ngIf="ckPlanejado !== 'P'" (click)="mudaAbaSelecionada('cvAvaliacaoInstrutor')" class="nav-link col-sm-1 col-lg-2"
-            [disabled]="abasDesabilitadas" data-bs-toggle="tab" type="button" role="tab" aria-selected="false">
+            <button *ngIf="ckPlanejado !== 'P'" [disabled]="this.vbAvaliacaoInstrutor"
+            (click)="mudaAbaSelecionada('cvAvaliacaoInstrutor')" class="nav-link col-sm-1 col-lg-2"
+             data-bs-toggle="tab" type="button" role="tab" aria-selected="false">
               Avaliação instrutor
             </button>
-            <!-- [disabled]="!this.txtPlanejado" -->
           </div>
         </nav>
       </div>
@@ -303,23 +303,23 @@
               treinamento ?</label>
             <div class="d-flex">
               <div class="form-check form-check-inline">
-                <input type="radio" class="form-check-input" name="rbgConhecimentoAntesTreinamento" value="R" />
+                <input type="radio" class="form-check-input" formControlName="rbgConhecimentoAntesTreinamento" value="R" />
                 <label class="form-check-label">Ruim</label>
               </div>
               <div class="form-check form-check-inline">
-                <input type="radio" class="form-check-input" name="rbgConhecimentoAntesTreinamento" value="M" />
+                <input type="radio" class="form-check-input" formControlName="rbgConhecimentoAntesTreinamento" value="M" />
                 <label class="form-check-label">Médio</label>
               </div>
               <div class="form-check form-check-inline">
-                <input type="radio" class="form-check-input" name="rbgConhecimentoAntesTreinamento" value="B" />
+                <input type="radio" class="form-check-input" formControlName="rbgConhecimentoAntesTreinamento" value="B" />
                 <label class="form-check-label">Bom</label>
               </div>
               <div class="form-check">
-                <input type="radio" class="form-check-input" name="rbgConhecimentoAntesTreinamento" value="E" />
+                <input type="radio" class="form-check-input" formControlName="rbgConhecimentoAntesTreinamento" value="E" />
                 <label class="form-check-label">Excelente</label>
               </div>
             </div>
-            <textarea id="txtAntesTreinamento" class="form-control mt-3"></textarea>
+            <textarea formControlName="txtAntesTreinamento" class="form-control mt-3"></textarea>
           </div>
         </div>
         <div class="row mt-3">
@@ -327,23 +327,23 @@
             <label class="font-weight-bold">Como você avalia seu conhecimento depois do treinamento ?</label>
             <div class="d-flex">
               <div class="form-check form-check-inline">
-                <input type="radio" class="form-check-input" name="rbgConhecimentoDepoisTreinamento" value="R" />
+                <input type="radio" class="form-check-input" formControlName="rbgConhecimentoDepoisTreinamento" value="R" />
                 <label class="form-check-label">Ruim</label>
               </div>
               <div class="form-check form-check-inline">
-                <input type="radio" class="form-check-input" name="rbgConhecimentoDepoisTreinamento" value="M" />
+                <input type="radio" class="form-check-input" formControlName="rbgConhecimentoDepoisTreinamento" value="M" />
                 <label class="form-check-label">Médio</label>
               </div>
               <div class="form-check form-check-inline">
-                <input type="radio" class="form-check-input" name="rbgConhecimentoDepoisTreinamento" value="B" />
+                <input type="radio" class="form-check-input" formControlName="rbgConhecimentoDepoisTreinamento" value="B" />
                 <label class="form-check-label">Bom</label>
               </div>
               <div class="form-check">
-                <input type="radio" class="form-check-input" name="rbgConhecimentoDepoisTreinamento" value="E" />
+                <input type="radio" class="form-check-input" formControlName="rbgConhecimentoDepoisTreinamento" value="E" />
                 <label class="form-check-label">Excelente</label>
               </div>
             </div>
-            <textarea id="txtDepoisTreinamento" class="form-control mt-3"></textarea>
+            <textarea formControlName="txtDepoisTreinamento" class="form-control mt-3"></textarea>
           </div>
         </div>
         <div class="row mt-3">
@@ -351,19 +351,19 @@
             <label class="font-weight-bold">Como você classifica o conhecimento do instrutor ?</label>
             <div class="d-flex">
               <div class="form-check form-check-inline">
-                <input type="radio" class="form-check-input" name="rbgConhecimentoInstrutor" value="R" />
+                <input type="radio" class="form-check-input" formControlName="rbgConhecimentoInstrutor" value="R" />
                 <label class="form-check-label">Ruim</label>
               </div>
               <div class="form-check form-check-inline">
-                <input type="radio" class="form-check-input" name="rbgConhecimentoInstrutor" value="M" />
+                <input type="radio" class="form-check-input" formControlName="rbgConhecimentoInstrutor" value="M" />
                 <label class="form-check-label">Médio</label>
               </div>
               <div class="form-check form-check-inline">
-                <input type="radio" class="form-check-input" name="rbgConhecimentoInstrutor" value="B" />
+                <input type="radio" class="form-check-input" formControlName="rbgConhecimentoInstrutor" value="B" />
                 <label class="form-check-label">Bom</label>
               </div>
               <div class="form-check">
-                <input type="radio" class="form-check-input" name="rbgConhecimentoInstrutor" value="E" />
+                <input type="radio" class="form-check-input" formControlName="rbgConhecimentoInstrutor" value="E" />
                 <label class="form-check-label">Excelente</label>
               </div>
             </div>
@@ -374,19 +374,19 @@
             <label class="font-weight-bold">Como você classifica a didática do instrutor ?</label>
             <div class="d-flex">
               <div class="form-check form-check-inline">
-                <input type="radio" class="form-check-input" name="rbgDidaticaInstrutor" value="R" />
+                <input type="radio" class="form-check-input" formControlName="rbgDidaticaInstrutor" value="R" />
                 <label class="form-check-label">Ruim</label>
               </div>
               <div class="form-check form-check-inline">
-                <input type="radio" class="form-check-input" name="rbgDidaticaInstrutor" value="M" />
+                <input type="radio" class="form-check-input" formControlName="rbgDidaticaInstrutor" value="M" />
                 <label class="form-check-label">Médio</label>
               </div>
               <div class="form-check form-check-inline">
-                <input type="radio" class="form-check-input" name="rbgDidaticaInstrutor" value="B" />
+                <input type="radio" class="form-check-input" formControlName="rbgDidaticaInstrutor" value="B" />
                 <label class="form-check-label">Bom</label>
               </div>
               <div class="form-check">
-                <input type="radio" class="form-check-input" name="rbgDidaticaInstrutor" value="E" />
+                <input type="radio" class="form-check-input" formControlName="rbgDidaticaInstrutor" value="E" />
                 <label class="form-check-label">Excelente</label>
               </div>
             </div>
@@ -397,15 +397,15 @@
             <label class="font-weight-bold">Foi utilizado algum material ?</label>
             <div class="d-flex">
               <div class="form-check form-check-inline">
-                <input type="checkbox" class="form-check-input" id="ckApostila" />
+                <input type="checkbox" class="form-check-input" formControlName="ckApostila" />
                 <label class="form-check-label" for="ckApostila">Apostila</label>
               </div>
               <div class="form-check form-check-inline">
-                <input type="checkbox" class="form-check-input" id="ckVideos" />
+                <input type="checkbox" class="form-check-input" formControlName="ckVideos" />
                 <label class="form-check-label" for="ckVideos">Vídeos</label>
               </div>
               <div class="form-check form-check-inline">
-                <input type="checkbox" class="form-check-input" id="ckManuais" />
+                <input type="checkbox" class="form-check-input" formControlName="ckManuais" />
                 <label class="form-check-label" for="ckManuais">Manuais</label>
               </div>
             </div>
@@ -416,19 +416,19 @@
             <label class="font-weight-bold">Avalie o ambiente onde o treinamento foi realizado</label>
             <div class="d-flex">
               <div class="form-check form-check-inline">
-                <input type="radio" class="form-check-input" name="rbgAmbienteTreinamento" value="R" />
+                <input type="radio" class="form-check-input" formControlName="rbgAmbienteTreinamento" value="R" />
                 <label class="form-check-label">Ruim</label>
               </div>
               <div class="form-check form-check-inline">
-                <input type="radio" class="form-check-input" name="rbgAmbienteTreinamento" value="M" />
+                <input type="radio" class="form-check-input" formControlName="rbgAmbienteTreinamento" value="M" />
                 <label class="form-check-label">Médio</label>
               </div>
               <div class="form-check form-check-inline">
-                <input type="radio" class="form-check-input" name="rbgAmbienteTreinamento" value="B" />
+                <input type="radio" class="form-check-input" formControlName="rbgAmbienteTreinamento" value="B" />
                 <label class="form-check-label">Bom</label>
               </div>
               <div class="form-check">
-                <input type="radio" class="form-check-input" name="rbgAmbienteTreinamento" value="E" />
+                <input type="radio" class="form-check-input" formControlName="rbgAmbienteTreinamento" value="E" />
                 <label class="form-check-label">Excelente</label>
               </div>
             </div>
@@ -437,7 +437,7 @@
         <div class="row mt-3">
           <div class="col-md-12">
             <label class="font-weight-bold">Deixe algum recado ou consideração</label>
-            <textarea id="txtRecadoConsideracao" class="form-control"></textarea>
+            <textarea formControlName="txtRecadoConsideracao" class="form-control"></textarea>
           </div>
         </div>
       </div>

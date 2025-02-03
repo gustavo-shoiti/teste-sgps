@@ -12,7 +12,7 @@ import { TreinamentoAvaliacao } from 'src/app/model/web/treinamentoAvaliacao';
 export class TreinamentoAvaliacaoService extends AmfAbstractService<ResponseAmf>{
 
   constructor(_cookieService: CookieService) {
-    super(TreinamentoAvaliacaoService.name, ServiceConst.TREINAMENTO,new TokenCookieService(_cookieService));
+    super(TreinamentoAvaliacaoService.name, ServiceConst.TREINAMENTO_AVALIACAO,new TokenCookieService(_cookieService));
    }
 
    salvar(treinamentoAvaliacao: TreinamentoAvaliacao) {
