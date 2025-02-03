@@ -319,7 +319,7 @@
                 <label class="form-check-label">Excelente</label>
               </div>
             </div>
-            <textarea class="form-control mt-3"></textarea>
+            <textarea id="txtAntesTreinamento" class="form-control mt-3"></textarea>
           </div>
         </div>
         <div class="row mt-3">
@@ -343,7 +343,7 @@
                 <label class="form-check-label">Excelente</label>
               </div>
             </div>
-            <textarea class="form-control mt-3"></textarea>
+            <textarea id="txtDepoisTreinamento" class="form-control mt-3"></textarea>
           </div>
         </div>
         <div class="row mt-3">
@@ -437,7 +437,7 @@
         <div class="row mt-3">
           <div class="col-md-12">
             <label class="font-weight-bold">Deixe algum recado ou consideração</label>
-            <textarea class="form-control"></textarea>
+            <textarea id="txtRecadoConsideracao" class="form-control"></textarea>
           </div>
         </div>
       </div>
@@ -509,7 +509,7 @@
   </div>
   <div class="app-card-footer col row justify-content-end">
     <div class="col-6 row">
-      <button type="button" class="btn btn-primary condensed-alinhado col" (click)="onClose()" [hidden]="!btnCopiarSalvarVisible">
+      <button type="button" class="btn btn-primary condensed-alinhado col" (click)="copiarSalvar()" [hidden]="!btnCopiarSalvarVisible">
         <i class="icofont icofont-ebook" value="Cancelar"></i> Copiar e Salvar
       </button>
       <button type="button" class="btn btn-secondary condensed-alinhado col" (click)="copiar()" [hidden]="!bntCopiarVisible">
