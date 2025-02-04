@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostListener, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, HostListener, ViewChild } from '@angular/core';
 import { Treinamento } from 'src/app/model/web/treinamento';
 import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
 import { StringUtil } from '../../../../util/string-util';
@@ -35,6 +35,7 @@ import { Subscription } from 'rxjs';
 import { ModalStatusAgendamentosComponent } from '../modal-status-agendamentos/modal-status-agendamentos.component';
 import { TreinamentoAvaliacao } from 'src/app/model/web/treinamentoAvaliacao';
 import { UsuarioService } from 'src/app/service/web/usuario.service';
+import { TreinamentoInstrutorRespostas } from 'src/app/model/web/treinamentoInstrutorRespostas';
 
 @Component({
   selector: 'app-novo-treinamento',
@@ -78,6 +79,7 @@ export class NovoTreinamentoComponent {
   usuarioEInstrutor: Boolean = false;
   treinamento: Treinamento = new Treinamento();
   treinamentoAvaliacao: TreinamentoAvaliacao = new TreinamentoAvaliacao();
+  treinamentoInstrutorRespostas: TreinamentoInstrutorRespostas = new TreinamentoInstrutorRespostas();
   private osIdSubscription!: Subscription;
   // telaAnterior: TelaListagemTreinamento;
 
@@ -97,6 +99,9 @@ export class NovoTreinamentoComponent {
   idPerguntaInstrutor1: number = 0;
   idPerguntaInstrutor2: number = 0;
   idPerguntaInstrutor3: number = 0;
+  instrutorPergunta1: string = '';
+  instrutorPergunta2: string = '';
+  instrutorPergunta3: string = '';
 
   participantesConcluido = new Array();
   cliente!: Cliente;
@@ -119,8 +124,8 @@ export class NovoTreinamentoComponent {
   btnCopiarSalvarVisible: boolean = true;
   bntCopiarVisible: boolean = true;
   bntEditarVisible: boolean = true;
-  vbAvaliacaoInstrutor: boolean = true;
-  vbAvaliacaoParticipante: boolean = true;
+  vbAvaliacaoInstrutor: boolean = false;
+  vbAvaliacaoParticipante: boolean = false;
 
 
   opcoesAtivas: boolean = true;
@@ -220,21 +225,9 @@ export class NovoTreinamentoComponent {
       _cmbParticipante: ['', Validators.required],
       _cmbModulo: ['', Validators.required],
       _gdDatas: ['', Validators.required],
-      rbgConhecimentoAntesTreinamento: ['', Validators.required],
-      txtAntesTreinamento: [''],
-      rbgConhecimentoDepoisTreinamento: ['', Validators.required],
-      txtDepoisTreinamento: [''],
-      rbgConhecimentoInstrutor: ['', Validators.required],
-      rbgDidaticaInstrutor: ['', Validators.required],
-      ckApostila: [false],
-      ckVideos: [false],
-      ckManuais: [false],
-      rbgAmbienteTreinamento: ['', Validators.required],
-      txtRecadoConsideracao: ['']
-    });
-  }
 
-  carregarFormularioParticipante() {
+    });
+
     this.formularioParticipante = this.fb.group({
       rbgConhecimentoAntesTreinamento: ['', Validators.required],
       txtAntesTreinamento: [''],
@@ -248,9 +241,7 @@ export class NovoTreinamentoComponent {
       rbgAmbienteTreinamento: ['', Validators.required],
       txtRecadoConsideracao: ['']
     });
-  }
 
-  carregarFormularioInstrutor() {
     this.formularioInstrutor = this.fb.group({
       rbgPergunta1: ['', Validators.required],
       txtPergunta1: [''],
@@ -514,14 +505,14 @@ export class NovoTreinamentoComponent {
       }
 
       if (this.usuarioEInstrutor && !this.eCopia) {
-        // this.salvarAvaliacaoInstrutor();
+        this.salvarAvaliacaoInstrutor();
       }
 
       if (this._gdDatas !== this._gdDataInicial) {
-        // this.modalStatusAgendamentos.treinamento = treinamento;
-        // this.modalStatusAgendamentos.novoTreinamento = this;
-        // this.modalStatusAgendamentos.salvarAgendamentos();
-        // this.openModalStatusAgendamentos(); // Ensure modal is opened
+        this.modalStatusAgendamentos.treinamento = treinamento;
+        this.modalStatusAgendamentos.novoTreinamento = this;
+        this.modalStatusAgendamentos.salvarAgendamentos();
+        this.openModalStatusAgendamentos(); // Ensure modal is opened
       } else {
         // if (this.telaAnterior != null) {
         //   this.telaAnterior.listar();
@@ -542,6 +533,8 @@ export class NovoTreinamentoComponent {
     this.carregarFormulario();
 
     this.formularioAbas.reset();
+    this.formularioInstrutor.reset();
+    this.formularioParticipante.reset();
 
     this._gdParticipante = [];
     this._gdDatas = [];
@@ -564,11 +557,9 @@ export class NovoTreinamentoComponent {
 
   editar() {
     console.log('editar', this.treinamento);
-    // this.apenasVisualizar = false;
     this.mudarEstadoComponentes(false);
     this.bntEditarVisible = !this.apenasVisualizar;
     this.bntCopiarVisible = !this.apenasVisualizar;
-    // this.mudarEstadoComponentesDepoisCliente( false );
   }
 
   async copiar() {
@@ -587,6 +578,8 @@ export class NovoTreinamentoComponent {
   mudarEstadoComponentes(apenasVisualizar: boolean = true): void {
     const controles = this.formulario.controls;
     const controlesAbas = this.formularioAbas.controls;
+    const controlesParticipante = this.formularioParticipante.controls;
+    const controlesInstrutor = this.formularioInstrutor.controls;
 
     Object.keys(controles).forEach(key => {
       if (apenasVisualizar) {
@@ -604,34 +597,28 @@ export class NovoTreinamentoComponent {
       }
     });
 
+    Object.keys(controlesParticipante).forEach(key => {
+      if (apenasVisualizar) {
+        controlesParticipante[key].disable();
+      } else {
+        controlesParticipante[key].enable();
+      }
+    });
+
+    Object.keys(controlesInstrutor).forEach(key => {
+      if (apenasVisualizar) {
+        controlesInstrutor[key].disable();
+      } else {
+        controlesInstrutor[key].enable();
+      }
+    });
+
     this.btnSalvarVisible = !apenasVisualizar;
     this.btnCopiarSalvarVisible = !apenasVisualizar;
     this.bntCopiarVisible = this.apenasVisualizar;
     this.bntEditarVisible = this.apenasVisualizar;
     this.opcoesAtivas = !apenasVisualizar;
 
-  }
-
-  mudarEstadoComponentesDepoisCliente(bloquear: boolean = false): void {
-    const controles = this.formularioAbas.controls;
-    const estadoControles = !bloquear && !this.apenasVisualizar;
-
-    Object.keys(controles).forEach(key => {
-      if (estadoControles) {
-        controles[key].enable();
-      } else {
-        controles[key].disable();
-      }
-    });
-
-    if (this.treinamento?.participantes) {
-      this._gdParticipante = [...this.treinamento.participantes];
-    } else {
-      this._gdParticipante = [];
-    }
-
-    // this.habilitarBotoes(estadoControles);
-    // this.habilitarCamposAvaliacao(estadoControles);
   }
 
   async obterTreinamentoPorId(id: number) {
@@ -657,8 +644,7 @@ export class NovoTreinamentoComponent {
         }
         console.log("alterarRegistro", treinamento);
         this.carregarRegistro(treinamento);
-        this.mudarEstadoComponentes(true); // bloqueia edição
-        // this.mudarEstadoComponentesDepoisCliente(false);
+        this.mudarEstadoComponentes(true);
       } catch (error: any) {
         console.error('Erro ao localizar treinamento:', error);
         this._notificationService.error(
@@ -679,9 +665,11 @@ export class NovoTreinamentoComponent {
   async carregarRegistro(treinamento: Treinamento): Promise<void> {
     this.open();
     this.carregarFormulario();
+    this.listarAvaliacaoInstrutor(treinamento);
 
+    
     console.log('treinamento', treinamento)
-
+    
     this.formulario.patchValue({
       cmbInstituicao: treinamento.fkIdInstituicao?.toString() || '',
       cmbLocal: treinamento.fkIdSala?.toString() || '',
@@ -691,12 +679,12 @@ export class NovoTreinamentoComponent {
       cmbInstrutor: treinamento.fkIdInstrutor?.toString() || '',
       txtDescricaoServicos: treinamento.descricao || ''
     });
-
+    
     if (treinamento.ordemServico) {
       this.formulario.controls['txtOSHTML'].setValue(treinamento.ordemServico.id?.toString() || '');
     }
     this.treinamento.id = treinamento.id;
-
+    
     this._gdParticipante = (treinamento.participantes || []).map(participante => ({
       fkIdParticipante: participante.fkIdParticipante,
       pessoaNome: participante.pessoaNome,
@@ -709,7 +697,7 @@ export class NovoTreinamentoComponent {
       nomeAtividade: participante.nomeAtividade,
       nomefanCadcli: participante.nomefanCadcli
     }));
-
+    
     this._gdDatas = (treinamento.datas || []).map(data => {
       const [year, month, day] = data.data.split('/');
       const formattedDate = `${day}/${month}/${year}`;
@@ -720,13 +708,15 @@ export class NovoTreinamentoComponent {
         duracao: data.duracao
       };
     });
+    
+    this._gdDataInicial = treinamento.datas || [];
 
     this._gdModulo = (treinamento.modulos || []).map(modulo => ({
       fkCodModulo: modulo.codigo,
       moduloProduto: modulo.moduloProduto,
       descricao: modulo.descricao
     }));
-    console.log('carregarRegistro', this._gdModulo);
+    console.log('carregarRegistro', this._gdDataInicial);
 
     this.treinamento = treinamento;
 
@@ -742,15 +732,14 @@ export class NovoTreinamentoComponent {
       this.vbAvaliacaoInstrutor = true;
       this.usuarioEInstrutor = false;
     }
+
     if (this.eCopia) {
-      this.vbAvaliacaoParticipante = true;
+      this.vbAvaliacaoParticipante = false;
       this.usuarioEParticipante = false;
     } else {
       this.vbAvaliacaoParticipante = this._gdParticipante.some(participante => participante.fkIdParticipante === this._usuario.id);
-      this.vbAvaliacaoParticipante = false;
+      this.vbAvaliacaoParticipante = true;
       this.usuarioEParticipante = true;
-      this.carregarFormularioParticipante();
-      console.log('carregando formulario participante', this.carregarFormularioParticipante)
     }
 
     console.log('this.usuarioEInstrutor', this.usuarioEInstrutor);
@@ -842,8 +831,6 @@ export class NovoTreinamentoComponent {
       presenca: new FormControl(true),
       opcoes: '',
     });
-
-    // this.formularioAbas.controls['_cmbParticipante'].reset();
   }
 
   removerParticipante(fkIdParticipante: string) {
@@ -909,7 +896,6 @@ export class NovoTreinamentoComponent {
 
     this._gdDatas.push(novaData);
   }
-
 
   private formatarHoraMinutos(minutosTotais: number): string {
     const horas = Math.floor(minutosTotais / 60);
@@ -990,8 +976,6 @@ export class NovoTreinamentoComponent {
       descricao: moduloSelecionado.nomeSistema || 'N/A',
       moduloProduto: moduloSelecionado.label,
     });
-
-    // this.formularioAbas.controls['_cmbModulo'].reset();
   }
 
   removerModulo(fkCodModulo: string) {
@@ -1031,6 +1015,7 @@ export class NovoTreinamentoComponent {
       this._notificationService.error('Erro', 'Falha ao listar instrutores.');
     }
   }
+
   onInstrutorChange() {
     const instrutorSelecionado = this.formulario.controls['cmbInstrutor'].value;
     const instrutor = this._cmbInstrutor.find(
@@ -1112,10 +1097,6 @@ export class NovoTreinamentoComponent {
     }
   }
 
-  listarAvaliacaoInstrutor() { }
-
-  listarAvaliacaoParticipante() { }
-
   customSearch(term: string, item: Option) {
     return StringUtil.filterNgSelect(term, item);
   }
@@ -1145,12 +1126,8 @@ export class NovoTreinamentoComponent {
   }
 
   async salvarAvaliacao() {
-    // if (!this.formularioParticipante.valid) {
-    //   return;
-    // }
-
     const treinamentoAvaliacao = this.treinamentoAvaliacao;
-    const formularioParticipante = this.formularioAbas.value;
+    const formularioParticipante = this.formularioParticipante.value;
 
     treinamentoAvaliacao.ambienteTreinamento = formularioParticipante.rbgAmbienteTreinamento;
     treinamentoAvaliacao.antesTreinamento = formularioParticipante.txtAntesTreinamento;
@@ -1167,7 +1144,6 @@ export class NovoTreinamentoComponent {
     treinamentoAvaliacao.recadoConsideracao = formularioParticipante.txtRecadoConsideracao;
     treinamentoAvaliacao.video = formularioParticipante.ckVideos ? 'S' : 'N';
 
-    console.log('salvarAvaliacao', treinamentoAvaliacao);
     try {
       await this._treinamentoAvaliacaoService.salvar(treinamentoAvaliacao);
       this._notificationService.success("Sucesso", "Avaliação salva com sucesso!");
@@ -1178,7 +1154,75 @@ export class NovoTreinamentoComponent {
     }
   }
 
-  private verificarAlteracoesAbaAvaliacao(): boolean {
-    return true;
+  listarAvaliacaoInstrutor(treinamento: Treinamento) {
+    this._treinamentoService.listarPerguntasERespostasInstrutor(treinamento).then(result => {
+      if (result?.data?.body) {
+        const instrutorPerguntas = result.data.body.perguntas || [];
+        const idUsuarioInstrutor = result.data.body.idUsuarioInstrutor || [];
+
+        this.usuarioEInstrutor = idUsuarioInstrutor[0] === this._usuario.id;
+        this.treinamentoInstrutorRespostas = new TreinamentoInstrutorRespostas();
+
+        instrutorPerguntas.forEach((pergunta: any) => {
+          const ordem = Number(pergunta.ordem); 
+          switch (ordem) {
+            case 1:
+              this.idPerguntaInstrutor1 = Number(pergunta.id);
+              this.instrutorPergunta1 = pergunta.descricao;
+              break;
+            case 2:
+              this.idPerguntaInstrutor2 = Number(pergunta.id);
+              this.instrutorPergunta2 = pergunta.descricao;
+              break;
+            case 3:
+              this.idPerguntaInstrutor3 = Number(pergunta.id);
+              this.instrutorPergunta3 = pergunta.descricao;
+              break;
+          }
+        });
+      }
+    }).catch(error => {
+      console.error('Erro ao listar avaliação do instrutor:', error);
+      this._notificationService.error('Erro', 'Não foi possível carregar as perguntas do instrutor.');
+    });
+  }
+
+  async salvarAvaliacaoInstrutor() {
+    const formularioInstrutor = this.formularioInstrutor.value;
+    try {
+      const respostas = [];
+
+      for (let i = 1; i <= 3; i++) {
+        const resposta = new TreinamentoInstrutorRespostas();
+        resposta.fkIdTreinamento = this.treinamento.id.valueOf();
+        resposta.fkIdWebUsuario = this._usuario.id;
+        resposta.ordem = i;
+
+        switch (i) {
+          case 1:
+            resposta.fkIdPergunta = this.idPerguntaInstrutor1;
+            resposta.resposta1 = formularioInstrutor.rbgPergunta1;
+            resposta.resposta2 = formularioInstrutor.txtPergunta1;
+            break;
+          case 2:
+            resposta.fkIdPergunta = this.idPerguntaInstrutor2;
+            resposta.resposta1 = formularioInstrutor.rbgPergunta2;
+            resposta.resposta2 = formularioInstrutor.txtPergunta2;
+            break;
+          case 3:
+            resposta.fkIdPergunta = this.idPerguntaInstrutor3;
+            resposta.resposta1 = formularioInstrutor.rbgPergunta3;
+            resposta.resposta2 = formularioInstrutor.txtPergunta3;
+            break;
+        }
+
+        respostas.push(resposta);
+      }
+      await this._treinamentoService.salvarRespostasInstrutor(respostas);
+
+    } catch (error: any) {
+      console.error("Erro ao salvar avaliação do instrutor:", error);
+      this._notificationService.error("Erro", "Algo deu errado ao salvar a avaliação do instrutor: " + error.message);
+    }
   }
 }

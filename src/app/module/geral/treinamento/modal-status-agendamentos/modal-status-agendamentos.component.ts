@@ -56,7 +56,7 @@ export class ModalStatusAgendamentosComponent {
     console.log('agendamentosParticipante', this.treinamento.participantes)
 
     if (!agendamentosInstrutor && !agendamentosParticipante) {
-      this.novoTreinamento.limparFormulario();
+      // this.novoTreinamento.limparFormulario();
       this.fecharTela();
     }
     console.log('Agendamentos salvos:', { agendamentosInstrutor, agendamentosParticipante });
@@ -64,7 +64,7 @@ export class ModalStatusAgendamentosComponent {
   }
 
   fecharTela(): void {
-    this.novoTreinamento.limparFormulario();
+    // this.novoTreinamento.limparFormulario();
   }
 
   private criarAgendamentos(): AgendamentoGeral[] {

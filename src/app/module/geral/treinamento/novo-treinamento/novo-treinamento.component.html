@@ -119,13 +119,13 @@
               Módulos
             </button>
             <button *ngIf="ckPlanejado !== 'P'" (click)="mudaAbaSelecionada('cvAvaliacaoParticipante')"
-            [disabled]="this.vbAvaliacaoParticipante" class="nav-link col-sm-1 col-lg-2"
-            data-bs-toggle="tab" type="button" role="tab" aria-selected="false">
+              [disabled]="this.vbAvaliacaoParticipante" class="nav-link col-sm-1 col-lg-2" data-bs-toggle="tab"
+              type="button" role="tab" aria-selected="false">
               Avaliação participante
             </button>
             <button *ngIf="ckPlanejado !== 'P'" [disabled]="this.vbAvaliacaoInstrutor"
-            (click)="mudaAbaSelecionada('cvAvaliacaoInstrutor')" class="nav-link col-sm-1 col-lg-2"
-             data-bs-toggle="tab" type="button" role="tab" aria-selected="false">
+              (click)="mudaAbaSelecionada('cvAvaliacaoInstrutor')" class="nav-link col-sm-1 col-lg-2"
+              data-bs-toggle="tab" type="button" role="tab" aria-selected="false">
               Avaliação instrutor
             </button>
           </div>
@@ -295,6 +295,8 @@
           </div>
         </div>
       </div>
+    </form>
+    <form [formGroup]="formularioParticipante" class="mt-2" [hidden]="false">
       <!-- Avaliação participante -->
       <div [hidden]="!(this.abaSelecionada ==='cvAvaliacaoParticipante' + this.codigoPesquisa)">
         <div class="row mt-3">
@@ -303,19 +305,23 @@
               treinamento ?</label>
             <div class="d-flex">
               <div class="form-check form-check-inline">
-                <input type="radio" class="form-check-input" formControlName="rbgConhecimentoAntesTreinamento" value="R" />
+                <input type="radio" class="form-check-input" formControlName="rbgConhecimentoAntesTreinamento"
+                  value="R" />
                 <label class="form-check-label">Ruim</label>
               </div>
               <div class="form-check form-check-inline">
-                <input type="radio" class="form-check-input" formControlName="rbgConhecimentoAntesTreinamento" value="M" />
+                <input type="radio" class="form-check-input" formControlName="rbgConhecimentoAntesTreinamento"
+                  value="M" />
                 <label class="form-check-label">Médio</label>
               </div>
               <div class="form-check form-check-inline">
-                <input type="radio" class="form-check-input" formControlName="rbgConhecimentoAntesTreinamento" value="B" />
+                <input type="radio" class="form-check-input" formControlName="rbgConhecimentoAntesTreinamento"
+                  value="B" />
                 <label class="form-check-label">Bom</label>
               </div>
               <div class="form-check">
-                <input type="radio" class="form-check-input" formControlName="rbgConhecimentoAntesTreinamento" value="E" />
+                <input type="radio" class="form-check-input" formControlName="rbgConhecimentoAntesTreinamento"
+                  value="E" />
                 <label class="form-check-label">Excelente</label>
               </div>
             </div>
@@ -327,19 +333,23 @@
             <label class="font-weight-bold">Como você avalia seu conhecimento depois do treinamento ?</label>
             <div class="d-flex">
               <div class="form-check form-check-inline">
-                <input type="radio" class="form-check-input" formControlName="rbgConhecimentoDepoisTreinamento" value="R" />
+                <input type="radio" class="form-check-input" formControlName="rbgConhecimentoDepoisTreinamento"
+                  value="R" />
                 <label class="form-check-label">Ruim</label>
               </div>
               <div class="form-check form-check-inline">
-                <input type="radio" class="form-check-input" formControlName="rbgConhecimentoDepoisTreinamento" value="M" />
+                <input type="radio" class="form-check-input" formControlName="rbgConhecimentoDepoisTreinamento"
+                  value="M" />
                 <label class="form-check-label">Médio</label>
               </div>
               <div class="form-check form-check-inline">
-                <input type="radio" class="form-check-input" formControlName="rbgConhecimentoDepoisTreinamento" value="B" />
+                <input type="radio" class="form-check-input" formControlName="rbgConhecimentoDepoisTreinamento"
+                  value="B" />
                 <label class="form-check-label">Bom</label>
               </div>
               <div class="form-check">
-                <input type="radio" class="form-check-input" formControlName="rbgConhecimentoDepoisTreinamento" value="E" />
+                <input type="radio" class="form-check-input" formControlName="rbgConhecimentoDepoisTreinamento"
+                  value="E" />
                 <label class="form-check-label">Excelente</label>
               </div>
             </div>
@@ -441,67 +451,68 @@
           </div>
         </div>
       </div>
-      <!-- Avaliação Instrutor -->
+    </form>
+    <!-- Avaliação Instrutor -->
+    <form [formGroup]="formularioInstrutor" class="mt-2" [hidden]="false">
       <div [hidden]="!(this.abaSelecionada ==='cvAvaliacaoInstrutor' + this.codigoPesquisa)">
         <div class="row mt-3">
           <div class="col-md-12">
-            <label class="font-weight-bold">
-              Os tećnicos prestaram atenção no treinamento ?</label>
+            <label class="font-weight-bold">{{ instrutorPergunta1 }}</label>
             <div class="d-flex">
               <div class="form-check form-check-inline">
-                <input type="radio" class="form-check-input" name="rbgPergunta1" value="S" />
+                <input type="radio" class="form-check-input" formControlName="rbgPergunta1" value="S" />
                 <label class="form-check-label">Sim</label>
               </div>
               <div class="form-check form-check-inline">
-                <input type="radio" class="form-check-input" name="rbgPergunta1" value="N" />
+                <input type="radio" class="form-check-input" formControlName="rbgPergunta1" value="N" />
                 <label class="form-check-label">Não</label>
               </div>
               <div class="form-check">
-                <input type="radio" class="form-check-input" name="rbgPergunta1" value="A" />
+                <input type="radio" class="form-check-input" formControlName="rbgPergunta1" value="A" />
                 <label class="form-check-label">Alguns</label>
               </div>
             </div>
-            <textarea class="form-control mt-3"></textarea>
+            <textarea class="form-control mt-3" formControlName="txtPergunta1"></textarea>
           </div>
         </div>
         <div class="row mt-3">
           <div class="col-md-12">
-            <label class="font-weight-bold">Os técnicos participaram do treinamento ?</label>
+            <label class="font-weight-bold">{{ instrutorPergunta2 }}</label>
             <div class="d-flex">
               <div class="form-check form-check-inline">
-                <input type="radio" class="form-check-input" name="rbgPergunta2" value="S" />
+                <input type="radio" class="form-check-input" formControlName="rbgPergunta2" value="S" />
                 <label class="form-check-label">Sim</label>
               </div>
               <div class="form-check form-check-inline">
-                <input type="radio" class="form-check-input" name="rbgPergunta2" value="N" />
+                <input type="radio" class="form-check-input" formControlName="rbgPergunta2" value="N" />
                 <label class="form-check-label">Não</label>
               </div>
               <div class="form-check">
-                <input type="radio" class="form-check-input" name="rbgPergunta2" value="A" />
+                <input type="radio" class="form-check-input" formControlName="rbgPergunta2" value="A" />
                 <label class="form-check-label">Alguns</label>
               </div>
             </div>
-            <textarea class="form-control mt-3"></textarea>
+            <textarea class="form-control mt-3" formControlName="txtPergunta2"></textarea>
           </div>
         </div>
         <div class="row mt-3">
           <div class="col-md-12">
-            <label class="font-weight-bold">Os técnicos fizeram algum tipo de anotação ?</label>
+            <label class="font-weight-bold">{{ instrutorPergunta3 }}</label>
             <div class="d-flex">
               <div class="form-check form-check-inline">
-                <input type="radio" class="form-check-input" name="rbgPergunta2" value="S" />
+                <input type="radio" class="form-check-input" formControlName="rbgPergunta3" value="S" />
                 <label class="form-check-label">Sim</label>
               </div>
               <div class="form-check form-check-inline">
-                <input type="radio" class="form-check-input" name="rbgPergunta2" value="N" />
+                <input type="radio" class="form-check-input" formControlName="rbgPergunta3" value="N" />
                 <label class="form-check-label">Não</label>
               </div>
               <div class="form-check">
-                <input type="radio" class="form-check-input" name="rbgPergunta2" value="A" />
+                <input type="radio" class="form-check-input" formControlName="rbgPergunta3" value="A" />
                 <label class="form-check-label">Alguns</label>
               </div>
             </div>
-            <textarea class="form-control mt-3"></textarea>
+            <textarea class="form-control mt-3" formControlName="txtPergunta3"></textarea>
           </div>
         </div>
       </div>
@@ -509,19 +520,23 @@
   </div>
   <div class="app-card-footer col row justify-content-end">
     <div class="col-6 row">
-      <button type="button" class="btn btn-primary condensed-alinhado col" (click)="copiarSalvar()" [hidden]="!btnCopiarSalvarVisible">
+      <button type="button" class="btn btn-primary condensed-alinhado col" (click)="copiarSalvar()"
+        [hidden]="!btnCopiarSalvarVisible">
         <i class="icofont icofont-ebook" value="Cancelar"></i> Copiar e Salvar
       </button>
-      <button type="button" class="btn btn-secondary condensed-alinhado col" (click)="copiar()" [hidden]="!bntCopiarVisible">
+      <button type="button" class="btn btn-secondary condensed-alinhado col" (click)="copiar()"
+        [hidden]="!bntCopiarVisible">
         <i class="icofont icofont-ebook" value="Cancelar"></i> Copiar
       </button>
-      <button type="button" class="btn btn-primary condensed-alinhado col" (click)="editar()" [hidden]="!bntEditarVisible">
+      <button type="button" class="btn btn-primary condensed-alinhado col" (click)="editar()"
+        [hidden]="!bntEditarVisible">
         <i class="icofont icofont-edit"></i> Editar
       </button>
       <button type="button" class="btn btn btn-danger condensed-alinhado col" (click)="onClose()">
         <i class="icofont icofont-close-circled" value="Cancelar"></i> Cancelar
       </button>
-      <button type="button" class="btn btn-success condensed-alinhado col" (click)="validarTreinamento()" [hidden]="!btnSalvarVisible">
+      <button type="button" class="btn btn-success condensed-alinhado col" (click)="validarTreinamento()"
+        [hidden]="!btnSalvarVisible">
         <i class="icofont icofont-check-circled"></i>Salvar
       </button>
     </div>
