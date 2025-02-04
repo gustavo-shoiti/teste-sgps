@@ -18,8 +18,7 @@ export class AgendamentoTecnicoMultiploService extends AmfAbstractService<Respon
     return super.invoke('excluirPorPeriodo', [arrayAgendamentosMultiplos]);
   }
 
-  salvar(tecnicos: any ,agendamentos: any) {
-    return super.invoke('salvar',[tecnicos,agendamentos])
+  salvar(tecnicos: any[] ,agendamentos: any[],  treinamento: any = null) {
+    return super.invoke('salvar',[tecnicos,agendamentos, treinamento])
   }
-
 }

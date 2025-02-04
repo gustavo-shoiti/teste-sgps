@@ -113,7 +113,7 @@ export class PessoasComponent {
 
   private async listarPessoa() {
     const filtro = new Array(new Filtro(this.cmbFiltroPessoa, this.txtFiltroDescricao));
-    this._gdPessoa = await this._pessoasService.listar(filtro);
+    this._gdPessoa = (await this._pessoasService.listar(filtro)).data.body;
     this.filtrarPessoas();
   }
 

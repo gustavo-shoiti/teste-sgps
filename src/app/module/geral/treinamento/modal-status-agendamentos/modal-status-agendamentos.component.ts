@@ -16,6 +16,7 @@ export class ModalStatusAgendamentosComponent {
   @ViewChild('modal') modal!: ModalBasicComponent;
   @Input() novoTreinamento!: NovoTreinamentoComponent;
   @Input() treinamento!: Treinamento;
+  AgendamentoGeral: AgendamentoGeral = new AgendamentoGeral();
   titulo: string = "Status agendamentos";
   _gdDados = new Array();
 
@@ -39,7 +40,6 @@ export class ModalStatusAgendamentosComponent {
   open() {
     this.modal.show();
     this._cardManagerService.addCard("modalStatusAgendamentos");
-    console.log('Listando treinamento no modal', this.treinamento);
     this.salvarAgendamentos();
   }
 
@@ -48,11 +48,23 @@ export class ModalStatusAgendamentosComponent {
     this._cardManagerService.removeCard("modalStatusAgendamentos");
   }
 
-  salvarAgendamentos(): void {
-    console.log('Salvando agendamentos...');
-    const agendamentosInstrutor = this.enviarAgendamentos(this.treinamento.instrutores, 'instrutor');
+  salvarAgendamentos() { //lógica correta
+    const agendamentosInstrutor = this.enviarAgendamentos(this.treinamento.instrutores, 'instrutor', (response: any, error: any) => {
+      if (error) {
+        console.error('Erro ao salvar agendamentos de instrutor:', error);
+      } else {
+        console.log('Agendamentos de instrutor salvos:', response);
+      }
+    });
     console.log('agendamentosInstrutor', this.treinamento.instrutores)
-    const agendamentosParticipante = this.enviarAgendamentos(this.treinamento.participantes, 'participantes');
+
+    const agendamentosParticipante = this.enviarAgendamentos(this.treinamento.participantes, 'participantes', (response: any, error: any) => {
+      if (error) {
+        console.error('Erro ao salvar agendamentos de participantes:', error);
+      } else {
+        console.log('Agendamentos de participantes salvos:', response);
+      }
+    });
     console.log('agendamentosParticipante', this.treinamento.participantes)
 
     if (!agendamentosInstrutor && !agendamentosParticipante) {
@@ -67,7 +79,43 @@ export class ModalStatusAgendamentosComponent {
     // this.novoTreinamento.limparFormulario();
   }
 
-  private criarAgendamentos(): AgendamentoGeral[] {
+  private async enviarAgendamentos(participantes: any[], tipo: string, callback: Function) {
+    if (!participantes || participantes.length === 0) {
+      return null;
+    }
+
+    const tecnicos = this.converterParaTabven(this.filtrarTecnicos(participantes));
+    if (tecnicos.length === 0) {
+      return null;
+    }
+
+    const agendamentos = this.criarAgendamentos();
+    if (!agendamentos || agendamentos.length === 0) {
+      return null;
+    }
+    console.log('enviarAgendamentos', tecnicos, agendamentos)
+
+    try {
+      const res = await this._agendamentoTecnicoMultiploService.salvar(tecnicos, agendamentos)
+
+      console.log('v1', res)
+    } catch (e: any) {
+      console.error("agendamento teste", e);
+
+    }
+    return agendamentos;
+  }
+
+  private converterParaTabven(participantes: any[]): any[] {
+    return participantes.map(participante => ({
+      codigo: participante.fkIdVendedor,
+      nome: participante.pessoaNome,
+      valorparametro: participante.valorParametro,
+      nomeatividade: participante.nomeAtividade
+    }));
+  }
+
+  private criarAgendamentos() {
     const agendamentosTecnicos: AgendamentoGeral[] = [];
 
     if (this.treinamento.datas.length === 0) {
@@ -130,63 +178,10 @@ export class ModalStatusAgendamentosComponent {
       agendamentosTecnicos.push({ ...agendamentoTecnico });
     }
 
-    console.log('Agendamentos criados:', agendamentosTecnicos);
     return agendamentosTecnicos;
   }
 
-  private enviarAgendamentos(participantes: any[], tipo: string) {
-    if (!participantes?.length) return null;
-    const tecnicos = this.converterParaTabven(this.filtrarTecnicos(participantes));
-    if (!tecnicos.length) return null;
-    const agendamentos = this.criarAgendamentos();
-    if (!agendamentos.length) return null;
-    this._agendamentoTecnicoMultiploService.salvar(tecnicos, agendamentos).then(
-      (response: any) => {
-        console.log('Resposta ao salvar agendamentos:', response);
-        this.preencherGrid(tipo, response);
-      },
-      (error: any) => console.error('Erro ao salvar agendamentos:', error)
-    );
-    return agendamentos;
-  }
 
-  private preencherGrid(papel: string, response: any): void {
-    if (!response) return;
-
-    const categorias = ['salvo', 'conflito', 'aberto', 'comErro'];
-    categorias.forEach((categoria, index) => {
-      this.agendamentosAgregados[papel].agendamentoGeral[categoria] = response[index] || [];
-      this.agendamentosAgregados[papel].agendamentoTreinamento[categoria] = response[index] || [];
-    });
-
-    console.log('Grid preenchido para', papel, ':', this.agendamentosAgregados[papel]);
-    this.atualizarDataProvider();
-  }
-
-  substituirTodos(): void {
-    this.substituirConflitos('instrutor');
-    this.substituirConflitos('participantes');
-  }
-
-  private substituirConflitos(tipo: string): void {
-    const agendamentosConflito = this.agendamentosAgregados[tipo].agendamentoGeral.conflito;
-    this.agendamentosAgregados[tipo].agendamentoGeral.conflito = [];
-    this.agendamentosAgregados[tipo].agendamentoTreinamento.conflito = [];
-
-    this._agendamentoTecnicoMultiploService.excluirPorPeriodo(agendamentosConflito).then(
-      () => console.log(`Conflitos de ${tipo} removidos`),
-      (error: any) => console.error(`Erro ao remover conflitos de ${tipo}:`, error)
-    );
-  }
-
-  private converterParaTabven(participantes: any[]): any[] {
-    return participantes.map(participante => ({
-      codigo: participante.fkIdVendedor,
-      nome: participante.pessoaNome,
-      valorparametro: participante.valorParametro,
-      nomeatividade: participante.nomeAtividade
-    }));
-  }
 
   private filtrarTecnicos(participantes: any[]): any[] {
     return participantes.filter(participante => participante.fkIdVendedor !== 0);
