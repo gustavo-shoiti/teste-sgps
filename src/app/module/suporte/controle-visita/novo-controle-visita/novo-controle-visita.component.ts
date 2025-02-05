@@ -327,9 +327,6 @@ export class NovoControleVisitaComponent {
       if (formulario.dataVisita == "") {
         this.formulario.controls['dataVisita'].setValue(dataAtualFormatada);
       }
-      if (formularioAbas.dataUtimoBackupSistema == "") {
-        this.formularioAbas.controls['dataUtimoBackupSistema'].setValue(dataAtualFormatada);
-      }
     } catch (e: any) {
       console.error(e);
       this._notificationService.error(AlertConst.TITLE_DEFAULT, e.message);

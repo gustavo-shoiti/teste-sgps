@@ -4515,6 +4515,7 @@ export class OrdemServicoComponent {
         case 'descricao':
           this.ordemServicoAlterada.descricaoOS =
             this.formatarTexto70caracteres(this.txtDescricaoServico.toString());
+          this.txtDescricaoServico = this.ordemServicoAlterada.descricaoOS;
           this.focosCompo = campo;
           this.txtDescricaoHTML.nativeElement.style.borderColor = 'black';
           break;
