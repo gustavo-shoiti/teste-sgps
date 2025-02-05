@@ -3384,13 +3384,6 @@ export class OrdemServicoComponent {
     return descricaoFormatada.trim();
   }
 
-  formatText(event: any) {
-    let text = event.target.value;
-    text = text.replace(/\n/g, "");
-    text = text.replace(/(.{70})/g, "$1\n");
-    event.target.value = text;
-  }
-
   async salvar(
     automatico: boolean = false,
     imprimirEmSeguida: boolean = false,
@@ -4522,6 +4515,7 @@ export class OrdemServicoComponent {
         case 'descricao':
           this.ordemServicoAlterada.descricaoOS =
             this.formatarTexto70caracteres(this.txtDescricaoServico.toString());
+          this.txtDescricaoServico = this.ordemServicoAlterada.descricaoOS;
           this.focosCompo = campo;
           this.txtDescricaoHTML.nativeElement.style.borderColor = 'black';
           break;
