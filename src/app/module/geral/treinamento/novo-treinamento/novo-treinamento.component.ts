@@ -31,7 +31,6 @@ import { ListagemOrdemServicoComponent } from 'src/app/module/ordem-servico/list
 import { AlertService } from 'src/app/service/shared/alert.service';
 import { OSManagerService } from 'src/app/service/sgps/osmanager.service';
 import { Subscription } from 'rxjs';
-import { ModalStatusAgendamentosComponent } from '../modal-status-agendamentos/modal-status-agendamentos.component';
 import { TreinamentoAvaliacao } from 'src/app/model/web/treinamentoAvaliacao';
 import { UsuarioService } from 'src/app/service/web/usuario.service';
 import { TreinamentoInstrutorRespostas } from 'src/app/model/web/treinamentoInstrutorRespostas';
@@ -49,7 +48,6 @@ import { Tabven } from 'src/app/model/web/tabven';
 export class NovoTreinamentoComponent {
   @ViewChild('cmbTecnico') cmbTecnico!: NgSelectComponent;
   @ViewChild('modalListagemClientePesquisa') modalListagemClientePesquisa!: ModalListagemClientePesquisaComponent;
-  @ViewChild('modalStatusAgendamentos') modalStatusAgendamentos!: ModalStatusAgendamentosComponent;
   @ViewChild('listagemOrdemServico') listagemOrdemServico!: ListagemOrdemServicoComponent;
   @ViewChild('HTMLInstituicao ', { static: false }) HTMLInstituicao!: NgSelectComponent;
   @ViewChild('txtOSHTML ', { static: false }) txtOSHTML!: ElementRef;
@@ -166,7 +164,6 @@ export class NovoTreinamentoComponent {
       await this.localizarTecnico(idUsuario)
     }
     this.visible = true;
-    // this.abasDesabilitadas = true;
     this.vbAvaliacaoInstrutor = true;
     this.vbAvaliacaoParticipante = true;
     this.listarInstituicaoTreinamento();
@@ -178,7 +175,6 @@ export class NovoTreinamentoComponent {
     this._cardManagerService.addCard('novo-treinamento');
     this.bntCopiarVisible = !this.apenasVisualizar;
     this.bntEditarVisible = !this.apenasVisualizar;
-    // this.abasDesabilitadas = false;
     this.osIdSubscription = this._osManagerService.getOSIdObservable().subscribe((id) => {
       if (id) {
         this.formulario.controls['txtOSHTML'].setValue(id);
@@ -284,10 +280,6 @@ export class NovoTreinamentoComponent {
         this.isModalOpen = true;
         break;
     }
-  }
-
-  openModalStatusAgendamentos() {
-    this.modalStatusAgendamentos.open();
   }
 
   listaInformacaoCliente(cliente: Cliente) {
@@ -530,7 +522,7 @@ export class NovoTreinamentoComponent {
     this._gdModulo = [];
   }
 
-  async copiarSalvar() {
+  copiarSalvar() {
     if (!this.validarFormulario()) return;
     if (!this.validarFormularioAbas()) return;
     this.salvar();
@@ -541,7 +533,7 @@ export class NovoTreinamentoComponent {
     treinamentoCopiado.participantes = [];
     treinamentoCopiado.modulos = [];
 
-    await this.alterarRegistro(treinamentoCopiado);
+    this.alterarRegistro(treinamentoCopiado);
   }
 
   editar() {
@@ -550,7 +542,7 @@ export class NovoTreinamentoComponent {
     this.bntCopiarVisible = !this.apenasVisualizar;
   }
 
-  async copiar() {
+  copiar() {
     this.editar();
 
     const treinamentoCopiado = this.treinamento;
@@ -559,7 +551,7 @@ export class NovoTreinamentoComponent {
     treinamentoCopiado.participantes = [];
     treinamentoCopiado.modulos = [];
 
-    await this.alterarRegistro(treinamentoCopiado);
+    this.alterarRegistro(treinamentoCopiado);
   }
 
   mudarEstadoComponentes(apenasVisualizar: boolean = true): void {
@@ -621,7 +613,7 @@ export class NovoTreinamentoComponent {
     }
   }
 
-  async alterarRegistro(treinamento: Treinamento) {
+  alterarRegistro(treinamento: Treinamento) {
     if (treinamento.id != 0) {
       this.eCopia = false;
       try {
@@ -718,13 +710,12 @@ export class NovoTreinamentoComponent {
       this.usuarioEInstrutor = false;
     }
 
-    if (this._gdParticipante.some(participante => participante.fkIdParticipante === this._usuario.id)) {
-      this.vbAvaliacaoParticipante = true;
-      this.usuarioEParticipante = false;
-    } else {
-      this.vbAvaliacaoParticipante = this._gdParticipante.some(participante => participante.fkIdParticipante === this._usuario.id);
+    if (treinamento.participantes.some(participante => participante.fkIdUsuario === this._usuario.id)) {
       this.vbAvaliacaoParticipante = false;
       this.usuarioEParticipante = true;
+    } else {
+      this.vbAvaliacaoParticipante = true;
+      this.usuarioEParticipante = false;
     }
   }
 

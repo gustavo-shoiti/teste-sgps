@@ -137,7 +137,6 @@ import { ListagemFecharOsProjetoComponent } from '../module/desenvolvimento/proj
 import { CadastroSolucaoTicketComponent } from '../module/desenvolvimento/projeto/listagem-fechar-od-projeto/cadastro-solucao-ticket/cadastro-solucao-ticket.component';
 import { ListagemTreinamentoComponent } from '../module/geral/treinamento/listagem-treinamento/listagem-treinamento.component';
 import { ListagemTicketsPesquisaComponent } from '../module/desenvolvimento/ticket/alterar-ticket/listagem-tickets-pesquisa/listagem-tickets-pesquisa.component';
-import { ModalStatusAgendamentosComponent } from '../module/geral/treinamento/modal-status-agendamentos/modal-status-agendamentos.component';
 
 @NgModule({
   declarations: [
@@ -271,7 +270,6 @@ import { ModalStatusAgendamentosComponent } from '../module/geral/treinamento/mo
     CadastroSolucaoTicketComponent,
     ListagemTreinamentoComponent,
     ListagemTicketsPesquisaComponent,
-    ModalStatusAgendamentosComponent
   ],
   imports: [
     CommonModule,
