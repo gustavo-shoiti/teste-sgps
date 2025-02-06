@@ -36,7 +36,6 @@ import { UsuarioService } from 'src/app/service/web/usuario.service';
 import { TreinamentoInstrutorRespostas } from 'src/app/model/web/treinamentoInstrutorRespostas';
 import { AgendamentoTecnicoMultiploService } from 'src/app/service/web/agendamento-tecnico-multiplo.service';
 import { AgendamentoGeral } from 'src/app/model/web/agendamento-geral';
-import { TreinamentoData } from 'src/app/model/web/treinamento-data';
 import { AtividadeGeral } from 'src/app/model/web/atividade-geral';
 import { Tabven } from 'src/app/model/web/tabven';
 
