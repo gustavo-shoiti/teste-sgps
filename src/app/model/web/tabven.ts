@@ -1,6 +1,6 @@
 export class Tabven {
 
-  _explicitType: string = 'web.Tabven';
+  _explicitType: string = 'sgps.Tabven';
 
   codigo: number;
   nome: string;

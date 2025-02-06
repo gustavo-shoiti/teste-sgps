@@ -91,7 +91,7 @@ export class RelatorioParticipacaoIndicadorEntregaSlaComponent {
       this._alertService.message(AlertConst.TITLE_ATENCAO, "Mês/Ano Final deve ser posterior ao Mês/Ano Inicial")
       return;
     }
-    
+
     const urlRelatorio = gerarUrlRelatorio(
       "relatorio/RelatorioIndicadorEntregaSLA.php",
       ["filtrarPor", this.cmbFiltro.label],
@@ -152,10 +152,10 @@ export class RelatorioParticipacaoIndicadorEntregaSlaComponent {
     const mesFinal = +this.cmbMesFinal.value;
     const anoInicial = +this.dtAnoInicial;
     const anoFinal = +this.dtAnoFinal;
-  
+
     // Criar objetos Date para comparar mês e ano
-    const dataInicial = new Date(anoInicial, mesInicial - 1); 
-    const dataFinal = new Date(anoFinal, mesFinal - 1); 
+    const dataInicial = new Date(anoInicial, mesInicial - 1);
+    const dataFinal = new Date(anoFinal, mesFinal - 1);
 
     // Comparar os meses e anos
     if (dataFinal >= dataInicial) {
@@ -164,7 +164,7 @@ export class RelatorioParticipacaoIndicadorEntregaSlaComponent {
       return false;
     }
   }
-  
+
 
   private validaCamposMesAno(): boolean {
     // Verifica se todos os campos são verdadeiros (não nulos e não vazios)

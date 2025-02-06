@@ -20,19 +20,8 @@ export class PessoaService extends AmfAbstractService<ResponseAmf>{
     super(PessoaService.name, ServiceConst.PESSOA, new TokenCookieService(_cookieService));
   }
 
-  public async listar(filtro: Filtro[]): Promise<Pessoa[]> {
-    try {
-      const res = await super.invoke('listar', [filtro]);
-
-      if (!AmfUtil.validarResponse(res)) {
-        throw Error('Ocorreu um erro ao listar as Instituições de Treinamento');
-      }
-      return res.data.body as Pessoa[];
-
-    } catch (error: any) {
-      handleError(error, this._notificationService);
-    }
-    return [];
+  listar(filtros: Filtro[]){
+    return super.invoke('listar',[filtros]);
   }
 
   public async salvar(obj: Pessoa) {

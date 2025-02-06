@@ -1,4 +1,4 @@
-import { Component, HostListener, ViewChild } from '@angular/core';
+import { Component, EventEmitter, HostListener, Output, ViewChild } from '@angular/core';
 import { ModalListagemClientePesquisaComponent } from 'src/app/component/modal-listagem-cliente-pesquisa/modal-listagem-cliente-pesquisa.component';
 import { AlertConst } from 'src/app/const/alert-const';
 import { FiltroConst } from 'src/app/const/filtro-const';
@@ -18,6 +18,7 @@ import { UsuarioService } from 'src/app/service/web/usuario.service';
 })
 export class PessoasComponent {
 
+  @Output() pessoaAtualizado = new EventEmitter<void>();
   @ViewChild('modalListagem') modalListagem!: ModalListagemClientePesquisaComponent;
 
   filtroPessoa = [
@@ -96,6 +97,7 @@ export class PessoasComponent {
 
     await this._pessoasService.salvar(pessoa);
     await this.listarPessoa();
+    this.pessoaAtualizado.emit();
     this.cadastro = false;
     this.limparCampos();
   }
@@ -111,7 +113,7 @@ export class PessoasComponent {
 
   private async listarPessoa() {
     const filtro = new Array(new Filtro(this.cmbFiltroPessoa, this.txtFiltroDescricao));
-    this._gdPessoa = await this._pessoasService.listar(filtro);
+    this._gdPessoa = (await this._pessoasService.listar(filtro)).data.body;
     this.filtrarPessoas();
   }
 

@@ -174,7 +174,6 @@ export class NovoControleVisitaComponent {
     setTimeout(() => {
     this.filialHTML.focus();
     }, 100);
-    console.log("Abrindo novo controle de visita")
   }
 
 

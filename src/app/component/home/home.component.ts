@@ -52,6 +52,7 @@ import { ListagemAcessosRapidosComponent } from 'src/app/module/geral/usuarios/l
 import { ListagemFecharOsProjetoComponent } from 'src/app/module/desenvolvimento/projeto/listagem-fechar-os-projeto/listagem-fechar-os-projeto.component';
 import { ListagemTreinamentoComponent } from 'src/app/module/geral/treinamento/listagem-treinamento/listagem-treinamento.component';
 import { AlturaAtalhoSuporte } from 'src/app/service/util/altura-atalho-suporte';
+import { ModalListagemClientePesquisaComponent } from '../modal-listagem-cliente-pesquisa/modal-listagem-cliente-pesquisa.component';
 
 @Component({
   selector: 'app-home',
@@ -91,18 +92,19 @@ export class HomeComponent {
   @ViewChild('modulosProduto', {static: false}) modulosProduto!: ModulosProdutoComponent;
   @ViewChild('listagemTicketNaoTestado', {static: false}) listagemTicketNaoTestado!: ListagemTicketNaoTestadosComponent
   @ViewChild('alterarMensagemRevisao', {static: false}) alterarMensagemRevisao!: AlterarMensagemRevisaoComponent
-  @ViewChild('relatorioSuporte', {static: false}) relatorioSuporte!: RelatoriosSuporteComponent 
+  @ViewChild('relatorioSuporte', {static: false}) relatorioSuporte!: RelatoriosSuporteComponent
   @ViewChild('agendamentoTecnico', {static: false}) agendamentoTecnico!: AgendarTecnicoComponent;
   @ViewChild('novaOrdemServico', {static: false}) novaOrdemServico!: NovaOrdemServicoComponent;
   @ViewChild('agendamentosRapidos', {static: false}) agendamentosRapidos!: AgendamentosRapidosComponent;
   @ViewChild('novoUsuario', {static: false}) novoUsuario!: NovoUsuarioComponent;
-  @ViewChild('novoTreinamento', {static: false}) novoTreinamento!: NovoTreinamentoComponent;  
+  @ViewChild('novoTreinamento', {static: false}) novoTreinamento!: NovoTreinamentoComponent;
   @ViewChild('pessoa', {static: false}) pessoa!: PessoasComponent;
   @ViewChild('instituicaoTreinamento', {static: false}) instituicaoTreinamento!: InstituicaoTreinamentoComponent;
   @ViewChild('listagemUsuario', {static: false}) listagemUsuario!: ListagemUsuarioComponent
   @ViewChild('listagemAcessosRapidos', {static: false}) listagemAcessosRapidos!: ListagemAcessosRapidosComponent
   @ViewChild('listagemfecharOsProjeto', {static: false}) listagemfecharOsProjeto!: ListagemFecharOsProjetoComponent;
   @ViewChild('listagemTreinamento', {static: false}) listagemTreinamento!: ListagemTreinamentoComponent;
+  @ViewChild('modalListagemClientePesquisa', { static: false }) modalListagemClientePesquisa!: ModalListagemClientePesquisaComponent;
 
   public consideraMonitorOperacoes: boolean = false;
   parametro: Parametro[] = [];
@@ -114,6 +116,26 @@ export class HomeComponent {
               private _alturaAtalhoSuporte: AlturaAtalhoSuporte) {
     this.loadUsuario();
   }
+
+
+  ngAfterViewInit() {
+    this.instituicaoTreinamento.instituicaoAtualizada.subscribe(() => {
+      this.atualizarNovoTreinamento();
+    });
+
+    this.pessoa.pessoaAtualizado.subscribe(() => {
+      this.atualizarNovoInstrutor();
+    });
+  }
+
+  atualizarNovoTreinamento() {
+    this.novoTreinamento.listarInstituicaoTreinamento();
+  }
+
+  atualizarNovoInstrutor() {
+    this.novoTreinamento.listarInstrutor();
+  }
+
 
   async openTicket(idCodOrd: number = 0) {
     await this.ticket.abrirTicket(idCodOrd)
@@ -130,7 +152,7 @@ export class HomeComponent {
       ordemServicoRef.instance.situacaoGeraOutroProcedimento = situacaoGeraOutroProcedimento;
   }
 
-  openReabrirOs(){    
+  openReabrirOs(){
     const ordemServicoRef = this.ordemServico.createComponent(OrdemServicoComponent);
     ordemServicoRef.instance.reabrirOS = true;
     ordemServicoRef.instance.buscarOrdemServico('0')
@@ -223,4 +245,4 @@ export class HomeComponent {
       controleVisitaRef.instance.alterarRegistro(id)
     }
   }
-}
+  }
