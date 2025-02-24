@@ -18,4 +18,12 @@ export class TreinamentoAvaliacaoService extends AmfAbstractService<ResponseAmf>
    salvar(treinamentoAvaliacao: TreinamentoAvaliacao) {
     return super.invoke('salvar', [treinamentoAvaliacao]);
   }
+
+  listar(idTreinamento: number) {
+    return super.invoke('listar', [idTreinamento]);
+  }
+
+  localizar(treinamentoAvaliacao: TreinamentoAvaliacao) {
+    return super.invoke('localizar', [treinamentoAvaliacao]);
+  }
 }
