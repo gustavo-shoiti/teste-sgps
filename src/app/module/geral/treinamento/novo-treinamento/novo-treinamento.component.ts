@@ -106,7 +106,7 @@ export class NovoTreinamentoComponent {
   instrutorPergunta2: string = '';
   instrutorPergunta3: string = '';
 
-  participantesConcluido = new Array();
+  participantesConcluido: string[] = [];
   cliente!: Cliente;
   private _usuario = new Usuario;
 
@@ -645,6 +645,7 @@ export class NovoTreinamentoComponent {
     this.open();
     this.carregarFormulario();
     this.listarAvaliacaoInstrutor(treinamento);
+    this.listarAvaliacaoParticipante(treinamento);
 
     this.formulario.patchValue({
       cmbInstituicao: treinamento.fkIdInstituicao?.toString() || '',
@@ -708,7 +709,6 @@ export class NovoTreinamentoComponent {
       this.vbAvaliacaoInstrutor = true;
       this.usuarioEInstrutor = false;
     }
-
     if (treinamento.participantes.some(participante => participante.fkIdUsuario === this._usuario.id)) {
       this.vbAvaliacaoParticipante = false;
       this.usuarioEParticipante = true;
@@ -716,6 +716,8 @@ export class NovoTreinamentoComponent {
       this.vbAvaliacaoParticipante = true;
       this.usuarioEParticipante = false;
     }
+
+    this.localizarAvaliacaoParticipante();
   }
 
   async listarParticipante() {
@@ -1106,6 +1108,49 @@ export class NovoTreinamentoComponent {
     this._cardManagerService.moveToLast(this.cardName);
   }
 
+  async listarAvaliacaoParticipante(treinamento: Treinamento) {
+    try {
+      const result = await this._treinamentoAvaliacaoService.listar(Number(treinamento.id));
+      if (result && result.data) {
+        this.participantesConcluido = result.data.body || [];
+      }
+    } catch (error: any) {
+      console.error('Erro ao listar avaliação do participante:', error);
+    }
+  }
+
+  async localizarAvaliacaoParticipante() {
+    try {
+      for (const treinamentoParticipante of this._gdParticipante) {
+        if (this.participantesConcluido.includes(treinamentoParticipante.fkIdParticipante.toString())) {
+          this.treinamentoAvaliacao.fkIdParticipante = treinamentoParticipante.fkIdParticipante;
+          this.treinamentoAvaliacao.fkIdTreinamento = this.treinamento.id;
+  
+          const result = await this._treinamentoAvaliacaoService.localizar(this.treinamentoAvaliacao);
+  
+          if (result?.data?.body) {
+            const avaliacao = result.data.body;
+            this.formularioParticipante.patchValue({
+              rbgAmbienteTreinamento: avaliacao.ambienteTreinamento,
+              txtAntesTreinamento: avaliacao.antesTreinamento,
+              ckApostila: avaliacao.apostila === 'S',
+              rbgConhecimentoAntesTreinamento: avaliacao.avaliacaoAntesTreinamento,
+              rbgConhecimentoDepoisTreinamento: avaliacao.avaliacaoDepoisTreinamento,
+              rbgConhecimentoInstrutor: avaliacao.conhecimentoInstrutor,
+              txtDepoisTreinamento: avaliacao.depoisTreinamento,
+              rbgDidaticaInstrutor: avaliacao.didaticaInstrutor,
+              ckManuais: avaliacao.manual === 'S',
+              txtRecadoConsideracao: avaliacao.recadoConsideracao,
+              ckVideos: avaliacao.video === 'S'
+            });
+          }
+        }
+      }
+    } catch (error: any) {
+      console.error('Erro ao localizar avaliação do participante:', error);
+    }
+  }
+
   async salvarAvaliacao() {
     const treinamentoAvaliacao = this.treinamentoAvaliacao;
     const formularioParticipante = this.formularioParticipante.value;
@@ -1138,7 +1183,8 @@ export class NovoTreinamentoComponent {
     this._treinamentoService.listarPerguntasERespostasInstrutor(treinamento).then(result => {
       if (result?.data?.body) {
         const instrutorPerguntas = result.data.body.perguntas || [];
-        const idUsuarioInstrutor = result.data.body.idUsuarioInstrutor || [];
+        const instrutorRespostas = result.data.body.respostas || [];
+        const idUsuarioInstrutor = result.data.body.idUsuarioInstrutor 
 
         this.usuarioEInstrutor = idUsuarioInstrutor[0] === this._usuario.id;
         this.treinamentoInstrutorRespostas = new TreinamentoInstrutorRespostas();
@@ -1157,6 +1203,30 @@ export class NovoTreinamentoComponent {
             case 3:
               this.idPerguntaInstrutor3 = Number(pergunta.id);
               this.instrutorPergunta3 = pergunta.descricao;
+              break;
+          }
+        });
+
+        instrutorRespostas.forEach((resposta: any) => {
+          const ordem = Number(resposta.fkIdPergunta);
+          switch (ordem) {
+            case 1:
+              this.formularioInstrutor.patchValue({
+                rbgPergunta1: resposta.resposta1,
+                txtPergunta1: resposta.resposta2
+              });
+              break;
+            case 2:
+              this.formularioInstrutor.patchValue({
+                rbgPergunta2: resposta.resposta1,
+                txtPergunta2: resposta.resposta2
+              });
+              break;
+            case 3:
+              this.formularioInstrutor.patchValue({
+                rbgPergunta3: resposta.resposta1,
+                txtPergunta3: resposta.resposta2
+              });
               break;
           }
         });
