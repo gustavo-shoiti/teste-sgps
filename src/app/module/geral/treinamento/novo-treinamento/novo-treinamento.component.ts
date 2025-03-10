@@ -403,10 +403,10 @@ export class NovoTreinamentoComponent {
     return true;
   }
 
-  validarTreinamento() {
+  async validarTreinamento() {
     if (!this.validarFormulario()) return;
     if (!this.validarFormularioAbas()) return;
-    this.salvar();
+    await this.salvar();
   }
 
   async salvar() {
@@ -521,12 +521,10 @@ export class NovoTreinamentoComponent {
     this._gdModulo = [];
   }
 
-  copiarSalvar() {
-    if (!this.validarFormulario()) return;
-    if (!this.validarFormularioAbas()) return;
-    this.salvar();
+  async copiarSalvar() {
+    await this.validarTreinamento();
 
-    const treinamentoCopiado = this.treinamento;
+    const treinamentoCopiado = { ...this.treinamento };
     treinamentoCopiado.id = 0;
     treinamentoCopiado.datas = [];
     treinamentoCopiado.participantes = [];
@@ -1125,9 +1123,9 @@ export class NovoTreinamentoComponent {
         if (this.participantesConcluido.includes(treinamentoParticipante.fkIdParticipante.toString())) {
           this.treinamentoAvaliacao.fkIdParticipante = treinamentoParticipante.fkIdParticipante;
           this.treinamentoAvaliacao.fkIdTreinamento = this.treinamento.id;
-  
+
           const result = await this._treinamentoAvaliacaoService.localizar(this.treinamentoAvaliacao);
-  
+
           if (result?.data?.body) {
             const avaliacao = result.data.body;
             this.formularioParticipante.patchValue({
@@ -1184,7 +1182,7 @@ export class NovoTreinamentoComponent {
       if (result?.data?.body) {
         const instrutorPerguntas = result.data.body.perguntas || [];
         const instrutorRespostas = result.data.body.respostas || [];
-        const idUsuarioInstrutor = result.data.body.idUsuarioInstrutor 
+        const idUsuarioInstrutor = result.data.body.idUsuarioInstrutor
 
         this.usuarioEInstrutor = idUsuarioInstrutor[0] === this._usuario.id;
         this.treinamentoInstrutorRespostas = new TreinamentoInstrutorRespostas();
