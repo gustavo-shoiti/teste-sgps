@@ -3375,13 +3375,16 @@ export class OrdemServicoComponent {
 
   //--------
 
-  private formatarTexto70caracteres(texto: string) {
-    texto = texto.replace(/\n/g, '');
-    let descricaoFormatada = '';
-    for (let i = 0; i < texto.length; i += 70) {
-      descricaoFormatada += texto.slice(i, i + 70) + '\n';
-    }
-    return descricaoFormatada.trim();
+  private formatarTexto70caracteres(texto: string): string {
+    const linhas = texto.split('\n');
+    const linhasFormatadas = linhas.map((linha) => {
+      let linhaFormatada = '';
+      for (let i = 0; i < linha.length; i += 70) {
+        linhaFormatada += linha.slice(i, i + 70) + '\n';
+      }
+      return linhaFormatada.trim();
+    });
+    return linhasFormatadas.join('\n');
   }
 
   async salvar(
