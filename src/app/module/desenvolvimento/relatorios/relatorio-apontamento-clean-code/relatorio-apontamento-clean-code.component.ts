@@ -1,4 +1,3 @@
-import { ParametroUtil } from 'src/app/util/parametro-util';
 import { ProjetoService } from 'src/app/service/web/projeto.service';
 import { EquipeService } from 'src/app/service/web/equipe.service';
 import { Option } from 'src/app/model/shared/option';
@@ -18,6 +17,9 @@ import { ModalBasicComponent } from 'src/app/shared/modal-basic/modal-basic.comp
 import { UsuarioEquipe } from 'src/app/model/web/usuario-equipe';
 import { AlertService } from 'src/app/service/shared/alert.service';
 import { UsuarioService } from 'src/app/service/web/usuario.service';
+import { Parametro } from 'src/app/model/web/parametro';
+import { ParametroStorageService } from 'src/app/storage/web/parametro-storage.service';
+import { ParametroConst } from 'src/app/const/parametro-const';
 
 @Component({
   selector: 'app-relatorio-apontamento-clean-code',
@@ -44,16 +46,20 @@ export class RelatorioApontamentoCleanCodeComponent implements OnInit {
   equipeObjeto: Equipe[] = new Array();
   projetoObjeto = new Array<Projeto>;
   usuario = new Usuario;
+  parametros: Parametro[] = [];
 
-  constructor(private _notificationService: NotificationService,
-              private _alertService: AlertService,
-              private _projetoService: ProjetoService,
-              private _equipeService: EquipeService,
-              private _usuarioService: UsuarioService,
-              private _usuarioStorageService: UsuarioStorageService
+  constructor(
+    private _notificationService: NotificationService,
+    private _alertService: AlertService,
+    private _projetoService: ProjetoService,
+    private _equipeService: EquipeService,
+    private _usuarioService: UsuarioService,
+    private _usuarioStorageService: UsuarioStorageService,
+    private _parametroStorageService: ParametroStorageService,
   ) { }
 
-  async ngOnInit() {
+  ngOnInit() {
+    this.parametros = this._parametroStorageService.get();
   }
 
   async open() {
@@ -77,7 +83,7 @@ export class RelatorioApontamentoCleanCodeComponent implements OnInit {
         this.filtroEquipe = res.data.body.map(
           (item: any) => new Option(`${item.descricao}`, item.id)
         );
-  
+
         if(this.usuario.fkIdEquipePadrao){
           this.equipeSelecionada = this.usuario.fkIdEquipePadrao.toString();
         }
@@ -156,7 +162,8 @@ export class RelatorioApontamentoCleanCodeComponent implements OnInit {
   }
 
   gerarRelatorio() {
-    let idTipoCleanCode = ParametroUtil.getList().findIndex((element) => element.nomeParametro === 'idApontamentoCleanCode')
+    const parametro = this.parametros.find((element) => element.nomeParametro === ParametroConst.PARAMETRO_APONTAMENTO_CLEAN_CODE) || new Parametro;
+    let idTipoCleanCode = parametro.valorParametro ? Number(parametro.valorParametro) : 0;
 
     let dataDe = "";
     let dataAte = "";
