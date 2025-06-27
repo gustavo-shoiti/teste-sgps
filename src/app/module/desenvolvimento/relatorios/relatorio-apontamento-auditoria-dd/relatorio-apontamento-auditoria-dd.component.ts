@@ -1,8 +1,10 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { FiltroConst } from 'src/app/const/filtro-const';
 import { NotificationConst } from 'src/app/const/notification-const';
+import { ParametroConst } from 'src/app/const/parametro-const';
 import { Filtro } from 'src/app/model/filtro/filtro';
 import { Equipe } from 'src/app/model/web/equipe';
+import { Parametro } from 'src/app/model/web/parametro';
 import { Projeto } from 'src/app/model/web/projeto';
 import { Usuario } from 'src/app/model/web/usuario';
 import { UsuarioEquipe } from 'src/app/model/web/usuario-equipe';
@@ -12,6 +14,7 @@ import { EquipeService } from 'src/app/service/web/equipe.service';
 import { ProjetoService } from 'src/app/service/web/projeto.service';
 import { UsuarioService } from 'src/app/service/web/usuario.service';
 import { ModalBasicComponent } from 'src/app/shared/modal-basic/modal-basic.component';
+import { ParametroStorageService } from 'src/app/storage/web/parametro-storage.service';
 import { UsuarioStorageService } from 'src/app/storage/web/usuario-storage.service';
 import { AmfUtil } from 'src/app/util/amf-util';
 import { DateField } from 'src/app/util/date-field-util';
@@ -43,14 +46,20 @@ export class RelatorioApontamentoAuditoriaDdComponent implements OnInit {
   equipeObjeto: Equipe[] = new Array();
   projetoObjeto = new Array<Projeto>;
   usuario = new Usuario;
-  constructor(private _notificationService: NotificationService,
-              private _alertService: AlertService,
-              private _projetoService: ProjetoService,
-              private _equipeService: EquipeService,
-              private _usuarioService: UsuarioService,
-              private _usuarioStorageService: UsuarioStorageService) { }
+  parametros: Parametro[] = [];
+
+  constructor(
+    private _notificationService: NotificationService,
+    private _alertService: AlertService,
+    private _projetoService: ProjetoService,
+    private _equipeService: EquipeService,
+    private _usuarioService: UsuarioService,
+    private _usuarioStorageService: UsuarioStorageService,
+    private _parametroStorageService: ParametroStorageService,
+  ) { }
 
   ngOnInit() {
+    this.parametros = this._parametroStorageService.get();
   }
 
   async open() {
@@ -74,12 +83,12 @@ export class RelatorioApontamentoAuditoriaDdComponent implements OnInit {
         this.filtroEquipe = res.data.body.map(
           (item: any) => new Option(`${item.descricao}`, item.id)
         );
-  
+
         if(this.usuario.fkIdEquipePadrao){
           this.equipeSelecionada = this.usuario.fkIdEquipePadrao.toString();
         }
         this.verificaEquipeSemProjeto();
-        this.loadCampos(); 
+        this.loadCampos();
       }
     } catch (e: any) {
       console.error(e);
@@ -98,7 +107,7 @@ export class RelatorioApontamentoAuditoriaDdComponent implements OnInit {
       this.filtroUsuario = res.data.body.map(
         (item: any) => new Option(`${item.nome}`, item.id)
       );
-       
+
     } catch (e: any) {
       console.error(e);
       this._notificationService.error(NotificationConst.TITLE_DEFAULT, e.message);
@@ -152,7 +161,8 @@ export class RelatorioApontamentoAuditoriaDdComponent implements OnInit {
   }
 
   gerarRelatorio() {
-    let idTipoAuditoriaDD = ParametroUtil.getList().findIndex((element) => element.nomeParametro === 'idApontamentoAuditoriaDD')
+    let parametro = this.parametros.find((element) => element.nomeParametro === ParametroConst.PARAMETRO_APONTAMENTO_AUDITORIA_DD) || new Parametro;
+    let idTipoAuditoriaDD = parametro.valorParametro ? Number(parametro.valorParametro) : 0;
 
     let dataDe = "";
     let dataAte = "";
