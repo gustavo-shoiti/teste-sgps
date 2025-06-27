@@ -5006,8 +5006,18 @@ export class OrdemServicoComponent {
    * ****************************************************/
   public async listarAnexos() {
     this.idsAnexos = [];
+    if (this.ordemServico.fkIdOrdemServicoSG > 0) {
+      this.codord = this.ordemServico.fkIdOrdemServicoSG;
+      this.idsAnexos.push(
+        new Filtro(
+          this._tipoFiltro,
+          this.ordemServico.fkIdOrdemServicoSG.toString()
+        )
+      );
+    } else {
       this.codord = this.ordemServico.id;
       this.idsAnexos.push(new Filtro(this._tipoFiltro, this.txtReabrirOS));
+    }
 
     try {
       let res = await this._ordemServicoAnexoService.listar(this.idsAnexos);
