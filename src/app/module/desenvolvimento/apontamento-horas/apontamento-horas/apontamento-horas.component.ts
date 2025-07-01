@@ -1,7 +1,7 @@
 import { NotificationService } from 'src/app/service/shared/notification.service';
 import { FeriadoService } from 'src/app/service/web/feriado.service';
 import { Ticket } from 'src/app/model/trac/ticket';
-import { Component, HostListener } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { FiltroConst } from 'src/app/const/filtro-const';
@@ -37,7 +37,7 @@ import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
   templateUrl: './apontamento-horas.component.html',
   styleUrls: ['./apontamento-horas.component.scss']
 })
-export class ApontamentoHorasComponent {
+export class ApontamentoHorasComponent implements OnInit{
   styleProgress!: { color: string, backgroundColor: string, width: string };
 
   formulario!: FormGroup;
@@ -99,12 +99,15 @@ export class ApontamentoHorasComponent {
     private _notificationService: NotificationService,
     private _usuarioAcaoStorageService: UsuarioAcaoStorageService,
     private _homeComponent: HomeComponent,
-    private _cardManagerService: CardmanagerService) {
+    private _cardManagerService: CardmanagerService
+  ) {}
+
+  ngOnInit() {
     this.carregarFormulario();
 
-    this._activatedRoute.data.subscribe((res: any) => {
-      if (res != undefined && res.apontamentoQualidade != undefined) {
-        this.exibeComponenteEquipeQualidade = res.apontamentoQualidade;
+    this._activatedRoute.data.subscribe(res => {
+      if (res != undefined && res['apontamentoQualidade'] != undefined) {
+        this.exibeComponenteEquipeQualidade = res['apontamentoQualidade'];
       }
     });
   }
@@ -131,8 +134,7 @@ export class ApontamentoHorasComponent {
     this._usuario = this._usuarioStorage.get();
     this._usuarioAcao = Object.assign(new Array(), this._usuarioAcaoStorageService.get());
 
-    await this.permissoesOutros();
-
+    this.permissoesOutros();
     if (this.idUsuario == "") {
       this.idUsuario = this._usuario.id.toString();
     }
@@ -140,7 +142,7 @@ export class ApontamentoHorasComponent {
     await this.listarUsuarios();
     await this.dataAtualServidor();
     await this.horaFinalAtualServidor();
-
+    
     this.apenasVisualizar = false;
     this.visualizarIcones = true;
   }
@@ -163,7 +165,7 @@ export class ApontamentoHorasComponent {
     this._usuario = this._usuarioStorage.get();
     this._usuarioAcao = Object.assign(new Array(), this._usuarioAcaoStorageService.get());
 
-    await this.permissoesOutros();
+    this.permissoesOutros();
 
     this.idUsuario = row.id;
     this.formulario.controls['dtData'].setValue(DateField.dateFormat("yyyy-mm-dd", row.dataInicio));
@@ -241,6 +243,7 @@ export class ApontamentoHorasComponent {
   }
 
   validarHorario(horaInicio: string, horaFim: string): boolean {
+    if(!horaInicio || !horaFim) return false;
 
     if (horaInicio.length <= 0 || horaFim.length <= 0)   {
       this.formulario.controls['txtHorarioInicio'].setErrors({ 'invalido': true });
@@ -303,7 +306,8 @@ export class ApontamentoHorasComponent {
         return;
     }
       let projeto = this.cmbProjeto.find(p => p.id == this.formulario.controls['cmbProjeto'].value);
-      if (this._utilitarioService.getSprint(new Date(this.formulario.controls['dtData'].value + " 00:00:00"), projeto) == 0) {
+      const dtData = new Date(this.formulario.controls['dtData'].value + " 00:00:00");
+      if (this._utilitarioService.getSprint(dtData, projeto) == 0) {
         this._notificationService.error(NotificationConst.TITLE_DEFAULT, "Selecione uma data que pertença ao projeto selecionado!");
         this.formulario.controls['dtData'].markAsTouched();
         this.formulario.controls['dtData'].setErrors({ 'invalido': true });
@@ -572,6 +576,7 @@ export class ApontamentoHorasComponent {
     try {
       filtros.push(new Filtro(FiltroConst.ATIVIDADE_APONTAMENTO_STATUS, "A"));
       filtros.push(new Filtro(FiltroConst.ATIVIDADE_APONTAMENTO_ID_DEPARTAMENTO, this._usuario.departamento.id.toString()));
+      
       let res = await this._atividadeGeral.listar(filtros);
       if (AmfUtil.validarResponse(res)) {
         this.cmbAtividadeApontamento = res.data.body;
@@ -589,24 +594,26 @@ export class ApontamentoHorasComponent {
     }
   }
 
-  cmbProjeto_change() {
+  async cmbProjeto_change() {
     if (this.formulario.controls['cmbProjeto'].value) {
       let projetoSelecionado = this.cmbProjeto.find(projeto => projeto.id == this.formulario.controls['cmbProjeto'].value);
-      this.formulario.controls['cmbSprint'].setValue(this._utilitarioService.getSprint(new Date(this.formulario.controls['dtData'].value + " 00:00:00"), projetoSelecionado));
-      this.listarAtividadesApontamentoPorProjeto();
+
+      const dtData = new Date(this.formulario.controls['dtData'].value + " 00:00:00");
+      this.formulario.controls['cmbSprint'].setValue(this._utilitarioService.getSprint(dtData, projetoSelecionado));
+      await this.listarAtividadesApontamentoPorProjeto();
     } else {
       this.formulario.controls['cmbSprint'].setValue("");
 
       if (this.equipeSemProjeto) {
         if (this.algumaEquipeSemProjeto) {
-          this.listarAtividadesApontamentoAtivas()
+          await this.listarAtividadesApontamentoAtivas()
         } else {
           this.cmbAtividadeApontamentoOptions = new Array();
           this.formulario.controls['cmbAtividadeApontamento'].setValue("");
 
         }
       } else {
-        this.listarAtividadesApontamentoAtivas()
+        await this.listarAtividadesApontamentoAtivas()
       }
     }
   }
@@ -688,7 +695,7 @@ export class ApontamentoHorasComponent {
     }
   }
 
-  verificarEquipeDoUsuarioSelecionado() {
+  async verificarEquipeDoUsuarioSelecionado() {
     let arrayFkEquipes = [];
     this.algumaEquipeSemProjeto = false;
     this.formulario.controls['cmbProjeto'].setValue("");
@@ -717,18 +724,18 @@ export class ApontamentoHorasComponent {
 
       if (!this.equipeSemProjeto) {
         if (this.algumaEquipeSemProjeto) {
-          this.listarAtividadesApontamentoAtivas();
+          await this.listarAtividadesApontamentoAtivas();
         } else {
           this.cmbAtividadeApontamentoOptions = [];
           this.formulario.controls['cmbAtividadeApontamento'].setValue("");
         }
-        this.listarProjetoAberto(arrayFkEquipes);
+        await this.listarProjetoAberto(arrayFkEquipes);
       } else {
-        this.listarAtividadesApontamentoAtivas();
+        await this.listarAtividadesApontamentoAtivas();
       }
     } else {
       this._cmbProjeto = new Array();
-      this.listarAtividadesApontamentoAtivas();
+      await this.listarAtividadesApontamentoAtivas();
     }
   }
 
@@ -993,13 +1000,13 @@ export class ApontamentoHorasComponent {
     }
   }
 
-  editarAgendamento(row: any) {
+  async editarAgendamento(row: any) {
     this.apenasVisualizar = false;
     this.habilitarEdicao();
-    this.alterarRegistro(row, true)
+    await this.alterarRegistro(row, true)
   }
 
-  alterarRegistro(apontamento: AgendamentoGeral, editar = false) {
+  async alterarRegistro(apontamento: AgendamentoGeral, editar = false) {
     this.apontamentoDesenvolvimento = apontamento;
     editar ? this.txtCodigoApontamentoDesenvolvimento = apontamento.id : this.txtCodigoApontamentoDesenvolvimento = 0;
 
@@ -1007,9 +1014,9 @@ export class ApontamentoHorasComponent {
 
     if (cmbProjeto) {
       this.formulario.controls['cmbProjeto'].setValue(apontamento.fkIdWebProjeto);
-      this.localizarUsuarioSelecionado();
+      await this.localizarUsuarioSelecionado();
     } else if (this.equipeSemProjeto) {
-      this.listarAtividadesApontamentoAtivas();
+      await this.listarAtividadesApontamentoAtivas();
     } else {
       this.apenasVisualizar = true;
       this.formulario.controls['cmbProjeto'].setValue("");
