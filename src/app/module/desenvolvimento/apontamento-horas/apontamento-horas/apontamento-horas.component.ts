@@ -1075,7 +1075,7 @@ export class ApontamentoHorasComponent implements OnInit {
       );
       if (AmfUtil.validarResponse(res)) {
         this.usuarioSelecionado = res.data.body;
-        this.verificarEquipeDoUsuarioSelecionado();
+        await this.verificarEquipeDoUsuarioSelecionado();
       }
     } catch (e: any) {
       console.error(e);
@@ -1415,11 +1415,11 @@ export class ApontamentoHorasComponent implements OnInit {
           this.formulario.controls['cmbUsuario'].setValue(
             this.apontamentoDesenvolvimento.fkIdWebUsuario
           );
-          this.cmbUsuario_change();
+          await this.cmbUsuario_change();
         } else {
           if (this.idUsuario != '') {
             this.formulario.controls['cmbUsuario'].setValue(this.idUsuario);
-            this.cmbUsuario_change();
+            await this.cmbUsuario_change();
             this.pesquisaUsuario_FocusOut();
           } else {
             this.formulario.controls['cmbUsuario'].setValue('');
