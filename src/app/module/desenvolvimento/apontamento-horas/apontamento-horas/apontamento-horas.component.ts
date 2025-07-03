@@ -208,7 +208,7 @@ export class ApontamentoHorasComponent implements OnInit {
   copiar(gdApontamentosDia: AgendamentoGeral) {
     let apontamento = gdApontamentosDia;
     let horaInicial = apontamento.dataInicio.split(' ')[1].split(':01')[0];
-    let horaFinal = apontamento.dataFim.split(' ')[1];
+    let horaFinal = apontamento.dataFim ? apontamento.dataFim.split(' ')[1] : '';
 
     apontamento.id = 0;
     apontamento.fkIdTecnico = 0;
@@ -595,8 +595,11 @@ export class ApontamentoHorasComponent implements OnInit {
     let aux = apontamento.dataInicio.split(' ');
     let dia: String = aux[0].split('-')[2];
     let horaInicial: String = aux[1];
-    aux = apontamento.dataFim.split(' ');
-    let horaFinal: String = aux[1];
+    let horaFinal: String = '';
+    if (apontamento.dataFim) {
+      aux = apontamento.dataFim.split(' ');
+      horaFinal = aux[1];
+    }
 
     if (apontamento.id > 0) {
       this._alertService.questionDinamic(
@@ -638,7 +641,7 @@ export class ApontamentoHorasComponent implements OnInit {
   ) {
     let _idApontamentoParaExcluir = Array();
     let horaInicial = apontamento.dataInicio.split(' ')[1];
-    let horaFinal = apontamento.dataFim.split(' ')[1];
+    let horaFinal = apontamento.dataFim ? apontamento.dataFim.split(' ')[1] : '';
 
     let hIniNovo = FunctionsUtil.horaStringToNumber(horaInicial);
     let hFimNovo = FunctionsUtil.horaStringToNumber(horaFinal);
@@ -700,7 +703,7 @@ export class ApontamentoHorasComponent implements OnInit {
         apontamentoAuxCalculo.dataInicio.split(' ')[1]
       );
       minutosApNovoFinal = FunctionsUtil.horaStringToNumber(
-        apontamentoAuxCalculo.dataFim.split(' ')[1]
+        apontamentoAuxCalculo.dataFim ? apontamentoAuxCalculo.dataFim.split(' ')[1] : ''
       );
 
       minutosApExistenteInicial = FunctionsUtil.horaStringToNumber(
@@ -756,7 +759,7 @@ export class ApontamentoHorasComponent implements OnInit {
       newRefApontamentoAuxCalculo.dataInicio.split(' ')[1]
     );
     minutosApNovoFinal = FunctionsUtil.horaStringToNumber(
-      newRefApontamentoAuxCalculo.dataFim.split(' ')[1]
+      newRefApontamentoAuxCalculo.dataFim ? newRefApontamentoAuxCalculo.dataFim.split(' ')[1] : ''
     );
 
     if (
@@ -765,7 +768,7 @@ export class ApontamentoHorasComponent implements OnInit {
     ) {
       newRefApontamentoAuxCalculo.tempo = this.calculaDiferencaEmMinutos(
         newRefApontamentoAuxCalculo.dataInicio.split(' ')[1],
-        newRefApontamentoAuxCalculo.dataFim.split(' ')[1]
+        newRefApontamentoAuxCalculo.dataFim ? newRefApontamentoAuxCalculo.dataFim.split(' ')[1] : ''
       );
 
       listaFuturosApontamentos.push(newRefApontamentoAuxCalculo);
@@ -1171,7 +1174,9 @@ export class ApontamentoHorasComponent implements OnInit {
         if (AmfUtil.validarResponse(res)) {
           this.ultimoApontamento = res.data.body;
           horaFinalDoUltimoApontamento =
-            this.ultimoApontamento.dataFim.split(' ')[1];
+            this.ultimoApontamento.dataFim
+              ? this.ultimoApontamento.dataFim.split(' ')[1]
+              : '';
           this.formulario.controls['txtHorarioInicio'].setValue(
             horaFinalDoUltimoApontamento.substring(0, 5)
           );
@@ -1502,7 +1507,7 @@ export class ApontamentoHorasComponent implements OnInit {
       apontamento.dataInicio.split(' ')[1].split(':01')[0]
     );
     this.formulario.controls['txtHorarioFim'].setValue(
-      apontamento.dataFim.split(' ')[1]
+      apontamento.dataFim ? apontamento.dataFim.split(' ')[1] : ''
     );
     this.formulario.controls['txtTicket'].setValue(
       apontamento.ticket == 0 ? '' : apontamento.ticket
