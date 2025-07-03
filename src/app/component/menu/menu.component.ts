@@ -654,11 +654,13 @@ export class MenuComponent {
   _cad = new CardComponent;
   isMobile: any;
 
-  constructor(private home: HomeComponent,
+  constructor(
+    private home: HomeComponent,
     private authService: AuthService,
     private usuarioStorageService: UsuarioStorageService,
     private _cookieService: CookieService,
-    private _cardManagerService: CardmanagerService) {
+    private _cardManagerService: CardmanagerService
+  ) {
     this._tokenCookie = new TokenCookieService(this._cookieService);
     this.usuario = usuarioStorageService.get();
     this.permissoes = this.usuarioStorageService.get().permissoes;
