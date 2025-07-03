@@ -26,12 +26,12 @@ export class AgendamentoGeral {
   sprint: number;
   consideraIndicadores: boolean;
   dataInicio: string;
-  dataFim: string;
+  dataFim: string | null;
   horaInicio: string;
   horaFim: string;
   intervaloInicio: string;
   intervaloFim: string;
-  diasSemana: any[];
+  diasSemana : any[] | null;
   qtdeAgendamentosCriados: number;
   eDeslocamento:boolean;
   mensagemErro: string;
@@ -76,12 +76,12 @@ export class AgendamentoGeral {
               sprint?: number,
               consideraIndicadores?: boolean,
               dataInicio?: string,
-              dataFim?: string,
+              dataFim?: string | null,
               horaInicio?: string,
               horaFim?: string,
               intervaloInicio?: string,
               intervaloFim?: string,
-              diasSemana?: any[],
+              diasSemana?: any[] | null,
               qtdeAgendamentosCriados?: number,
               eDeslocamento?: boolean,
               mensagemErro?: string,
@@ -124,12 +124,12 @@ export class AgendamentoGeral {
     this.sprint = sprint || 0;
     this.consideraIndicadores = consideraIndicadores || false;
     this.dataInicio = dataInicio || '';
-    this.dataFim = dataFim || '';
+    this.dataFim = dataFim || null || '';
     this.horaInicio = horaInicio || '';
     this.horaFim = horaFim || '';
     this.intervaloInicio = intervaloInicio || '';
     this.intervaloFim = intervaloFim || '';
-    this.diasSemana = diasSemana || [];
+    this.diasSemana = diasSemana || [] || null;
     this.qtdeAgendamentosCriados = qtdeAgendamentosCriados || 0;
     this.eDeslocamento = eDeslocamento || false;
     this.mensagemErro = mensagemErro || '';

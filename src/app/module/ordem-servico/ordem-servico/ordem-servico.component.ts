@@ -3375,13 +3375,16 @@ export class OrdemServicoComponent {
 
   //--------
 
-  private formatarTexto70caracteres(texto: string) {
-    texto = texto.replace(/\n/g, '');
-    let descricaoFormatada = '';
-    for (let i = 0; i < texto.length; i += 70) {
-      descricaoFormatada += texto.slice(i, i + 70) + '\n';
-    }
-    return descricaoFormatada.trim();
+  private formatarTexto70caracteres(texto: string): string {
+    const linhas = texto.split('\n');
+    const linhasFormatadas = linhas.map((linha) => {
+      let linhaFormatada = '';
+      for (let i = 0; i < linha.length; i += 70) {
+        linhaFormatada += linha.slice(i, i + 70) + '\n';
+      }
+      return linhaFormatada.trim();
+    });
+    return linhasFormatadas.join('\n');
   }
 
   async salvar(
@@ -4515,6 +4518,7 @@ export class OrdemServicoComponent {
         case 'descricao':
           this.ordemServicoAlterada.descricaoOS =
             this.formatarTexto70caracteres(this.txtDescricaoServico.toString());
+          this.txtDescricaoServico = this.ordemServicoAlterada.descricaoOS;
           this.focosCompo = campo;
           this.txtDescricaoHTML.nativeElement.style.borderColor = 'black';
           break;
@@ -5002,8 +5006,18 @@ export class OrdemServicoComponent {
    * ****************************************************/
   public async listarAnexos() {
     this.idsAnexos = [];
+    if (this.ordemServico.fkIdOrdemServicoSG > 0) {
+      this.codord = this.ordemServico.fkIdOrdemServicoSG;
+      this.idsAnexos.push(
+        new Filtro(
+          this._tipoFiltro,
+          this.ordemServico.fkIdOrdemServicoSG.toString()
+        )
+      );
+    } else {
       this.codord = this.ordemServico.id;
       this.idsAnexos.push(new Filtro(this._tipoFiltro, this.txtReabrirOS));
+    }
 
     try {
       let res = await this._ordemServicoAnexoService.listar(this.idsAnexos);

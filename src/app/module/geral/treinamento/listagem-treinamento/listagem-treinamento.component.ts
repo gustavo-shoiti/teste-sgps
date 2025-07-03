@@ -1,4 +1,4 @@
-import { Component, HostListener } from '@angular/core';
+import { Component, HostListener, ViewChild } from '@angular/core';
 import { HomeComponent } from 'src/app/component/home/home.component';
 import { FiltroConst } from 'src/app/const/filtro-const';
 import { NotificationConst } from 'src/app/const/notification-const';
@@ -21,6 +21,9 @@ import { UsuarioStorageService } from 'src/app/storage/web/usuario-storage.servi
 import { AmfUtil } from 'src/app/util/amf-util';
 import { DateField } from 'src/app/util/date-field-util';
 import { ExportaGrid } from 'src/app/util/exporta-gid';
+import { NovoTreinamentoComponent } from '../novo-treinamento/novo-treinamento.component';
+import { Treinamento } from '../../../../model/web/treinamento';
+import { Page } from '../../../../model/shared/page';
 
 @Component({
   selector: 'app-listagem-treinamento',
@@ -29,6 +32,7 @@ import { ExportaGrid } from 'src/app/util/exporta-gid';
 })
 
 export class ListagemTreinamentoComponent {
+  @ViewChild('novoTreinamento', {static: false}) novoTreinamento!: NovoTreinamentoComponent;
   visible: boolean = false
   isLoading: boolean = false
   txtProcurarPorCnpj: boolean = false
@@ -349,6 +353,17 @@ export class ListagemTreinamentoComponent {
       }
     });
   }
+
+  async visualizaRegistro(row: any) {
+    const id= row.id;
+    try {
+      await this.novoTreinamento.obterTreinamentoPorId(id);
+    } catch (error: any) {
+      console.error(error);
+      this._notificationService.error(NotificationConst.TITLE_DEFAULT, error.message);
+    }
+  }
+
 
   @HostListener('window:keydown', ['$event'])
   atalhos(event: KeyboardEvent) {

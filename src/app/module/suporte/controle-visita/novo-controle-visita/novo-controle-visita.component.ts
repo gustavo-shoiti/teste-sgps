@@ -174,7 +174,6 @@ export class NovoControleVisitaComponent {
     setTimeout(() => {
     this.filialHTML.focus();
     }, 100);
-    console.log("Abrindo novo controle de visita")
   }
 
 
@@ -326,9 +325,6 @@ export class NovoControleVisitaComponent {
       }
       if (formulario.dataVisita == "") {
         this.formulario.controls['dataVisita'].setValue(dataAtualFormatada);
-      }
-      if (formularioAbas.dataUtimoBackupSistema == "") {
-        this.formularioAbas.controls['dataUtimoBackupSistema'].setValue(dataAtualFormatada);
       }
     } catch (e: any) {
       console.error(e);

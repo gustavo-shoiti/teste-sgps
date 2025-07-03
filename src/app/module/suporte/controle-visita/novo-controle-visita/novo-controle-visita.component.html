@@ -61,12 +61,12 @@
 
       <div class="row">
         <div class="col-md-2">
-          <label class="col-auto">Desloca. Ini:</label>
+          <label class="col-auto">Deslocamento Inicial:</label>
           <input #deslocaIniHTML (keyup.enter)="enterNext('deslocaIniHTML')" type="text" appHoraMask class="form-control form-control-sm condensed col-auto" maxlength="5"
             placeholder="--:--" formControlName="deslocamentoInicial" />
         </div>
         <div class="col-md-2">
-          <label class="col-auto">Hora Ini. Visita:</label>
+          <label class="col-auto">Hora Inicial Visita:</label>
           <input #horaIniVisitaHTML (keyup.enter)="enterNext('horaIniVisitaHTML')" type="text" appHoraMask class="form-control form-control-sm condensed col-auto" maxlength="5"
             placeholder="--:--" formControlName="horaInicialVisita" />
         </div>
@@ -85,7 +85,7 @@
             placeholder="--:--" formControlName="horaFimVisita" />
         </div>
         <div class="col-md-2">
-          <label class="col-auto">Desloca. Fim:</label>
+          <label class="col-auto">Deslocamento Final:</label>
           <input #deslocamentoFinalHTML (keyup.enter)="enterNext('deslocamentoFinalHTML')" type="text" appHoraMask class="form-control form-control-sm condensed col-auto" maxlength="5"
             placeholder="--:--" formControlName="deslocamentoFinal" />
         </div>
@@ -145,12 +145,12 @@
             <div class="row">
               <div class="col-12 mt-2">
                 <div *ngIf="!tipoVisita">
-                  <textarea name="descricao" id="descricao" cols="55" rows="12" formControlName="descricao"
+                  <textarea name="descricao" id="descricao" cols="55" rows="12" formControlName="descricao" maxlength="560"
                     class="form-control"></textarea>
                 </div>
 
                 <div class="row" *ngIf="tipoVisita">
-                  <div class="col-xl-6">
+                    <div class="col-xl-6">
                     <textarea class="form-control" name="tarefa" id="tarefa" cols="25" rows="10"
                       formControlName="tarefa"></textarea>
                   </div>

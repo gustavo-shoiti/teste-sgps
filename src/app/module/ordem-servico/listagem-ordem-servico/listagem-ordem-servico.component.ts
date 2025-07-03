@@ -29,6 +29,7 @@ import { HomeComponent } from 'src/app/component/home/home.component';
 import { TicketHistoricoService } from 'src/app/service/web/ticket-historico.service';
 import { FunctionsUtil } from 'src/app/util/functions-util';
 import { CardmanagerService } from 'src/app/service/sgps/cardmanager.service';
+import { OSManagerService } from 'src/app/service/sgps/osmanager.service';
 
 @Component({
   selector: 'app-listagem-ordem-servico',
@@ -523,7 +524,8 @@ export class ListagemOrdemServicoComponent {
     private _usuarioFiltroService: UsuarioFiltroService,
     private _homeComponent: HomeComponent,
     private _ticketHistoricoService: TicketHistoricoService,
-    private _cardManagerService: CardmanagerService
+    private _cardManagerService: CardmanagerService,
+    private _osManagerService: OSManagerService
   ) {}
 
   open() {
@@ -792,11 +794,19 @@ export class ListagemOrdemServicoComponent {
   }
 
   visualizaRegistro(row: any, visualizaRegistro: string) {
-    this._homeComponent.openOrdemServico(
-      row.id.toString(),
-      true,
-      visualizaRegistro == 'S' ? true : false
-    );
+    const isNovoTreinamentoOpen =
+    this._cardManagerService.openCards.includes('novo-treinamento');
+
+    if (isNovoTreinamentoOpen) {
+      this._osManagerService.setOSId(row.id.toString());
+      this.onClose();
+    } else {
+      this._homeComponent.openOrdemServico(
+        row.id.toString(),
+        true,
+        visualizaRegistro == 'S' ? true : false
+      );
+    }
   }
 
   imprimirRegistro(row: any) {

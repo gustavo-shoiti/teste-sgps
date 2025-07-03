@@ -269,7 +269,7 @@ import { ListagemTicketsPesquisaComponent } from '../module/desenvolvimento/tick
     ListagemFecharOsProjetoComponent,
     CadastroSolucaoTicketComponent,
     ListagemTreinamentoComponent,
-    ListagemTicketsPesquisaComponent
+    ListagemTicketsPesquisaComponent,
   ],
   imports: [
     CommonModule,
