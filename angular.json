@@ -51,7 +51,7 @@
               "namedChunks": false,
               "fileReplacements": [
                 {
-                  "replace": "src/environments/environment.prod.ts",
+                  "replace": "src/environments/environment.ts",
                   "with": "src/environments/environment.prod.ts"
                 }
               ],
@@ -81,7 +81,7 @@
               "namedChunks": false,
               "fileReplacements": [
                 {
-                  "replace": "src/environments/environment.homologation.ts",
+                  "replace": "src/environments/environment.ts",
                   "with": "src/environments/environment.homologation.ts"
                 }
               ]
