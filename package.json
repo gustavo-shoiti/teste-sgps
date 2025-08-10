@@ -1,13 +1,13 @@
 {
   "name": "sgps",
-  "version": "1.10.1",
+  "version": "1.10.2",
   "scripts": {
-    "ng": "ng",
-    "start": "ng serve",
-    "build": "ng build",
-    "test": "ng test",
-    "build:prod": "ng build --configuration production --base-href /SGPSWeb-Angular/",
-    "build:homologation": " ng build --configuration homologation --base-href /SGPSWeb-Angular/"
+    "ng": "npx ng",
+    "start": "npx ng serve",
+    "build": "npx ng build",
+    "test": "npx ng test",
+    "build:prod": "npx ng build --configuration production --base-href /SGPSWeb-Angular/",
+    "build:homologation": "npx ng build --configuration homologation --base-href /SGPSWeb-Angular/"
   },
   "private": true,
   "dependencies": {

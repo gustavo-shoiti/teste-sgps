@@ -63,6 +63,16 @@ export class AuthService {
       this._notificationService.warning(NotificationConst.TITLE_WARNING, 'Usuário inativo.');
       return false;
     }
+
+    /*
+    * Verifica se o usuário possui equipes vinculadas
+    * Regra adicionada apenas na versão Angular do frontend para evitar problemas de usabilidade
+    */
+    if(!usuario.equipes) {
+      this._notificationService.warning(NotificationConst.TITLE_WARNING, 'Usuário não possui equipe alguma vinculada.');
+      return false;
+    }
+
     return true;
   }
 
@@ -70,7 +80,7 @@ export class AuthService {
     await this.loadAcoes()
     await this.loadParam(usuario);
 
-    if(usuario.equipes.length > 0){
+    if (usuario.equipes){
       if(usuario.equipes.length > 1){
         let fkIdEquipePadrao = usuario.fkIdEquipePadrao;
         if(usuario.fkIdEquipePadrao != null){
